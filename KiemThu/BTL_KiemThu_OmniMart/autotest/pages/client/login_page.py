@@ -21,3 +21,9 @@ class LoginPage(BasePage):
 
     def is_logged_in(self) -> bool:
         return self.is_visible(NavbarLocators.LOGOUT_BTN, timeout=8)
+
+    def toggle_password_visibility(self):
+        self.click(LoginLocators.EYE_TOGGLE_BTN)
+
+    def get_password_input_type(self) -> str:
+        return self.find_visible(LoginLocators.PASSWORD_INPUT).get_attribute("type")

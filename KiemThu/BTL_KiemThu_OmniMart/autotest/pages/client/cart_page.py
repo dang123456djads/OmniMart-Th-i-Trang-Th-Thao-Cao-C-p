@@ -24,6 +24,10 @@ class CartPage(BasePage):
         btn = (By.XPATH, "(//h3/following-sibling::div//button)[2]")
         self.click(btn)
 
+    def decrement_first_item(self):
+        btn = (By.XPATH, "(//h3/following-sibling::div//button)[1]")
+        self.click(btn)
+
     def remove_first_item(self):
         btn = (By.XPATH, "(//h3/following-sibling::div/button)[1]")
         self.click(btn)

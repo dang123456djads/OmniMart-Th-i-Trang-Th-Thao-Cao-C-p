@@ -1,0 +1,93 @@
+[
+  {
+    "tc_id": "TC_VOU_002",
+    "code": "KHONGTONTAI999",
+    "subtotal": 500000,
+    "expected_status": 404,
+    "expected_discount": null
+  },
+  {
+    "tc_id": "TC_VOU_003",
+    "code": "EXPIRED",
+    "subtotal": 500000,
+    "expected_status": 400,
+    "expected_discount": null
+  },
+  {
+    "tc_id": "TC_VOU_004",
+    "code": "EXPIRED",
+    "subtotal": 100000,
+    "expected_status": 400,
+    "expected_discount": null
+  },
+  {
+    "tc_id": "TC_VOU_005",
+    "code": "MIN300",
+    "subtotal": 299999,
+    "expected_status": 400,
+    "expected_discount": null
+  },
+  {
+    "tc_id": "TC_VOU_006",
+    "code": "MIN300",
+    "subtotal": 300000,
+    "expected_status": 200,
+    "expected_discount": 30000
+  },
+  {
+    "tc_id": "TC_VOU_007",
+    "code": "MIN300",
+    "subtotal": 300001,
+    "expected_status": 200,
+    "expected_discount": 30000
+  },
+  {
+    "tc_id": "TC_VOU_008",
+    "code": "CAP50",
+    "subtotal": 1000000,
+    "expected_status": 200,
+    "expected_discount": 50000
+  },
+  {
+    "tc_id": "TC_VOU_009",
+    "code": "CAP50",
+    "subtotal": 200000,
+    "expected_status": 200,
+    "expected_discount": 40000
+  },
+  {
+    "tc_id": "TC_VOU_010",
+    "code": "valid10",
+    "subtotal": 500000,
+    "expected_status": 200,
+    "expected_discount": 50000
+  },
+  {
+    "tc_id": "TC_VOU_011",
+    "code": "CAP50",
+    "subtotal": 249995,
+    "expected_status": 200,
+    "expected_discount": 49999
+  },
+  {
+    "tc_id": "TC_VOU_012",
+    "code": "CAP50",
+    "subtotal": 250000,
+    "expected_status": 200,
+    "expected_discount": 50000
+  },
+  {
+    "tc_id": "TC_VOU_013",
+    "code": "CAP50",
+    "subtotal": 250005,
+    "expected_status": 200,
+    "expected_discount": 50000
+  },
+  {
+    "tc_id": "TC_VOU_018",
+    "code": "PCT100",
+    "subtotal": 500000,
+    "expected_status": 200,
+    "expected_discount": 500000
+  }
+]

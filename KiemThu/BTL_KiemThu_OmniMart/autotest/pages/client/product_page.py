@@ -19,3 +19,12 @@ class ProductPage(BasePage):
     def go_to_cart(self):
         self.click(NavbarLocators.CART_LINK)
         self.wait_url_contains("/cart")
+
+    def has_vip_price_badge(self) -> bool:
+        return self.is_visible(ProductDetailLocators.VIP_PRICE_BADGE, timeout=3)
+
+    def has_reviews_section(self) -> bool:
+        return self.is_visible(ProductDetailLocators.REVIEWS_SECTION, timeout=3)
+
+    def go_back(self):
+        self.click(ProductDetailLocators.BACK_BTN)

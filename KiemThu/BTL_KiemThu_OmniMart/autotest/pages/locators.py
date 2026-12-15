@@ -17,6 +17,7 @@ class LoginLocators:
     EYE_TOGGLE_BTN = (By.XPATH, "//input[@placeholder='••••••••']/following-sibling::button")
     SUBMIT_BTN = (By.CSS_SELECTOR, "button[type='submit']")
     ERROR_BOX = (By.XPATH, "//form/preceding-sibling::div[not(.//h2) and normalize-space()!='']")
+    FORGOT_PASS_BTN = (By.XPATH, "//button[normalize-space()='Quên mật khẩu?']")
     SIGNUP_LINK = (By.CSS_SELECTOR, "a[href='/signup']")
 
 
@@ -39,6 +40,9 @@ class HomeLocators:
         f"//a[starts-with(@href, '/product/')]//h3[normalize-space()='{name}']",
     )
     LOAD_MORE_BTN = (By.XPATH, "//button[contains(., 'Xem thêm')]")
+    SORT_SELECT = (By.TAG_NAME, "select")
+    EMPTY_STATE = (By.XPATH, "//*[contains(text(), 'Không tìm thấy sản phẩm')]")
+    SKELETON = (By.CSS_SELECTOR, "[class*='skeleton'], .animate-pulse")
 
 
 class ProductDetailLocators:
@@ -55,6 +59,9 @@ class ProductDetailLocators:
         By.XPATH,
         "//button[contains(., 'Thêm vào giỏ hàng') or contains(., 'Đăng nhập để mua hàng')]",
     )
+    BACK_BTN = (By.XPATH, "//button[contains(., 'Quay lại')] | //a[contains(., 'Quay lại')]")
+    VIP_PRICE_BADGE = (By.XPATH, "//*[contains(text(), 'VIP') and contains(text(), 'đ')] | //*[contains(text(), 'Giá VIP')]")
+    REVIEWS_SECTION = (By.XPATH, "//*[contains(text(), 'Đánh giá')]")
 
 
 class CartLocators:
@@ -71,8 +78,16 @@ class CheckoutLocators:
         "//div[contains(@class,'glass')][.//h2[normalize-space()='Địa chỉ giao hàng']]//div[.//p and .//span]",
     )
     PAYMENT_COD = (By.XPATH, "//span[contains(., 'COD (Thanh toán khi nhận hàng)')]")
+    PAYMENT_BANK = (By.XPATH, "//span[contains(., 'Chuyển khoản')]")
+    BANK_QR_INFO = (By.XPATH, "//*[contains(text(), 'Số tài khoản') or contains(text(), 'QR') or contains(text(), 'Ngân hàng')]")
+    ADD_ADDRESS_BTN = (By.XPATH, "//button[contains(., 'Thêm địa chỉ mới')]")
+    ADDR_NAME_INPUT = (By.CSS_SELECTOR, "input[placeholder='Nguyễn Văn A']")
+    ADDR_PHONE_INPUT = (By.CSS_SELECTOR, "input[placeholder='09xxxxxxxx']")
+    ADDR_DETAIL_INPUT = (By.CSS_SELECTOR, "input[placeholder*='123 Đường Lê Lợi']")
+    SAVE_ADDRESS_BTN = (By.XPATH, "//button[contains(., 'Lưu địa chỉ')]")
     VOUCHER_INPUT = (By.CSS_SELECTOR, "input[placeholder='Nhập mã voucher giảm giá']")
     VOUCHER_APPLY_BTN = (By.XPATH, "//button[normalize-space()='Áp dụng']")
+    VOUCHER_REMOVE_BTN = (By.XPATH, "//button[normalize-space()='Hủy']")
     SHIPPING_ROW_VALUE = (
         By.XPATH,
         "//span[normalize-space()='Phí vận chuyển']/following-sibling::span[1]",
@@ -109,6 +124,31 @@ class OrderDetailLocators:
     CANCEL_ORDER_BTN = (By.XPATH, "//button[contains(., 'Hủy đơn hàng')]")
     MODAL_CONFIRM_CANCEL = (By.XPATH, "//button[normalize-space()='Xác nhận hủy']")
     BACK_BTN = (By.XPATH, "//button[contains(., 'Quay lại danh sách')]")
+    REVIEW_BTN = (By.XPATH, "//button[contains(., 'Đánh giá')]")
+    REVIEW_TEXTAREA = (By.CSS_SELECTOR, "textarea[placeholder*='Chia sẻ cảm nhận']")
+    REVIEW_SUBMIT_BTN = (By.XPATH, "//button[contains(., 'Gửi đánh giá')]")
+    MODAL_CLOSE_X = (By.XPATH, "//button[.//*[local-name()='svg'] and (contains(@aria-label,'close') or position()=1)]")
+
+
+class ProfileLocators:
+    TAB_PROFILE = (By.XPATH, "//button[contains(., 'Hồ sơ cá nhân')]")
+    TAB_VIP = (By.XPATH, "//button[contains(., 'Thành viên VIP') or contains(., 'Gói VIP')]")
+    TAB_ORDERS = (By.XPATH, "//button[contains(., 'Đơn hàng')]")
+    TAB_ADDRESSES = (By.XPATH, "//button[contains(., 'Sổ địa chỉ')]")
+    UPGRADE_VIP_BTN = (By.XPATH, "//button[contains(., 'Nâng cấp ngay')]")
+    VIP_TIER_HEADING = (By.XPATH, "//h3[contains(., 'Thành viên VIP') or contains(., 'Gói Standard')]")
+    CANCEL_BTN_BY_ID = lambda oid: (
+        By.XPATH,
+        f"//*[contains(text(), '#{oid}')]/ancestor::div[3]//button[contains(., 'Hủy đơn hàng')]",
+    )
+
+
+class FloatingChatLocators:
+    TOGGLE_BTN = (By.XPATH, "//button[contains(@style, 'position: fixed') or .//*[local-name()='svg']]")
+    CHAT_WINDOW = (By.CSS_SELECTOR, ".glass-chat")
+    CHAT_INPUT = (By.CSS_SELECTOR, "input[placeholder='Nhập câu hỏi tại đây...']")
+    SEND_BTN = (By.CSS_SELECTOR, ".glass-chat button[type='submit']")
+    MESSAGE_BUBBLES = (By.CSS_SELECTOR, ".glass-chat div")
 
 
 class AdminLoginLocators:
@@ -141,6 +181,50 @@ class AdminOrdersLocators:
 class AdminVouchersLocators:
     ADD_VOUCHER_BTN = (By.XPATH, "//button[contains(., 'Tạo Voucher') or contains(., 'Thêm')]")
     TABLE_OR_LIST = (By.TAG_NAME, "main")
+    CODE_INPUT = (By.CSS_SELECTOR, "input[placeholder='NHẬP MÃ']")
+    PERCENT_INPUT = (By.CSS_SELECTOR, "input[placeholder='VD: 10']")
+    MIN_ORDER_INPUT = (By.CSS_SELECTOR, "input[placeholder='VD: 100000']")
+    MAX_DISCOUNT_INPUT = (By.CSS_SELECTOR, "input[placeholder='Để trống nếu không giới hạn']")
+
+
+class AdminUsersLocators:
+    PAGE_TITLE = (By.XPATH, "//h1[normalize-space()='Quản lý người dùng']")
+    SEARCH_INPUT = (By.CSS_SELECTOR, "input[placeholder='Tìm kiếm theo tên, email...']")
+    TABLE_ROWS = (By.CSS_SELECTOR, "tbody tr")
+    ROLE_SELECT_BY_EMAIL = lambda email: (
+        By.XPATH,
+        f"//tr[.//*[contains(text(), '{email}')]]//select",
+    )
+    LOCK_BTN_BY_EMAIL = lambda email: (
+        By.XPATH,
+        f"//tr[.//*[contains(text(), '{email}')]]//button[contains(., 'Khóa') or contains(., 'Mở khóa')]",
+    )
+
+
+class AdminProductsLocators:
+    PAGE_TITLE = (By.XPATH, "//h1[normalize-space()='Quản lý sản phẩm']")
+    SEARCH_INPUT = (By.CSS_SELECTOR, "input[placeholder='Tìm tên sản phẩm...']")
+    ADD_PRODUCT_BTN = (By.XPATH, "//button[contains(., 'Thêm sản phẩm')]")
+    NAME_INPUT = (By.CSS_SELECTOR, "input[placeholder*='Giày Nike Air Max']")
+    PRICE_INPUT = (By.CSS_SELECTOR, "input[placeholder='1000000']")
+    DESC_INPUT = (By.CSS_SELECTOR, "textarea[placeholder*='Mô tả chi tiết']")
+    IMAGE_INPUT = (By.CSS_SELECTOR, "input[placeholder*='https://images.unsplash.com']")
+    SUBMIT_BTN = (By.CSS_SELECTOR, "form button[type='submit']")
+
+
+class AdminCategoriesLocators:
+    PAGE_TITLE = (By.XPATH, "//h1[normalize-space()='Quản lý Danh mục']")
+    ADD_BTN = (By.XPATH, "//button[contains(., 'Thêm danh mục')]")
+    NAME_INPUT = (By.CSS_SELECTOR, "input[placeholder*='Điện tử, Thời trang']")
+    DESC_INPUT = (By.CSS_SELECTOR, "textarea[placeholder*='Mô tả ngắn gọn']")
+    SUBMIT_BTN = (By.XPATH, "//button[normalize-space()='Tạo danh mục']")
+
+
+class AdminChatLocators:
+    PAGE_TITLE = (By.XPATH, "//*[contains(text(), 'Hộp thư CSKH trực tuyến') or contains(text(), 'Hỗ trợ trực tuyến')]")
+    SEARCH_INPUT = (By.CSS_SELECTOR, "input[placeholder='Tìm khách hàng...']")
+    REPLY_INPUT = (By.CSS_SELECTOR, "input[placeholder='Nhập câu trả lời hỗ trợ khách hàng...']")
+    SEND_BTN = (By.CSS_SELECTOR, "form button[type='submit']")
 
 
 class ShipperLocators:

@@ -14,11 +14,20 @@ class HomePage(BasePage):
         return self
 
     def get_product_names(self) -> list:
-        self.find_all_present(HomeLocators.PRODUCT_CARDS)
+        try:
+            self.find_all_present(HomeLocators.PRODUCT_CARDS)
+        except Exception:
+            return []
         return self.driver.execute_script(
             "return Array.from(document.querySelectorAll(\"a[href^='/product/'] h3\"))"
             ".map(e => e.textContent.trim()).filter(Boolean);"
         )
+
+    def click_load_more_if_present(self) -> bool:
+        if self.is_visible(HomeLocators.LOAD_MORE_BTN, timeout=3):
+            self.js_click(HomeLocators.LOAD_MORE_BTN)
+            return True
+        return False
 
     def filter_by_category(self, category_name: str):
         self.click(HomeLocators.CATEGORY_BTN(category_name))
