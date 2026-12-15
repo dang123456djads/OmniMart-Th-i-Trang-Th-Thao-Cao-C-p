@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { 
   User, 
   MapPin, 
@@ -13,17 +14,22 @@ import {
   Edit2, 
   CheckCircle2,
   Camera,
-  Loader2
+  Loader2,
+  XCircle,
+  X
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import client from '../api/client';
 
 const Profile = () => {
+  const navigate = useNavigate();
   const { user, logout, setUser } = useAuth();
   const { success, error: showError } = useToast();
   const [activeTab, setActiveTab] = useState('profile');
   const [loading, setLoading] = useState(false);
+  const [cancelTargetId, setCancelTargetId] = useState(null);
+  const [cancelling, setCancelling] = useState(false);
   const [profileData, setProfileData] = useState({
     name: '',
     phone: '',
@@ -127,6 +133,23 @@ const Profile = () => {
       showError('Nâng cấp thất bại. Vui lòng thử lại sau.');
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleConfirmCancel = async () => {
+    if (!cancelTargetId) return;
+    try {
+      setCancelling(true);
+      await client.put(`/orders/${cancelTargetId}/status`, { status: 'cancelled' });
+      setOrders((prev) =>
+        prev.map((o) => (o.id === cancelTargetId ? { ...o, status: 'cancelled' } : o))
+      );
+      success('Đơn hàng đã được hủy');
+      setCancelTargetId(null);
+    } catch (err) {
+      showError(err.response?.data?.message || 'Không thể hủy đơn hàng');
+    } finally {
+      setCancelling(false);
     }
   };
 
@@ -296,7 +319,24 @@ const Profile = () => {
                       <p>Ngày đặt: {new Date(order.created_at).toLocaleDateString('vi-VN')}</p>
                       <p style={styles.orderTotal}>Tổng tiền: {order.total_price?.toLocaleString()}₫</p>
                     </div>
-                    <button style={styles.orderLink}>Chi tiết đơn hàng <ChevronRight size={16} /></button>
+                    <div style={styles.orderActions}>
+                      {['pending', 'paid'].includes(order.status) && (
+                        <button
+                          type="button"
+                          style={styles.cancelOrderBtn}
+                          onClick={() => setCancelTargetId(order.id)}
+                        >
+                          <XCircle size={15} /> Hủy đơn hàng
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        style={styles.orderLink}
+                        onClick={() => navigate(`/orders/${order.id}`)}
+                      >
+                        Chi tiết đơn hàng <ChevronRight size={16} />
+                      </button>
+                    </div>
                   </div>
                 ))
               )}
@@ -402,6 +442,47 @@ const Profile = () => {
         </div>
       </div>
       
+      {cancelTargetId !== null && (
+        <div style={styles.modalOverlay}>
+          <div className="animate-fade-in" style={styles.modal}>
+            <div style={styles.modalHeader}>
+              <h3>Xác nhận hủy đơn hàng</h3>
+              <button
+                type="button"
+                style={styles.closeBtn}
+                onClick={() => !cancelling && setCancelTargetId(null)}
+                disabled={cancelling}
+              >
+                <X size={20} />
+              </button>
+            </div>
+            <div style={styles.modalBody}>
+              <p style={styles.cancelConfirmText}>
+                Bạn có chắc chắn muốn hủy đơn hàng <strong>#{cancelTargetId}</strong>? Thao tác này không thể hoàn tác.
+              </p>
+              <div style={styles.cancelModalActions}>
+                <button
+                  type="button"
+                  style={styles.keepBtn}
+                  onClick={() => setCancelTargetId(null)}
+                  disabled={cancelling}
+                >
+                  Giữ lại
+                </button>
+                <button
+                  type="button"
+                  style={styles.confirmCancelBtn}
+                  onClick={handleConfirmCancel}
+                  disabled={cancelling}
+                >
+                  {cancelling ? <Loader2 className="spinner" size={18} /> : 'Xác nhận hủy'}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
       <style>{`
         .spinner { animation: spin 1s linear infinite; }
         @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
@@ -413,6 +494,7 @@ const Profile = () => {
 const getStatusStyle = (status) => {
   switch (status) {
     case 'pending': return { backgroundColor: '#fef3c7', color: '#92400e' };
+    case 'paid': return { backgroundColor: '#dcfce7', color: '#166534' };
     case 'shipped': return { backgroundColor: '#e0f2fe', color: '#0369a1' };
     case 'completed': return { backgroundColor: '#dcfce7', color: '#166534' };
     case 'cancelled': return { backgroundColor: '#fee2e2', color: '#991b1b' };
@@ -423,6 +505,7 @@ const getStatusStyle = (status) => {
 const translateStatus = (status) => {
   const map = {
     pending: 'Chờ xử lý',
+    paid: 'Đã thanh toán',
     shipped: 'Đang giao',
     completed: 'Hoàn thành',
     cancelled: 'Đã hủy'
@@ -699,8 +782,28 @@ const styles = {
   },
   orderBody: { marginBottom: '15px', fontSize: '14px', color: 'var(--text-muted)' },
   orderTotal: { marginTop: '4px', fontWeight: '700', color: 'var(--text-main)', fontSize: '16px' },
+  orderActions: {
+    display: 'flex',
+    gap: '10px',
+    alignItems: 'center',
+  },
+  cancelOrderBtn: {
+    padding: '10px 14px',
+    borderRadius: '12px',
+    backgroundColor: '#fef2f2',
+    border: '1px solid #fecaca',
+    color: '#dc2626',
+    fontSize: '13px',
+    fontWeight: '600',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: '6px',
+    cursor: 'pointer',
+    whiteSpace: 'nowrap',
+  },
   orderLink: {
-    width: '100%',
+    flex: 1,
     padding: '10px',
     borderRadius: '12px',
     backgroundColor: '#f8fafc',
@@ -710,6 +813,68 @@ const styles = {
     alignItems: 'center',
     justifyContent: 'center',
     gap: '4px',
+    cursor: 'pointer',
+  },
+  modalOverlay: {
+    position: 'fixed',
+    inset: 0,
+    backgroundColor: 'rgba(0,0,0,0.5)',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    zIndex: 1000,
+    backdropFilter: 'blur(4px)',
+  },
+  modal: {
+    backgroundColor: '#fff',
+    width: '90%',
+    maxWidth: '460px',
+    borderRadius: '24px',
+    padding: '28px',
+    boxShadow: 'var(--shadow-lg)',
+  },
+  modalHeader: {
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: '16px',
+  },
+  closeBtn: { background: 'none', border: 'none', cursor: 'pointer' },
+  modalBody: { textAlign: 'center' },
+  cancelConfirmText: {
+    fontSize: '15px',
+    color: 'var(--text-main)',
+    lineHeight: '1.6',
+    marginBottom: '24px',
+  },
+  cancelModalActions: {
+    display: 'flex',
+    gap: '12px',
+  },
+  keepBtn: {
+    flex: 1,
+    backgroundColor: '#f1f5f9',
+    color: 'var(--text-main)',
+    border: 'none',
+    padding: '12px',
+    borderRadius: '16px',
+    fontSize: '15px',
+    fontWeight: '600',
+    cursor: 'pointer',
+  },
+  confirmCancelBtn: {
+    flex: 1,
+    backgroundColor: '#ef4444',
+    color: '#fff',
+    border: 'none',
+    padding: '12px',
+    borderRadius: '16px',
+    fontSize: '15px',
+    fontWeight: '700',
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
+    cursor: 'pointer',
   },
   wishlistGrid: {
     display: 'grid',

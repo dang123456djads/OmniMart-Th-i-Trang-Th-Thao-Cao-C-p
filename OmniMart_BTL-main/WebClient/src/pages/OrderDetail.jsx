@@ -9,6 +9,7 @@ import {
   CheckCircle2, 
   Clock, 
   X,
+  XCircle,
   Loader2
 } from 'lucide-react';
 import client from '../api/client';
@@ -30,6 +31,8 @@ const OrderDetail = () => {
   const [rating, setRating] = useState(5);
   const [comment, setComment] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [showCancelModal, setShowCancelModal] = useState(false);
+  const [cancelling, setCancelling] = useState(false);
 
   const fetchOrderDetail = async () => {
     try {
@@ -85,6 +88,20 @@ const OrderDetail = () => {
     }
   };
 
+  const handleCancelOrder = async () => {
+    try {
+      setCancelling(true);
+      await client.put(`/orders/${id}/status`, { status: 'cancelled' });
+      success('Đơn hàng đã được hủy');
+      setShowCancelModal(false);
+      await fetchOrderDetail();
+    } catch (err) {
+      showError(err.response?.data?.message || 'Không thể hủy đơn hàng');
+    } finally {
+      setCancelling(false);
+    }
+  };
+
   if (loading) {
     return (
       <div style={styles.centerContainer}>
@@ -94,15 +111,17 @@ const OrderDetail = () => {
     );
   }
 
-  if (!orderData) return null;
+  if (!orderData || !orderData.order) return null;
 
   const { order, items } = orderData;
 
   const getStatusInfo = (status) => {
     switch (status) {
       case 'pending': return { text: 'Chờ xử lý', color: '#f59e0b', icon: <Clock size={18} /> };
+      case 'paid': return { text: 'Đã thanh toán', color: '#10b981', icon: <CreditCard size={18} /> };
       case 'shipped': return { text: 'Đang giao', color: '#3b82f6', icon: <Package size={18} /> };
       case 'completed': return { text: 'Đã hoàn thành', color: '#10b981', icon: <CheckCircle2 size={18} /> };
+      case 'cancelled': return { text: 'Đã hủy', color: '#ef4444', icon: <XCircle size={18} /> };
       default: return { text: status, color: '#ef4444', icon: <X size={18} /> };
     }
   };
@@ -206,9 +225,66 @@ const OrderDetail = () => {
                </div>
                <p style={styles.infoDetail}>Thanh toán khi nhận hàng (COD)</p>
             </div>
+
+            {['pending', 'paid'].includes(order.status) && (
+              <>
+                <div style={{...styles.divider, margin: '20px 0'}}></div>
+                <button
+                  type="button"
+                  style={styles.cancelOrderBtn}
+                  onClick={() => setShowCancelModal(true)}
+                >
+                  <XCircle size={16} />
+                  <span>Hủy đơn hàng</span>
+                </button>
+              </>
+            )}
           </div>
         </div>
       </div>
+
+      {/* Cancel Order Confirmation Modal */}
+      {showCancelModal && (
+        <div style={styles.modalOverlay}>
+          <div className="animate-fade-in" style={styles.modal}>
+            <div style={styles.modalHeader}>
+              <h3>Xác nhận hủy đơn hàng</h3>
+              <button
+                type="button"
+                style={styles.closeBtn}
+                onClick={() => !cancelling && setShowCancelModal(false)}
+                disabled={cancelling}
+              >
+                <X size={20} />
+              </button>
+            </div>
+
+            <div style={styles.modalBody}>
+              <p style={styles.cancelConfirmText}>
+                Bạn có chắc chắn muốn hủy đơn hàng <strong>#{order.id}</strong>? Thao tác này không thể hoàn tác.
+              </p>
+              <div style={styles.cancelModalActions}>
+                <button
+                  type="button"
+                  style={styles.keepBtn}
+                  onClick={() => setShowCancelModal(false)}
+                  disabled={cancelling}
+                >
+                  Giữ lại
+                </button>
+                <button
+                  type="button"
+                  style={styles.confirmCancelBtn}
+                  onClick={handleCancelOrder}
+                  disabled={cancelling}
+                >
+                  {cancelling ? <Loader2 className="spinner" size={18} /> : 'Xác nhận hủy'}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Review Modal */}
       {showReviewModal && (
@@ -435,6 +511,56 @@ const styles = {
     display: 'flex',
     justifyContent: 'center',
     alignItems: 'center',
+  },
+  cancelOrderBtn: {
+    width: '100%',
+    backgroundColor: '#fef2f2',
+    color: '#dc2626',
+    border: '1px solid #fecaca',
+    padding: '12px 16px',
+    borderRadius: '14px',
+    fontSize: '14px',
+    fontWeight: '700',
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
+    gap: '8px',
+    cursor: 'pointer',
+  },
+  cancelConfirmText: {
+    fontSize: '15px',
+    color: 'var(--text-main)',
+    lineHeight: '1.6',
+    marginBottom: '24px',
+  },
+  cancelModalActions: {
+    display: 'flex',
+    gap: '12px',
+  },
+  keepBtn: {
+    flex: 1,
+    backgroundColor: '#f1f5f9',
+    color: 'var(--text-main)',
+    border: 'none',
+    padding: '12px',
+    borderRadius: '16px',
+    fontSize: '15px',
+    fontWeight: '600',
+    cursor: 'pointer',
+  },
+  confirmCancelBtn: {
+    flex: 1,
+    backgroundColor: '#ef4444',
+    color: '#fff',
+    border: 'none',
+    padding: '12px',
+    borderRadius: '16px',
+    fontSize: '15px',
+    fontWeight: '700',
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
+    cursor: 'pointer',
   }
 };
 

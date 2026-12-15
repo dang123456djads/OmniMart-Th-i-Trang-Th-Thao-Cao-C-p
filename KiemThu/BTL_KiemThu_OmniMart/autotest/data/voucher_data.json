@@ -1,0 +1,20 @@
+[
+  {
+    "tc_id": "TC_CHK_BVA_01",
+    "product": "[QA] Biên ship 499.999",
+    "expected_ship": 30000,
+    "expected_total": 529999
+  },
+  {
+    "tc_id": "TC_CHK_BVA_02",
+    "product": "[QA] Biên ship 500.000",
+    "expected_ship": 0,
+    "expected_total": 500000
+  },
+  {
+    "tc_id": "TC_CHK_BVA_03",
+    "product": "[QA] Biên ship 500.001",
+    "expected_ship": 0,
+    "expected_total": 500001
+  }
+]

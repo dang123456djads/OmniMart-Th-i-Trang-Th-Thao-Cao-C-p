@@ -242,16 +242,21 @@ router.post("/:id/complete", authMiddleware(), async (req, res) => {
 // PUT /orders/:id/status - Customer hủy đơn
 router.put("/:id/status", authMiddleware(), async (req, res) => {
   try {
+    const orderId = req.params.id;
     const { status } = req.body;
     if (status !== "cancelled") {
       return res.status(400).json({ message: "Chỉ được hủy đơn" });
     }
 
-    const { data: order } = await supabase
+    const { data: order, error: orderError } = await supabase
       .from("orders")
       .select("status, user_id")
-      .eq("id", req.params.id)
+      .eq("id", orderId)
       .single();
+
+    if (orderError || !order) {
+      return res.status(404).json({ message: "Đơn hàng không tồn tại" });
+    }
 
     if (order.user_id !== req.user.id) {
       return res.status(403).json({ message: "Không phải đơn hàng của bạn" });
@@ -261,13 +266,21 @@ router.put("/:id/status", authMiddleware(), async (req, res) => {
       return res.status(400).json({ message: "Chỉ hủy được đơn đang chờ xử lý hoặc đã thanh toán" });
     }
 
-    await supabase
+    const { error: updateError } = await supabase
       .from("orders")
-      .update({ status: "cancelled" })
-      .eq("id", req.params.id);
+      .update({ status: "cancelled", payment_status: "cancelled" })
+      .eq("id", orderId);
 
-    res.json({ message: "Đơn hàng đã được hủy" });
+    if (updateError) throw updateError;
+
+    await supabase
+      .from("payments")
+      .update({ status: "cancelled" })
+      .eq("order_id", orderId);
+
+    res.json({ message: "Đơn hàng đã được hủy", status: "cancelled" });
   } catch (err) {
+    console.error("CANCEL ORDER ERROR:", err);
     res.status(500).json({ message: "Lỗi server" });
   }
 });

@@ -1,13 +1,17 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Package, Clock, CheckCircle2, XCircle, ChevronRight, ShoppingBag } from 'lucide-react';
+import { Package, Clock, CheckCircle2, XCircle, ChevronRight, ShoppingBag, CreditCard, X, Loader2 } from 'lucide-react';
 import client from '../api/client';
 import { useAuth } from '../context/AuthContext';
+import { useToast } from '../context/ToastContext';
 
 const OrderHistory = () => {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [cancelTargetId, setCancelTargetId] = useState(null);
+  const [cancelling, setCancelling] = useState(false);
   const { user, loading: authLoading } = useAuth();
+  const { success, error: showError } = useToast();
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -30,11 +34,29 @@ const OrderHistory = () => {
     };
 
     fetchOrders();
-  }, [user, navigate]);
+  }, [user, authLoading, navigate]);
+
+  const handleConfirmCancel = async () => {
+    if (!cancelTargetId) return;
+    try {
+      setCancelling(true);
+      await client.put(`/orders/${cancelTargetId}/status`, { status: 'cancelled' });
+      setOrders((prev) =>
+        prev.map((o) => (o.id === cancelTargetId ? { ...o, status: 'cancelled' } : o))
+      );
+      success('Đơn hàng đã được hủy');
+      setCancelTargetId(null);
+    } catch (err) {
+      showError(err.response?.data?.message || 'Không thể hủy đơn hàng');
+    } finally {
+      setCancelling(false);
+    }
+  };
 
   const getStatusInfo = (status) => {
     switch (status) {
       case 'pending': return { text: 'Đang xử lý', color: '#f59e0b', icon: <Clock size={16} /> };
+      case 'paid': return { text: 'Đã thanh toán', color: '#10b981', icon: <CreditCard size={16} /> };
       case 'shipped': return { text: 'Đang giao', color: '#3b82f6', icon: <Package size={16} /> };
       case 'completed': return { text: 'Hoàn thành', color: '#10b981', icon: <CheckCircle2 size={16} /> };
       case 'cancelled': return { text: 'Đã hủy', color: '#ef4444', icon: <XCircle size={16} /> };
@@ -85,6 +107,15 @@ const OrderHistory = () => {
                 </div>
                 
                 <div style={styles.orderFooter}>
+                  {['pending', 'paid'].includes(order.status) && (
+                    <button
+                      type="button"
+                      style={styles.cancelBtn}
+                      onClick={() => setCancelTargetId(order.id)}
+                    >
+                      <XCircle size={15} /> Hủy đơn hàng
+                    </button>
+                  )}
                   <button 
                     style={styles.detailsBtn}
                     onClick={() => navigate(`/orders/${order.id}`)}
@@ -97,6 +128,52 @@ const OrderHistory = () => {
           })}
         </div>
       )}
+
+      {cancelTargetId !== null && (
+        <div style={styles.modalOverlay}>
+          <div className="animate-fade-in" style={styles.modal}>
+            <div style={styles.modalHeader}>
+              <h3>Xác nhận hủy đơn hàng</h3>
+              <button
+                type="button"
+                style={styles.closeBtn}
+                onClick={() => !cancelling && setCancelTargetId(null)}
+                disabled={cancelling}
+              >
+                <X size={20} />
+              </button>
+            </div>
+            <div style={styles.modalBody}>
+              <p style={styles.cancelConfirmText}>
+                Bạn có chắc chắn muốn hủy đơn hàng <strong>#{cancelTargetId}</strong>? Thao tác này không thể hoàn tác.
+              </p>
+              <div style={styles.cancelModalActions}>
+                <button
+                  type="button"
+                  style={styles.keepBtn}
+                  onClick={() => setCancelTargetId(null)}
+                  disabled={cancelling}
+                >
+                  Giữ lại
+                </button>
+                <button
+                  type="button"
+                  style={styles.confirmCancelBtn}
+                  onClick={handleConfirmCancel}
+                  disabled={cancelling}
+                >
+                  {cancelling ? <Loader2 className="spinner" size={18} /> : 'Xác nhận hủy'}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <style>{`
+        .spinner { animation: spin 1s linear infinite; }
+        @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+      `}</style>
     </div>
   );
 };
@@ -221,6 +298,21 @@ const styles = {
   orderFooter: {
     display: 'flex',
     justifyContent: 'flex-end',
+    alignItems: 'center',
+    gap: '12px',
+  },
+  cancelBtn: {
+    backgroundColor: '#fef2f2',
+    border: '1px solid #fecaca',
+    color: '#dc2626',
+    padding: '7px 14px',
+    borderRadius: '12px',
+    fontWeight: '600',
+    fontSize: '13px',
+    display: 'flex',
+    alignItems: 'center',
+    gap: '6px',
+    cursor: 'pointer',
   },
   detailsBtn: {
     backgroundColor: 'transparent',
@@ -231,6 +323,67 @@ const styles = {
     display: 'flex',
     alignItems: 'center',
     gap: '4px',
+    cursor: 'pointer',
+  },
+  modalOverlay: {
+    position: 'fixed',
+    inset: 0,
+    backgroundColor: 'rgba(0,0,0,0.5)',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    zIndex: 1000,
+    backdropFilter: 'blur(4px)',
+  },
+  modal: {
+    backgroundColor: '#fff',
+    width: '90%',
+    maxWidth: '460px',
+    borderRadius: '24px',
+    padding: '28px',
+    boxShadow: 'var(--shadow-lg)',
+  },
+  modalHeader: {
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: '16px',
+  },
+  closeBtn: { background: 'none', border: 'none', cursor: 'pointer' },
+  modalBody: { textAlign: 'center' },
+  cancelConfirmText: {
+    fontSize: '15px',
+    color: 'var(--text-main)',
+    lineHeight: '1.6',
+    marginBottom: '24px',
+  },
+  cancelModalActions: {
+    display: 'flex',
+    gap: '12px',
+  },
+  keepBtn: {
+    flex: 1,
+    backgroundColor: '#f1f5f9',
+    color: 'var(--text-main)',
+    border: 'none',
+    padding: '12px',
+    borderRadius: '16px',
+    fontSize: '15px',
+    fontWeight: '600',
+    cursor: 'pointer',
+  },
+  confirmCancelBtn: {
+    flex: 1,
+    backgroundColor: '#ef4444',
+    color: '#fff',
+    border: 'none',
+    padding: '12px',
+    borderRadius: '16px',
+    fontSize: '15px',
+    fontWeight: '700',
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
     cursor: 'pointer',
   }
 };
