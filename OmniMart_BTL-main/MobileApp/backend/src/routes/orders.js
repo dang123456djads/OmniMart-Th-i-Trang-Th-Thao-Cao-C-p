@@ -105,6 +105,19 @@ router.get("/:id", authMiddleware(), async (req, res) => {
   // Check reviewed
   const itemsWithReview = items ? await Promise.all(
     items.map(async (i) => {
+      // Biến thể có thể đã bị xoá (variant_id = null) -> vẫn trả về dòng hàng
+      if (!i.product_variants) {
+        return {
+          id: i.id,
+          product_id: null,
+          price: i.price,
+          quantity: i.quantity,
+          size: null,
+          color: null,
+          product_name: "Sản phẩm đã ngừng kinh doanh",
+          reviewed: true,
+        };
+      }
       const productId = i.product_variants.product_id;
 
       const { data: review } = await supabase

@@ -51,6 +51,16 @@ Dự án đã được nâng cấp mạnh mẽ để đáp ứng tiêu chuẩn E
 
 ---
 
+## 🗄️ Khởi tạo Database (Supabase)
+
+1. Tạo project mới trên [supabase.com](https://supabase.com).
+2. Vào **SQL Editor**, lần lượt chạy:
+   - `MobileApp/backend/supabase/migrations/20261215000000_init_schema.sql` (tạo bảng, trigger, RLS, storage bucket `products` & `avatars`)
+   - `MobileApp/backend/supabase/seed.sql` (tài khoản test, danh mục, sản phẩm, voucher)
+3. Sao chép `MobileApp/backend/.env.example` thành `.env`, điền `SUPABASE_URL` và **service_role key** vào `SUPABASE_KEY` (Project Settings → API).
+
+Tài khoản test sau khi seed (mật khẩu `123456`): `dang@gmail.com` (admin), `cskh@gmail.com`, `shipper@gmail.com`, `thukho@gmail.com`, `customer@gmail.com`, `vip@gmail.com`.
+
 ## 🚀 Hướng dẫn Triển khai (Chạy song song 4 Terminal)
 
 ### 1. Khởi động Backend API

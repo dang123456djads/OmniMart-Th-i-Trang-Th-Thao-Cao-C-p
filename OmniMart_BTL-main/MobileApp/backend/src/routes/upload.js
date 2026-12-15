@@ -33,7 +33,9 @@ router.post("/", authMiddleware(), upload.single("file"), async (req, res) => {
       return res.status(500).json({ message: "Upload failed", details: error.message });
     }
 
-    res.json({ path });
+    const { data: urlData } = supabase.storage.from(BUCKET).getPublicUrl(path);
+
+    res.json({ path, url: urlData.publicUrl });
   } catch (err) {
     console.error("CRASH IN UPLOAD ROUTE:", err);
     res.status(500).json({ message: "Server crash" });

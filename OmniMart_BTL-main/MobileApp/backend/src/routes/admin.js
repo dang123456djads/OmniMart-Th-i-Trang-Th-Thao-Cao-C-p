@@ -396,10 +396,10 @@ router.delete("/products/:id", authMiddleware(["admin", "thukho"]), async (req, 
       
       // 2. Xóa các mục trong đơn hàng (Dành cho môi trường test/dev)
       await supabase.from("order_items").delete().in("variant_id", variantIds);
-    }
 
-    // 3. Xóa dữ liệu trong giỏ hàng (Cart)
-    await supabase.from("cart_items").delete().eq("product_id", productId);
+      // 3. Xóa dữ liệu trong giỏ hàng (Cart)
+      await supabase.from("cart").delete().in("variant_id", variantIds);
+    }
 
     // 4. Xóa đánh giá (Reviews)
     await supabase.from("reviews").delete().eq("product_id", productId);

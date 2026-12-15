@@ -39,8 +39,6 @@ const AddEditProduct = ({ route, navigation }) => {
   const [stock, setStock] = useState("");
   const [editingVariantId, setEditingVariantId] = useState(null);
 
-  const SUPABASE_IMAGE_BASE = "https://jxucfgophluykubxvphe.supabase.co/storage/v1/object/public/products/";
-
   // Fetch danh mục
   useEffect(() => {
     const fetchCategories = async () => {
@@ -107,7 +105,8 @@ const AddEditProduct = ({ route, navigation }) => {
       }
 
       const data = await res.json();
-      setImagePath(SUPABASE_IMAGE_BASE + data.path.replace(/^products\//, ""));
+      // Backend trả về URL public đầy đủ của ảnh trên Supabase Storage
+      setImagePath(data.url || data.path);
       Alert.alert("Thành công", "Upload ảnh thành công!");
     } catch (err) {
       Alert.alert("Lỗi", "Upload thất bại");
@@ -125,7 +124,7 @@ const AddEditProduct = ({ route, navigation }) => {
     try {
       setLoading(true);
       const token = await AsyncStorage.getItem("token");
-      const imageToSave = imagePath ? imagePath.replace(SUPABASE_IMAGE_BASE, "") : null;
+      const imageToSave = imagePath || null;
 
       const body = {
         name: name.trim(),

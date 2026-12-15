@@ -1,7 +1,7 @@
-const SUPABASE_IMAGE_BASE =
-  "https://jxucfgophluykubxvphe.supabase.co/storage/v1/object/public/products/";
-
 const BUCKET = "products";
+
+// URL public của bucket ảnh sản phẩm, lấy theo project Supabase trong .env
+const SUPABASE_IMAGE_BASE = `${(process.env.SUPABASE_URL || "").replace(/\/+$/, "")}/storage/v1/object/public/${BUCKET}/`;
 
 const JWT_SECRET = process.env.JWT_SECRET;
 

@@ -409,7 +409,7 @@ router.get("/orders", authMiddleware(["seller"]), async (req, res) => {
           id, created_at, status, total_price, address_id, user_id,
           payments ( status, method ),
           addresses ( full_name, phone, address ),
-          users ( name, phone )
+          users!orders_user_id_fkey ( name, phone )
         )
       `)
       .eq("product_variants.products.shop_id", shop.id);
