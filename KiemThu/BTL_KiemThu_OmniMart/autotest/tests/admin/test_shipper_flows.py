@@ -5,6 +5,7 @@ from config import settings
 from pages.admin.admin_login_page import AdminLoginPage
 from pages.admin.shipper_page import ShipperPage
 from utils.api_client import ApiClient
+from utils.qa_helpers import create_temp_product, place_api_order
 
 
 def _login_shipper(driver, account_key="shipper"):
@@ -83,7 +84,7 @@ def test_TC_SHP_005_shipper2_cannot_see_claimed_order_in_pending():
 
 @pytest.mark.regression
 @pytest.mark.high
-@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A4): Shipper co the claim don da cancelled", strict=False)
+@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A4): Shipper co the claim don da cancelled", strict=True)
 def test_TC_SHP_006_shipper_cannot_claim_cancelled_order():
     api = ApiClient()
     admin_token, _ = api.login("admin")
@@ -99,25 +100,29 @@ def test_TC_SHP_006_shipper_cannot_claim_cancelled_order():
 @pytest.mark.regression
 @pytest.mark.high
 @pytest.mark.qa_data
-@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A4): race condition 2 shipper claim cung 1 don", strict=False)
+@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A4): race condition 2 shipper claim cung 1 don", strict=True)
 def test_TC_SHP_007_concurrent_shipper_claim_only_one_succeeds():
+    # Expected: chi 1 request claim tra 200, request con lai 400/409. Lap 5 don moi de bat race condition.
     api = ApiClient()
+    admin_token, _ = api.login("admin")
+    cust_token, _ = api.login("customer")
     t1, _ = api.login("shipper")
     t2, _ = api.login("shipper2")
-    _, pending = api.get("/shipper/orders/pending", token=t1)
-    if not pending:
-        pytest.skip("Khong co don pending")
-    oid = pending[0]["id"]
-    with ThreadPoolExecutor(max_workers=2) as pool:
-        f1 = pool.submit(api.put, f"/shipper/orders/{oid}/claim", None, t1)
-        f2 = pool.submit(api.put, f"/shipper/orders/{oid}/claim", None, t2)
-        statuses = [f1.result()[0], f2.result()[0]]
-    assert statuses.count(200) == 1
+    pid, vid = create_temp_product(api, admin_token)
+    results = []
+    for _ in range(5):
+        oid = place_api_order(api, cust_token, pid, vid, 123000)
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            f1 = pool.submit(api.put, f"/shipper/orders/{oid}/claim", None, t1)
+            f2 = pool.submit(api.put, f"/shipper/orders/{oid}/claim", None, t2)
+            results.append((oid, sorted([f1.result()[0], f2.result()[0]])))
+    double = [r for r in results if r[1].count(200) != 1]
+    assert not double, f"Ca 2 shipper cung nhan duoc don: {double}"
 
 
 @pytest.mark.regression
 @pytest.mark.high
-@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A21): complete don pending/cancelled khong bi chan", strict=False)
+@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A21): complete don pending/cancelled khong bi chan", strict=True)
 def test_TC_SHP_008_cannot_complete_pending_or_cancelled_order():
     api = ApiClient()
     admin_token, _ = api.login("admin")
@@ -132,7 +137,7 @@ def test_TC_SHP_008_cannot_complete_pending_or_cancelled_order():
 
 @pytest.mark.regression
 @pytest.mark.low
-@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A17): shipper claim/complete ID khong ton tai khong tra 404", strict=False)
+@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A17): shipper claim/complete ID khong ton tai khong tra 404", strict=True)
 def test_TC_SHP_009_shipper_nonexistent_order_returns_404():
     api = ApiClient()
     shp_token, _ = api.login("shipper")
@@ -164,7 +169,7 @@ def test_TC_SHP_010_shipper2_cannot_complete_shipper1_order():
 
 @pytest.mark.regression
 @pytest.mark.medium
-@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A30): hoan thanh don qua Shipper khong cap nhat doanh thu", strict=False)
+@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A30): hoan thanh don qua Shipper khong cap nhat doanh thu", strict=True)
 def test_TC_SHP_011_shipper_complete_updates_revenue():
     api = ApiClient()
     admin_token, _ = api.login("admin")

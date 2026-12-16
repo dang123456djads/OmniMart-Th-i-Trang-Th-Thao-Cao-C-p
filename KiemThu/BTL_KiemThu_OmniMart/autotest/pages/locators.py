@@ -88,6 +88,7 @@ class CheckoutLocators:
     VOUCHER_INPUT = (By.CSS_SELECTOR, "input[placeholder='Nhập mã voucher giảm giá']")
     VOUCHER_APPLY_BTN = (By.XPATH, "//button[normalize-space()='Áp dụng']")
     VOUCHER_REMOVE_BTN = (By.XPATH, "//button[normalize-space()='Hủy']")
+    VOUCHER_APPLIED_MSG = (By.XPATH, "//*[contains(normalize-space(.), 'Đã áp dụng mã') and not(*[contains(normalize-space(.), 'Đã áp dụng mã')])]")
     SHIPPING_ROW_VALUE = (
         By.XPATH,
         "//span[normalize-space()='Phí vận chuyển']/following-sibling::span[1]",

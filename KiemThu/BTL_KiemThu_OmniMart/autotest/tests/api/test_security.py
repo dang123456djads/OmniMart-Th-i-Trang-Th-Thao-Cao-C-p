@@ -1,9 +1,11 @@
+import time
 import pytest
 
 from config import settings
 from pages.client.login_page import LoginPage
 from pages.client.home_page import HomePage
 from utils.api_client import ApiClient
+from utils.qa_helpers import create_temp_product, get_order_detail, cleanup_orders
 
 
 @pytest.mark.regression
@@ -36,7 +38,7 @@ def test_TC_SEC_002_reject_forged_or_invalid_jwt():
 @pytest.mark.regression
 @pytest.mark.high
 @pytest.mark.qa_data
-@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A5): IDOR xem chi tiet don hang cua nguoi khac", strict=False)
+@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A5): IDOR xem chi tiet don hang cua nguoi khac", strict=True)
 def test_TC_SEC_003_idor_customer_cannot_read_other_users_order():
     api = ApiClient()
     cust_token, _ = api.login("customer")
@@ -52,7 +54,7 @@ def test_TC_SEC_003_idor_customer_cannot_read_other_users_order():
 @pytest.mark.regression
 @pytest.mark.high
 @pytest.mark.qa_data
-@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A23): IDOR dat hang bang address_id cua nguoi khac", strict=False)
+@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A23): IDOR dat hang bang address_id cua nguoi khac", strict=True)
 def test_TC_SEC_004_idor_cannot_checkout_with_other_users_address():
     api = ApiClient()
     cust_token, _ = api.login("customer")
@@ -76,7 +78,7 @@ def test_TC_SEC_004_idor_cannot_checkout_with_other_users_address():
 
 @pytest.mark.regression
 @pytest.mark.high
-@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A1): server tin discount_amount tu client gui len", strict=False)
+@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A1): server tin discount_amount tu client gui len", strict=True)
 def test_TC_SEC_005_prevent_tampered_discount_amount_on_checkout():
     api = ApiClient()
     token, _ = api.login("customer")
@@ -98,29 +100,33 @@ def test_TC_SEC_005_prevent_tampered_discount_amount_on_checkout():
 
 @pytest.mark.regression
 @pytest.mark.high
-@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A1): server tin shipping_fee am tu client gui len", strict=False)
+@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A1): server tin shipping_fee am tu client gui len", strict=True)
 def test_TC_SEC_006_prevent_negative_shipping_fee_on_checkout():
+    # Expected: server bo qua shipping_fee am tu client hoac tra 400
     api = ApiClient()
+    admin_token, _ = api.login("admin")
     token, _ = api.login("customer")
+    pid, vid = create_temp_product(api, admin_token, price=200000)
     _, addrs = api.get("/addresses", token=token)
-    _, products = api.get("/products")
-    p = products[0]
     status, data = api.post(
         "/checkout",
-        {
-            "address_id": addrs[0]["id"],
-            "payment_method": "cod",
-            "shipping_fee": -30000,
-            "items": [{"product_id": p["id"], "quantity": 1, "price": p["price"]}],
-        },
+        {"address_id": addrs[0]["id"], "payment_method": "cod", "shipping_fee": -30000,
+         "items": [{"product_id": pid, "variant_id": vid, "quantity": 1, "price": 200000}]},
         token=token,
     )
-    assert status == 400 or (isinstance(data, dict) and (data.get("shipping_fee") or 0) >= 0)
+    if status == 400:
+        return
+    assert status == 200 and data.get("order_id")
+    order, _ = get_order_detail(api, token, data["order_id"])
+    cleanup_orders(api, admin_token, [data["order_id"]])
+    assert (order.get("shipping_fee") or 0) >= 0 and order.get("total_price") >= 200000, (
+        f"Don luu shipping_fee={order.get('shipping_fee')}, total_price={order.get('total_price')}"
+    )
 
 
 @pytest.mark.regression
 @pytest.mark.high
-@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A20): gia mao don gia khi variant_id khong hop le", strict=False)
+@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A20): gia mao don gia khi variant_id khong hop le", strict=True)
 def test_TC_SEC_007_prevent_tampered_unit_price_on_checkout():
     api = ApiClient()
     token, _ = api.login("customer")
@@ -141,7 +147,7 @@ def test_TC_SEC_007_prevent_tampered_unit_price_on_checkout():
 
 @pytest.mark.regression
 @pytest.mark.medium
-@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (Q11): non-admin (cskh/shipper/thukho) xem duoc /admin/dashboard", strict=False)
+@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (Q11): non-admin (cskh/shipper/thukho) xem duoc /admin/dashboard", strict=True)
 @pytest.mark.parametrize("role", ["cskh", "shipper", "thukho"])
 def test_TC_SEC_008_only_admin_can_view_dashboard_revenue(role):
     api = ApiClient()
@@ -152,7 +158,7 @@ def test_TC_SEC_008_only_admin_can_view_dashboard_revenue(role):
 
 @pytest.mark.regression
 @pytest.mark.medium
-@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (Q12): vai tro non-customer van goi duoc POST /checkout & /reviews", strict=False)
+@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (Q12): vai tro non-customer van goi duoc POST /checkout & /reviews", strict=True)
 def test_TC_SEC_009_block_non_customer_checkout_and_reviews():
     api = ApiClient()
     token, _ = api.login("shipper")
@@ -172,7 +178,7 @@ def test_TC_SEC_010_legacy_seller_role_blocked_from_admin_products():
 
 @pytest.mark.regression
 @pytest.mark.medium
-@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A24/Q12): customer duoc upload anh vao bucket products", strict=False)
+@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A24/Q12): customer duoc upload anh vao bucket products", strict=True)
 def test_TC_SEC_011_customer_cannot_upload_to_products_bucket():
     api = ApiClient()
     token, _ = api.login("customer")
@@ -182,7 +188,7 @@ def test_TC_SEC_011_customer_cannot_upload_to_products_bucket():
 
 @pytest.mark.regression
 @pytest.mark.medium
-@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A24): POST /init-storage khong yeu cau xac thuc Admin", strict=False)
+@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A24): POST /init-storage khong yeu cau xac thuc Admin", strict=True)
 def test_TC_SEC_012_init_storage_requires_admin_auth():
     api = ApiClient()
     status, _ = api.post("/init-storage", {})
@@ -191,24 +197,38 @@ def test_TC_SEC_012_init_storage_requires_admin_auth():
 
 @pytest.mark.regression
 @pytest.mark.high
-@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A18): luu mat khau dang ro trong password_reset_requests", strict=False)
+@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A18): luu mat khau dang ro trong password_reset_requests", strict=True)
 def test_TC_SEC_013_password_reset_requests_no_plaintext_password():
+    # Expected (A18): mat khau cap lai phai ngau nhien, an toan (khong phai mat khau tinh '123456')
     api = ApiClient()
     admin_token, _ = api.login("admin")
-    status, reqs = api.get("/admin/password-requests", token=admin_token)
-    assert status == 200
-    for r in (reqs or []):
-        assert not r.get("new_password") and not r.get("plain_password")
+    email = f"qa_sec013_{int(time.time())}@gmail.com"
+    st, _ = api.post("/auth/register", {"email": email, "password": "Qa@123456", "name": "QA SEC013", "phone": "0900000013"})
+    assert st in (200, 201), f"Khong tao duoc user tam: {st}"
+    api.post("/auth/forgot-password", {"email": email, "fullName": "QA SEC013", "phone": "0900000013"})
+    _, reqs = api.get("/admin/password-requests", token=admin_token)
+    req = next(r for r in reqs if r.get("email") == email)
+    st, data = api.post(f"/admin/password-requests/{req['id']}/process", token=admin_token)
+    assert st == 200
+    new_pw = (data or {}).get("newPassword") or ""
+    assert new_pw != "123456" and len(new_pw) >= 8, f"Mat khau cap lai yeu/co dinh: {new_pw!r}"
 
 
 @pytest.mark.regression
 @pytest.mark.medium
-@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A25): quen mat khau lo email ton tai va chua gioi han spam", strict=False)
+@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A25): quen mat khau lo email ton tai va chua gioi han spam", strict=True)
 def test_TC_SEC_014_forgot_password_no_user_enumeration():
+    # Expected: thong bao giong nhau cho email ton tai / khong ton tai; chan spam yeu cau lap lai
     api = ApiClient()
-    st_exist, _ = api.post("/auth/forgot-password", {"email": settings.ACCOUNTS["customer"][0]})
-    st_missing, _ = api.post("/auth/forgot-password", {"email": "khong_ton_tai_sec014@gmail.com"})
-    assert st_exist == st_missing
+    exist = {"email": settings.ACCOUNTS["locked"][0], "fullName": "QA", "phone": "0900000000"}
+    missing = {"email": "khong_ton_tai_sec014@gmail.com", "fullName": "QA", "phone": "0900000000"}
+    st_e, body_e = api.post("/auth/forgot-password", exist)
+    st_m, body_m = api.post("/auth/forgot-password", missing)
+    assert st_e == st_m and (body_e or {}).get("message") == (body_m or {}).get("message"), (
+        f"Phan hoi khac nhau: {st_e} {body_e} / {st_m} {body_m}"
+    )
+    statuses = [api.post("/auth/forgot-password", missing)[0] for _ in range(5)]
+    assert 429 in statuses, f"Gui 5 yeu cau lien tiep khong bi gioi han: {statuses}"
 
 
 @pytest.mark.regression

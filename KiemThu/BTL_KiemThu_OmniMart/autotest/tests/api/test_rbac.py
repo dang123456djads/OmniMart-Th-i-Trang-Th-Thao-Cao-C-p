@@ -37,8 +37,7 @@ def rbac_tokens():
 @pytest.mark.parametrize("case", _load_rbac_cases(), ids=lambda c: c["tc_id"])
 def test_TC_RBAC_matrix(case, rbac_tokens):
     note = case.get("note") or ""
-    if "du doan code" in note.lower() or "a24" in note.lower():
-        pytest.xfail(f"Loi phan quyen SUT da ghi nhan: {note}")
+    known_bug = "du doan code" in note.lower() or "a24" in note.lower()
 
     api = ApiClient()
     role = case["role"].strip().lower()
@@ -56,6 +55,11 @@ def test_TC_RBAC_matrix(case, rbac_tokens):
 
     status, data = api.request(case["method"], case["endpoint"], body=body, token=token)
     expected = int(case["expected_status"])
+    # Ca loi da biet: van GUI request that roi moi ket luan (tuong duong xfail strict)
+    if known_bug:
+        if status != expected:
+            pytest.xfail(f"Loi phan quyen SUT da ghi nhan: {note} (expected {expected}, got {status})")
+        pytest.fail(f"{case['tc_id']}: loi da ghi nhan khong con tai hien (got {status}) - cap nhat bug tren Jira va bo danh dau")
     assert status == expected, (
         f"{case['tc_id']} ({role} {case['method']} {case['endpoint']}): "
         f"expected {expected}, got {status} ({data}) | {note}"

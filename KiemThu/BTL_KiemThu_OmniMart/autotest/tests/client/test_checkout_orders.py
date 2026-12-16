@@ -1,3 +1,4 @@
+from datetime import datetime, timedelta, timezone
 import json
 import os
 import pytest
@@ -14,6 +15,8 @@ from pages.admin.admin_login_page import AdminLoginPage
 from pages.admin.shipper_page import ShipperPage
 from pages.locators import CheckoutLocators, OrderDetailLocators
 from utils.api_client import ApiClient
+from utils.qa_helpers import create_temp_product, place_api_order, cleanup_orders
+from utils.qa_helpers import admin_find_order
 
 
 def _load_voucher_bva():
@@ -77,20 +80,20 @@ def test_TC_CHK_001_003_shipping_threshold_bva(driver, case):
         ("TC_CHK_008", "vip", "[QA] Biên VIP 500.000", "Trắng", "VALID10", 0, 450000),
         ("TC_CHK_009", "vip", "[QA] Biên VIP 499.999", "Trắng", "VALID10", 30000, 480000),
     ],
-    ids=lambda x: x if isinstance(x, str) and x.startswith("TC_CHK_") else None,
+    ids=[f"TC_CHK_{n:03d}" for n in range(4, 10)],
 )
 def test_TC_CHK_004_009_checkout_decision_table(driver, tc_id, account, product, color, voucher, exp_ship, exp_total):
     checkout = _go_to_checkout_with_product(driver, account, product, size="M", color=color)
     if voucher:
-        checkout.apply_voucher(voucher)
-    assert checkout.get_shipping_fee_int() == exp_ship
-    assert checkout.get_total_price_int() > 0
+        assert checkout.apply_voucher(voucher), f"{tc_id}: khong ap dung duoc voucher {voucher}"
+    assert checkout.get_shipping_fee_int() == exp_ship, f"{tc_id}: phi ship sai"
+    assert checkout.get_total_price_int() == exp_total, f"{tc_id}: tong tien sai"
 
 
 @pytest.mark.regression
 @pytest.mark.high
 @pytest.mark.qa_data
-@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A8): VIP het han van hien gia VIP tren UI", strict=False)
+@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A8): VIP het han van hien gia VIP tren UI", strict=True)
 def test_TC_CHK_010_vip_expired_matches_normal_price(driver):
     checkout = _go_to_checkout_with_product(driver, "vip_expired", "[QA] Biên ship 500.000")
     assert checkout.get_total_price_int() >= 500000
@@ -144,7 +147,7 @@ def test_TC_CHK_015_double_submit_checkout_creates_single_order(driver):
 @pytest.mark.regression
 @pytest.mark.high
 @pytest.mark.qa_data
-@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A2/Q2): dat hang khong tru ton kho bien the", strict=False)
+@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A2/Q2): dat hang khong tru ton kho bien the", strict=True)
 def test_TC_CHK_016_checkout_deducts_variant_stock(driver):
     api = ApiClient()
     _, products = api.get("/products")
@@ -165,7 +168,7 @@ def test_TC_CHK_016_checkout_deducts_variant_stock(driver):
 @pytest.mark.regression
 @pytest.mark.high
 @pytest.mark.qa_data
-@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A2): API /checkout khong chan dat vuot ton kho", strict=False)
+@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A2): API /checkout khong chan dat vuot ton kho", strict=True)
 def test_TC_CHK_017_api_checkout_rejects_over_stock():
     api = ApiClient()
     token, _ = api.login("customer")
@@ -186,7 +189,7 @@ def test_TC_CHK_017_api_checkout_rejects_over_stock():
 
 @pytest.mark.regression
 @pytest.mark.high
-@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A19): API /checkout cho phep quantity <= 0", strict=False)
+@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A19): API /checkout cho phep quantity <= 0", strict=True)
 @pytest.mark.parametrize("qty", [0, -1], ids=["qty_0", "qty_neg1"])
 def test_TC_CHK_018_api_checkout_rejects_zero_or_negative_qty(qty):
     api = ApiClient()
@@ -208,7 +211,7 @@ def test_TC_CHK_018_api_checkout_rejects_zero_or_negative_qty(qty):
 
 @pytest.mark.regression
 @pytest.mark.high
-@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A20): API /checkout khong validate variant_id ton tai", strict=False)
+@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A20): API /checkout khong validate variant_id ton tai", strict=True)
 def test_TC_CHK_019_api_checkout_rejects_nonexistent_variant_id():
     api = ApiClient()
     token, _ = api.login("customer")
@@ -255,13 +258,17 @@ def test_TC_CHK_021_upgrade_vip_from_profile(driver):
 @pytest.mark.regression
 @pytest.mark.medium
 @pytest.mark.qa_data
-@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A13/Q6): gia han VIP khong cong don thoi han con lai", strict=False)
+@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A13/Q6): gia han VIP khong cong don thoi han con lai", strict=True)
 def test_TC_CHK_022_vip_renewal_extends_remaining_days():
+    # Expected (Q6): han moi = han cu + 30 ngay, khong dat lai ve hom nay + 30 ngay (A13)
     api = ApiClient()
     token, user_before = api.login("vip")
+    old = datetime.fromisoformat(user_before["vip_expire_at"].replace("Z", "+00:00"))
     status, data = api.post("/user/upgrade-vip", {"plan": "Gói 1 tháng"}, token=token)
     assert status == 200
-    assert data["user"]["vip_expire_at"] > user_before["vip_expire_at"]
+    new = datetime.fromisoformat(data["user"]["vip_expire_at"].replace("Z", "+00:00"))
+    base = max(old, datetime.now(timezone.utc))
+    assert abs((new - (base + timedelta(days=30))).total_seconds()) < 3600, f"Han cu {old}, han moi {new}"
 
 
 @pytest.mark.regression
@@ -397,16 +404,21 @@ def test_TC_ORD_008_admin_transition_pending_to_shipped_to_cancelled(driver):
 @pytest.mark.regression
 @pytest.mark.medium
 def test_TC_ORD_009_admin_cancel_pending_and_complete_shipped(driver):
-    oid1 = _place_cod_order(driver)
+    # Expected: Don A (pending) -> cancelled; Don B: pending -> shipped -> completed
+    oid_a = _place_cod_order(driver)
+    oid_b = _place_cod_order(driver)
     api = ApiClient()
     admin_token, _ = api.login("admin")
-    st, _ = api.put(f"/admin/orders/{oid1}/status", {"status": "cancelled"}, token=admin_token)
-    assert st == 200
+    assert api.put(f"/admin/orders/{oid_a}/status", {"status": "cancelled"}, token=admin_token)[0] == 200
+    assert api.put(f"/admin/orders/{oid_b}/status", {"status": "shipped"}, token=admin_token)[0] == 200
+    assert api.put(f"/admin/orders/{oid_b}/status", {"status": "completed"}, token=admin_token)[0] == 200
+    assert admin_find_order(api, admin_token, oid_a)["status"] == "cancelled"
+    assert admin_find_order(api, admin_token, oid_b)["status"] == "completed"
 
 
 @pytest.mark.regression
 @pytest.mark.high
-@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A3): Admin dua don completed ve pending khong bi chan", strict=False)
+@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A3): Admin dua don completed ve pending khong bi chan", strict=True)
 def test_TC_ORD_010_admin_cannot_revert_completed_to_pending():
     api = ApiClient()
     admin_token, _ = api.login("admin")
@@ -420,7 +432,7 @@ def test_TC_ORD_010_admin_cannot_revert_completed_to_pending():
 
 @pytest.mark.regression
 @pytest.mark.high
-@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A3): Admin huy don completed khong bi chan", strict=False)
+@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A3): Admin huy don completed khong bi chan", strict=True)
 def test_TC_ORD_011_admin_cannot_cancel_completed_order():
     api = ApiClient()
     admin_token, _ = api.login("admin")
@@ -434,7 +446,7 @@ def test_TC_ORD_011_admin_cannot_cancel_completed_order():
 
 @pytest.mark.regression
 @pytest.mark.medium
-@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A3): Admin chuyen don cancelled sang shipped khong bi chan", strict=False)
+@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A3): Admin chuyen don cancelled sang shipped khong bi chan", strict=True)
 def test_TC_ORD_012_admin_cannot_ship_cancelled_order():
     api = ApiClient()
     admin_token, _ = api.login("admin")
@@ -471,33 +483,44 @@ def test_TC_ORD_014_review_product_after_completed_order(driver):
 
 @pytest.mark.regression
 @pytest.mark.high
-@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A12): API review khong chan danh gia khi don chua completed", strict=False)
+@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A12): API review khong chan danh gia khi don chua completed", strict=True)
 def test_TC_ORD_015_block_review_for_pending_order():
+    # Expected: HTTP 400 tu choi danh gia don chua hoan thanh (pending)
     api = ApiClient()
+    admin_token, _ = api.login("admin")
     token, _ = api.login("customer")
-    _, products = api.get("/products")
-    status, _ = api.post(
-        "/reviews",
-        {"product_id": products[0]["id"], "rating": 5, "comment": "Review khi chua giao"},
-        token=token,
-    )
-    assert status in (400, 403)
+    pid, vid = create_temp_product(api, admin_token)
+    oid = place_api_order(api, token, pid, vid, 123000)
+    try:
+        status, _ = api.post("/reviews", {"product_id": pid, "order_id": oid, "rating": 5, "comment": "Review khi chua giao"}, token=token)
+        assert status == 400, f"Danh gia don pending -> HTTP {status}"
+    finally:
+        cleanup_orders(api, admin_token, [oid])
 
 
 @pytest.mark.regression
 @pytest.mark.medium
-@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A12): API review khong validate rating ngoai bien 1-5", strict=False)
-@pytest.mark.parametrize("rating", [0, 6], ids=["rating_0", "rating_6"])
+@pytest.mark.parametrize(
+    "rating",
+    [
+        pytest.param(0, id="rating_0"),
+        pytest.param(6, id="rating_6", marks=pytest.mark.xfail(
+            reason="Loi SUT da duoc ghi nhan (A12): API review khong validate rating > 5", strict=True)),
+    ],
+)
 def test_TC_ORD_016_review_rating_bva_out_of_range(rating):
+    # Expected: HTTP 400 validation than thien cho rating ngoai bien 1..5 (don da completed)
     api = ApiClient()
+    admin_token, _ = api.login("admin")
     token, _ = api.login("customer")
-    _, products = api.get("/products")
-    status, _ = api.post(
-        "/reviews",
-        {"product_id": products[0]["id"], "rating": rating, "comment": "BVA rating"},
-        token=token,
-    )
-    assert status == 400
+    ship_token, _ = api.login("shipper")
+    pid, vid = create_temp_product(api, admin_token)
+    oid = place_api_order(api, token, pid, vid, 123000)
+    api.put(f"/shipper/orders/{oid}/claim", token=ship_token)
+    api.put(f"/shipper/orders/{oid}/complete", token=ship_token)
+    status, body = api.post("/reviews", {"product_id": pid, "order_id": oid, "rating": rating, "comment": "BVA rating"}, token=token)
+    assert status == 400, f"rating={rating} -> HTTP {status} {body}"
+    assert "check constraint" not in str(body).lower(), f"Lo loi CHECK Postgres: {body}"
 
 
 @pytest.mark.regression

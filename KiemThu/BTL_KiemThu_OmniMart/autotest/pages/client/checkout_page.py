@@ -25,6 +25,9 @@ class CheckoutPage(BasePage):
     def apply_voucher(self, code: str):
         self.type_text(CheckoutLocators.VOUCHER_INPUT, code)
         self.click(CheckoutLocators.VOUCHER_APPLY_BTN)
+        # Cho API /vouchers/apply tra ve va UI cap nhat (banner "Da ap dung ma ...")
+        # truoc khi doc tong tien; ma khong hop le thi banner khong hien, het timeout van di tiep.
+        return self.is_visible(CheckoutLocators.VOUCHER_APPLIED_MSG, timeout=10)
 
     def get_shipping_fee_int(self) -> int:
         txt = self.get_text(CheckoutLocators.SHIPPING_ROW_VALUE)

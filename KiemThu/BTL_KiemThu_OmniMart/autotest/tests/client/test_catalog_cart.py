@@ -1,5 +1,5 @@
 import pytest
-from selenium.webdriver.support.ui import Select
+from selenium.webdriver.support.ui import Select, WebDriverWait
 
 from config import settings
 from pages.client.home_page import HomePage
@@ -106,7 +106,7 @@ def test_TC_PROD_009_vip_price_displayed_for_vip_user(driver):
 @pytest.mark.regression
 @pytest.mark.medium
 @pytest.mark.qa_data
-@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A8/Q10): gia VIP cho bien the gia rieng chua khop", strict=False)
+@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A8/Q10): gia VIP cho bien the gia rieng chua khop", strict=True)
 def test_TC_PROD_010_vip_price_for_custom_price_variant(driver):
     email, pw = settings.ACCOUNTS["vip"]
     login_page = LoginPage(driver).load()
@@ -117,7 +117,9 @@ def test_TC_PROD_010_vip_price_for_custom_price_variant(driver):
     home.open_product("[QA] Tồn kho & biến thể")
     prod = ProductPage(driver)
     prod.select_size("XL")
+    # Expected (Q10): gia VIP bien the XL = 350.000 x 270.000 / 300.000 = 315.000d
     assert prod.has_vip_price_badge()
+    assert "315.000" in driver.page_source or "315,000" in driver.page_source, "Khong hien thi gia VIP 315.000d cho bien the XL"
 
 
 @pytest.mark.regression
@@ -136,15 +138,14 @@ def test_TC_PROD_011_product_without_vip_price_hides_vip_badge(driver):
 
 @pytest.mark.regression
 @pytest.mark.medium
-def test_TC_PROD_012_sort_products_by_price_and_rating(driver):
-    home = HomePage(driver).load()
-    if home.is_visible(HomeLocators.SORT_SELECT, timeout=3):
-        sel = Select(home.find_visible(HomeLocators.SORT_SELECT))
-        assert len(sel.options) >= 2
-        sel.select_by_index(1)
-        assert len(home.get_product_names()) > 0
-    else:
-        assert len(home.get_product_names()) > 0
+def test_TC_PROD_012_sort_products_by_price_and_rating():
+    # Expected: HTTP 200, danh sach dung thu tu gia tang / gia giam / danh gia giam dan
+    api = ApiClient()
+    for sort, key, reverse in (("price_asc", "price", False), ("price_desc", "price", True), ("rating", "rating", True)):
+        status, products = api.get(f"/products?sort={sort}")
+        assert status == 200 and len(products) >= 2, f"sort={sort} -> HTTP {status}"
+        values = [float(p.get(key) or 0) for p in products]
+        assert values == sorted(values, reverse=reverse), f"sort={sort} sai thu tu: {values[:8]}..."
 
 
 @pytest.mark.regression
@@ -159,13 +160,15 @@ def test_TC_PROD_013_product_detail_reviews_section(driver):
 @pytest.mark.regression
 @pytest.mark.low
 def test_TC_PROD_014_home_load_more_pagination(driver):
+    # Expected: ban dau hien thi 20 the; sau khi bam 'Xem them san pham' hien thi >= 21 the
+    _, products = ApiClient().get("/products")
+    if len(products) < 21:
+        pytest.skip(f"Can >= 21 san pham, CSDL hien co {len(products)}")
     home = HomePage(driver).load()
-    before = len(home.get_product_names())
-    if home.click_load_more_if_present():
-        after = len(home.get_product_names())
-        assert after >= before
-    else:
-        assert before > 0
+    assert len(home.get_product_names()) == 20
+    assert home.click_load_more_if_present(), "Khong thay nut 'Xem them san pham'"
+    WebDriverWait(driver, settings.DEFAULT_TIMEOUT).until(lambda d: len(home.get_product_names()) > 20)
+    assert len(home.get_product_names()) == min(len(products), 40)
 
 
 @pytest.mark.regression
@@ -239,7 +242,7 @@ def test_TC_CART_003_two_variants_same_product_stored_separately(driver):
 
 @pytest.mark.regression
 @pytest.mark.medium
-@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A7): gio hang luu localStorage dung chung khong xoa khi logout", strict=False)
+@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A7): gio hang luu localStorage dung chung khong xoa khi logout", strict=True)
 def test_TC_CART_004_cart_not_leaked_after_logout(driver):
     email, pw = settings.ACCOUNTS["customer"]
     login_page = LoginPage(driver).load()
@@ -320,21 +323,27 @@ def test_TC_CART_008_api_post_cart_rejects_out_of_stock_variant():
 
 @pytest.mark.regression
 @pytest.mark.medium
-@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A26): API /cart khong validate kieu du lieu quantity", strict=False)
+@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A26): API /cart khong validate kieu du lieu quantity", strict=True)
 @pytest.mark.parametrize("bad_qty", ["abc", "2", 1.5])
 def test_TC_CART_009_api_post_cart_rejects_invalid_type(bad_qty):
+    # Expected: HTTP 400 yeu cau so nguyen duong (gui variant_id hop le de chi kiem quantity)
     api = ApiClient()
     token, _ = api.login("customer")
     _, products = api.get("/products")
-    pid = products[0]["id"]
-    status, _ = api.post("/cart", {"product_id": pid, "quantity": bad_qty}, token=token)
-    assert status == 400
+    _, detail = api.get(f"/products/{products[0]['id']}")
+    variant = (detail.get("product_variants") or [])[0]
+    status, _ = api.post("/cart", {"variant_id": variant["id"], "quantity": bad_qty}, token=token)
+    _, cart = api.get("/cart", token=token)
+    for row in cart or []:
+        if (row.get("product_variants") or {}).get("id") == variant["id"]:
+            api.delete(f"/cart/{row['id']}", token=token)
+    assert status == 400, f"quantity={bad_qty!r} -> HTTP {status}"
 
 
 @pytest.mark.regression
 @pytest.mark.low
 @pytest.mark.qa_data
-@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A9/Q3): trang Gio hang hien thi sai phi ship", strict=False)
+@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A9/Q3): trang Gio hang hien thi sai phi ship", strict=True)
 def test_TC_CART_010_cart_displays_shipping_fee_per_q3(driver):
     email, pw = settings.ACCOUNTS["customer"]
     login_page = LoginPage(driver).load()
@@ -351,7 +360,7 @@ def test_TC_CART_010_cart_displays_shipping_fee_per_q3(driver):
 
 @pytest.mark.regression
 @pytest.mark.medium
-@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan: 2 URL anh Unsplash ben ngoai tra ve 404/ORB", strict=False)
+@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan: 2 URL anh Unsplash ben ngoai tra ve 404/ORB", strict=True)
 def test_TC_UI_001_home_no_broken_images(driver):
     home = HomePage(driver).load()
     home.scroll_to_bottom()

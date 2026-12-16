@@ -186,7 +186,7 @@ def test_TC_UI_016_admin_sidebar_active_highlight(driver):
 
 @pytest.mark.regression
 @pytest.mark.low
-@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan: React inline style warning @media tren /login", strict=False)
+@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan: React inline style warning @media tren /login", strict=True)
 def test_TC_UI_017_login_no_react_media_console_warning(driver):
     page = LoginPage(driver).load()
     logs = page.get_browser_console_errors()
@@ -197,6 +197,11 @@ def test_TC_UI_017_login_no_react_media_console_warning(driver):
 @pytest.mark.regression
 @pytest.mark.low
 def test_TC_UI_018_navbar_language_consistency(driver):
+    # Ho tro kiem thu thu cong: phat hien nhan dieu huong tieng Anh lan voi tieng Viet tren cung Navbar.
+    # Ket luan cuoi cung (toan bo trang, footer, tieu de) do tester danh gia bang mat.
     HomePage(driver).load()
-    nav = driver.find_element("tag name", "nav")
-    assert len(nav.text.strip()) > 0
+    labels = [a.text.strip() for a in driver.find_elements("css selector", "nav a, nav button") if a.text.strip()]
+    english = {"home", "categories", "special offers", "track order", "login", "sign in", "sign up", "cart", "logout"}
+    en = [l for l in labels if l.lower() in english]
+    vi = [l for l in labels if re.search(r"[À-ỹđĐ]", l)]
+    assert not (en and vi), f"Navbar tron ngon ngu - Anh: {en} | Viet: {vi}"

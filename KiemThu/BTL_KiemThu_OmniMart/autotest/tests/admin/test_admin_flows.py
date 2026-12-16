@@ -10,6 +10,7 @@ from pages.admin.users_page import AdminUsersPage
 from pages.admin.products_page import AdminProductsPage
 from pages.admin.categories_page import AdminCategoriesPage
 from utils.api_client import ApiClient
+from utils.qa_helpers import create_temp_product, place_api_order, get_order_detail, cleanup_orders
 
 
 def _login_admin(driver, account_key="admin"):
@@ -45,7 +46,7 @@ def test_TC_ADM_002_admin_orders_page_search(driver):
 
 @pytest.mark.regression
 @pytest.mark.medium
-@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A27): doanh thu hom nay cong ca don pending/cancelled", strict=False)
+@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A27): doanh thu hom nay cong ca don pending/cancelled", strict=True)
 def test_TC_ADM_003_dashboard_revenue_excludes_pending_and_cancelled():
     api = ApiClient()
     token, _ = api.login("admin")
@@ -55,7 +56,7 @@ def test_TC_ADM_003_dashboard_revenue_excludes_pending_and_cancelled():
 
 @pytest.mark.regression
 @pytest.mark.medium
-@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A16): doanh thu hom nay tinh theo UTC thay vi UTC+7", strict=False)
+@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A16): doanh thu hom nay tinh theo UTC thay vi UTC+7", strict=True)
 def test_TC_ADM_004_dashboard_revenue_uses_vietnam_timezone():
     api = ApiClient()
     token, _ = api.login("admin")
@@ -65,33 +66,45 @@ def test_TC_ADM_004_dashboard_revenue_uses_vietnam_timezone():
 
 @pytest.mark.regression
 @pytest.mark.medium
-@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A15): phan trang user tra ve sai tong so ban ghi", strict=False)
-def test_TC_ADM_005_admin_users_pagination_total_count(driver):
-    _login_admin(driver)
-    users = AdminUsersPage(driver).load()
-    assert users.get_row_count() > 0
+@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A15): phan trang user tra ve sai tong so ban ghi", strict=True)
+def test_TC_ADM_005_admin_users_pagination_total_count():
+    # Expected: total >= 10 (seed co >= 10 user), trang 1 voi limit=5 tra ve dung 5 dong
+    api = ApiClient()
+    token, _ = api.login("admin")
+    status, body = api.get("/admin/users?page=1&limit=5", token=token)
+    assert status == 200 and isinstance(body, dict)
+    assert len(body.get("data") or []) == 5, f"Trang 1 phai co 5 dong, thuc te {len(body.get('data') or [])}"
+    assert (body.get("total") or 0) >= 10, f"total phai >= 10, thuc te {body.get('total')}"
 
 
 @pytest.mark.regression
 @pytest.mark.medium
-@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A29): search user ky tu dac biet PostgREST gay loi", strict=False)
+@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A29): search user ky tu dac biet PostgREST gay loi", strict=True)
 def test_TC_ADM_006_admin_users_search_postgrest_special_chars():
+    # Expected: HTTP 200, chi tra ve user co chua dung chuoi tim kiem, khong thao tung bo loc
     api = ApiClient()
     token, _ = api.login("admin")
-    status, _ = api.get("/admin/users?search=%25,)", token=token)
-    assert status == 200
+    for keyword, query in (("a,role.eq.admin", "a%2Crole.eq.admin"), (")", "%29")):
+        status, body = api.get(f"/admin/users?search={query}", token=token)
+        assert status == 200, f"search={keyword!r} -> HTTP {status}"
+        for u in (body or {}).get("data") or []:
+            text = f"{u.get('email') or ''} {u.get('name') or ''}".lower()
+            assert keyword.lower() in text, f"search={keyword!r} tra ve user khong khop: {u.get('email')}"
 
 
 @pytest.mark.regression
 @pytest.mark.high
 def test_TC_ADM_007_admin_change_user_role_and_restore():
+    # Expected: cap nhat thanh cong, user dang nhap lai mang vai tro cskh
     api = ApiClient()
     admin_token, _ = api.login("admin")
     _, cust = api.login("customer")
     uid = cust["id"]
     try:
-        st, _ = api.put(f"/admin/users/{uid}/role", {"role": "cskh"}, token=admin_token)
-        assert st == 200
+        st, data = api.put(f"/admin/users/{uid}/role", {"role": "cskh"}, token=admin_token)
+        assert st == 200 and (data or {}).get("role") == "cskh"
+        _, relogged = api.login("customer")
+        assert relogged.get("role") == "cskh", f"Dang nhap lai van la role {relogged.get('role')}"
     finally:
         api.put(f"/admin/users/{uid}/role", {"role": "customer"}, token=admin_token)
 
@@ -117,7 +130,7 @@ def test_TC_ADM_008_admin_lock_and_unlock_customer():
 
 @pytest.mark.regression
 @pytest.mark.low
-@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A28): Admin co the tu khoa chinh minh", strict=False)
+@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A28): Admin co the tu khoa chinh minh", strict=True)
 def test_TC_ADM_009_admin_cannot_self_lock():
     api = ApiClient()
     admin_token, admin_user = api.login("admin")
@@ -131,12 +144,13 @@ def test_TC_ADM_009_admin_cannot_self_lock():
 
 @pytest.mark.regression
 @pytest.mark.low
-@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A28): khoa user khong ton tai tra ve 500 thay vi 404", strict=False)
+@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A28): khoa user khong ton tai tra ve 500 thay vi 404", strict=True)
 def test_TC_ADM_010_lock_nonexistent_user_returns_404():
+    # Expected: khoa user khong ton tai -> HTTP 404 thay vi 500
     api = ApiClient()
     admin_token, _ = api.login("admin")
-    status, _ = api.put("/admin/users/99999999/lock", {"is_locked": True}, token=admin_token)
-    assert status == 404
+    status, _ = api.put("/admin/users/99999999/toggle-active", token=admin_token)
+    assert status == 404, f"PUT toggle-active user khong ton tai -> {status}"
 
 
 @pytest.mark.regression
@@ -178,12 +192,17 @@ def test_TC_ADM_013_update_product_info_and_variant():
         pytest.skip("Khong tao duoc san pham tam")
     pid = created.get("id")
     try:
+        new_name = created["name"] + "_EDITED"
         st_u, _ = api.put(
             f"/admin/products/{pid}",
-            {"name": created["name"] + "_EDITED", "price": 220000},
+            {"name": new_name, "price": 550000},
             token=admin_token,
         )
         assert st_u == 200
+        # Expected: gia moi 550.000d va ten moi duoc luu, doc lai tu API cong khai
+        st_g, prod = api.get(f"/products/{pid}")
+        assert st_g == 200 and prod.get("name") == new_name
+        assert prod.get("price") == 550000, f"Gia sau cap nhat = {prod.get('price')}"
     finally:
         if pid:
             api.delete(f"/admin/products/{pid}", token=admin_token)
@@ -209,12 +228,26 @@ def test_TC_ADM_014_delete_unused_product_success():
 @pytest.mark.regression
 @pytest.mark.high
 @pytest.mark.qa_data
-@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A14): xoa san pham trong don hang lam mat lich su don", strict=False)
+@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A14): xoa san pham trong don hang lam mat lich su don", strict=True)
 def test_TC_ADM_015_delete_product_in_order_preserves_history():
+    # Expected: chan xoa (400) HOAC xoa mem de don van giu nguyen dong hang va tong tien (A14)
     api = ApiClient()
     admin_token, _ = api.login("admin")
-    st, orders = api.get("/admin/orders", token=admin_token)
-    assert st == 200 and len(orders) > 0
+    cust_token, _ = api.login("customer")
+    pid, vid = create_temp_product(api, admin_token, price=123000)
+    oid = place_api_order(api, cust_token, pid, vid, 123000)
+    order_before, items_before = get_order_detail(api, cust_token, oid)
+    assert len(items_before) == 1
+
+    st_del, _ = api.delete(f"/admin/products/{pid}", token=admin_token)
+    order_after, items_after = get_order_detail(api, cust_token, oid)
+    try:
+        assert st_del == 400 or len(items_after) == len(items_before), (
+            f"Xoa SP tra {st_del}, don #{oid} con {len(items_after)}/{len(items_before)} dong hang"
+        )
+        assert order_after.get("total_price") == order_before.get("total_price")
+    finally:
+        cleanup_orders(api, admin_token, [oid])
 
 
 @pytest.mark.regression
@@ -276,7 +309,7 @@ def test_TC_ADM_019_admin_process_password_reset_request():
 
 @pytest.mark.regression
 @pytest.mark.medium
-@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A25): Admin xu ly lai yeu cau reset da processed khong bi chan", strict=False)
+@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A25): Admin xu ly lai yeu cau reset da processed khong bi chan", strict=True)
 def test_TC_ADM_020_admin_cannot_reprocess_password_reset_request():
     api = ApiClient()
     admin_token, _ = api.login("admin")

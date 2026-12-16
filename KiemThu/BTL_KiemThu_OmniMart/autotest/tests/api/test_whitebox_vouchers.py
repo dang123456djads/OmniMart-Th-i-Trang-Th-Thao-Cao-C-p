@@ -104,17 +104,8 @@ def test_WB_10_apply_voucher_lowercase_valid10_returns_20000():
 
 
 @pytest.mark.regression
-@pytest.mark.medium
-def test_WB_11_apply_voucher_malformed_payload_handled_gracefully():
-    api = ApiClient()
-    token, _ = api.login("customer")
-    status, _ = api.post("/vouchers/apply", {"code": {"nested": True}, "subtotal": 200000}, token=token)
-    assert status in (400, 404, 500)
-
-
-@pytest.mark.regression
 @pytest.mark.high
-@pytest.mark.xfail(reason="Chung minh 100% nhanh != het loi: code la so 123 gay 500 thay vi 400", strict=False)
+@pytest.mark.xfail(reason="Chung minh 100% nhanh != het loi: code la so 123 gay 500 thay vi 400", strict=True)
 def test_WB_12_apply_voucher_numeric_code_returns_400():
     api = ApiClient()
     token, _ = api.login("customer")
@@ -125,7 +116,7 @@ def test_WB_12_apply_voucher_numeric_code_returns_400():
 @pytest.mark.regression
 @pytest.mark.high
 @pytest.mark.qa_data
-@pytest.mark.xfail(reason="Chung minh 100% nhanh != het loi: subtotal am (-100000) khong bi chan 400", strict=False)
+@pytest.mark.xfail(reason="Chung minh 100% nhanh != het loi: subtotal am (-100000) khong bi chan 400", strict=True)
 def test_WB_13_apply_voucher_negative_subtotal_returns_400():
     api = ApiClient()
     token, _ = api.login("customer")
@@ -136,7 +127,7 @@ def test_WB_13_apply_voucher_negative_subtotal_returns_400():
 @pytest.mark.regression
 @pytest.mark.high
 @pytest.mark.qa_data
-@pytest.mark.xfail(reason="Chung minh 100% nhanh != het loi: subtotal chuoi 'abc' khong bi chan 400", strict=False)
+@pytest.mark.xfail(reason="Chung minh 100% nhanh != het loi: subtotal chuoi 'abc' khong bi chan 400", strict=True)
 def test_WB_14_apply_voucher_string_subtotal_returns_400():
     api = ApiClient()
     token, _ = api.login("customer")

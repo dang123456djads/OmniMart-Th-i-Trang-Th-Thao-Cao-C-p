@@ -44,7 +44,7 @@ def test_TC_AUTH_002_003_login_invalid_credentials(driver, case):
 
 @pytest.mark.regression
 @pytest.mark.medium
-@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A10): dang nhap phan biet hoa/thuong email", strict=False)
+@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A10): dang nhap phan biet hoa/thuong email", strict=True)
 def test_TC_AUTH_004_login_case_insensitive_email(driver):
     _, pw = settings.ACCOUNTS["customer"]
     page = LoginPage(driver).load()
@@ -138,7 +138,7 @@ def test_TC_AUTH_016_forgot_password_request():
 
 @pytest.mark.regression
 @pytest.mark.high
-@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A11/Q9): chua ho tro doi mat khau trong Profile", strict=False)
+@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A11/Q9): chua ho tro doi mat khau trong Profile", strict=True)
 def test_TC_AUTH_017_change_password_from_profile(driver):
     email, pw = settings.ACCOUNTS["customer"]
     login_page = LoginPage(driver).load()
@@ -151,7 +151,7 @@ def test_TC_AUTH_017_change_password_from_profile(driver):
 @pytest.mark.regression
 @pytest.mark.high
 @pytest.mark.qa_data
-@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A22/Q13): tai khoan bi khoa giua phien khong bi thu hoi quyen ngay", strict=False)
+@pytest.mark.xfail(reason="Loi SUT da duoc ghi nhan (A22/Q13): tai khoan bi khoa giua phien khong bi thu hoi quyen ngay", strict=True)
 def test_TC_AUTH_018_locked_mid_session_revokes_access():
     api = ApiClient()
     admin_token, _ = api.login("admin")
