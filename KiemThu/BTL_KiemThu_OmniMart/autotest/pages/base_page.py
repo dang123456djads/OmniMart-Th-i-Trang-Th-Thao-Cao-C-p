@@ -56,9 +56,29 @@ class BasePage:
 
     def type_text(self, locator, text: str, clear_first: bool = True):
         elem = self.find_visible(locator)
+        self.scroll_to_element(elem)
+        self.driver.execute_script("arguments[0].focus();", elem)
         if clear_first:
             elem.clear()
         elem.send_keys(text)
+        # Fallback cho React controlled inputs trong headless Chrome neu send_keys bi rot ky tu
+        current = elem.get_attribute("value") or ""
+        expected = str(text)
+        if expected and current != expected:
+            self.driver.execute_script(
+                """
+                const el = arguments[0], val = arguments[1];
+                const proto = el.tagName === 'TEXTAREA'
+                    ? window.HTMLTextAreaElement.prototype
+                    : window.HTMLInputElement.prototype;
+                const setter = Object.getOwnPropertyDescriptor(proto, 'value').set;
+                setter.call(el, val);
+                el.dispatchEvent(new Event('input', { bubbles: true }));
+                el.dispatchEvent(new Event('change', { bubbles: true }));
+                """,
+                elem,
+                expected,
+            )
         return elem
 
     def press_key(self, locator, key):

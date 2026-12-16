@@ -72,7 +72,7 @@ class CartLocators:
 
 
 class CheckoutLocators:
-    ADDRESS_CARDS = (By.XPATH, "//h2[normalize-space()='Địa chỉ giao hàng']/ancestor::div[2]//p")
+    ADDRESS_CARDS = (By.XPATH, "//div[contains(@class,'glass')][.//h2[normalize-space()='Địa chỉ giao hàng']]//p")
     LOADED_ADDRESS_CARD = (
         By.XPATH,
         "//div[contains(@class,'glass')][.//h2[normalize-space()='Địa chỉ giao hàng']]//div[.//p and .//span]",
@@ -139,7 +139,7 @@ class ProfileLocators:
     VIP_TIER_HEADING = (By.XPATH, "//h3[contains(., 'Thành viên VIP') or contains(., 'Gói Standard')]")
     CANCEL_BTN_BY_ID = lambda oid: (
         By.XPATH,
-        f"//*[contains(text(), '#{oid}')]/ancestor::div[3]//button[contains(., 'Hủy đơn hàng')]",
+        f"//span[normalize-space()='Đơn hàng #{oid}']/ancestor::div[.//button[contains(., 'Hủy đơn hàng')]][1]//button[contains(., 'Hủy đơn hàng')]",
     )
 
 

@@ -98,6 +98,7 @@ def test_TC_UI_010_order_date_vietnamese_format(driver):
     email, pw = settings.ACCOUNTS["customer"]
     login_page = LoginPage(driver).load()
     login_page.login(email, pw)
+    assert login_page.is_logged_in()
     OrdersPage(driver).load()
     body = driver.find_element("tag name", "body").text
     if "Đơn hàng #" in body:
@@ -110,6 +111,7 @@ def test_TC_UI_011_submit_buttons_present_on_checkout_and_orders(driver):
     email, pw = settings.ACCOUNTS["customer"]
     login_page = LoginPage(driver).load()
     login_page.login(email, pw)
+    assert login_page.is_logged_in()
     OrdersPage(driver).load()
     assert "/orders" in driver.current_url
 
@@ -120,6 +122,7 @@ def test_TC_UI_012_admin_orders_table_renders_cleanly(driver):
     email, pw = settings.ACCOUNTS["admin"]
     login = AdminLoginPage(driver).load()
     login.login(email, pw)
+    assert login.is_logged_in()
     AdminOrdersPage(driver).load()
     tables = driver.find_elements("tag name", "table")
     assert len(tables) >= 1
@@ -131,6 +134,7 @@ def test_TC_UI_013_close_modal_on_cancel_order(driver):
     email, pw = settings.ACCOUNTS["customer"]
     login_page = LoginPage(driver).load()
     login_page.login(email, pw)
+    assert login_page.is_logged_in()
     orders = OrdersPage(driver).load()
     ids = orders.driver.find_elements(*OrdersLocators.ORDER_IDS)
     if ids:
@@ -147,6 +151,7 @@ def test_TC_UI_014_toast_notification_displays_and_auto_hides(driver):
     email, pw = settings.ACCOUNTS["customer"]
     login_page = LoginPage(driver).load()
     login_page.login(email, pw)
+    assert login_page.is_logged_in()
     home = HomePage(driver).load()
     home.open_product("Nike Metcon 8 Training")
     prod = ProductPage(driver)

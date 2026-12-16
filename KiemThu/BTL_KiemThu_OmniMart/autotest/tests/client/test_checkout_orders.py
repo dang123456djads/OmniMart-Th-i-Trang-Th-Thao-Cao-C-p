@@ -27,6 +27,7 @@ def _go_to_checkout_with_product(driver, account_key, product_name, size="M", co
     login_page = LoginPage(driver).load()
     login_page.login(email, pw)
     assert login_page.is_logged_in()
+    driver.execute_script("window.localStorage.removeItem('omnimart_cart'); window.localStorage.removeItem('cart');")
 
     home = HomePage(driver).load()
     home.open_product(product_name)
@@ -67,19 +68,19 @@ def test_TC_CHK_001_003_shipping_threshold_bva(driver, case):
 @pytest.mark.high
 @pytest.mark.qa_data
 @pytest.mark.parametrize(
-    "tc_id,account,product,voucher,exp_ship,exp_total",
+    "tc_id,account,product,color,voucher,exp_ship,exp_total",
     [
-        ("TC_CHK_004", "customer", "[QA] Biên ship 500.000", "VALID10", 0, 450000),
-        ("TC_CHK_005", "customer", "[QA] Biên ship 499.999", "VALID10", 30000, 480000),
-        ("TC_CHK_006", "vip", "[QA] Biên ship 500.000", None, 0, 500000),
-        ("TC_CHK_007", "vip", "[QA] Biên ship 499.999", None, 30000, 529999),
-        ("TC_CHK_008", "vip", "[QA] Biên ship 500.000", "VALID10", 0, 450000),
-        ("TC_CHK_009", "vip", "[QA] Biên ship 499.999", "VALID10", 30000, 480000),
+        ("TC_CHK_004", "customer", "[QA] Biên ship 500.000", "Đen", "VALID10", 0, 450000),
+        ("TC_CHK_005", "customer", "[QA] Biên ship 499.999", "Đen", "VALID10", 30000, 480000),
+        ("TC_CHK_006", "vip", "[QA] Biên VIP 500.000", "Trắng", None, 0, 500000),
+        ("TC_CHK_007", "vip", "[QA] Biên VIP 499.999", "Trắng", None, 30000, 529999),
+        ("TC_CHK_008", "vip", "[QA] Biên VIP 500.000", "Trắng", "VALID10", 0, 450000),
+        ("TC_CHK_009", "vip", "[QA] Biên VIP 499.999", "Trắng", "VALID10", 30000, 480000),
     ],
     ids=lambda x: x if isinstance(x, str) and x.startswith("TC_CHK_") else None,
 )
-def test_TC_CHK_004_009_checkout_decision_table(driver, tc_id, account, product, voucher, exp_ship, exp_total):
-    checkout = _go_to_checkout_with_product(driver, account, product)
+def test_TC_CHK_004_009_checkout_decision_table(driver, tc_id, account, product, color, voucher, exp_ship, exp_total):
+    checkout = _go_to_checkout_with_product(driver, account, product, size="M", color=color)
     if voucher:
         checkout.apply_voucher(voucher)
     assert checkout.get_shipping_fee_int() == exp_ship
@@ -463,6 +464,7 @@ def test_TC_ORD_014_review_product_after_completed_order(driver):
     email, pw = settings.ACCOUNTS["customer"]
     login_page = LoginPage(driver).load()
     login_page.login(email, pw)
+    assert login_page.is_logged_in()
     OrdersPage(driver).load()
     assert "/orders" in driver.current_url
 

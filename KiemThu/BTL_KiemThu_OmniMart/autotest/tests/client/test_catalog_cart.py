@@ -6,7 +6,7 @@ from pages.client.home_page import HomePage
 from pages.client.login_page import LoginPage
 from pages.client.product_page import ProductPage
 from pages.client.cart_page import CartPage
-from pages.locators import HomeLocators
+from pages.locators import HomeLocators, ProductDetailLocators
 from utils.api_client import ApiClient
 
 
@@ -42,8 +42,12 @@ def test_TC_PROD_003_home_displays_categories_and_products(driver):
 @pytest.mark.qa_data
 def test_TC_PROD_004_filter_empty_category(driver):
     home = HomePage(driver).load()
-    home.filter_by_category("[QA] Danh mục rỗng")
-    assert len(home.get_product_names()) == 0 or home.is_visible(HomeLocators.EMPTY_STATE, timeout=3)
+    driver.get(f"{settings.CLIENT_URL}/categories")
+    home.find_visible(("xpath", "//h1"))
+    home.find_clickable(("xpath", "//aside//button[contains(., 'Phụ kiện')]")).click()
+    home.find_visible(("xpath", "//h1[normalize-space()='Phụ kiện']"))
+    home.find_clickable(("xpath", "//button[.//span[normalize-space()='[QA] Danh mục rỗng']]")).click()
+    assert home.is_visible(("xpath", "//*[contains(text(), '0 sản phẩm')]"), timeout=5) or len(home.get_product_names()) == 0
 
 
 @pytest.mark.regression
@@ -120,9 +124,13 @@ def test_TC_PROD_010_vip_price_for_custom_price_variant(driver):
 @pytest.mark.medium
 @pytest.mark.qa_data
 def test_TC_PROD_011_product_without_vip_price_hides_vip_badge(driver):
-    home = HomePage(driver).load()
-    home.open_product("[QA] Biên ship 500.000")
+    api = ApiClient()
+    _, products = api.get("/products")
+    no_vip = next((p for p in products if "[QA] Không có giá VIP" in (p.get("name") or "")), None)
+    assert no_vip is not None, "Thieu san pham [QA] Khong co gia VIP"
+    driver.get(f"{settings.CLIENT_URL}/product/{no_vip['id']}")
     prod = ProductPage(driver)
+    prod.find_visible(ProductDetailLocators.TITLE)
     assert not prod.has_vip_price_badge()
 
 
@@ -262,7 +270,10 @@ def test_TC_CART_005_api_post_cart_valid_quantity():
     token, _ = api.login("customer")
     _, products = api.get("/products")
     pid = products[0]["id"]
-    status, _ = api.post("/cart", {"product_id": pid, "quantity": 1}, token=token)
+    _, detail = api.get(f"/products/{pid}")
+    variants = detail.get("product_variants") or detail.get("variants") or []
+    vid = next((v["id"] for v in variants if (v.get("stock") or 0) > 0), variants[0]["id"])
+    status, _ = api.post("/cart", {"variant_id": vid, "quantity": 1}, token=token)
     assert status in (200, 201)
 
 

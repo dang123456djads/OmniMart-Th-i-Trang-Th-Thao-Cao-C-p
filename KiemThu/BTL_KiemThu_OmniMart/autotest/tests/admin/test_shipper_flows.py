@@ -52,10 +52,15 @@ def test_TC_SHP_003_shipper_claim_pending_order():
 def test_TC_SHP_004_shipper_complete_delivering_order():
     api = ApiClient()
     shp_token, _ = api.login("shipper")
-    st, delivering = api.get("/shipper/orders/delivering", token=shp_token)
+    st, delivering = api.get("/shipper/orders/my-deliveries", token=shp_token)
     assert st == 200
     if not delivering:
-        pytest.skip("Khong co don dang giao de hoan thanh")
+        _, pending = api.get("/shipper/orders/pending", token=shp_token)
+        if not pending:
+            pytest.skip("Khong co don dang giao hoac pending de hoan thanh")
+        api.put(f"/shipper/orders/{pending[0]['id']}/claim", token=shp_token)
+        st, delivering = api.get("/shipper/orders/my-deliveries", token=shp_token)
+        assert st == 200 and delivering
     oid = delivering[0]["id"]
     st_comp, _ = api.put(f"/shipper/orders/{oid}/complete", token=shp_token)
     assert st_comp == 200
@@ -68,8 +73,9 @@ def test_TC_SHP_005_shipper2_cannot_see_claimed_order_in_pending():
     api = ApiClient()
     shp1_token, _ = api.login("shipper")
     shp2_token, _ = api.login("shipper2")
-    _, delivering1 = api.get("/shipper/orders/delivering", token=shp1_token)
-    _, pending2 = api.get("/shipper/orders/pending", token=shp2_token)
+    st1, delivering1 = api.get("/shipper/orders/my-deliveries", token=shp1_token)
+    st2, pending2 = api.get("/shipper/orders/pending", token=shp2_token)
+    assert st1 == 200 and st2 == 200
     deliv_ids = {o["id"] for o in (delivering1 or [])}
     pend_ids = {o["id"] for o in (pending2 or [])}
     assert deliv_ids.isdisjoint(pend_ids)
@@ -142,7 +148,14 @@ def test_TC_SHP_010_shipper2_cannot_complete_shipper1_order():
     api = ApiClient()
     t1, _ = api.login("shipper")
     t2, _ = api.login("shipper2")
-    _, delivering1 = api.get("/shipper/orders/delivering", token=t1)
+    st, delivering1 = api.get("/shipper/orders/my-deliveries", token=t1)
+    assert st == 200
+    if not delivering1:
+        _, pending = api.get("/shipper/orders/pending", token=t1)
+        if not pending:
+            pytest.skip("Shipper1 khong co don dang giao")
+        api.put(f"/shipper/orders/{pending[0]['id']}/claim", token=t1)
+        _, delivering1 = api.get("/shipper/orders/my-deliveries", token=t1)
     if not delivering1:
         pytest.skip("Shipper1 khong co don dang giao")
     status, _ = api.put(f"/shipper/orders/{delivering1[0]['id']}/complete", token=t2)

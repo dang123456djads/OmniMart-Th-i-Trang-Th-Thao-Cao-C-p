@@ -129,7 +129,10 @@ def test_TC_AUTH_011_015_signup_password_bva(driver, case):
 def test_TC_AUTH_016_forgot_password_request():
     api = ApiClient()
     email, _ = settings.ACCOUNTS["customer"]
-    status, data = api.post("/auth/forgot-password", {"email": email})
+    status, data = api.post(
+        "/auth/forgot-password",
+        {"email": email, "fullName": "Customer Demo", "phone": "0900000005"},
+    )
     assert status in (200, 201), f"Gui yeu cau quen mat khau that bai: {status} {data}"
 
 
@@ -155,8 +158,12 @@ def test_TC_AUTH_018_locked_mid_session_revokes_access():
     cust_token, cust_user = api.login("customer")
     uid = cust_user["id"]
     try:
-        api.put(f"/admin/users/{uid}/lock", {"is_locked": True}, token=admin_token)
+        st_lock, _ = api.put(f"/admin/users/{uid}/toggle-active", token=admin_token)
+        assert st_lock == 200
         status, _ = api.get("/orders", token=cust_token)
         assert status in (401, 403), f"Tai khoan bi khoa van truy cap duoc API: status={status}"
     finally:
-        api.put(f"/admin/users/{uid}/lock", {"is_locked": False}, token=admin_token)
+        _, users = api.get("/admin/users", token=admin_token)
+        u = next((x for x in (users or {}).get("data", []) if x.get("id") == uid), None)
+        if u and u.get("is_active") is False:
+            api.put(f"/admin/users/{uid}/toggle-active", token=admin_token)

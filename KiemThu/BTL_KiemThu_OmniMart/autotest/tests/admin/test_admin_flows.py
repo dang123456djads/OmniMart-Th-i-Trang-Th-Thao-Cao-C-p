@@ -104,11 +104,15 @@ def test_TC_ADM_008_admin_lock_and_unlock_customer():
     _, cust = api.login("customer")
     uid = cust["id"]
     try:
-        st1, _ = api.put(f"/admin/users/{uid}/lock", {"is_locked": True}, token=admin_token)
-        st2, _ = api.put(f"/admin/users/{uid}/lock", {"is_locked": False}, token=admin_token)
+        st1, d1 = api.put(f"/admin/users/{uid}/toggle-active", token=admin_token)
+        st2, d2 = api.put(f"/admin/users/{uid}/toggle-active", token=admin_token)
         assert st1 == 200 and st2 == 200
+        assert d1.get("is_active") is False and d2.get("is_active") is True
     finally:
-        api.put(f"/admin/users/{uid}/lock", {"is_locked": False}, token=admin_token)
+        _, users = api.get("/admin/users", token=admin_token)
+        u = next((x for x in (users or {}).get("data", []) if x.get("id") == uid), None)
+        if u and u.get("is_active") is False:
+            api.put(f"/admin/users/{uid}/toggle-active", token=admin_token)
 
 
 @pytest.mark.regression
@@ -276,13 +280,16 @@ def test_TC_ADM_019_admin_process_password_reset_request():
 def test_TC_ADM_020_admin_cannot_reprocess_password_reset_request():
     api = ApiClient()
     admin_token, _ = api.login("admin")
+    api.post(
+        "/auth/forgot-password",
+        {"email": "customer@gmail.com", "fullName": "Customer Demo", "phone": "0900000005"},
+    )
     status, reqs = api.get("/admin/password-requests", token=admin_token)
-    if status != 200 or not reqs:
-        pytest.skip("Khong co yeu cau reset mat khau nao")
-    processed = next((r for r in reqs if r.get("status") == "processed"), None)
-    if not processed:
-        pytest.skip("Chua co yeu cau trang thai processed")
-    st, _ = api.put(f"/admin/password-requests/{processed['id']}", {"new_password": "123456"}, token=admin_token)
+    assert status == 200 and reqs
+    target = reqs[0]
+    if target.get("status") != "processed":
+        api.post(f"/admin/password-requests/{target['id']}/process", token=admin_token)
+    st, _ = api.post(f"/admin/password-requests/{target['id']}/process", token=admin_token)
     assert st == 400
 
 

@@ -45,6 +45,7 @@ def test_TC_CHAT_003_cannot_send_empty_or_whitespace_message(driver):
     email, pw = settings.ACCOUNTS["customer"]
     login_page = LoginPage(driver).load()
     login_page.login(email, pw)
+    assert login_page.is_logged_in()
     HomePage(driver).load()
 
     chat = FloatingChatWidget(driver).open_chat()
@@ -58,6 +59,7 @@ def test_TC_CHAT_004_chat_xss_payload_not_executed(driver):
     email, pw = settings.ACCOUNTS["customer"]
     login_page = LoginPage(driver).load()
     login_page.login(email, pw)
+    assert login_page.is_logged_in()
     HomePage(driver).load()
 
     chat = FloatingChatWidget(driver).open_chat()
