@@ -40,36 +40,48 @@ router.get("/", authMiddleware(), async (req, res) => {
 
 // POST /cart
 router.post("/", authMiddleware(), async (req, res) => {
-  const { variant_id, quantity } = req.body;
+  try {
+    const { variant_id, quantity } = req.body;
 
-  if (!variant_id || !quantity) {
-    return res.status(400).json({ message: "Missing fields" });
-  }
+    if (variant_id === undefined || variant_id === null || quantity === undefined || quantity === null) {
+      return res.status(400).json({ message: "Missing fields" });
+    }
 
-  // Nếu đã có thì update số lượng
-  const { data: existed } = await supabase
-    .from("cart")
-    .select("id, quantity")
-    .eq("user_id", req.user.id)
-    .eq("variant_id", variant_id)
-    .single();
+    if (typeof quantity !== "number" || !Number.isInteger(quantity) || quantity <= 0) {
+      return res.status(400).json({ message: "Invalid quantity: must be a positive integer" });
+    }
 
-  if (existed) {
-    await supabase
+    const q = Number(quantity);
+
+    // Nếu đã có thì update số lượng
+    const { data: existed } = await supabase
       .from("cart")
-      .update({ quantity: existed.quantity + quantity })
-      .eq("id", existed.id);
+      .select("id, quantity")
+      .eq("user_id", req.user.id)
+      .eq("variant_id", variant_id)
+      .single();
 
-    return res.json({ message: "Cart updated" });
+    if (existed) {
+      const { error: updateErr } = await supabase
+        .from("cart")
+        .update({ quantity: Number(existed.quantity) + q })
+        .eq("id", existed.id);
+
+      if (updateErr) return res.status(400).json({ message: updateErr.message });
+      return res.json({ message: "Cart updated" });
+    }
+
+    const { error: insertErr } = await supabase.from("cart").insert({
+      user_id: req.user.id,
+      variant_id,
+      quantity: q,
+    });
+
+    if (insertErr) return res.status(400).json({ message: insertErr.message });
+    return res.json({ message: "Added to cart" });
+  } catch (err) {
+    return res.status(500).json({ message: err.message || "Internal server error" });
   }
-
-  await supabase.from("cart").insert({
-    user_id: req.user.id,
-    variant_id,
-    quantity,
-  });
-
-  res.json({ message: "Added to cart" });
 });
 
 // PUT /cart/:id
