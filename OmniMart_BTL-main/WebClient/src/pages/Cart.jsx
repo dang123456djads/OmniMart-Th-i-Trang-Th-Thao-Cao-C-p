@@ -14,6 +14,17 @@ const Cart = () => {
 
   const [isCheckingOut, setIsCheckingOut] = useState(false);
 
+  const isVIP = user?.membership_type === 'vip';
+  const vipDiscount = cartItems.reduce((total, item) => {
+    if (!isVIP) return 0;
+    const itemVipPrice = item.vip_price || Math.round(item.price * 0.9);
+    const savingPerItem = item.price - itemVipPrice;
+    return total + savingPerItem * item.quantity;
+  }, 0);
+  const subtotalAfterVip = cartTotal - vipDiscount;
+  const shippingFee = subtotalAfterVip >= 500000 ? 0 : 30000;
+  const finalTotal = subtotalAfterVip + shippingFee;
+
   const handleCheckout = () => {
     if (!user) {
       toast.info('Vui lòng đăng nhập để thanh toán');
@@ -92,17 +103,24 @@ const Cart = () => {
             <span>Tạm tính</span>
             <span>{cartTotal.toLocaleString()}₫</span>
           </div>
-          
+
+          {vipDiscount > 0 && (
+            <div style={styles.summaryRow}>
+              <span>Giảm giá VIP</span>
+              <span>-{vipDiscount.toLocaleString()}₫</span>
+            </div>
+          )}
+
           <div style={styles.summaryRow}>
             <span>Phí vận chuyển</span>
-            <span>Miễn phí</span>
+            <span>{shippingFee === 0 ? 'Miễn phí' : `${shippingFee.toLocaleString()}₫`}</span>
           </div>
-          
+
           <div style={styles.divider}></div>
-          
+
           <div style={styles.summaryTotalRow}>
             <span>Tổng cộng</span>
-            <span style={styles.summaryTotal}>{cartTotal.toLocaleString()}₫</span>
+            <span style={styles.summaryTotal}>{finalTotal.toLocaleString()}₫</span>
           </div>
           
           <button 
