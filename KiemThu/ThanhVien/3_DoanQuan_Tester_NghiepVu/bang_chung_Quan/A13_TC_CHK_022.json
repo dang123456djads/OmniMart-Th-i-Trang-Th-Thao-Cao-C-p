@@ -1,0 +1,61 @@
+{
+  "run_at": "2026-12-17T01:39:17.708Z",
+  "build": "build-1.0",
+  "env": "localhost:3000 (Postman-equivalent fetch)",
+  "steps": [
+    {
+      "req": "GET /user/profile",
+      "status": 200,
+      "res": {
+        "id": "6f4ea219-25f6-4287-9b87-3c21805e77be",
+        "email": "vip@gmail.com",
+        "name": "Khách VIP Demo",
+        "phone": "0900000006",
+        "avatar": null,
+        "role": "customer",
+        "membership_type": "vip",
+        "vip_expire_at": "2027-01-15T17:26:52.15+00:00"
+      },
+      "note": "TRUOC gia han"
+    },
+    {
+      "req": "POST /user/upgrade-vip",
+      "body": {
+        "plan": "1_month"
+      },
+      "status": 200,
+      "res": {
+        "message": "Nâng cấp VIP thành công!",
+        "user": {
+          "id": "6f4ea219-25f6-4287-9b87-3c21805e77be",
+          "email": "vip@gmail.com",
+          "password": "[đã che mã băm bcrypt]",
+          "name": "Khách VIP Demo",
+          "phone": "0900000006",
+          "avatar": null,
+          "role": "customer",
+          "is_active": true,
+          "membership_type": "vip",
+          "vip_expire_at": "2027-01-16T01:39:17.219+00:00",
+          "created_at": "2026-12-15T15:00:54.68905+00:00",
+          "updated_at": "2026-12-17T01:39:17.787118+00:00"
+        }
+      }
+    },
+    {
+      "req": "GET /user/profile",
+      "status": 200,
+      "res": {
+        "id": "6f4ea219-25f6-4287-9b87-3c21805e77be",
+        "email": "vip@gmail.com",
+        "name": "Khách VIP Demo",
+        "phone": "0900000006",
+        "avatar": null,
+        "role": "customer",
+        "membership_type": "vip",
+        "vip_expire_at": "2027-01-16T01:39:17.219+00:00"
+      },
+      "note": "SAU gia han"
+    }
+  ]
+}

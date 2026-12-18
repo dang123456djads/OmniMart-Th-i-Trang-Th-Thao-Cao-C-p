@@ -1,0 +1,112 @@
+{
+  "run_at": "2026-12-17T01:43:56.541Z",
+  "build": "build-1.0",
+  "env": "localhost:3000 (Postman-equivalent fetch)",
+  "steps": [
+    {
+      "note": "bien the",
+      "variants": [
+        {
+          "id": 37,
+          "size": "S",
+          "stock": 0
+        },
+        {
+          "id": 38,
+          "size": "M",
+          "stock": 1
+        },
+        {
+          "id": 39,
+          "size": "L",
+          "stock": 100
+        },
+        {
+          "id": 40,
+          "size": "XL",
+          "stock": 100
+        }
+      ]
+    },
+    {
+      "req": "POST /cart",
+      "body": {
+        "variant_id": 37,
+        "quantity": 1
+      },
+      "status": 200,
+      "res": {
+        "message": "Added to cart"
+      },
+      "note": "them bien the stock=0 vao gio"
+    },
+    {
+      "req": "POST /checkout",
+      "body": {
+        "address_id": 1,
+        "payment_method": "cod",
+        "items": [
+          {
+            "product_id": 28,
+            "variant_id": 37,
+            "price": 300000,
+            "quantity": 1
+          }
+        ]
+      },
+      "status": 200,
+      "res": {
+        "message": "Order created successfully",
+        "order_id": 104
+      },
+      "note": "checkout bien the stock=0"
+    },
+    {
+      "req": "POST /checkout",
+      "body": {
+        "address_id": 1,
+        "payment_method": "cod",
+        "items": [
+          {
+            "product_id": 28,
+            "variant_id": 39,
+            "price": 300000,
+            "quantity": 1
+          }
+        ]
+      },
+      "status": 200,
+      "res": {
+        "message": "Order created successfully",
+        "order_id": 105
+      },
+      "note": "checkout 1 sp size L"
+    },
+    {
+      "note": "stock L truoc/sau",
+      "before": 100,
+      "after": 100
+    },
+    {
+      "req": "POST /checkout",
+      "body": {
+        "address_id": 1,
+        "payment_method": "cod",
+        "items": [
+          {
+            "product_id": 28,
+            "variant_id": 39,
+            "price": 300000,
+            "quantity": 101
+          }
+        ]
+      },
+      "status": 200,
+      "res": {
+        "message": "Order created successfully",
+        "order_id": 106
+      },
+      "note": "dat vuot ton kho"
+    }
+  ]
+}

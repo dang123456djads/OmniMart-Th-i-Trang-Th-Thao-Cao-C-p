@@ -114,7 +114,9 @@ Phân tích YC ─▶ Lập kế hoạch ─▶ Phát triển test ─▶ Thực
 | Backend API | Node.js/Express 5, Supabase (PostgreSQL) | `http://localhost:3000` | ✅ |
 | WebClient (khách hàng) | React 19 + Vite | `http://localhost:5174` (**chạy với `--port 5174`**) | ✅ |
 | WebAdmin (admin, cskh, shipper, thukho) | React 19 + Vite | `http://localhost:5173` (**chạy với `--port 5173`**) | ✅ |
-| Mobile App | React Native/Expo | Expo Go | ❌ (mục 3) |
+| Mobile App | React Native/Expo | Expo Go | ❌ Ngoài phạm vi: không kiểm thử giao diện/luồng trên ứng dụng native |
+
+> Phạm vi giao diện chỉ gồm WebClient và WebAdmin. Kiểm thử API/backend là kiểm thử lớp server hỗ trợ các luồng web; không chạy Mobile App, Expo Go, Android/iOS hoặc Appium. Kiểm tra ở viewport điện thoại vẫn mở WebClient trên trình duyệt.
 
 > Cả hai web đều dùng cổng mặc định của Vite. Nếu không chỉ định `--port`, app nào chạy trước sẽ lấy 5173. Khi đó script Selenium sẽ mở nhầm app, gây **fail oan**.
 
@@ -144,7 +146,7 @@ Mỗi yêu cầu được gán mã `REQ_<MODULE>_<NN>`, và mỗi REQ phải có
 
 | Hạng mục | Lý do |
 |---|---|
-| Mobile App | Thiếu thiết bị và thời gian. Mobile dùng chung backend nên rủi ro nghiệp vụ đã được phủ qua API test. Riêng `POST /orders/:id/complete` chỉ Mobile dùng → kiểm qua API |
+| Mobile App (giao diện native và luồng người dùng) | Ngoài phạm vi. Không thực hiện kiểm thử ứng dụng hoặc endpoint chỉ dành cho ứng dụng. Các testcase viewport điện thoại chỉ kiểm tra responsive của WebClient; API/backend được kiểm thử như lớp hỗ trợ các luồng web. |
 | Stress/load quy mô lớn | Không có môi trường giống production; chỉ đo phản hồi cơ bản (TC_NFR_01) |
 | Route `/seller/*`, chat theo sản phẩm (`messages`) | Di sản multi-vendor, không còn trên Web |
 | Thanh toán điện tử thật | Hệ thống chỉ có COD / chuyển khoản thủ công |
@@ -499,10 +501,10 @@ Mẹo Bài 3: ở ô "—", chọn giá trị "khó" để kiểm tra thứ tự
 
 Trạng thái: `pending`, `shipped`, `completed`, `cancelled` (`paid` có trong CHECK của DB nhưng không sự kiện nào tạo ra → ghi review log).
 
-Sự kiện: **E1** Admin/CSKH/Thủ kho "Xác nhận & giao" · **E2** Shipper nhận đơn · **E3** Shipper giao xong · **E3'** Admin bấm "Giao hàng thành công" · **E4** Khách hủy · **E5** Admin hủy · **E6** Admin đặt về `pending` (chỉ qua API) · **E7** Khách xác nhận đã nhận (`POST /orders/:id/complete`, chỉ Mobile).
+Sự kiện trong phạm vi WebClient/WebAdmin: **E1** Admin/CSKH/Thủ kho "Xác nhận & giao" · **E2** Shipper nhận đơn · **E3** Shipper giao xong · **E3'** Admin bấm "Giao hàng thành công" · **E4** Khách hủy · **E5** Admin hủy · **E6** Admin đặt về `pending` (chỉ qua API).
 
 ```
-                 E1 / E2                         E3 / E3' / E7
+                 E1 / E2                         E3 / E3'
    [pending] ─────────────────▶ [shipped] ─────────────────────▶ [completed]
        │                            │
        │ E4 / E5                    │ E5
@@ -514,14 +516,14 @@ Sự kiện: **E1** Admin/CSKH/Thủ kho "Xác nhận & giao" · **E2** Shipper 
 
 | Từ \ Sự kiện | E1 | E2 | E3 | E3' | E4 | E5 | E6 | E7 |
 |---|---|---|---|---|---|---|---|---|
-| **pending** mong đợi | ✔ shipped | ✔ shipped | ✗ | ✗ | ✔ cancelled | ✔ cancelled | ✗ | ✗ |
-| pending – dự đoán code | ✔ | ✔ | 403 với shipper; **admin gọi được → completed** | **✔ completed** | ✔ | ✔ | 200 (không đổi) | 400 ✔ |
-| **shipped** mong đợi | ✗ | ✗ | ✔ completed | ✔ completed | ✗ | ✔ cancelled | ✗ | ✔ completed |
-| shipped – dự đoán code | 200 (giữ nguyên) | 400 ✔ | ✔ | ✔ | 400 ✔ | ✔ | **✔ → pending** | ✔ |
-| **completed** mong đợi | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ |
-| completed – dự đoán code | **✔ → shipped** | 400 ✔ | 200 (giữ) | 200 (giữ) | 400 ✔ | **✔ → cancelled** | **✔ → pending** | 400 ✔ |
-| **cancelled** mong đợi | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ |
-| cancelled – dự đoán code | **✔ → shipped** | **✔ → shipped (A4)** | **✔ → completed** nếu đã có shipper | **✔** | 400 ✔ | 200 | **✔ → pending** | 400 ✔ |
+| **pending** mong đợi | ✔ shipped | ✔ shipped | ✗ | ✗ | ✔ cancelled | ✔ cancelled | ✗ |
+| pending – dự đoán code | ✔ | ✔ | 403 với shipper; **admin gọi được → completed** | **✔ completed** | ✔ | ✔ | 200 (không đổi) |
+| **shipped** mong đợi | ✗ | ✗ | ✔ completed | ✔ completed | ✗ | ✔ cancelled | ✗ |
+| shipped – dự đoán code | 200 (giữ nguyên) | 400 ✔ | ✔ | ✔ | 400 ✔ | ✔ | **✔ → pending** |
+| **completed** mong đợi | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ |
+| completed – dự đoán code | **✔ → shipped** | 400 ✔ | 200 (giữ) | 200 (giữ) | 400 ✔ | **✔ → cancelled** | **✔ → pending** |
+| **cancelled** mong đợi | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ |
+| cancelled – dự đoán code | **✔ → shipped** | **✔ → shipped (A4)** | **✔ → completed** nếu đã có shipper | **✔** | 400 ✔ | 200 | **✔ → pending** |
 
 - **Bao phủ 0-switch (mọi chuyển hợp lệ):** ST1 pending –E2→ shipped –E3→ completed · ST2 pending –E4→ cancelled · ST3 pending –E1→ shipped –E5→ cancelled · ST4 pending –E5→ cancelled · ST5 pending –E1→ shipped –E3'→ completed.
 - **Chuyển không hợp lệ ưu tiên** (dùng đơn mẫu #1–#4, không phải tự tạo): E2 trên đơn #4 `cancelled`; E6 trên đơn #3 `completed`; E4 trên đơn #2 `shipped`; E3 trên đơn #1 bằng token admin; 2 shipper gọi E2 **đồng thời** trên cùng 1 đơn (Newman/`Promise.all`; đọc-rồi-ghi không nguyên tử, A4). Kiểm cả **UI** (nút có ẩn không) và **API** (server có chặn không). Ở UI, nút đúng là ẩn, nhưng server không chặn. Đây là ví dụ đẹp cho "kiểm thử hộp xám tìm được lỗi mà hộp đen qua UI bỏ sót".
@@ -981,7 +983,6 @@ BTL_KiemThu_OmniMart/
 | A27 | ★ "Doanh thu hôm nay" cộng cả đơn `pending`/`cancelled` | `admin.js:26–29, 34` | Hủy 1 đơn hôm nay → doanh thu hôm nay không giảm | TC_ADM_01 | Medium |
 | A28 | ★ Khóa/mở user không kiểm user tồn tại; Admin tự khóa chính mình được | `admin.js:165–182` | id không tồn tại → 500; Admin khóa chính mình → bị đá khỏi hệ thống ở lần đăng nhập sau | EP, đoán lỗi | Minor |
 | A29 | ★ Tìm kiếm user ghép chuỗi vào bộ lọc `.or()` của PostgREST | `admin.js:152` | `search = "a,role.eq.admin"` → thay đổi điều kiện lọc; `search = ")"` → 500 | EP ký tự đặc biệt (4.2h) | Medium |
-| A30 | ★ Chỉ luồng "khách xác nhận đã nhận" (Mobile) mới cộng doanh thu vào `shops.balance`; shipper/admin hoàn thành thì không | `orders.js:148–240` vs `shipper.js:123–169` | Đơn hoàn thành qua Shipper Portal → `shops.balance` không đổi | TC_DB_ | Medium |
 
 ★ = giả thuyết mới so với v1. A14 của v1 có thêm ý "xóa bảng `cart_items` không tồn tại". Ý này **đã được sửa** khi dựng lại CSDL, nên đã bỏ khỏi bảng. Ghi việc này vào mục "Sai lệch so với kế hoạch" của TSR: build-1.0 đã khác mã gốc ban đầu.
 

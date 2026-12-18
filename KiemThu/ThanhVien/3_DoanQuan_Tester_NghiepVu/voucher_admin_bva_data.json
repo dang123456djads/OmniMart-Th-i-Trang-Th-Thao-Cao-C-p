@@ -1,0 +1,44 @@
+[
+  {
+    "tc_id": "TC_VOU_019",
+    "discount_percent": 0,
+    "expect_success": false,
+    "known_bug": true
+  },
+  {
+    "tc_id": "TC_VOU_020",
+    "discount_percent": 1,
+    "expect_success": true,
+    "known_bug": false
+  },
+  {
+    "tc_id": "TC_VOU_021",
+    "discount_percent": 2,
+    "expect_success": true,
+    "known_bug": false
+  },
+  {
+    "tc_id": "TC_VOU_022",
+    "discount_percent": 99,
+    "expect_success": true,
+    "known_bug": false
+  },
+  {
+    "tc_id": "TC_VOU_023",
+    "discount_percent": 100,
+    "expect_success": true,
+    "known_bug": false
+  },
+  {
+    "tc_id": "TC_VOU_024",
+    "discount_percent": 101,
+    "expect_success": false,
+    "known_bug": true
+  },
+  {
+    "tc_id": "TC_VOU_025",
+    "discount_percent": "abc",
+    "expect_success": false,
+    "known_bug": true
+  }
+]

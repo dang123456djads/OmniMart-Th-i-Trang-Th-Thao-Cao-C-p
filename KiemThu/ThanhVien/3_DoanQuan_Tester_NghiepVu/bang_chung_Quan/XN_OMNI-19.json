@@ -1,0 +1,85 @@
+{
+  "run_at": "2026-12-17T01:43:56.541Z",
+  "build": "build-1.0",
+  "env": "localhost:3000 (Postman-equivalent fetch)",
+  "steps": [
+    {
+      "req": "PUT /admin/orders/107/status",
+      "body": {
+        "status": "pending"
+      },
+      "status": 200,
+      "res": {
+        "message": "Cập nhật trạng thái đơn hàng thành công!",
+        "order": {
+          "id": 107,
+          "user_id": "4932ab0b-0e66-48c8-9157-1e0e0ad2ca9f",
+          "shipper_id": null,
+          "address_id": 1,
+          "total_price": 300000,
+          "status": "pending",
+          "payment_method": "cod",
+          "payment_status": "pending",
+          "voucher_code": null,
+          "discount_amount": 0,
+          "shipping_fee": 0,
+          "created_at": "2026-12-17T01:43:44.48851+00:00",
+          "updated_at": "2026-12-17T01:43:45.316824+00:00"
+        }
+      },
+      "note": "don #107 completed -> pending"
+    },
+    {
+      "req": "PUT /admin/orders/107/status",
+      "body": {
+        "status": "cancelled"
+      },
+      "status": 200,
+      "res": {
+        "message": "Cập nhật trạng thái đơn hàng thành công!",
+        "order": {
+          "id": 107,
+          "user_id": "4932ab0b-0e66-48c8-9157-1e0e0ad2ca9f",
+          "shipper_id": null,
+          "address_id": 1,
+          "total_price": 300000,
+          "status": "cancelled",
+          "payment_method": "cod",
+          "payment_status": "cancelled",
+          "voucher_code": null,
+          "discount_amount": 0,
+          "shipping_fee": 0,
+          "created_at": "2026-12-17T01:43:44.48851+00:00",
+          "updated_at": "2026-12-17T01:43:45.555397+00:00"
+        }
+      },
+      "note": "don #107 completed -> cancelled"
+    },
+    {
+      "req": "PUT /admin/orders/107/status",
+      "body": {
+        "status": "shipped"
+      },
+      "status": 200,
+      "res": {
+        "message": "Cập nhật trạng thái đơn hàng thành công!",
+        "order": {
+          "id": 107,
+          "user_id": "4932ab0b-0e66-48c8-9157-1e0e0ad2ca9f",
+          "shipper_id": null,
+          "address_id": 1,
+          "total_price": 300000,
+          "status": "shipped",
+          "payment_method": "cod",
+          "payment_status": "cancelled",
+          "voucher_code": null,
+          "discount_amount": 0,
+          "shipping_fee": 0,
+          "created_at": "2026-12-17T01:43:44.48851+00:00",
+          "updated_at": "2026-12-17T01:43:45.81874+00:00"
+        }
+      },
+      "note": "don #107 cancelled -> shipped"
+    }
+  ]
+}

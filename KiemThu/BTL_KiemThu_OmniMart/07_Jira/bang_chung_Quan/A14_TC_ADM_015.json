@@ -1,0 +1,133 @@
+{
+  "run_at": "2026-12-17T01:38:56.585Z",
+  "build": "build-1.0",
+  "env": "localhost:3000 (Postman-equivalent fetch)",
+  "steps": [
+    {
+      "req": "POST /admin/products",
+      "body": {
+        "name": "[QA-TMP] A14 1797471533398",
+        "price": 100000
+      },
+      "status": 201,
+      "res": {
+        "id": 59,
+        "shop_id": 1,
+        "category_id": 1,
+        "name": "[QA-TMP] A14 1797471533398",
+        "description": "Chưa có mô tả",
+        "price": 100000,
+        "vip_price": 90000,
+        "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500",
+        "rating": 0,
+        "rating_count": 0,
+        "created_at": "2026-12-17T01:38:53.993362+00:00",
+        "updated_at": "2026-12-17T01:38:53.993362+00:00"
+      }
+    },
+    {
+      "req": "POST /admin/products/59/variants",
+      "body": {
+        "size": "M",
+        "color": "Den",
+        "price": 100000,
+        "stock": 10
+      },
+      "status": 201,
+      "res": {
+        "id": 63,
+        "product_id": 59,
+        "size": "M",
+        "color": "Den",
+        "price": 100000,
+        "stock": 10,
+        "image": null,
+        "created_at": "2026-12-17T01:38:54.48169+00:00"
+      }
+    },
+    {
+      "req": "POST /checkout",
+      "body": {
+        "address_id": 1,
+        "payment_method": "cod",
+        "items": [
+          {
+            "product_id": 59,
+            "variant_id": 63,
+            "price": 100000,
+            "quantity": 1
+          }
+        ]
+      },
+      "status": 200,
+      "res": {
+        "message": "Order created successfully",
+        "order_id": 100
+      }
+    },
+    {
+      "req": "GET /orders/100",
+      "status": 200,
+      "res": {
+        "order": {
+          "id": 100,
+          "user_id": "4932ab0b-0e66-48c8-9157-1e0e0ad2ca9f",
+          "shipper_id": null,
+          "address_id": 1,
+          "total_price": 100000,
+          "status": "pending",
+          "payment_method": "cod",
+          "payment_status": "pending",
+          "voucher_code": null,
+          "discount_amount": 0,
+          "shipping_fee": 0,
+          "created_at": "2026-12-17T01:38:55.316256+00:00",
+          "updated_at": "2026-12-17T01:38:55.316256+00:00"
+        },
+        "items": [
+          {
+            "id": 100,
+            "product_id": 59,
+            "price": 100000,
+            "quantity": 1,
+            "size": "M",
+            "color": "Den",
+            "product_name": "[QA-TMP] A14 1797471533398",
+            "reviewed": false
+          }
+        ]
+      },
+      "note": "TRUOC khi xoa SP"
+    },
+    {
+      "req": "DELETE /admin/products/59",
+      "status": 200,
+      "res": {
+        "message": "Product deleted"
+      }
+    },
+    {
+      "req": "GET /orders/100",
+      "status": 200,
+      "res": {
+        "order": {
+          "id": 100,
+          "user_id": "4932ab0b-0e66-48c8-9157-1e0e0ad2ca9f",
+          "shipper_id": null,
+          "address_id": 1,
+          "total_price": 100000,
+          "status": "pending",
+          "payment_method": "cod",
+          "payment_status": "pending",
+          "voucher_code": null,
+          "discount_amount": 0,
+          "shipping_fee": 0,
+          "created_at": "2026-12-17T01:38:55.316256+00:00",
+          "updated_at": "2026-12-17T01:38:55.316256+00:00"
+        },
+        "items": []
+      },
+      "note": "SAU khi xoa SP"
+    }
+  ]
+}

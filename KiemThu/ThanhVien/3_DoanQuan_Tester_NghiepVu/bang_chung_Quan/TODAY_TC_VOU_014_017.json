@@ -1,0 +1,32 @@
+{
+  "run_at": "2026-12-17T01:39:32.299Z",
+  "build": "build-1.0",
+  "env": "localhost:3000 (Postman-equivalent fetch)",
+  "steps": [
+    {
+      "req": "GET /vouchers/list",
+      "status": 200,
+      "note": "danh sach voucher con han - khong co TODAY",
+      "codes": [
+        "PCT100",
+        "CAP50",
+        "VALID10",
+        "MIN300",
+        "SALE20",
+        "FREESHIP",
+        "WELCOME10"
+      ]
+    },
+    {
+      "req": "POST /vouchers/apply",
+      "body": {
+        "code": "TODAY",
+        "subtotal": 500000
+      },
+      "status": 400,
+      "res": {
+        "message": "Voucher đã hết hạn"
+      }
+    }
+  ]
+}

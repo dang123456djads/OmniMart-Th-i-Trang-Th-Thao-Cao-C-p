@@ -1,0 +1,85 @@
+{
+  "run_at": "2026-12-17T01:43:56.540Z",
+  "build": "build-1.0",
+  "env": "localhost:3000 (Postman-equivalent fetch)",
+  "steps": [
+    {
+      "req": "POST /checkout",
+      "body": {
+        "address_id": 1,
+        "payment_method": "cod",
+        "items": [
+          {
+            "product_id": 28,
+            "variant_id": 39,
+            "price": 300000,
+            "quantity": 0
+          }
+        ]
+      },
+      "status": 200,
+      "res": {
+        "message": "Order created successfully",
+        "order_id": 101
+      }
+    },
+    {
+      "req": "GET /orders/101",
+      "status": 200,
+      "total_price": 0,
+      "items": []
+    },
+    {
+      "req": "POST /checkout",
+      "body": {
+        "address_id": 1,
+        "payment_method": "cod",
+        "items": [
+          {
+            "product_id": 28,
+            "variant_id": 39,
+            "price": 300000,
+            "quantity": -1
+          }
+        ]
+      },
+      "status": 200,
+      "res": {
+        "message": "Order created successfully",
+        "order_id": 102
+      }
+    },
+    {
+      "req": "GET /orders/102",
+      "status": 200,
+      "total_price": 0,
+      "items": []
+    },
+    {
+      "req": "POST /checkout",
+      "body": {
+        "address_id": 1,
+        "payment_method": "cod",
+        "items": [
+          {
+            "product_id": 28,
+            "variant_id": 999999,
+            "price": 1,
+            "quantity": 1
+          }
+        ]
+      },
+      "status": 200,
+      "res": {
+        "message": "Order created successfully",
+        "order_id": 103
+      }
+    },
+    {
+      "req": "GET /orders/103",
+      "status": 200,
+      "total_price": 300000,
+      "items": []
+    }
+  ]
+}

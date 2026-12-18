@@ -1,6 +1,7 @@
 # PHÂN CÔNG CÔNG VIỆC TRÊN JIRA (OMNI) – 5 THÀNH VIÊN
 
 **Mục tiêu:** cả 5 người đều có dấu vết thật trên Jira (tạo bug, chuyển trạng thái, comment, retest, chạy AIO Tests). Không ai “chỉ được báo” (I) như RACI cũ.
+**Phạm vi kiểm thử:** WebClient và WebAdmin. Các bước API/Newman kiểm tra backend hỗ trợ luồng web; không yêu cầu kiểm thử ứng dụng React Native/Expo, Android/iOS hoặc endpoint chỉ dành cho app. Viewport 390px là kiểm tra responsive của WebClient trên trình duyệt.
 **Nguyên tắc chia:** ai phụ trách module nào thì **báo lỗi + retest** module đó; Trường/Phan **sửa lỗi** (vai Developer); Đăng **cấu hình, duyệt, đóng**. Người sửa **không** tự retest (luật Restrict trên *Retest đạt*).
 
 ---

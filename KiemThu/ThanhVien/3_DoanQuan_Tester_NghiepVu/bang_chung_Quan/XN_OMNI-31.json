@@ -1,0 +1,98 @@
+{
+  "run_at": "2026-12-17T01:43:56.545Z",
+  "build": "build-1.0",
+  "env": "localhost:3000 (Postman-equivalent fetch)",
+  "steps": [
+    {
+      "req": "POST /admin/products",
+      "body": {
+        "name": "[QA-TMP] gia am 33283",
+        "price": -1000
+      },
+      "status": 500,
+      "res": {
+        "message": "Không thể tạo sản phẩm"
+      }
+    },
+    {
+      "note": "password requests",
+      "list": [
+        {
+          "id": 14,
+          "email": "khong_ton_tai_sec014@gmail.com",
+          "status": "pending"
+        },
+        {
+          "id": 13,
+          "email": "khong_ton_tai_sec014@gmail.com",
+          "status": "pending"
+        },
+        {
+          "id": 12,
+          "email": "khong_ton_tai_sec014@gmail.com",
+          "status": "pending"
+        },
+        {
+          "id": 11,
+          "email": "khong_ton_tai_sec014@gmail.com",
+          "status": "pending"
+        },
+        {
+          "id": 10,
+          "email": "khong_ton_tai_sec014@gmail.com",
+          "status": "pending"
+        },
+        {
+          "id": 9,
+          "email": "khong_ton_tai_sec014@gmail.com",
+          "status": "pending"
+        },
+        {
+          "id": 8,
+          "email": "locked@gmail.com",
+          "status": "pending"
+        },
+        {
+          "id": 7,
+          "email": "qa_sec013_1797441896@gmail.com",
+          "status": "processed"
+        },
+        {
+          "id": 6,
+          "email": "customer@gmail.com",
+          "status": "pending"
+        },
+        {
+          "id": 5,
+          "email": "customer@gmail.com",
+          "status": "processed"
+        },
+        {
+          "id": 4,
+          "email": "customer@gmail.com",
+          "status": "processed"
+        },
+        {
+          "id": 3,
+          "email": "customer@gmail.com",
+          "status": "pending"
+        },
+        {
+          "id": 2,
+          "email": "customer@gmail.com",
+          "status": "processed"
+        }
+      ]
+    },
+    {
+      "req": "POST /admin/password-requests/5/process",
+      "status": 200,
+      "res": {
+        "message": "Đã cấp mật khẩu mới thành công",
+        "newPassword": "123456",
+        "email": "customer@gmail.com"
+      },
+      "note": "xu ly lai yeu cau #5 da processed"
+    }
+  ]
+}

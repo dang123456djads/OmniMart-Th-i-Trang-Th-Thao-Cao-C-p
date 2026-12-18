@@ -1,0 +1,32 @@
+[
+  {
+    "tc_id": "TC_AUTH_011",
+    "length": 5,
+    "expect_success": false,
+    "description": "BVA duoi bien (5 ky tu)"
+  },
+  {
+    "tc_id": "TC_AUTH_012",
+    "length": 6,
+    "expect_success": true,
+    "description": "BVA tai bien duoi (6 ky tu)"
+  },
+  {
+    "tc_id": "TC_AUTH_013",
+    "length": 7,
+    "expect_success": true,
+    "description": "BVA tren bien duoi (7 ky tu)"
+  },
+  {
+    "tc_id": "TC_AUTH_014",
+    "length": 50,
+    "expect_success": true,
+    "description": "BVA tai bien tren (50 ky tu)"
+  },
+  {
+    "tc_id": "TC_AUTH_015",
+    "length": 51,
+    "expect_success": false,
+    "description": "BVA vuot bien tren (51 ky tu)"
+  }
+]

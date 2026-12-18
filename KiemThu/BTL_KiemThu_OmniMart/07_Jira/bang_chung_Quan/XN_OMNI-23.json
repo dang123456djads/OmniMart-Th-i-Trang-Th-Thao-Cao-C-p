@@ -1,0 +1,73 @@
+{
+  "run_at": "2026-12-17T01:43:56.543Z",
+  "build": "build-1.0",
+  "env": "localhost:3000 (Postman-equivalent fetch)",
+  "steps": [
+    {
+      "req": "POST /admin/vouchers",
+      "body": {
+        "code": "QA0P33283",
+        "discount_percent": 0,
+        "expired_at": "2027-12-31"
+      },
+      "status": 500,
+      "res": {
+        "message": "Server error"
+      }
+    },
+    {
+      "req": "POST /admin/vouchers",
+      "body": {
+        "code": "QA101P33283",
+        "discount_percent": 101,
+        "expired_at": "2027-12-31"
+      },
+      "status": 500,
+      "res": {
+        "message": "Server error"
+      }
+    },
+    {
+      "req": "POST /admin/vouchers",
+      "body": {
+        "code": "QANEG33283",
+        "discount_percent": -5,
+        "expired_at": "2027-12-31"
+      },
+      "status": 500,
+      "res": {
+        "message": "Server error"
+      }
+    },
+    {
+      "req": "POST /admin/vouchers",
+      "body": {
+        "code": "qa_lower33283",
+        "discount_percent": 10,
+        "expired_at": "2027-12-31"
+      },
+      "status": 201,
+      "res": {
+        "id": 63,
+        "code": "qa_lower33283",
+        "discount_percent": 10,
+        "max_discount": null,
+        "min_order": null,
+        "expired_at": "2027-12-31T00:00:00+00:00",
+        "created_at": "2026-12-17T01:43:54.196519+00:00"
+      }
+    },
+    {
+      "req": "POST /vouchers/apply",
+      "body": {
+        "code": "qa_lower33283",
+        "subtotal": 500000
+      },
+      "status": 404,
+      "res": {
+        "message": "Voucher không tồn tại"
+      },
+      "note": "apply ma chu thuong"
+    }
+  ]
+}
