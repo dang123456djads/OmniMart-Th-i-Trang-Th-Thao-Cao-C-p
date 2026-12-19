@@ -799,3 +799,19 @@
 | 2026-12-19 21:16:56 | Trương Nguyễn Chí Nguyên | Liên kết (relates to US-304/OMNI-189) | KB-312 | OMNI-366 | Thành công |
 | 2026-12-19 21:16:56 | Trương Nguyễn Chí Nguyên | Liên kết (relates to YC-314/OMNI-353) | KB-312 | OMNI-366 | Thành công |
 - 2026-12-19 21:22:12 | Hà Doãn Quân | tạo Yêu cầu | YC-211 | OMNI-367 | OK
+| 2026-12-19 21:22:47 | Trương Nguyễn Chí Nguyên | Tạo (Phân tích đầu vào) | PT-301 | OMNI-374 | Thành công |
+| 2026-12-19 21:22:50 | Trương Nguyễn Chí Nguyên | Tạo (Phân tích đầu vào) | PT-302 | OMNI-375 | Thành công |
+| 2026-12-19 21:22:52 | Trương Nguyễn Chí Nguyên | Tạo (Phân tích đầu vào) | PT-303 | OMNI-377 | Thành công |
+| 2026-12-19 21:22:54 | Trương Nguyễn Chí Nguyên | Tạo (Phân tích đầu vào) | PT-304 | OMNI-379 | Thành công |
+| 2026-12-19 21:22:56 | Trương Nguyễn Chí Nguyên | Tạo (Phân tích đầu vào) | PT-305 | OMNI-380 | Thành công |
+| 2026-12-19 21:22:58 | Trương Nguyễn Chí Nguyên | Tạo (Phân tích đầu vào) | PT-306 | OMNI-381 | Thành công |
+| 2026-12-19 21:23:00 | Trương Nguyễn Chí Nguyên | Liên kết (relates to YC-301/OMNI-158) | PT-301 | OMNI-374 | Thành công |
+| 2026-12-19 21:23:02 | Trương Nguyễn Chí Nguyên | Liên kết (relates to YC-305/OMNI-162) | PT-302 | OMNI-375 | Thành công |
+| 2026-12-19 21:23:03 | Trương Nguyễn Chí Nguyên | Liên kết (relates to YC-307/OMNI-164) | PT-303 | OMNI-377 | Thành công |
+| 2026-12-19 21:23:05 | Trương Nguyễn Chí Nguyên | Liên kết (relates to YC-308/OMNI-165) | PT-304 | OMNI-379 | Thành công |
+| 2026-12-19 21:23:05 | Trương Nguyễn Chí Nguyên | Liên kết (relates to YC-309/OMNI-166) | PT-304 | OMNI-379 | Thành công |
+| 2026-12-19 21:23:06 | Trương Nguyễn Chí Nguyên | Liên kết (relates to YC-312/OMNI-169) | PT-305 | OMNI-380 | Thành công |
+| 2026-12-19 21:23:08 | Trương Nguyễn Chí Nguyên | Liên kết (relates to YC-314/OMNI-353) | PT-306 | OMNI-381 | Thành công |
+| 2026-12-19 21:23:10 | Trương Nguyễn Chí Nguyên | Sửa (Kịch bản – bổ sung bảng B5) | KB-302 | OMNI-356 | Thành công |
+| 2026-12-19 21:23:12 | Trương Nguyễn Chí Nguyên | Sửa (Kịch bản – bổ sung bảng B5) | KB-308 | OMNI-362 | Thành công |
+| 2026-12-19 21:23:14 | Trương Nguyễn Chí Nguyên | Sửa (Kịch bản – bổ sung bảng B5) | KB-310 | OMNI-364 | Thành công |
