@@ -402,3 +402,7 @@
 ## 2026-12-19 19:32 – Nguyễn Phan Anh – J-PUSH B2b cụm C6 & C7 (space `OMNI`)
 - Cụm C6 (Parent `OMNI-65`): tạo 21 work item (`P-C6-1`→`OMNI-196`, `P-C6-2`→`OMNI-197`, `YC-601`→`OMNI-198` .. `YC-609`→`OMNI-206`, `LN-601`→`OMNI-207` .. `LN-603`→`OMNI-209`, `NV-601`→`OMNI-210` .. `NV-607`→`OMNI-216`) + 32 liên kết `Relates` (`10216`–`10247`) → **Thành công**.
 - Cụm C7 (Parent `OMNI-66`): tạo 19 work item (`P-C7-1`→`OMNI-217`, `P-C7-2`→`OMNI-218`, `YC-701`→`OMNI-219` .. `YC-709`→`OMNI-227`, `LN-701`→`OMNI-228` .. `LN-703`→`OMNI-230`, `NV-701`→`OMNI-231` .. `NV-705`→`OMNI-235`) + 22 liên kết `Relates` (`10248`–`10269`) → **Thành công**.
+
+## 2026-12-19 19:44 – Nguyễn Phan Anh – J-PUSH B2c cụm C6 & C7 (space `OMNI`)
+- Cụm C6 (Parent `OMNI-65`): tạo 3 Story (`US-601`→`OMNI-236`, `US-602`→`OMNI-237`, `US-603`→`OMNI-238`) + 14 liên kết `Relates` (`10270`–`10283`) → **Thành công**.
+- Cụm C7 (Parent `OMNI-66`): tạo 3 Story (`US-701`→`OMNI-239`, `US-702`→`OMNI-240`, `US-703`→`OMNI-241`) + 12 liên kết `Relates` (`10284`–`10295`) → **Thành công**.

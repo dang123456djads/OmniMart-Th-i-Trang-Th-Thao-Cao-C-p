@@ -2,7 +2,7 @@
 buoc: B2c
 cum: C6
 nguoi_viet: Nguyễn Phan Anh
-trang_thai: DAT
+trang_thai: DA_DAY_JIRA
 nguoi_ra_soat: Tự duyệt (bỏ qua rà soát theo yêu cầu)
 ---
 
