@@ -19,7 +19,7 @@ Bản này chỉ nêu tình huống và số ca dự kiến. Bảng phân tích 
 ### KB-501 – Customer xem danh sách đơn của mình
 
 - **Summary:** `[KB-501] Customer xem danh sách đơn hàng của mình trên WebClient`
-- **Kỹ thuật:** Lớp tương đương; Đoán lỗi
+- **Kỹ thuật:** Lớp tương đương
 - **Số ca dự kiến:** 1
 - **Ưu tiên kiểm thử:** Trung bình
 - **Tình huống.** Customer đã đăng nhập mở `/orders` để xem mọi đơn của mình. Danh sách phải đủ đơn, đủ cột và đơn mới nhất đứng trước.
@@ -47,7 +47,7 @@ Bản này chỉ nêu tình huống và số ca dự kiến. Bảng phân tích 
 ### KB-503 – Truy cập đơn khi chưa đăng nhập hoặc không phải chủ đơn
 
 - **Summary:** `[KB-503] Chặn xem đơn khi chưa đăng nhập hoặc khi mở đơn của người khác`
-- **Kỹ thuật:** Bảng quyết định; Đoán lỗi
+- **Kỹ thuật:** Bảng quyết định
 - **Số ca dự kiến:** 2
 - **Ưu tiên kiểm thử:** Cao
 - **Tình huống.** Có hai người cố xem đơn hàng. Người thứ nhất chưa đăng nhập. Người thứ hai là customer đã đăng nhập, gõ thẳng đường dẫn tới đơn 5 của vip.
@@ -180,7 +180,7 @@ Bản này chỉ nêu tình huống và số ca dự kiến. Bảng phân tích 
 ### KB-510 – Shipper xem đơn chờ nhận và đơn đang giao
 
 - **Summary:** `[KB-510] Shipper xem đúng đơn ở tab chờ nhận và tab đang đi giao`
-- **Kỹ thuật:** Lớp tương đương; Đoán lỗi
+- **Kỹ thuật:** Lớp tương đương
 - **Số ca dự kiến:** 1
 - **Ưu tiên kiểm thử:** Trung bình
 - **Tình huống.** Shipper mở `/admin/shipper` để chọn đơn đi giao.
@@ -200,7 +200,7 @@ Bản này chỉ nêu tình huống và số ca dự kiến. Bảng phân tích 
 ### KB-511 – Shipper nhận đơn, mỗi đơn một shipper
 
 - **Summary:** `[KB-511] Shipper nhận đơn chờ giao và người khác không nhận lại được`
-- **Kỹ thuật:** Chuyển trạng thái; Đoán lỗi
+- **Kỹ thuật:** Chuyển trạng thái
 - **Số ca dự kiến:** 2
 - **Ưu tiên kiểm thử:** Cao
 - **Tình huống.** Shipper bấm "Nhận giao đơn này". Sau đó shipper khác hoặc admin cũng cố nhận đơn đó.
@@ -469,3 +469,4 @@ Các ca sau không nằm trong 31 ca dự kiến. Ghi lại để làm kiểm th
 ## Lịch sử sửa
 
 - 2026-12-19 20:46: rút gọn số ca dự kiến từ 49 xuống 31 theo yêu cầu của Đăng. Sửa "Số ca dự kiến" và "Cách tính" của 14 KB, mục 4, mục 5, câu hỏi số 1, thêm mục 9. Đã đẩy phần sửa lên Jira lúc 2026-12-19 20:50:01 (14 thao tác sửa, Đăng đồng ý trong khung chat).
+- 19/12/2026: Bỏ "Đoán lỗi" khỏi trường Kỹ thuật của KB-501, 503, 510, 511 vì ca đoán lỗi đã bỏ khi rút gọn; đã sửa trên Jira.

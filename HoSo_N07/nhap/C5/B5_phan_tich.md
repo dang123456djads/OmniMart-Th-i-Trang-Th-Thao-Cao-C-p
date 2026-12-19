@@ -22,7 +22,7 @@ Bản này gồm ba phần:
 
 Mục 2 và mục 3 sẽ được chép vào Description của kịch bản tương ứng khi J-PUSH (hành động "sửa" KB). Mục 4 đề xuất 2 NV mới cho những chuyển mà mã cho phép nhưng CNPM không mô tả.
 
-Kết quả mong đợi lấy theo YC và LN. Chỗ nào chỉ biết hành vi từ mã thì ghi "theo mã" và không dùng để kết luận lỗi. Mọi PT có work type Phân tích đầu vào, Parent là Epic `[C5] Vòng đời đơn hàng` (OMNI-64), Assignee là Đặng Hải Đăng, Labels là `c5`. Mục "Ca tương ứng" để trống, điền ở B6.
+Kết quả mong đợi lấy theo YC và LN. Chỗ nào chỉ biết hành vi từ mã thì ghi "theo mã" và không dùng để kết luận lỗi. Mọi PT có work type Phân tích đầu vào, Parent là Epic `[C5] Vòng đời đơn hàng` (OMNI-64), Assignee là Đặng Hải Đăng, Labels là `c5`. Mục "Ca tương ứng" điền ở B6, chép lại từ Jira.
 
 ## 1. Phân tích đầu vào
 
@@ -51,7 +51,7 @@ Kết quả mong đợi lấy theo YC và LN. Chỗ nào chỉ biết hành vi t
   - Shipper nhận hoặc hoàn tất trả 442 (`shipper.js:89`, `shipper.js:135`).
   - API quản trị trả 500 "Không thể cập nhật trạng thái đơn hàng" vì `.single()` lỗi (`admin.js:682-684`).
   - Với X4, ba API trên đi vào cùng nhánh lỗi như X2.
-- **Ca tương ứng.** (điền ở B6)
+- **Ca tương ứng.** V1 đơn của mình: TC-502, TC-503, TC-509. V2 nhân viên, shipper: TC-515, TC-521, TC-522. X1 đơn của người khác: TC-505, TC-508. X2 đơn 9999: TC-523. X3, X4 và biên 0, 6 chưa có ca, để khám phá. Ngày 19/12/2026 nhóm chốt giữ 31 ca theo giới hạn của B4.
 - **Liên kết:** YC-502, YC-503, YC-505, YC-508, YC-512, YC-514.
 
 ### PT-502 – Trạng thái khách gửi khi hủy đơn
@@ -69,7 +69,7 @@ Kết quả mong đợi lấy theo YC và LN. Chỗ nào chỉ biết hành vi t
 - **Giá trị biên.** Không có biên số. Biên chuỗi: `"cancelled"` (tại), `"cancelle"` (thiếu một ký tự), `"cancelled "` (thừa khoảng trắng).
 - **Giá trị đại diện.** `"cancelled"`, `"completed"`, `""`.
 - **Kết quả mong đợi theo YC.** Mọi lớp không hợp lệ bị từ chối 400 "Chỉ được hủy đơn" và đơn giữ nguyên trạng thái (YC-505, Phỏng đoán; `orders.js:247-249` so sánh chuỗi tuyệt đối).
-- **Ca tương ứng.** (điền ở B6)
+- **Ca tương ứng.** V1 `"cancelled"`: TC-508, TC-509, TC-530. X1 đến X5 chưa có ca, để khám phá, vì B4 đã bỏ ca R2 của KB-505. Ngày 19/12/2026 nhóm chốt giữ 31 ca theo giới hạn của B4.
 - **Liên kết:** YC-505.
 
 ### PT-503 – Trạng thái nhân viên gửi khi đổi trạng thái đơn
@@ -91,7 +91,7 @@ Kết quả mong đợi lấy theo YC và LN. Chỗ nào chỉ biết hành vi t
 - **Kết quả mong đợi.**
   - X1 đến X4 bị 400 "Trạng thái không hợp lệ" (`admin.js:650-653`).
   - X5 bị từ chối và đơn giữ nguyên (YC-508, Phỏng đoán, NV-506).
-- **Ca tương ứng.** (điền ở B6)
+- **Ca tương ứng.** V1 bước hợp lệ: TC-512, TC-513, TC-514. X5 bước lùi hoặc bỏ bước: TC-515, TC-516. X1 `"paid"`, X2 `"abc"`, X3 hoa thường, X4 rỗng chưa có ca, để khám phá. Ngày 19/12/2026 nhóm chốt giữ 31 ca theo giới hạn của B4.
 - **Liên kết:** YC-507, YC-508.
 
 ### PT-504 – Chuỗi tìm kiếm đơn trên WebAdmin
@@ -110,7 +110,7 @@ Kết quả mong đợi lấy theo YC và LN. Chỗ nào chỉ biết hành vi t
 - **Giá trị biên.** Độ dài chuỗi: 0 (rỗng), 1 (`"3"`), 2 (`"3 "` có khoảng trắng thừa, mong đợi CHƯA CÓ CĂN CỨ).
 - **Giá trị đại diện.** `""`, `"3"`, `"customer"`, `"Customer"`, `"zzz"`.
 - **Lưu ý.** `"1"` khớp mọi mã đơn có chữ số 1 (1, 10, 11…), vì bộ lọc dùng "chứa" chứ không so bằng. Sau seed chỉ có đơn 1 đến 5 nên chưa thấy. Đây là hành vi theo mã, YC-506 không nói rõ.
-- **Ca tương ứng.** (điền ở B6)
+- **Ca tương ứng.** V1, V2: TC-510. V3, V4: TC-511. X1 không khớp và X2 email chưa có ca, để khám phá. Ngày 19/12/2026 nhóm chốt giữ 31 ca theo giới hạn của B4.
 - **Liên kết:** YC-506.
 
 ### PT-505 – Token và vai của người gọi API đơn hàng
@@ -126,7 +126,7 @@ Kết quả mong đợi lấy theo YC và LN. Chỗ nào chỉ biết hành vi t
 - **Giá trị biên.** Thời hạn token 7 ngày (D2). Không kiểm ở bản này vì không đổi được giờ máy chủ, ghi vào câu hỏi số 3.
 - **Giá trị đại diện.** Token của customer, cskh, shipper, admin; chuỗi `"Bearer abc"`.
 - **Kết quả mong đợi theo YC.** YC-503, YC-505, YC-509, YC-515, YC-517.
-- **Ca tương ứng.** (điền ở B6)
+- **Ca tương ứng.** V1 token đúng, vai được phép: phần lớn các ca của C5. X3 vai không được phép: TC-517, TC-518, TC-527. X1 thiếu header và X2 token sai chưa có ca, để khám phá, vì B4 đã bỏ ca 401. Ngày 19/12/2026 nhóm chốt giữ 31 ca theo giới hạn của B4.
 - **Liên kết:** YC-503, YC-505, YC-509, YC-515, YC-517.
 
 ### PT-506 – Số đơn chờ xử lý trên dashboard
@@ -144,7 +144,7 @@ Kết quả mong đợi lấy theo YC và LN. Chỗ nào chỉ biết hành vi t
   - trên: 1, sau khi chỉ hủy đơn 1.
 - **Giá trị đại diện.** 2 (ngay sau seed: đơn 1 và đơn 5).
 - **Kết quả mong đợi theo YC.** Ô bằng số đơn pending hiện có (YC-516). NV-515 ghi ô này luôn là 0. Mã đọc `.length` của kết quả `head: true`, không có danh sách.
-- **Ca tương ứng.** (điền ở B6)
+- **Ca tương ứng.** Giá trị 2: TC-529. Giá trị 1, trên biên 0: TC-530. Giá trị 0, tại biên, chưa có ca, để khám phá. Ngày 19/12/2026 nhóm chốt giữ 31 ca theo giới hạn của B4.
 - **Liên kết:** YC-516.
 
 ### PT-507 – Doanh thu trên dashboard
@@ -162,7 +162,7 @@ Kết quả mong đợi lấy theo YC và LN. Chỗ nào chỉ biết hành vi t
   - 2: sau khi hoàn tất thêm đơn 1, doanh thu 660,000₫.
 - **Giá trị đại diện.** 330,000₫ sau seed. Hủy đơn 1 thì vẫn 330,000₫.
 - **Kết quả mong đợi theo YC.** YC-516 và US-506-AC3. NV-516: chưa rõ ô này phải là doanh thu hôm nay hay tổng.
-- **Ca tương ứng.** (điền ở B6)
+- **Ca tương ứng.** 1 đơn completed (330,000₫): TC-529, TC-530. 0 và 2 đơn completed chưa có ca, để khám phá. Ngày 19/12/2026 nhóm chốt giữ 31 ca theo giới hạn của B4.
 - **Liên kết:** YC-516.
 
 ### PT-508 – Điều kiện để đơn hiện ở cổng shipper
@@ -182,7 +182,7 @@ Kết quả mong đợi lấy theo YC và LN. Chỗ nào chỉ biết hành vi t
 | L6 | completed hoặc cancelled | bất kỳ | Không | Không | Đơn 3, đơn 4 |
 
 - **Kết quả mong đợi theo YC.** L1 hiện ở tab chờ nhận, L3 hiện ở tab đang giao, mọi lớp khác không hiện (YC-510). L2 và L5 không nằm trong YC-510, dẫn tới NV-506 và NV-518.
-- **Ca tương ứng.** (điền ở B6)
+- **Ca tương ứng.** L1, L3, L6: TC-519. L2: TC-526. L3 khi hoàn tất: TC-524. L4 shipper khác và L5 shipped chưa có shipper chưa có ca, để khám phá. Ngày 19/12/2026 nhóm chốt giữ 31 ca theo giới hạn của B4.
 - **Liên kết:** YC-510.
 
 ## 2. Bảng quyết định
@@ -415,3 +415,4 @@ Có 23 liên kết relates to từ PT và NV tới YC. Description của 11 kị
 - 19/12/2026 20:58: viết nháp, CHO_RA_SOAT. Sửa số dòng trích dẫn sau khi đối chiếu mã.
 - 19/12/2026 21:00: Đăng bỏ qua rà soát, DAT.
 - 19/12/2026 21:02: J-PUSH 44 thao tác, DA_DAY_JIRA.
+- 19/12/2026: Chép mục "Ca tương ứng" của PT-501 đến PT-508 từ Jira (đã sửa ở J-PUSH B6) về bản nháp cho khớp.

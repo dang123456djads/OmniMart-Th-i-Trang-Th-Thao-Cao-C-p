@@ -1902,3 +1902,9 @@
 
 ## 2026-12-19 22:22 – Nguyễn Phan Anh – J-PUSH B7 hộp trắng Jest (space `OMNI`)
 - Tạo 5 Hàm hộp trắng (`WB-F01`→`OMNI-605`, `WB-F02`→`OMNI-606`, `WB-F03`→`OMNI-607`, `WB-F04`→`OMNI-608`, `WB-F05`→`OMNI-609`) kèm đủ trường `N, E, V(G), Số đường cơ bản, % câu lệnh, % nhánh` + 18 liên kết `Relates` tới các `YC` liên quan → **Thành công**.
+## 2026-12-19 22:27:21 – J-PUSH sửa Kỹ thuật 4 KB cụm C5 (4 sửa)
+
+- 2026-12-19 22:27:21 | Đặng Hải Đăng | sửa (Kịch bản) Kỹ thuật bỏ Đoán lỗi, còn Lớp tương đương | KB-501 | OMNI-270 | OK
+- 2026-12-19 22:27:21 | Đặng Hải Đăng | sửa (Kịch bản) Kỹ thuật bỏ Đoán lỗi, còn Bảng quyết định | KB-503 | OMNI-280 | OK
+- 2026-12-19 22:27:21 | Đặng Hải Đăng | sửa (Kịch bản) Kỹ thuật bỏ Đoán lỗi, còn Lớp tương đương | KB-510 | OMNI-287 | OK
+- 2026-12-19 22:27:21 | Đặng Hải Đăng | sửa (Kịch bản) Kỹ thuật bỏ Đoán lỗi, còn Chuyển trạng thái | KB-511 | OMNI-288 | OK
