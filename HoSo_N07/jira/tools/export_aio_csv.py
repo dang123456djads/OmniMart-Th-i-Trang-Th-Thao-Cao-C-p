@@ -42,8 +42,8 @@ TYPE_MAP = {
 
 AUTO_MAP = {
     "Có": "To Be Automated",
-    "Không": "Not Automated",
-    "Chưa xét": "Not Automated",
+    "Không": "Manual",
+    "Chưa xét": "Manual",
 }
 
 
@@ -187,6 +187,8 @@ def tc_sort_key(issue):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--fetch-all", action="store_true", help="Fetch all Ca kiểm thử per cluster from Jira first")
+    parser.add_argument("--out", default=OUT_CSV, help="Output CSV path")
+    parser.add_argument("--only-multi-step", action="store_true", help="Only export cases with >1 step (to re-import failed batch without duplicating 1-step cases)")
     args = parser.parse_args()
 
     if args.fetch_all:
@@ -198,6 +200,7 @@ def main():
     issues.sort(key=tc_sort_key)
 
     headers = [
+        "Existing case ID",
         "Title",
         "Description",
         "Pre-condition",
@@ -213,8 +216,9 @@ def main():
         "Expected Result",
     ]
 
+    exported_cases = 0
     row_count = 0
-    with open(OUT_CSV, "w", encoding="utf-8-sig", newline="") as f:
+    with open(args.out, "w", encoding="utf-8-sig", newline="") as f:
         writer = csv.writer(f)
         writer.writerow(headers)
 
@@ -223,6 +227,13 @@ def main():
             summary = (get_field(iss, "summary") or "").strip()
             raw_desc = adf_to_text(get_field(iss, "description")).strip()
             sec = parse_sections(raw_desc)
+
+            steps = split_steps(sec["steps"])
+            if not steps:
+                steps = [raw_desc or summary]
+
+            if args.only_multi_step and len(steps) <= 1:
+                continue
 
             labels = get_field(iss, "labels") or []
             folder = "Chung"
@@ -241,7 +252,7 @@ def main():
 
             priority = PRIORITY_MAP.get(uu_tien, "Medium")
             tc_type = TYPE_MAP.get(loai_ca, "Functional")
-            auto_status = AUTO_MAP.get(tu_dong, "Not Automated")
+            auto_status = AUTO_MAP.get(tu_dong, "Manual")
 
             tags = list(labels)
             if loai_ca:
@@ -249,7 +260,6 @@ def main():
             tags.append(key)
             tags_str = ", ".join(dict.fromkeys(t for t in tags if t))
 
-            # Collect linked Jira Requirement keys (Story / Yêu cầu)
             reqs = []
             for lk in get_field(iss, "issuelinks") or []:
                 for side in ("inwardIssue", "outwardIssue"):
@@ -272,14 +282,17 @@ def main():
             desc_parts.append(f"Jira Key: {key}")
             desc_short = "\n".join(desc_parts) if any(sec.values()) else raw_desc
 
-            steps = split_steps(sec["steps"])
-            if not steps:
-                steps = [raw_desc or summary]
+            m_tc = re.match(r"^\[(TC-\d+)\]", summary)
+            ext_id = m_tc.group(1) if m_tc else key
+            final_expected = (sec["expected"] or "").strip() or "Hệ thống phản hồi đúng yêu cầu đặc tả (xem Description)."
 
+            exported_cases += 1
             for s_idx, step_txt in enumerate(steps):
                 is_first = (s_idx == 0)
                 is_last = (s_idx == len(steps) - 1)
+                step_expected = final_expected if is_last else "Bước thực hiện thành công, chuyển sang bước tiếp theo."
                 row = [
+                    ext_id if is_first else "",
                     summary if is_first else "",
                     desc_short if is_first else "",
                     sec["pre"] if is_first else "",
@@ -292,12 +305,12 @@ def main():
                     reqs_str if is_first else "",
                     step_txt,
                     sec["data"] if is_first else "",
-                    sec["expected"] if is_last else "",
+                    step_expected,
                 ]
                 writer.writerow(row)
                 row_count += 1
 
-    print(f"EXPORTED {len(issues)} test cases ({row_count} CSV rows) -> {OUT_CSV}")
+    print(f"EXPORTED {exported_cases} test cases ({row_count} CSV rows) -> {args.out}")
 
 
 if __name__ == "__main__":

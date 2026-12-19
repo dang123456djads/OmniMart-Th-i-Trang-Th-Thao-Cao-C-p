@@ -1060,6 +1060,8 @@ Cuối tệp: tổng thời gian dự kiến theo người + tự kiểm.
 
 **Ai:** mọi người – các ca DOC-04 giao cho mình. **Khi nào:** sau B9. **AI không chạy thay, không điền kết quả.**
 
+**Chuẩn bị một lần trên AIO Tests (Đăng hoặc Trường làm trước khi nhóm chạy B10):** vào **AIO Tests → Cycles → Create Cycle** tạo 1 Cycle tên **`L1 - Thực thi toàn hệ thống OmniMart`** và thêm toàn bộ Test Case đã import vào Cycle `L1`.
+
 **Bạn làm tay trước mỗi buổi chạy:** chạy hệ thống (G0.4), reset dữ liệu (G0.3 Bước 2, lệnh chép `seed_qa.sql`), chạy TC-000.
 
 ### B10a – Tạo phiếu chạy của tôi
@@ -1074,29 +1076,30 @@ TRỐNG để tôi điền:
 - Ngày giờ chạy:
 - Kết quả thực tế quan sát được:
 - Kết quả chạy (Đạt / Không đạt / Bị chặn / Không chạy được / Bỏ qua):
+- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run):
 - Ảnh: HoSo_N07/bang_chung/TC-xxx-L1.png
 - Thời gian (phút):
 - Ghi chú (số lần thử lặp, nghi vấn):
 Environment điền sẵn theo định dạng trong jira_config.md. KHÔNG điền kết quả.
 ```
 
-**Bạn làm tay:** chạy từng ca đúng các bước, điền phiếu, chụp ảnh (bắt buộc với Không đạt/Bị chặn; Win+Shift+S rồi lưu đúng tên). Ca Không đạt: thử lặp 2–3 lần để biết tần suất, ghi vào Ghi chú. Điền xong đổi `trang_thai: CHO_RA_SOAT` và đồng bộ git.
+**Bạn làm tay:** chạy từng ca đúng các bước, điền phiếu, chụp ảnh (bắt buộc với Không đạt/Bị chặn; Win+Shift+S rồi lưu đúng tên). Song song với điền phiếu, mở **AIO Tests → Cycles → L1** trên Jira để cập nhật ngay trạng thái thực thi của ca đó (`Passed` / `Failed` / `Blocked` / `Not Run`), dán kết quả thực tế vào *Actual Result / Comment*, đính kèm ảnh bằng chứng (nếu Không đạt/Bị chặn), rồi ghi `Có` vào ô cập nhật AIO Tests. Ca Không đạt: thử lặp 2–3 lần để biết tần suất, ghi vào Ghi chú. Điền xong đổi `trang_thai: CHO_RA_SOAT` (hoặc `DAT` theo thống nhất nhóm) và đồng bộ git.
 
 ### B10b – Kiểm tra phiếu (người rà soát chạy Prompt R), rồi tác giả chạy prompt này
 
 ```text
 Đọc HoSo_N07/toi.local.md và QUY TẮC CHUNG (mục D5). Với phiếu chạy của tôi có trang_thai DAT trong HoSo_N07/nhap/*/B10_phieu_L1_*.md:
 1. Kiểm lại: mọi ca có ngày giờ; kết quả thực tế là mô tả quan sát (không phải "như mong đợi"); kết quả chạy đúng 5 giá trị; ca Không đạt/
-   Bị chặn có ảnh tồn tại đúng tên trong HoSo_N07/bang_chung/; thời gian là số. Thiếu thì báo tôi, dừng.
+   Bị chặn có ảnh tồn tại đúng tên trong HoSo_N07/bang_chung/; thời gian là số; ô "Đã cập nhật AIO Tests Cycle L1" đều ghi "Có". Thiếu thì báo tôi, dừng.
 2. Ca có thực tế khác mong đợi nhưng ghi Đạt (hoặc ngược lại) → báo tôi xác nhận, dừng.
 3. Chuyển phiếu thành bản nháp đẩy Jira HoSo_N07/nhap/<cụm>/B10_lan_chay_<họ tên>.md (khối trạng thái buoc B10, trang_thai DAT):
    mỗi ca một sub-task "Lần chạy" dưới TC: Summary "[L1][TC-xxx] <Summary TC>"; trường Kết quả chạy, Thời gian chạy phút, Environment;
    Assignee = tôi; Description = Ngày giờ · Kết quả thực tế · Ghi chú; đính kèm ảnh. Không sửa nội dung tôi đã ghi.
-4. Thống kê Đạt/Không đạt/Bị chặn/Không chạy được/Bỏ qua.
+4. Thống kê Đạt/Không đạt/Bị chặn/Không chạy được/Bỏ qua để đối chiếu khớp với Cycle L1 trên AIO Tests.
 Sau đó nhắc tôi chạy Prompt J-PUSH.
 ```
 
-**Xong khi:** mọi TC được giao có sub-task Lần chạy L1 trên Jira.
+**Xong khi:** mọi TC được giao có sub-task Lần chạy L1 trên Jira và kết quả thực thi đã được cập nhật đầy đủ vào Cycle `L1` trên AIO Tests.
 
 ## B11. Báo cáo lỗi
 
@@ -1121,9 +1124,11 @@ Viết HoSo_N07/nhap/<cụm của YC bị vi phạm>/B11_bug_<họ tên không d
 6. Không đề xuất sửa lỗi, không lập kế hoạch kiểm lại.
 ```
 
-**Sau khi đẩy:** Trường mở từng Bug mới trên Jira, chuyển NEW → CONFIRMED / NEED MORE INFO / DUPLICATE / NOT A BUG / REJECTED và đặt Priority.
+**Sau khi đẩy:**
+- Trường mở từng Bug mới trên Jira, chuyển NEW → CONFIRMED / NEED MORE INFO / DUPLICATE / NOT A BUG / REJECTED và đặt Priority.
+- **Đồng bộ lên AIO Tests:** Với mỗi Bug đã có khoá Jira (`OMNI-xxx`), người tạo Bug mở đúng ca `Failed` tương ứng trong **AIO Tests → Cycles → L1** → bấm **Add Defect** → gắn khoá Bug `OMNI-xxx` để báo cáo & truy vết trên AIO Tests phản ánh đầy đủ lỗi.
 
-**Xong khi:** mọi Lần chạy Không đạt liên kết tới Bug, hoặc có NV ghi lý do.
+**Xong khi:** mọi Lần chạy Không đạt liên kết tới Bug (trên cả Jira và AIO Tests Cycle `L1`), hoặc có NV ghi lý do.
 
 ## B12. Kiểm thử tự động Selenium (Python, Page Object)
 
