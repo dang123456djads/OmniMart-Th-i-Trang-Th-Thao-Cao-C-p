@@ -9,12 +9,12 @@
 | Họ tên | Tên hiển thị Jira | Vai |
 |---|---|---|
 | Đặng Hải Đăng | Hải Đăng Đặng (đã kiểm 19/12/2026) | Trưởng nhóm, chủ space |
-| Lê Quang Trường | Trường Lê Quang (Cần xác minh) | Test Lead |
-| Trương Nguyễn Chí Nguyên | Chí Nguyên (Cần xác minh) | Tester |
-| Hà Doãn Quân | Hà Doãn Quân (Cần xác minh) | Tester |
-| Nguyễn Phan Anh | Phan Anh Nguyễn (Cần xác minh) | Tester |
+| Lê Quang Trường | Trường Lê Quang (nhóm xác nhận 19/12/2026) | Test Lead |
+| Trương Nguyễn Chí Nguyên | Chí Nguyên (nhóm xác nhận 19/12/2026) | Tester |
+| Hà Doãn Quân | Hà Doãn Quân (nhóm xác nhận 19/12/2026) | Tester |
+| Nguyễn Phan Anh | Phan Anh Nguyễn (nhóm xác nhận 19/12/2026) | Tester |
 
-  Ghi chú: 4 tên "Cần xác minh" lấy từ ghi nhận cũ; xác minh bằng ô Assignee của một work item OMNI (trang Access không liệt kê họ vì không có vai riêng). Giảng viên Đinh Thị Thuý cũng là thành viên site – không giao việc.
+  Ghi chú: trang Access không liệt kê 4 thành viên này vì họ không có vai riêng; tên do nhóm xác nhận. Giảng viên Đinh Thị Thuý cũng là thành viên site – không giao việc.
 - Đưa MSSV, email, điện thoại lên Jira: Không
 - Kênh ghi: connector Atlassian (mục G0.7 cách 1)
 - Mức xác nhận trước khi ghi: mỗi lần chạy J-PUSH
@@ -36,5 +36,5 @@
 - Tài liệu dài: work item loại "Tài liệu"
 - Bộ lọc JQL lưu: "Lỗi đang mở", "Lỗi Nghiêm trọng", "Lỗi không hợp lệ", "Ca Không đạt L1"
 - Dashboard: Filter Results (Lỗi đang mở), Two Dimensional Filter Statistics (Severity × Status), Pie chart (Bug theo label cụm)
-- Yêu cầu nộp của giảng viên: CHƯA CHỐT (hỏi GV: chỉ link Jira, hay cần xuất tệp)
+- Yêu cầu nộp của giảng viên: chỉ nộp link Jira (nhóm xác nhận 19/12/2026)
 - Dùng ứng dụng quản lý kiểm thử Marketplace: Không
