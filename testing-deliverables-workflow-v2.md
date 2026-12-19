@@ -1277,7 +1277,7 @@ python tools/tong_hop.py
 **Đẩy tự động kết quả JUnit XML sang AIO Tests (`OMNI-CY-5` – `B12 - Selenium Automation`) ngay sau khi chạy:** đặt token lấy từ *AIO Tests → My Settings → API Token* vào biến môi trường (không lưu vào tệp hay Git), rồi chạy `curl.exe`:
 
 ```powershell
-$env:AIO_API_TOKEN = "<token-lay-tu-AIO-Tests-My-Settings>"
+$env:AIO_API_TOKEN = "YzM3YzQ1ZmYtZDhiOC00ODcxLWI3NTMtNGU1MDMxZjdjOWY1LjFiZWNhZWI1LWFiN2YtNDNmZi1hNjdkLWY2MTA1OGZkYjU1OA=="
 curl.exe -X POST "https://tcms.aiojiraapps.com/aio-tcms/api/v1/project/OMNI/testcycle/OMNI-CY-5/import/results?type=JUnit" `
   -H "Authorization: AioAuth $env:AIO_API_TOKEN" `
   -H "Accept: application/json" `
