@@ -177,6 +177,7 @@ nguoi_ra_soat: Đặng Hải Đăng
   | Q10 | Bộ hàm hộp trắng (Jest) | Chốt 5 hàm: `WB-F01` (`POST /vouchers/apply`), `WB-F02` (`POST /checkout`), `WB-F03` (`PUT /shipper/orders/:id/claim`), `WB-F04` (`PUT /shipper/orders/:id/complete`), `WB-F05` (`PUT /orders/:id/status`) (căn cứ: `cau_hinh_nhom.md` mục 6). | 19/12/2026 |
   | Q11 | Cấu hình chạy Selenium | Python + pytest + Selenium WebDriver (Page Object), chạy trên trình duyệt Chrome, chạy lặp **5 lần** mỗi kịch bản để kết luận ổn định, báo cáo `--junitxml` không thêm plugin (căn cứ: `cau_hinh_nhom.md` mục 7). | 19/12/2026 |
   | Q12 | Cấu hình Jira và hình thức nộp cho GV | Space `OMNI` trên `https://nhom6dacntt.atlassian.net` (team-managed Scrum, gói Free); yêu cầu nộp của giảng viên: chỉ nộp link Jira (căn cứ: `jira_config.md` mục A & C). | 19/12/2026 |
+  | Q13 | Gọi API trực tiếp trong phiên khám phá | Người khám phá được dùng Invoke-RestMethod trong PowerShell để gọi Backend API với token lấy khi đăng nhập tài khoản seed, khi ý tưởng thử không làm được qua giao diện. Không chép token vào ghi chép hay ảnh. Test Lead Đặng Hải Đăng quyết định (câu hỏi 2 mục 7 hiến chương C5, áp dụng từ phiên P-C5-2). | 19/12/2026 |
 
 ---
 
