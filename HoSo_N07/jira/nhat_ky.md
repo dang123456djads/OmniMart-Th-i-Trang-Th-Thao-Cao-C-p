@@ -2064,3 +2064,24 @@
 - 2026-12-20 00:20:31 | Đặng Hải Đăng (duyệt thay Test Lead) | chuyển trạng thái NEW → CONFIRMED & Priority=High | BUG-501 | OMNI-710 | OK
 - 2026-12-20 00:20:32 | Đặng Hải Đăng (duyệt thay Test Lead) | chuyển trạng thái NEW → CONFIRMED & Priority=High | BUG-502 | OMNI-714 | OK
 - 2026-12-20 00:20:33 | Đặng Hải Đăng (duyệt thay Test Lead) | chuyển trạng thái NEW → CONFIRMED & Priority=Low | BUG-503 | OMNI-715 | OK
+| 2026-12-20 00:25:19 | Trương Nguyễn Chí Nguyên | Tạo (Bug) | BUG-201 | OMNI-717 | Thành công (Trung bình, validation,c2) |
+| 2026-12-20 00:25:22 | Trương Nguyễn Chí Nguyên | Tạo (Bug) | BUG-202 | OMNI-718 | Thành công (Cao, functional,c2) |
+| 2026-12-20 00:25:26 | Trương Nguyễn Chí Nguyên | Tạo (Bug) | BUG-301 | OMNI-719 | Thành công (Cao, functional,c3) |
+| 2026-12-20 00:25:29 | Trương Nguyễn Chí Nguyên | Tạo (Bug) | BUG-302 | OMNI-720 | Thành công (Trung bình, validation,c3) |
+| 2026-12-20 00:25:31 | Trương Nguyễn Chí Nguyên | Liên kết (relates to TC-212/OMNI-439) | BUG-201 | OMNI-717 | Thành công |
+| 2026-12-20 00:25:31 | Trương Nguyễn Chí Nguyên | Liên kết (relates to YC-208/OMNI-76) | BUG-201 | OMNI-717 | Thành công |
+| 2026-12-20 00:25:31 | Trương Nguyễn Chí Nguyên | Liên kết (relates to L1-TC-212/OMNI-690) | BUG-201 | OMNI-717 | Thành công |
+| 2026-12-20 00:25:33 | Trương Nguyễn Chí Nguyên | Liên kết (relates to TC-217/OMNI-444) | BUG-202 | OMNI-718 | Thành công |
+| 2026-12-20 00:25:33 | Trương Nguyễn Chí Nguyên | Liên kết (relates to YC-210/OMNI-78) | BUG-202 | OMNI-718 | Thành công |
+| 2026-12-20 00:25:33 | Trương Nguyễn Chí Nguyên | Liên kết (relates to L1-TC-217/OMNI-707) | BUG-202 | OMNI-718 | Thành công |
+| 2026-12-20 00:25:35 | Trương Nguyễn Chí Nguyên | Liên kết (relates to TC-304/OMNI-477) | BUG-301 | OMNI-719 | Thành công |
+| 2026-12-20 00:25:35 | Trương Nguyễn Chí Nguyên | Liên kết (relates to YC-302/OMNI-159) | BUG-301 | OMNI-719 | Thành công |
+| 2026-12-20 00:25:35 | Trương Nguyễn Chí Nguyên | Liên kết (relates to L1-TC-304/OMNI-702) | BUG-301 | OMNI-719 | Thành công |
+| 2026-12-20 00:25:37 | Trương Nguyễn Chí Nguyên | Liên kết (relates to TC-309/OMNI-482) | BUG-302 | OMNI-720 | Thành công |
+| 2026-12-20 00:25:37 | Trương Nguyễn Chí Nguyên | Liên kết (relates to YC-305/OMNI-162) | BUG-302 | OMNI-720 | Thành công |
+| 2026-12-20 00:25:37 | Trương Nguyễn Chí Nguyên | Liên kết (relates to L1-TC-309/OMNI-705) | BUG-302 | OMNI-720 | Thành công |
+| 2026-12-20 00:25:40 | Trương Nguyễn Chí Nguyên | Đính kèm ảnh | BUG-201 | OMNI-717 | Thành công (BUG-201.png) |
+| 2026-12-20 00:25:42 | Trương Nguyễn Chí Nguyên | Đính kèm ảnh | BUG-202 | OMNI-718 | Thành công (BUG-202.png) |
+| 2026-12-20 00:25:45 | Trương Nguyễn Chí Nguyên | Đính kèm ảnh | BUG-202 | OMNI-718 | Thành công (BUG-202_shipper.png) |
+| 2026-12-20 00:25:48 | Trương Nguyễn Chí Nguyên | Đính kèm ảnh | BUG-301 | OMNI-719 | Thành công (BUG-301.png) |
+| 2026-12-20 00:25:50 | Trương Nguyễn Chí Nguyên | Đính kèm ảnh | BUG-302 | OMNI-720 | Thành công (BUG-302.png) |
