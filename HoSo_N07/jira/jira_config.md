@@ -1,8 +1,8 @@
 # Cấu hình Jira – Nhóm 07
 
 ## A. Truy cập
-- Site: CHƯA CHỐT (dạng https://<tên>.atlassian.net)
-- Space: OmniMart Kiểm thử N07 · khoá: OMT · team-managed · Kanban
+- Site: https://nhom6dacntt.atlassian.net
+- Space: OmniMart Kiểm thử N07 · khoá: OMNI · team-managed · Kanban
 - Chủ space (quản trị): Đặng Hải Đăng · Administrator thêm: Lê Quang Trường (Test Lead)
 - Thành viên ↔ tên hiển thị Jira: CHƯA CHỐT (bảng: Họ tên | Tên hiển thị Jira | Vai: Test Lead/Tester)
 - Đưa MSSV, email, điện thoại lên Jira: Không

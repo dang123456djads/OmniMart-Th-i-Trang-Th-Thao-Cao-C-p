@@ -21,9 +21,9 @@
 | C7 | Đánh giá & chat hỗ trợ | /reviews, /chat/support/* |
 
 ## 3. Kỳ kiểm thử
-- Ngày bắt đầu: CHƯA CHỐT
-- Ngày nộp: CHƯA CHỐT
-- Mốc: B3 xong trước CHƯA CHỐT · B6 xong trước CHƯA CHỐT · B10 xong trước CHƯA CHỐT
+- Ngày bắt đầu: 19/12/2026
+- Ngày nộp: 20/12/2026
+- Mốc: B3 xong trước 22:00 19/12/2026 · B6 xong trước 10:00 20/12/2026 · B10 xong trước 16:00 20/12/2026
 
 ## 4. Mức tin cậy của yêu cầu
 - README / Báo cáo CNPM ghi rõ → Có tài liệu
