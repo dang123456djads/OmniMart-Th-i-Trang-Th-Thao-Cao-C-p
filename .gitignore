@@ -1,7 +1,18 @@
-# Tài liệu nội bộ – giữ trên máy, không đẩy lên git
-KiemThu/TaiLieuHuongDan_Cu/
-KiemThu/JiraMoi/
+node_modules/
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+.env.*
+!.env.example
+coverage/
+dist/
+.expo/
+HoSo_N07/toi.local.md
+HoSo_N07/jira/snapshot/
+HoSo_N07/jira/id_map.json
+HoSo_N07/kichban_tu_dong/selenium/bao_cao/
 
-# File sinh ra khi chạy
+# Tài liệu nội bộ – giữ trên máy, không đẩy git
+KiemThu/
 .chart-data-*/
-**/coverage/
