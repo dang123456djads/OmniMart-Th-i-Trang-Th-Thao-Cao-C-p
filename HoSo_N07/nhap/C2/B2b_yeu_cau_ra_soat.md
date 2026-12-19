@@ -1,0 +1,33 @@
+---
+buoc: B2b
+cum: C2
+ban_nhap: HoSo_N07/nhap/C2/B2b_yeu_cau.md
+nguoi_viet: Hà Doãn Quân
+nguoi_ra_soat: Đặng Hải Đăng
+ngay: 19/12/2026
+ket_luan: CAN_SUA
+---
+
+# Rà soát bản nháp B2b cụm C2
+
+## Cách rà soát
+
+Tôi đối chiếu bản nháp với khuôn Prompt B2b và mục D5, D6 của sổ tay. Tôi mở lại hai tệp ghi chép P-C2-1, P-C2-2, danh sách ảnh trong `HoSo_N07/bang_chung/`, và các nguồn mã được trích: `admin.js`, `StoreHome.jsx`, `Categories.jsx`, `init_schema.sql`, README, cùng `cau_hinh_nhom.md` mục 9.
+
+Phần lớn bản nháp tốt. Mã YC, LN, NV đúng dải 2xx. Giá trị Loại YC, Mức tin cậy, Ưu tiên kiểm thử đúng D6. Thống kê khớp với nội dung: 10 YC, 3 LN, 5 NV. Năm Story US-201 đến US-205 đều có YC Bảo mật và phân quyền. Mười ba ảnh được trích đều có trong `bang_chung`. Các dòng mã được trích khớp với mã nguồn, ví dụ phân quyền ở `admin.js:198, 384, 721, 730` và tìm kiếm không phân biệt hoa thường ở `StoreHome.jsx:56`. Không có nội dung Mobile App. Sửa và xoá danh mục được loại đúng theo mục 9.3. Câu hỏi về ngưỡng phi chức năng được để lại đúng cách, không tự đặt.
+
+## Bảng góp ý
+
+| Mã | Tiêu chí | Vấn đề | Đề xuất sửa | Phải sửa/Nên sửa |
+|---|---|---|---|---|
+| P-C2-1, P-C2-2 | (1) Đúng căn cứ | Cả hai phiên ghi thời lượng 45 phút. Nhưng giờ trong ghi chép P-C2-1 chạy từ 16:27 đến 16:44, P-C2-2 từ 16:30 đến 16:33, và hai phiên chồng giờ lên nhau. Trường Thời lượng phút đẩy lên Jira sẽ không khớp bằng chứng. | Ghi lại giờ bắt đầu, giờ kết thúc và thời lượng thật của từng phiên trong tệp ghi chép, rồi sửa trường Thời lượng phút ở mục 4 cho khớp. | Phải sửa |
+| YC-210 | (1) Đúng căn cứ | Phát biểu nói vai shipper bị từ chối 403. Ghi chép không có dòng nào thử bằng tài khoản shipper, chỉ có cskh, thukho và customer. Mức Suy ra từ hành vi chưa đủ căn cứ cho phần shipper. | Thử thêm bằng shipper và ghi vào ghi chép. Nếu không thử, tách phần shipper ra và ghi rõ chỉ đọc từ mã `admin.js:239, 721`. | Phải sửa |
+| LN-202 | (1) Đúng căn cứ | Trường Số lần thử lại ghi 2. Ghi chép chỉ có một dòng (16:31), thử một lần với hai biến thể khác nhau S và M, nên đây chưa phải thử lặp. | Đổi Số lần thử lại thành 1, hoặc thử lặp thêm và ghi thêm dòng vào ghi chép. | Phải sửa |
+| YC-208 | (4) Đủ biên, ngoại lệ | Xoá sản phẩm sẽ xoá luôn các dòng `order_items` của đơn cũ (`admin.js:398`). Bản nháp chỉ ghi là "cascade" mà không nêu hệ quả: đơn đã đặt có thể mất dòng sản phẩm, ảnh hưởng lịch sử đơn của cụm C5. | Thêm một NV mới, ví dụ NV-206, ghi điểm này và liên kết YC-208. | Nên sửa |
+| LN-203 | (1) Đúng căn cứ | Câu "bị từ chối ở tầng CSDL" chưa ghi nguồn. | Thêm nguồn `init_schema.sql` dòng 145, ràng buộc `check (price >= 0)`. | Nên sửa |
+| YC-204 | (2) Rõ ràng | Mức Có tài liệu nhưng phần thông báo khi id không tồn tại chỉ đến từ quan sát P-C2-1 dòng 7, không có trong CNPM. | Ghi rõ trong Cách nhóm biết: phần 404 là quan sát, phần còn lại là CNPM mục 2.1a. | Nên sửa |
+| P-C2-2 dòng 16:33 | (4) Đủ biên, ngoại lệ | Ghi chép có nghi vấn customer đăng nhập WebAdmin bị đưa về trang login mà không có thông báo lỗi. Nghi vấn này chưa thành NV và chưa được nhắc trong YC-210. | Thêm NV, hoặc ghi vào mục Điểm còn nghi vấn của YC-210. | Nên sửa |
+
+## Kết luận
+
+CAN_SUA. Ba điểm Phải sửa đều là chỗ dữ liệu đẩy lên Jira chưa khớp ghi chép: thời lượng phiên, phần shipper của YC-210, và số lần thử của LN-202. Sửa xong thì chuyển lại trạng thái CHO_RA_SOAT. B2c của C2 dựa trên B2b, nên tôi sẽ rà sau khi B2b đạt.

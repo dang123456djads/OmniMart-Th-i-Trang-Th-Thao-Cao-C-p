@@ -2,8 +2,8 @@
 buoc: B2b
 cum: C2
 nguoi_viet: Hà Doãn Quân
-trang_thai: CHO_RA_SOAT
-nguoi_ra_soat:
+trang_thai: CAN_SUA
+nguoi_ra_soat: Đặng Hải Đăng
 ---
 
 # B2b – Yêu cầu, Luật nghiệp vụ, Nghi vấn & Phiên khám phá – Cụm C2
