@@ -1,4 +1,4 @@
-# Nhật ký ghi Jira
+﻿# Nhật ký ghi Jira
 
 | Thời gian | Người | Thao tác | Mã nghiệp vụ | Khoá Jira | Kết quả |
 |---|---|---|---|---|---|
@@ -689,3 +689,4 @@
 - 2026-12-19 21:02:10 | Đặng Hải Đăng | sửa (Kịch bản) Description thêm mục Phân tích B5 (bảng chuyển trạng thái) | KB-513 | OMNI-292 | OK
 - 2026-12-19 21:02:10 | Đặng Hải Đăng | sửa (Kịch bản) Description thêm mục Phân tích B5 (bảng chuyển trạng thái) | KB-514 | OMNI-303 | OK
 - 2026-12-19 21:02:10 | Đặng Hải Đăng | sửa (Kịch bản) Description thêm mục Phân tích B5 (bảng quyết định) | KB-515 | OMNI-304 | OK
+| 2026-12-19 21:01:50 | Trương Nguyễn Chí Nguyên | Tạo (Tài liệu) | DOC-02 | OMNI-334 | Thành công |
