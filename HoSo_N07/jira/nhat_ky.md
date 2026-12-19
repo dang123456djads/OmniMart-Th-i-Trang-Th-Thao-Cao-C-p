@@ -798,3 +798,4 @@
 | 2026-12-19 21:16:54 | Trương Nguyễn Chí Nguyên | Liên kết (relates to YC-313/OMNI-170) | KB-311 | OMNI-365 | Thành công |
 | 2026-12-19 21:16:56 | Trương Nguyễn Chí Nguyên | Liên kết (relates to US-304/OMNI-189) | KB-312 | OMNI-366 | Thành công |
 | 2026-12-19 21:16:56 | Trương Nguyễn Chí Nguyên | Liên kết (relates to YC-314/OMNI-353) | KB-312 | OMNI-366 | Thành công |
+- 2026-12-19 21:22:12 | Hà Doãn Quân | tạo Yêu cầu | YC-211 | OMNI-367 | OK

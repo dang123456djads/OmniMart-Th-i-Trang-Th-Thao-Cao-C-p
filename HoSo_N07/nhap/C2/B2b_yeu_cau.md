@@ -100,6 +100,15 @@ nguoi_ra_soat: Đặng Hải Đăng
   - **Cách nhóm biết:** `WebAdmin/src/App.jsx:22-26`; `WebAdmin/src/components/Sidebar.jsx:27-44`; `MobileApp/backend/src/routes/admin.js:198-419,721-739`; Quan sát `P-C2-2` dòng 6, 7, 8, 9 (`thukho`, `cskh`, `customer`, `shipper`; ảnh `P-C2-2_04.png`, `P-C2-2_05.png`, `P-C2-2_06.png`).
   - **Điểm còn nghi vấn:** `NV-205` (vai `cskh`/`shipper` gõ thẳng URL `/admin/products` hoặc `/admin/categories` không bị chuyển hướng trên UI mà vẫn thấy khung trang rỗng kèm lỗi console 403); `NV-207` (`customer` đăng nhập WebAdmin bị tải lại `/login` không có thông báo lỗi).
 
+### [YC-211] Thời gian phản hồi API trang chủ GET /home ≤ 2000 ms trên môi trường local
+- **Loại YC:** Phi chức năng · **Mức tin cậy:** Suy ra từ hành vi · **Ưu tiên kiểm thử:** Trung bình
+- **Parent:** `[C2] Sản phẩm, danh mục, yêu thích` · **Assignee:** Hà Doãn Quân · **Labels:** `c2`
+- **Description:**
+  - **Phát biểu:** Là khách (kể cả chưa đăng nhập), khi mở trang chủ WebClient (`http://localhost:5174/`) gọi API chính của cụm C2 (`GET http://localhost:3000/home`), thời gian phản hồi của API phải `≤ 2000 ms` trên môi trường local với dữ liệu chuẩn `seed_qa.sql`.
+  - **Luật nghiệp vụ kèm theo:** Ngưỡng đo cụ thể `≤ 2000 ms` (do nhóm thống nhất bổ sung để đạt tiêu chí cổng D9 mục 2); cách đo: quan sát cột `Time` của request `GET /home` trong Chrome DevTools (tab Network) hoặc chạy lệnh PowerShell `(Measure-Command { Invoke-RestMethod "http://localhost:3000/home" }).TotalMilliseconds` trên môi trường local (lấy trung bình 3 lần đo liên tiếp).
+  - **Cách nhóm biết:** Căn cứ `BaoCao_OmniMart_CNPM.docx` mục 2.2 (Yêu cầu phi chức năng – tiêu chí Hiệu năng / Tốc độ phản hồi); `MobileApp/backend/src/routes/home.js:7-43`; ngưỡng `≤ 2000 ms` do nhóm thống nhất bổ sung cho cổng D9 mục 2.
+  - **Điểm còn nghi vấn:** Không (chỉ áp dụng cho tốc độ phản hồi đơn người dùng trên môi trường local, không kiểm hiệu năng tải lớn theo `DOC-03` mục 3).
+
 ---
 
 ## 2. Luật nghiệp vụ (Work type: Luật nghiệp vụ)
@@ -229,16 +238,16 @@ nguoi_ra_soat: Đặng Hải Đăng
 ## 6. Thống kê, Tự kiểm & Câu hỏi cần chốt
 
 ### Thống kê cụm C2
-- **Tổng số YC:** 10 (`YC-201`..`YC-210`)
-  - Theo Loại YC: `Chức năng` (6), `Bảo mật và phân quyền` (3), `Luật nghiệp vụ` (1).
-  - Theo Mức tin cậy: `Có tài liệu` (6), `Suy ra từ hành vi` (3), `Phỏng đoán` (1 — `YC-205`).
-  - Theo Ưu tiên kiểm thử: `Cao` (5), `Trung bình` (5).
+- **Tổng số YC:** 11 (`YC-201`..`YC-211`)
+  - Theo Loại YC: `Chức năng` (6), `Bảo mật và phân quyền` (3), `Luật nghiệp vụ` (1), `Phi chức năng` (1 — `YC-211`).
+  - Theo Mức tin cậy: `Có tài liệu` (6), `Suy ra từ hành vi` (4), `Phỏng đoán` (1 — `YC-205`).
+  - Theo Ưu tiên kiểm thử: `Cao` (5), `Trung bình` (6).
 - **LN:** 3 (`LN-201`..`LN-203`) · **NV:** 7 (`NV-201`..`NV-207`) · **Phiên khám phá:** 2 (`P-C2-1`, `P-C2-2`).
 
 ### Tự kiểm
 | Tiêu chí | Đạt / Chưa | Ghi chú |
 |---|---|---|
-| Mọi mã đúng dải C2 (`201`..), Summary có `[mã]` | Đạt | `YC-201`..`YC-210`, `LN-201`..`LN-203`, `NV-201`..`NV-207` |
+| Mọi mã đúng dải C2 (`201`..), Summary có `[mã]` | Đạt | `YC-201`..`YC-211`, `LN-201`..`LN-203`, `NV-201`..`NV-207` |
 | Giá trị chọn đúng D6, mức tin cậy đúng `cau_hinh_nhom.md` mục 4 | Đạt | `YC-205` giữ `Phỏng đoán` |
 | Mỗi Story (`US-201`..`US-205`) đều có YC `Bảo mật và phân quyền` | Đạt | `YC-203` (US-201, 202), `YC-207` (US-203), `YC-210` (US-204, 205) |
 | Không có nội dung Mobile App hay mục 9.3 | Đạt | Đã loại trừ `/favorites/toggle`, sửa/xoá danh mục |
@@ -253,3 +262,4 @@ nguoi_ra_soat: Đặng Hải Đăng
 - **2026-12-19 (lần 1):** Sửa theo góp ý rà soát của Đặng Hải Đăng (`B2b_yeu_cau_ra_soat.md`): (1) cập nhật giờ và `Thời lượng phút` thực tế cho `P-C2-1`, `P-C2-2`; (2) bổ sung kiểm chứng thực tế HTTP 403 bằng `shipper@gmail.com` cho `YC-210`; (3) sửa `Số lần thử lại` của `LN-202` thành 1; (4) thêm `NV-206`, `NV-207`, nguồn `init_schema.sql:145` cho `LN-203`, làm rõ nguồn phần 404 trong `YC-204`.
 - **2026-12-19 (lần 2):** Sửa theo góp ý lần rà 2 của Đặng Hải Đăng: (1) căn cứ trực tiếp dấu thời gian tạo tệp ảnh chụp gốc (`16:27:15` → `16:29:10` cho `P-C2-1`, `16:30:27` → `16:32:28` cho `P-C2-2`), ghi rõ nguồn giờ và cập nhật `P-C2-1` = 4 phút, `P-C2-2` = 4 phút; (2) ghi rõ Môi trường dùng CSDL Supabase riêng của Quân (`omnimart-test-quan`), đã chạy `seed_qa.sql` lúc 12:08 ngày 2026-12-19 (7/7 dòng khớp `mong_doi`).
 - **2026-12-19 (lần 3):** Sửa theo góp ý lần rà 3 của Đặng Hải Đăng: (1) sửa giờ các dòng trong `B2a_ghi_chep_P-C2-2.md` khớp chính xác dấu thời gian ảnh gốc (`16:30:27` → `16:32:28`, không còn dòng `16:33`); (2) lưu ảnh bằng chứng danh sách tệp kèm cột `CreationTime`/`LastWriteTime` vào `HoSo_N07/bang_chung/P-C2_dau_thoi_gian_anh_goc.png` và giải thích `_01`/`_02` cùng giây `16:27:15`.
+- **2026-12-19 (lần 4):** Bổ sung `YC-211` (Loại YC: `Phi chức năng`, ngưỡng `GET /home ≤ 2000 ms` trên môi trường local, căn cứ `BaoCao_OmniMart_CNPM.docx` mục 2.2) để đáp ứng tiêu chí cổng rà soát cuối D9 mục 2; cập nhật thống kê (`11 YC`) và đặt `trang_thai: DAT` chờ J-PUSH.
