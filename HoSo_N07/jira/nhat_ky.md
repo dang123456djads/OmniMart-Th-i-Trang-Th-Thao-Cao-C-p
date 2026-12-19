@@ -531,3 +531,77 @@
 - 2026-12-19 20:37:00 | Lê Quang Trường | liên kết (relates to) | NV-116 ↔ YC-122 | OMNI-316 ↔ OMNI-275 | OK
 - 2026-12-19 20:37:00 | Lê Quang Trường | liên kết (relates to) | NV-117 ↔ YC-124 | OMNI-317 ↔ OMNI-277 | OK
 - 2026-12-19 20:37:00 | Lê Quang Trường | liên kết (relates to) | NV-118 ↔ YC-125 | OMNI-318 ↔ OMNI-279 | OK
+
+
+## 2026-12-19 20:45:12 – J-PUSH B4 cụm C5 (17 tạo, 36 liên kết)
+
+- 2026-12-19 20:45:12 | Đặng Hải Đăng | tạo (Kịch bản) | KB-501 | OMNI-270 | OK
+- 2026-12-19 20:45:12 | Đặng Hải Đăng | tạo (Kịch bản) | KB-502 | OMNI-278 | OK
+- 2026-12-19 20:45:12 | Đặng Hải Đăng | tạo (Kịch bản) | KB-503 | OMNI-280 | OK
+- 2026-12-19 20:45:12 | Đặng Hải Đăng | tạo (Kịch bản) | KB-504 | OMNI-281 | OK
+- 2026-12-19 20:45:12 | Đặng Hải Đăng | tạo (Kịch bản) | KB-505 | OMNI-282 | OK
+- 2026-12-19 20:45:12 | Đặng Hải Đăng | tạo (Kịch bản) | KB-506 | OMNI-283 | OK
+- 2026-12-19 20:45:12 | Đặng Hải Đăng | tạo (Kịch bản) | KB-507 | OMNI-284 | OK
+- 2026-12-19 20:45:12 | Đặng Hải Đăng | tạo (Kịch bản) | KB-508 | OMNI-285 | OK
+- 2026-12-19 20:45:12 | Đặng Hải Đăng | tạo (Kịch bản) | KB-509 | OMNI-286 | OK
+- 2026-12-19 20:45:12 | Đặng Hải Đăng | tạo (Kịch bản) | KB-510 | OMNI-287 | OK
+- 2026-12-19 20:45:12 | Đặng Hải Đăng | tạo (Kịch bản) | KB-511 | OMNI-288 | OK
+- 2026-12-19 20:45:12 | Đặng Hải Đăng | tạo (Kịch bản) | KB-512 | OMNI-289 | OK
+- 2026-12-19 20:45:12 | Đặng Hải Đăng | tạo (Kịch bản) | KB-513 | OMNI-292 | OK
+- 2026-12-19 20:45:12 | Đặng Hải Đăng | tạo (Kịch bản) | KB-514 | OMNI-303 | OK
+- 2026-12-19 20:45:12 | Đặng Hải Đăng | tạo (Kịch bản) | KB-515 | OMNI-304 | OK
+- 2026-12-19 20:45:12 | Đặng Hải Đăng | tạo (Kịch bản) | KB-516 | OMNI-305 | OK
+- 2026-12-19 20:45:12 | Đặng Hải Đăng | tạo (Kịch bản) | KB-517 | OMNI-306 | OK
+- 2026-12-19 20:45:12 | Đặng Hải Đăng | liên kết relates to | KB-501 → US-501 | OMNI-270 → OMNI-190 | OK
+- 2026-12-19 20:45:12 | Đặng Hải Đăng | liên kết relates to | KB-501 → YC-501 | OMNI-270 → OMNI-118 | OK
+- 2026-12-19 20:45:12 | Đặng Hải Đăng | liên kết relates to | KB-502 → US-501 | OMNI-278 → OMNI-190 | OK
+- 2026-12-19 20:45:12 | Đặng Hải Đăng | liên kết relates to | KB-502 → YC-502 | OMNI-278 → OMNI-119 | OK
+- 2026-12-19 20:45:12 | Đặng Hải Đăng | liên kết relates to | KB-503 → US-501 | OMNI-280 → OMNI-190 | OK
+- 2026-12-19 20:45:12 | Đặng Hải Đăng | liên kết relates to | KB-503 → US-502 | OMNI-280 → OMNI-191 | OK
+- 2026-12-19 20:45:12 | Đặng Hải Đăng | liên kết relates to | KB-503 → YC-503 | OMNI-280 → OMNI-120 | OK
+- 2026-12-19 20:45:12 | Đặng Hải Đăng | liên kết relates to | KB-504 → US-502 | OMNI-281 → OMNI-191 | OK
+- 2026-12-19 20:45:12 | Đặng Hải Đăng | liên kết relates to | KB-504 → YC-504 | OMNI-281 → OMNI-121 | OK
+- 2026-12-19 20:45:12 | Đặng Hải Đăng | liên kết relates to | KB-505 → US-502 | OMNI-282 → OMNI-191 | OK
+- 2026-12-19 20:45:12 | Đặng Hải Đăng | liên kết relates to | KB-505 → YC-505 | OMNI-282 → OMNI-122 | OK
+- 2026-12-19 20:45:12 | Đặng Hải Đăng | liên kết relates to | KB-506 → US-503 | OMNI-283 → OMNI-192 | OK
+- 2026-12-19 20:45:12 | Đặng Hải Đăng | liên kết relates to | KB-506 → YC-506 | OMNI-283 → OMNI-123 | OK
+- 2026-12-19 20:45:12 | Đặng Hải Đăng | liên kết relates to | KB-507 → US-503 | OMNI-284 → OMNI-192 | OK
+- 2026-12-19 20:45:12 | Đặng Hải Đăng | liên kết relates to | KB-507 → YC-507 | OMNI-284 → OMNI-124 | OK
+- 2026-12-19 20:45:12 | Đặng Hải Đăng | liên kết relates to | KB-508 → US-503 | OMNI-285 → OMNI-192 | OK
+- 2026-12-19 20:45:12 | Đặng Hải Đăng | liên kết relates to | KB-508 → YC-508 | OMNI-285 → OMNI-125 | OK
+- 2026-12-19 20:45:12 | Đặng Hải Đăng | liên kết relates to | KB-509 → US-503 | OMNI-286 → OMNI-192 | OK
+- 2026-12-19 20:45:12 | Đặng Hải Đăng | liên kết relates to | KB-509 → YC-509 | OMNI-286 → OMNI-126 | OK
+- 2026-12-19 20:45:12 | Đặng Hải Đăng | liên kết relates to | KB-510 → US-504 | OMNI-287 → OMNI-193 | OK
+- 2026-12-19 20:45:12 | Đặng Hải Đăng | liên kết relates to | KB-510 → YC-510 | OMNI-287 → OMNI-127 | OK
+- 2026-12-19 20:45:12 | Đặng Hải Đăng | liên kết relates to | KB-511 → US-504 | OMNI-288 → OMNI-193 | OK
+- 2026-12-19 20:45:12 | Đặng Hải Đăng | liên kết relates to | KB-511 → YC-511 | OMNI-288 → OMNI-128 | OK
+- 2026-12-19 20:45:12 | Đặng Hải Đăng | liên kết relates to | KB-512 → US-504 | OMNI-289 → OMNI-193 | OK
+- 2026-12-19 20:45:12 | Đặng Hải Đăng | liên kết relates to | KB-512 → YC-512 | OMNI-289 → OMNI-129 | OK
+- 2026-12-19 20:45:12 | Đặng Hải Đăng | liên kết relates to | KB-513 → US-505 | OMNI-292 → OMNI-194 | OK
+- 2026-12-19 20:45:12 | Đặng Hải Đăng | liên kết relates to | KB-513 → YC-513 | OMNI-292 → OMNI-130 | OK
+- 2026-12-19 20:45:12 | Đặng Hải Đăng | liên kết relates to | KB-514 → US-505 | OMNI-303 → OMNI-194 | OK
+- 2026-12-19 20:45:12 | Đặng Hải Đăng | liên kết relates to | KB-514 → YC-514 | OMNI-303 → OMNI-131 | OK
+- 2026-12-19 20:45:12 | Đặng Hải Đăng | liên kết relates to | KB-515 → US-504 | OMNI-304 → OMNI-193 | OK
+- 2026-12-19 20:45:12 | Đặng Hải Đăng | liên kết relates to | KB-515 → US-505 | OMNI-304 → OMNI-194 | OK
+- 2026-12-19 20:45:12 | Đặng Hải Đăng | liên kết relates to | KB-515 → YC-515 | OMNI-304 → OMNI-132 | OK
+- 2026-12-19 20:45:12 | Đặng Hải Đăng | liên kết relates to | KB-516 → US-506 | OMNI-305 → OMNI-195 | OK
+- 2026-12-19 20:45:12 | Đặng Hải Đăng | liên kết relates to | KB-516 → YC-516 | OMNI-305 → OMNI-133 | OK
+- 2026-12-19 20:45:12 | Đặng Hải Đăng | liên kết relates to | KB-517 → US-506 | OMNI-306 → OMNI-195 | OK
+- 2026-12-19 20:45:12 | Đặng Hải Đăng | liên kết relates to | KB-517 → YC-517 | OMNI-306 → OMNI-134 | OK
+
+## 2026-12-19 20:50:01 – J-PUSH sửa B4 cụm C5: rút gọn số ca 49 → 31 (14 sửa)
+
+- 2026-12-19 20:50:01 | Đặng Hải Đăng | sửa (Kịch bản) Số ca dự kiến 2 → 1, Description mục Cách tính | KB-501 | OMNI-270 | OK
+- 2026-12-19 20:50:01 | Đặng Hải Đăng | sửa (Kịch bản) Số ca dự kiến 3 → 2, Description mục Cách tính | KB-502 | OMNI-278 | OK
+- 2026-12-19 20:50:01 | Đặng Hải Đăng | sửa (Kịch bản) Số ca dự kiến 3 → 2, Description mục Cách tính | KB-503 | OMNI-280 | OK
+- 2026-12-19 20:50:01 | Đặng Hải Đăng | sửa (Kịch bản) Số ca dự kiến 3 → 2, Description mục Cách tính | KB-504 | OMNI-281 | OK
+- 2026-12-19 20:50:01 | Đặng Hải Đăng | sửa (Kịch bản) Số ca dự kiến 4 → 2, Description mục Cách tính | KB-505 | OMNI-282 | OK
+- 2026-12-19 20:50:01 | Đặng Hải Đăng | sửa (Kịch bản) Số ca dự kiến 3 → 2, Description mục Cách tính | KB-506 | OMNI-283 | OK
+- 2026-12-19 20:50:01 | Đặng Hải Đăng | sửa (Kịch bản) Số ca dự kiến 5 → 3, Description mục Cách tính | KB-507 | OMNI-284 | OK
+- 2026-12-19 20:50:01 | Đặng Hải Đăng | sửa (Kịch bản) Số ca dự kiến 3 → 2, Description mục Cách tính | KB-508 | OMNI-285 | OK
+- 2026-12-19 20:50:01 | Đặng Hải Đăng | sửa (Kịch bản) Số ca dự kiến 3 → 2, Description mục Cách tính | KB-509 | OMNI-286 | OK
+- 2026-12-19 20:50:01 | Đặng Hải Đăng | sửa (Kịch bản) Số ca dự kiến 3 → 1, Description mục Cách tính | KB-510 | OMNI-287 | OK
+- 2026-12-19 20:50:01 | Đặng Hải Đăng | sửa (Kịch bản) Số ca dự kiến 3 → 2, Description mục Cách tính | KB-511 | OMNI-288 | OK
+- 2026-12-19 20:50:01 | Đặng Hải Đăng | sửa (Kịch bản) Số ca dự kiến 3 → 2, Description mục Cách tính | KB-515 | OMNI-304 | OK
+- 2026-12-19 20:50:01 | Đặng Hải Đăng | sửa (Kịch bản) Số ca dự kiến 4 → 2, Description mục Cách tính | KB-516 | OMNI-305 | OK
+- 2026-12-19 20:50:01 | Đặng Hải Đăng | sửa (Kịch bản) Số ca dự kiến 2 → 1, Description mục Cách tính | KB-517 | OMNI-306 | OK
