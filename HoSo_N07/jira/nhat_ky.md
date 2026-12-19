@@ -62,3 +62,127 @@
 - 2026-12-19 17:55:21 | Hà Doãn Quân | liên kết relates to | US-403->YC-407 | OMNI-117->OMNI-97 | OK
 - 2026-12-19 17:55:22 | Hà Doãn Quân | liên kết relates to | US-403->YC-408 | OMNI-117->OMNI-98 | OK
 - 2026-12-19 17:55:23 | Hà Doãn Quân | liên kết relates to | US-403->P-C4-2 | OMNI-117->OMNI-109 | OK
+
+- 2026-12-19 17:39:04 | Hà Doãn Quân | tạo Yêu cầu | YC-201 | OMNI-69 | OK
+- 2026-12-19 17:39:06 | Hà Doãn Quân | tạo Yêu cầu | YC-202 | OMNI-70 | OK
+- 2026-12-19 17:39:27 | Hà Doãn Quân | tạo Yêu cầu | YC-203 | OMNI-71 | OK
+- 2026-12-19 17:39:29 | Hà Doãn Quân | tạo Yêu cầu | YC-204 | OMNI-72 | OK
+- 2026-12-19 17:39:30 | Hà Doãn Quân | tạo Yêu cầu | YC-205 | OMNI-73 | OK
+- 2026-12-19 17:39:51 | Hà Doãn Quân | tạo Yêu cầu | YC-206 | OMNI-74 | OK
+- 2026-12-19 17:39:53 | Hà Doãn Quân | tạo Yêu cầu | YC-207 | OMNI-75 | OK
+- 2026-12-19 17:39:54 | Hà Doãn Quân | tạo Yêu cầu | YC-208 | OMNI-76 | OK
+- 2026-12-19 17:40:15 | Hà Doãn Quân | tạo Yêu cầu | YC-209 | OMNI-77 | OK
+- 2026-12-19 17:40:17 | Hà Doãn Quân | tạo Yêu cầu | YC-210 | OMNI-78 | OK
+- 2026-12-19 17:40:18 | Hà Doãn Quân | tạo Luật nghiệp vụ | LN-201 | OMNI-79 | OK
+- 2026-12-19 17:40:40 | Hà Doãn Quân | tạo Luật nghiệp vụ | LN-202 | OMNI-80 | OK
+- 2026-12-19 17:40:41 | Hà Doãn Quân | tạo Luật nghiệp vụ | LN-203 | OMNI-81 | OK
+- 2026-12-19 17:40:42 | Hà Doãn Quân | tạo Nghi vấn | NV-201 | OMNI-82 | OK
+- 2026-12-19 17:41:03 | Hà Doãn Quân | tạo Nghi vấn | NV-202 | OMNI-83 | OK
+- 2026-12-19 17:41:05 | Hà Doãn Quân | tạo Nghi vấn | NV-203 | OMNI-84 | OK
+- 2026-12-19 17:41:26 | Hà Doãn Quân | tạo Nghi vấn | NV-204 | OMNI-85 | OK
+- 2026-12-19 17:41:27 | Hà Doãn Quân | tạo Nghi vấn | NV-205 | OMNI-86 | OK
+- 2026-12-19 17:41:28 | Hà Doãn Quân | tạo Nghi vấn | NV-206 | OMNI-87 | OK
+- 2026-12-19 17:41:49 | Hà Doãn Quân | tạo Nghi vấn | NV-207 | OMNI-88 | OK
+- 2026-12-19 17:42:10 | Hà Doãn Quân | tạo Phiên khám phá | P-C2-1 | OMNI-89 | OK
+- 2026-12-19 17:42:12 | Hà Doãn Quân | tạo Phiên khám phá | P-C2-2 | OMNI-90 | OK
+- 2026-12-19 17:42:13 | Hà Doãn Quân | tạo Yêu cầu | YC-401 | OMNI-91 | OK
+- 2026-12-19 17:42:34 | Hà Doãn Quân | tạo Yêu cầu | YC-402 | OMNI-92 | OK
+- 2026-12-19 17:42:56 | Hà Doãn Quân | tạo Yêu cầu | YC-403 | OMNI-93 | OK
+- 2026-12-19 17:42:58 | Hà Doãn Quân | tạo Yêu cầu | YC-404 | OMNI-94 | OK
+- 2026-12-19 17:42:59 | Hà Doãn Quân | tạo Yêu cầu | YC-405 | OMNI-95 | OK
+- 2026-12-19 17:43:00 | Hà Doãn Quân | tạo Yêu cầu | YC-406 | OMNI-96 | OK
+- 2026-12-19 17:43:02 | Hà Doãn Quân | tạo Yêu cầu | YC-407 | OMNI-97 | OK
+- 2026-12-19 17:43:03 | Hà Doãn Quân | tạo Yêu cầu | YC-408 | OMNI-98 | OK
+- 2026-12-19 17:43:05 | Hà Doãn Quân | tạo Luật nghiệp vụ | LN-401 | OMNI-99 | OK
+- 2026-12-19 17:43:26 | Hà Doãn Quân | tạo Luật nghiệp vụ | LN-402 | OMNI-100 | OK
+- 2026-12-19 17:43:47 | Hà Doãn Quân | tạo Luật nghiệp vụ | LN-403 | OMNI-101 | OK
+- 2026-12-19 17:44:08 | Hà Doãn Quân | tạo Nghi vấn | NV-401 | OMNI-102 | OK
+- 2026-12-19 17:44:10 | Hà Doãn Quân | tạo Nghi vấn | NV-402 | OMNI-103 | OK
+- 2026-12-19 17:44:31 | Hà Doãn Quân | tạo Nghi vấn | NV-403 | OMNI-104 | OK
+- 2026-12-19 17:44:32 | Hà Doãn Quân | tạo Nghi vấn | NV-404 | OMNI-105 | OK
+- 2026-12-19 17:44:53 | Hà Doãn Quân | tạo Nghi vấn | NV-405 | OMNI-106 | OK
+- 2026-12-19 17:44:55 | Hà Doãn Quân | tạo Nghi vấn | NV-406 | OMNI-107 | OK
+- 2026-12-19 17:44:56 | Hà Doãn Quân | tạo Phiên khám phá | P-C4-1 | OMNI-108 | OK
+- 2026-12-19 17:44:57 | Hà Doãn Quân | tạo Phiên khám phá | P-C4-2 | OMNI-109 | OK
+- 2026-12-19 17:45:18 | Hà Doãn Quân | tạo Story | US-201 | OMNI-110 | OK
+- 2026-12-19 17:45:20 | Hà Doãn Quân | tạo Story | US-202 | OMNI-111 | OK
+- 2026-12-19 17:45:41 | Hà Doãn Quân | tạo Story | US-203 | OMNI-112 | OK
+- 2026-12-19 17:45:42 | Hà Doãn Quân | tạo Story | US-204 | OMNI-113 | OK
+- 2026-12-19 17:46:03 | Hà Doãn Quân | tạo Story | US-205 | OMNI-114 | OK
+- 2026-12-19 17:46:25 | Hà Doãn Quân | tạo Story | US-401 | OMNI-115 | OK
+- 2026-12-19 17:46:26 | Hà Doãn Quân | tạo Story | US-402 | OMNI-116 | OK
+- 2026-12-19 17:46:28 | Hà Doãn Quân | tạo Story | US-403 | OMNI-117 | OK
+- 2026-12-19 17:46:29 | Hà Doãn Quân | liên kết relates to | YC-201->P-C2-1 | OMNI-69->OMNI-89 | OK
+- 2026-12-19 17:46:49 | Hà Doãn Quân | liên kết relates to | YC-202->P-C2-1 | OMNI-70->OMNI-89 | OK
+- 2026-12-19 17:47:10 | Hà Doãn Quân | liên kết relates to | YC-203->P-C2-1 | OMNI-71->OMNI-89 | OK
+- 2026-12-19 17:47:30 | Hà Doãn Quân | liên kết relates to | YC-204->P-C2-1 | OMNI-72->OMNI-89 | OK
+- 2026-12-19 17:47:51 | Hà Doãn Quân | liên kết relates to | YC-205->P-C2-1 | OMNI-73->OMNI-89 | OK
+- 2026-12-19 17:47:52 | Hà Doãn Quân | liên kết relates to | YC-206->P-C2-1 | OMNI-74->OMNI-89 | OK
+- 2026-12-19 17:47:53 | Hà Doãn Quân | liên kết relates to | YC-207->P-C2-1 | OMNI-75->OMNI-89 | OK
+- 2026-12-19 17:48:14 | Hà Doãn Quân | liên kết relates to | YC-208->P-C2-2 | OMNI-76->OMNI-90 | OK
+- 2026-12-19 17:48:15 | Hà Doãn Quân | liên kết relates to | YC-209->P-C2-2 | OMNI-77->OMNI-90 | OK
+- 2026-12-19 17:48:16 | Hà Doãn Quân | liên kết relates to | YC-210->P-C2-2 | OMNI-78->OMNI-90 | OK
+- 2026-12-19 17:48:37 | Hà Doãn Quân | liên kết relates to | LN-201->YC-201 | OMNI-79->OMNI-69 | OK
+- 2026-12-19 17:48:38 | Hà Doãn Quân | liên kết relates to | LN-201->YC-202 | OMNI-79->OMNI-70 | OK
+- 2026-12-19 17:48:58 | Hà Doãn Quân | liên kết relates to | LN-202->YC-204 | OMNI-80->OMNI-72 | OK
+- 2026-12-19 17:48:59 | Hà Doãn Quân | liên kết relates to | LN-202->YC-205 | OMNI-80->OMNI-73 | OK
+- 2026-12-19 17:49:00 | Hà Doãn Quân | liên kết relates to | LN-203->YC-208 | OMNI-81->OMNI-76 | OK
+- 2026-12-19 17:49:02 | Hà Doãn Quân | liên kết relates to | NV-201->YC-201 | OMNI-82->OMNI-69 | OK
+- 2026-12-19 17:49:03 | Hà Doãn Quân | liên kết relates to | NV-202->YC-204 | OMNI-83->OMNI-72 | OK
+- 2026-12-19 17:49:24 | Hà Doãn Quân | liên kết relates to | NV-202->YC-205 | OMNI-83->OMNI-73 | OK
+- 2026-12-19 17:49:25 | Hà Doãn Quân | liên kết relates to | NV-203->YC-208 | OMNI-84->OMNI-76 | OK
+- 2026-12-19 17:49:46 | Hà Doãn Quân | liên kết relates to | NV-204->YC-209 | OMNI-85->OMNI-77 | OK
+- 2026-12-19 17:50:07 | Hà Doãn Quân | liên kết relates to | NV-205->YC-210 | OMNI-86->OMNI-78 | OK
+- 2026-12-19 17:50:08 | Hà Doãn Quân | liên kết relates to | NV-206->YC-208 | OMNI-87->OMNI-76 | OK
+- 2026-12-19 17:50:09 | Hà Doãn Quân | liên kết relates to | NV-207->YC-210 | OMNI-88->OMNI-78 | OK
+- 2026-12-19 17:50:30 | Hà Doãn Quân | liên kết relates to | YC-401->P-C4-1 | OMNI-91->OMNI-108 | OK
+- 2026-12-19 17:50:51 | Hà Doãn Quân | liên kết relates to | YC-402->P-C4-1 | OMNI-92->OMNI-108 | OK
+- 2026-12-19 17:50:53 | Hà Doãn Quân | liên kết relates to | YC-403->P-C4-1 | OMNI-93->OMNI-108 | OK
+- 2026-12-19 17:50:54 | Hà Doãn Quân | liên kết relates to | YC-404->P-C4-1 | OMNI-94->OMNI-108 | OK
+- 2026-12-19 17:50:56 | Hà Doãn Quân | liên kết relates to | YC-405->P-C4-1 | OMNI-95->OMNI-108 | OK
+- 2026-12-19 17:50:57 | Hà Doãn Quân | liên kết relates to | YC-406->P-C4-2 | OMNI-96->OMNI-109 | OK
+- 2026-12-19 17:50:59 | Hà Doãn Quân | liên kết relates to | YC-407->P-C4-2 | OMNI-97->OMNI-109 | OK
+- 2026-12-19 17:51:00 | Hà Doãn Quân | liên kết relates to | YC-408->P-C4-2 | OMNI-98->OMNI-109 | OK
+- 2026-12-19 17:51:01 | Hà Doãn Quân | liên kết relates to | LN-401->YC-401 | OMNI-99->OMNI-91 | OK
+- 2026-12-19 17:51:02 | Hà Doãn Quân | liên kết relates to | LN-401->YC-406 | OMNI-99->OMNI-96 | OK
+- 2026-12-19 17:51:04 | Hà Doãn Quân | liên kết relates to | LN-402->YC-403 | OMNI-100->OMNI-93 | OK
+- 2026-12-19 17:51:06 | Hà Doãn Quân | liên kết relates to | LN-402->YC-404 | OMNI-100->OMNI-94 | OK
+- 2026-12-19 17:51:07 | Hà Doãn Quân | liên kết relates to | LN-402->YC-405 | OMNI-100->OMNI-95 | OK
+- 2026-12-19 17:51:08 | Hà Doãn Quân | liên kết relates to | LN-403->YC-406 | OMNI-101->OMNI-96 | OK
+- 2026-12-19 17:51:29 | Hà Doãn Quân | liên kết relates to | LN-403->YC-407 | OMNI-101->OMNI-97 | OK
+- 2026-12-19 17:51:30 | Hà Doãn Quân | liên kết relates to | NV-401->YC-403 | OMNI-102->OMNI-93 | OK
+- 2026-12-19 17:51:31 | Hà Doãn Quân | liên kết relates to | NV-402->YC-404 | OMNI-103->OMNI-94 | OK
+- 2026-12-19 17:51:32 | Hà Doãn Quân | liên kết relates to | NV-402->YC-405 | OMNI-103->OMNI-95 | OK
+- 2026-12-19 17:51:34 | Hà Doãn Quân | liên kết relates to | NV-403->YC-406 | OMNI-104->OMNI-96 | OK
+- 2026-12-19 17:51:35 | Hà Doãn Quân | liên kết relates to | NV-404->YC-407 | OMNI-105->OMNI-97 | OK
+- 2026-12-19 17:51:36 | Hà Doãn Quân | liên kết relates to | NV-405->YC-408 | OMNI-106->OMNI-98 | OK
+- 2026-12-19 17:51:37 | Hà Doãn Quân | liên kết relates to | NV-406->YC-403 | OMNI-107->OMNI-93 | OK
+- 2026-12-19 17:51:38 | Hà Doãn Quân | liên kết relates to | US-201->YC-201 | OMNI-110->OMNI-69 | OK
+- 2026-12-19 17:51:39 | Hà Doãn Quân | liên kết relates to | US-201->YC-202 | OMNI-110->OMNI-70 | OK
+- 2026-12-19 17:51:41 | Hà Doãn Quân | liên kết relates to | US-201->YC-203 | OMNI-110->OMNI-71 | OK
+- 2026-12-19 17:51:42 | Hà Doãn Quân | liên kết relates to | US-201->P-C2-1 | OMNI-110->OMNI-89 | OK
+- 2026-12-19 17:51:43 | Hà Doãn Quân | liên kết relates to | US-202->YC-203 | OMNI-111->OMNI-71 | OK
+- 2026-12-19 17:52:04 | Hà Doãn Quân | liên kết relates to | US-202->YC-204 | OMNI-111->OMNI-72 | OK
+- 2026-12-19 17:52:05 | Hà Doãn Quân | liên kết relates to | US-202->YC-205 | OMNI-111->OMNI-73 | OK
+- 2026-12-19 17:52:25 | Hà Doãn Quân | liên kết relates to | US-202->P-C2-1 | OMNI-111->OMNI-89 | OK
+- 2026-12-19 17:52:46 | Hà Doãn Quân | liên kết relates to | US-203->YC-206 | OMNI-112->OMNI-74 | OK
+- 2026-12-19 17:52:47 | Hà Doãn Quân | liên kết relates to | US-203->YC-207 | OMNI-112->OMNI-75 | OK
+- 2026-12-19 17:52:48 | Hà Doãn Quân | liên kết relates to | US-203->P-C2-1 | OMNI-112->OMNI-89 | OK
+- 2026-12-19 17:52:49 | Hà Doãn Quân | liên kết relates to | US-204->YC-208 | OMNI-113->OMNI-76 | OK
+- 2026-12-19 17:52:50 | Hà Doãn Quân | liên kết relates to | US-204->YC-210 | OMNI-113->OMNI-78 | OK
+- 2026-12-19 17:53:10 | Hà Doãn Quân | liên kết relates to | US-204->P-C2-2 | OMNI-113->OMNI-90 | OK
+- 2026-12-19 17:53:11 | Hà Doãn Quân | liên kết relates to | US-205->YC-209 | OMNI-114->OMNI-77 | OK
+- 2026-12-19 17:53:32 | Hà Doãn Quân | liên kết relates to | US-205->YC-210 | OMNI-114->OMNI-78 | OK
+- 2026-12-19 17:53:33 | Hà Doãn Quân | liên kết relates to | US-205->P-C2-2 | OMNI-114->OMNI-90 | OK
+- 2026-12-19 17:53:34 | Hà Doãn Quân | liên kết relates to | US-401->YC-401 | OMNI-115->OMNI-91 | OK
+- 2026-12-19 17:53:35 | Hà Doãn Quân | liên kết relates to | US-401->YC-402 | OMNI-115->OMNI-92 | OK
+- 2026-12-19 17:53:36 | Hà Doãn Quân | liên kết relates to | US-401->P-C4-1 | OMNI-115->OMNI-108 | OK
+- 2026-12-19 17:53:56 | Hà Doãn Quân | liên kết relates to | US-402->YC-402 | OMNI-116->OMNI-92 | OK
+- 2026-12-19 17:53:57 | Hà Doãn Quân | liên kết relates to | US-402->YC-403 | OMNI-116->OMNI-93 | OK
+- 2026-12-19 17:53:58 | Hà Doãn Quân | liên kết relates to | US-402->YC-404 | OMNI-116->OMNI-94 | OK
+- 2026-12-19 17:54:19 | Hà Doãn Quân | liên kết relates to | US-402->YC-405 | OMNI-116->OMNI-95 | OK
+- 2026-12-19 17:54:40 | Hà Doãn Quân | liên kết relates to | US-402->P-C4-1 | OMNI-116->OMNI-108 | OK
+- 2026-12-19 17:55:00 | Hà Doãn Quân | liên kết relates to | US-403->YC-406 | OMNI-117->OMNI-96 | OK
+- 2026-12-19 17:55:21 | Hà Doãn Quân | liên kết relates to | US-403->YC-407 | OMNI-117->OMNI-97 | OK
+- 2026-12-19 17:55:22 | Hà Doãn Quân | liên kết relates to | US-403->YC-408 | OMNI-117->OMNI-98 | OK
+- 2026-12-19 17:55:23 | Hà Doãn Quân | liên kết relates to | US-403->P-C4-2 | OMNI-117->OMNI-109 | OK
