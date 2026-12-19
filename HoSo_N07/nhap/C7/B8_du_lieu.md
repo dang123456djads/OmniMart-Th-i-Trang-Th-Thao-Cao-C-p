@@ -2,7 +2,7 @@
 buoc: B8
 cum: C7
 nguoi_viet: Nguyễn Phan Anh
-trang_thai: DAT
+trang_thai: DA_DAY_JIRA
 nguoi_ra_soat: Bỏ qua theo yêu cầu chủ nhóm
 ---
 

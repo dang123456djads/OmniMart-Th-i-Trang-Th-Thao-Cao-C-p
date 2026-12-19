@@ -1908,3 +1908,8 @@
 - 2026-12-19 22:27:21 | Đặng Hải Đăng | sửa (Kịch bản) Kỹ thuật bỏ Đoán lỗi, còn Bảng quyết định | KB-503 | OMNI-280 | OK
 - 2026-12-19 22:27:21 | Đặng Hải Đăng | sửa (Kịch bản) Kỹ thuật bỏ Đoán lỗi, còn Lớp tương đương | KB-510 | OMNI-287 | OK
 - 2026-12-19 22:27:21 | Đặng Hải Đăng | sửa (Kịch bản) Kỹ thuật bỏ Đoán lỗi, còn Chuyển trạng thái | KB-511 | OMNI-288 | OK
+
+
+## 2026-12-19 22:28 – Nguyễn Phan Anh – J-PUSH B8 cụm C6 & C7 (space `OMNI`)
+- Cụm C6 (Parent `OMNI-65`): tạo 1 Bộ dữ liệu (`DL-601`→`OMNI-610`) + 32 liên kết `Relates` (`11573`–`11604`, tái sử dụng `DL-301`, `DL-302`, `DL-303`, `DL-304`, `DL-401`, `DL-501`) → **Thành công**.
+- Cụm C7 (Parent `OMNI-66`): tạo 2 Bộ dữ liệu (`DL-701`→`OMNI-611`, `DL-702`→`OMNI-612`) + 47 liên kết `Relates` (`11605`–`11651`, tái sử dụng `DL-301`, `DL-303`, `DL-501`, `DL-502`) → **Thành công**.
