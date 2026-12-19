@@ -2091,3 +2091,43 @@
 - **2026-12-20 01:07 – Hà Doãn Quân – B12c (Kịch bản tự động):** Tạo 5 `Kịch bản tự động` (`OMNI-758`..`OMNI-762`: KBA-01..KBA-05, 5/5 Ổn định), 14 liên kết `Relates` tới 14 TC và đính kèm 5 tệp `ket_qua_1..5.xml` từ `HoSo_N07/nhap/CHUNG/B12_kba.md`.
 
 - **2026-12-20 01:30 – Hà Doãn Quân – B11 (Báo cáo lỗi C3 & C4):** Tạo 5 `Bug` (BUG-401=OMNI-763, BUG-303=OMNI-764, BUG-304=OMNI-765, BUG-305=OMNI-766, BUG-306=OMNI-767), 21 liên kết `Relates` và đính kèm 8 ảnh bằng chứng từ `HoSo_N07/nhap/C4/B11_bug_Ha_Doan_Quan.md` và `HoSo_N07/nhap/C3/B11_bug_Ha_Doan_Quan.md`.
+- 2026-12-19 23:45:00 | Lê Quang Trường (Claude chạy theo uỷ quyền) | tạo (Lần chạy) Kết quả chạy Đạt, đính kèm ảnh | L1-TC-000 | OMNI-615 (parent OMNI-613) | OK
+- 2026-12-19 23:45:00 | Lê Quang Trường (Claude chạy theo uỷ quyền) | tạo (Lần chạy) Kết quả chạy Đạt, đính kèm ảnh | L1-TC-101 | OMNI-616 (parent OMNI-505) | OK
+- 2026-12-19 23:45:00 | Lê Quang Trường (Claude chạy theo uỷ quyền) | tạo (Lần chạy) Kết quả chạy Đạt, đính kèm ảnh | L1-TC-102 | OMNI-617 (parent OMNI-506) | OK
+- 2026-12-19 23:45:00 | Lê Quang Trường (Claude chạy theo uỷ quyền) | tạo (Lần chạy) Kết quả chạy Đạt, đính kèm ảnh | L1-TC-103 | OMNI-618 (parent OMNI-507) | OK
+- 2026-12-19 23:45:00 | Lê Quang Trường (Claude chạy theo uỷ quyền) | tạo (Lần chạy) Kết quả chạy Đạt, đính kèm ảnh | L1-TC-104 | OMNI-619 (parent OMNI-508) | OK
+- 2026-12-19 23:45:00 | Lê Quang Trường (Claude chạy theo uỷ quyền) | tạo (Lần chạy) Kết quả chạy Đạt, đính kèm ảnh | L1-TC-106 | OMNI-620 (parent OMNI-510) | OK
+- 2026-12-19 23:45:00 | Lê Quang Trường (Claude chạy theo uỷ quyền) | tạo (Lần chạy) Kết quả chạy Đạt, đính kèm ảnh | L1-TC-107 | OMNI-621 (parent OMNI-511) | OK
+- 2026-12-19 23:45:00 | Lê Quang Trường (Claude chạy theo uỷ quyền) | tạo (Lần chạy) Kết quả chạy Đạt, đính kèm ảnh | L1-TC-109 | OMNI-622 (parent OMNI-513) | OK
+- 2026-12-19 23:45:00 | Lê Quang Trường (Claude chạy theo uỷ quyền) | tạo (Lần chạy) Kết quả chạy Đạt, đính kèm ảnh | L1-TC-111 | OMNI-623 (parent OMNI-515) | OK
+- 2026-12-19 23:45:00 | Lê Quang Trường (Claude chạy theo uỷ quyền) | tạo (Lần chạy) Kết quả chạy Đạt, đính kèm ảnh | L1-TC-112 | OMNI-624 (parent OMNI-516) | OK
+- 2026-12-19 23:45:00 | Lê Quang Trường (Claude chạy theo uỷ quyền) | tạo (Lần chạy) Kết quả chạy Đạt, đính kèm ảnh | L1-TC-113 | OMNI-625 (parent OMNI-517) | OK
+- 2026-12-19 23:45:00 | Lê Quang Trường (Claude chạy theo uỷ quyền) | tạo (Lần chạy) Kết quả chạy Đạt, đính kèm ảnh | L1-TC-114 | OMNI-626 (parent OMNI-518) | OK
+- 2026-12-19 23:45:00 | Lê Quang Trường (Claude chạy theo uỷ quyền) | tạo (Lần chạy) Kết quả chạy Đạt, đính kèm ảnh | L1-TC-115 | OMNI-627 (parent OMNI-519) | OK
+- 2026-12-19 23:45:00 | Lê Quang Trường (Claude chạy theo uỷ quyền) | tạo (Lần chạy) Kết quả chạy Đạt, đính kèm ảnh | L1-TC-116 | OMNI-628 (parent OMNI-520) | OK
+- 2026-12-19 23:45:00 | Lê Quang Trường (Claude chạy theo uỷ quyền) | tạo (Lần chạy) Kết quả chạy Không đạt, đính kèm ảnh | L1-TC-122 | OMNI-629 (parent OMNI-526) | OK
+- 2026-12-19 23:45:00 | Lê Quang Trường (Claude chạy theo uỷ quyền) | tạo (Lần chạy) Kết quả chạy Đạt, đính kèm ảnh | L1-TC-125 | OMNI-630 (parent OMNI-529) | OK
+- 2026-12-19 23:45:00 | Lê Quang Trường (Claude chạy theo uỷ quyền) | tạo (Lần chạy) Kết quả chạy Đạt, đính kèm ảnh | L1-TC-126 | OMNI-631 (parent OMNI-530) | OK
+- 2026-12-19 23:45:00 | Lê Quang Trường (Claude chạy theo uỷ quyền) | tạo (Lần chạy) Kết quả chạy Đạt, đính kèm ảnh | L1-TC-127 | OMNI-632 (parent OMNI-531) | OK
+- 2026-12-19 23:45:00 | Lê Quang Trường (Claude chạy theo uỷ quyền) | tạo (Lần chạy) Kết quả chạy Không đạt, đính kèm ảnh | L1-TC-130 | OMNI-633 (parent OMNI-534) | OK
+- 2026-12-19 23:45:00 | Lê Quang Trường (Claude chạy theo uỷ quyền) | tạo (Lần chạy) Kết quả chạy Không đạt, đính kèm ảnh | L1-TC-131 | OMNI-634 (parent OMNI-535) | OK
+- 2026-12-19 23:45:00 | Lê Quang Trường (Claude chạy theo uỷ quyền) | tạo (Lần chạy) Kết quả chạy Đạt, đính kèm ảnh | L1-TC-139 | OMNI-635 (parent OMNI-543) | OK
+- 2026-12-19 23:45:00 | Lê Quang Trường (Claude chạy theo uỷ quyền) | tạo (Lần chạy) Kết quả chạy Đạt, đính kèm ảnh | L1-TC-110 | OMNI-636 (parent OMNI-514) | OK
+- 2026-12-19 23:45:00 | Lê Quang Trường (Claude chạy theo uỷ quyền) | tạo (Lần chạy) Kết quả chạy Đạt, đính kèm ảnh | L1-TC-117 | OMNI-637 (parent OMNI-521) | OK
+- 2026-12-19 23:45:00 | Lê Quang Trường (Claude chạy theo uỷ quyền) | tạo (Lần chạy) Kết quả chạy Đạt, đính kèm ảnh | L1-TC-118 | OMNI-638 (parent OMNI-522) | OK
+- 2026-12-19 23:45:00 | Lê Quang Trường (Claude chạy theo uỷ quyền) | tạo (Lần chạy) Kết quả chạy Đạt, đính kèm ảnh | L1-TC-120 | OMNI-639 (parent OMNI-524) | OK
+- 2026-12-19 23:45:00 | Lê Quang Trường (Claude chạy theo uỷ quyền) | tạo (Lần chạy) Kết quả chạy Đạt, đính kèm ảnh | L1-TC-121 | OMNI-640 (parent OMNI-525) | OK
+- 2026-12-19 23:45:00 | Lê Quang Trường (Claude chạy theo uỷ quyền) | tạo (Lần chạy) Kết quả chạy Đạt, đính kèm ảnh | L1-TC-132 | OMNI-641 (parent OMNI-536) | OK
+- 2026-12-19 23:45:00 | Lê Quang Trường (Claude chạy theo uỷ quyền) | tạo (Lần chạy) Kết quả chạy Đạt, đính kèm ảnh | L1-TC-133 | OMNI-642 (parent OMNI-537) | OK
+- 2026-12-19 23:45:00 | Lê Quang Trường (Claude chạy theo uỷ quyền) | tạo (Lần chạy) Kết quả chạy Đạt, đính kèm ảnh | L1-TC-134 | OMNI-643 (parent OMNI-538) | OK
+- 2026-12-19 23:45:00 | Lê Quang Trường (Claude chạy theo uỷ quyền) | tạo (Lần chạy) Kết quả chạy Đạt, đính kèm ảnh | L1-TC-135 | OMNI-644 (parent OMNI-539) | OK
+- 2026-12-19 23:45:00 | Lê Quang Trường (Claude chạy theo uỷ quyền) | tạo (Lần chạy) Kết quả chạy Đạt, đính kèm ảnh | L1-TC-136 | OMNI-645 (parent OMNI-540) | OK
+- 2026-12-19 23:45:00 | Lê Quang Trường (Claude chạy theo uỷ quyền) | tạo (Lần chạy) Kết quả chạy Đạt, đính kèm ảnh | L1-TC-137 | OMNI-646 (parent OMNI-541) | OK
+- 2026-12-19 23:45:00 | Lê Quang Trường (Claude chạy theo uỷ quyền) | tạo (Lần chạy) Kết quả chạy Đạt, đính kèm ảnh | L1-TC-138 | OMNI-647 (parent OMNI-542) | OK
+- 2026-12-19 23:45:00 | Lê Quang Trường (Claude chạy theo uỷ quyền) | tạo (Lần chạy) Kết quả chạy Đạt, đính kèm không | L1-TC-105 | OMNI-648 (parent OMNI-509) | OK
+- 2026-12-19 23:45:00 | Lê Quang Trường (Claude chạy theo uỷ quyền) | tạo (Lần chạy) Kết quả chạy Đạt, đính kèm ảnh | L1-TC-108 | OMNI-649 (parent OMNI-512) | OK
+- 2026-12-19 23:45:00 | Lê Quang Trường (Claude chạy theo uỷ quyền) | tạo (Lần chạy) Kết quả chạy Đạt, đính kèm không | L1-TC-119 | OMNI-650 (parent OMNI-523) | OK
+- 2026-12-19 23:45:00 | Lê Quang Trường (Claude chạy theo uỷ quyền) | tạo (Lần chạy) Kết quả chạy Đạt, đính kèm không | L1-TC-123 | OMNI-651 (parent OMNI-527) | OK
+- 2026-12-19 23:45:00 | Lê Quang Trường (Claude chạy theo uỷ quyền) | tạo (Lần chạy) Kết quả chạy Đạt, đính kèm không | L1-TC-124 | OMNI-652 (parent OMNI-528) | OK
+- 2026-12-19 23:45:00 | Lê Quang Trường (Claude chạy theo uỷ quyền) | tạo (Lần chạy) Kết quả chạy Đạt, đính kèm không | L1-TC-128 | OMNI-653 (parent OMNI-532) | OK
+- 2026-12-19 23:45:00 | Lê Quang Trường (Claude chạy theo uỷ quyền) | tạo (Lần chạy) Kết quả chạy Đạt, đính kèm không | L1-TC-129 | OMNI-654 (parent OMNI-533) | OK
