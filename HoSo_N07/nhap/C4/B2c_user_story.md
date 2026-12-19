@@ -46,7 +46,7 @@ nguoi_ra_soat: Đặng Hải Đăng
     - `US-402-AC5` (Phân quyền): Cho trước khách chưa đăng nhập (không có JWT token) – Khi gọi `POST /vouchers/apply` – Thì hệ thống chặn yêu cầu và trả HTTP `401` (`YC-402`).
   - **Trang/endpoint:** `/checkout` · `POST /vouchers/apply`
   - **Ngoài phạm vi:** Mobile App.
-  - **Nghi vấn liên quan:** `NV-401` (H-02 – không kiểm lại voucher ở `POST /checkout`), `NV-402` (H-16 – thiếu kiểm kiểu dữ liệu ở `/vouchers/apply`).
+  - **Nghi vấn liên quan:** `NV-401` (H-02 – không kiểm lại voucher ở `POST /checkout`), `NV-402` (H-16 – thiếu kiểm kiểu dữ liệu ở `/vouchers/apply`), `NV-406` (hard reload `/checkout` đẩy về `/login`).
   - **Nguồn:** `BaoCao_OmniMart_CNPM.docx` mục 1.2, 2.1a; `vouchers.js:130-170`; `Checkout.jsx:88-96`; Quan sát `P-C4-1` dòng 2–7.
 
 ### [US-403] Là admin, tôi muốn tạo và xoá voucher
@@ -61,7 +61,7 @@ nguoi_ra_soat: Đặng Hải Đăng
   - **Trang/endpoint:** `/admin/vouchers` · `/admin/vouchers*`
   - **Ngoài phạm vi:** Sửa voucher trên WebAdmin (giao diện không có nút Sửa – `NV-403`); Mobile App.
   - **Nghi vấn liên quan:** `NV-403` (thiếu nút Sửa so với CNPM), `NV-404` (H-10 – trả HTTP 500 `"Server error"` thay vì 400), `NV-405` (`thukho` gõ thẳng URL không bị redirect trên UI).
-  - **Nguồn:** `BaoCao_OmniMart_CNPM.docx` mục 2.1b; `WebAdmin/src/pages/Vouchers.jsx:27-72`; `admin.js:689-718`; Quan sát `P-C4-2` dòng 1–6.
+  - **Nguồn:** `BaoCao_OmniMart_CNPM.docx` mục 2.1b; `WebAdmin/src/pages/Vouchers.jsx:27-72`; `admin.js:689-718`; Quan sát `P-C4-2` dòng 1–7.
 
 ---
 
@@ -99,4 +99,4 @@ nguoi_ra_soat: Đặng Hải Đăng
 ## 5. Thống kê, Tự kiểm & Câu hỏi cần chốt
 - **Thống kê:** 3 US (`US-401`..`US-403`), 13 AC (mỗi US 4–5 AC), phủ `8/8` YC của cụm C4 (100%).
 - **Tự kiểm:** Mọi Story đều có đủ ≥ 1 AC luồng chính, ≥ 1 AC biên/lỗi, ≥ 1 AC phân quyền; mọi AC đều trích mã `YC-xxx`/`LN-xxx` tồn tại trong `B2b_yeu_cau.md`; không có nội dung Mobile App.
-- **Câu hỏi cần chốt:** Cần hoàn tất rà soát (`Prompt R` → `DAT`) và đẩy `B2b_yeu_cau.md` lên Jira trước khi đẩy `B2c_user_story.md` để J-PUSH tạo được liên kết `US relates to YC`.
+- **Câu hỏi cần chốt:** Đã chốt (`B2b_yeu_cau.md` cụm C4 đã `DAT`; giữ thứ tự đẩy Jira: đẩy `B2b` trước rồi đẩy `B2c` để tạo liên kết `US relates to YC`).

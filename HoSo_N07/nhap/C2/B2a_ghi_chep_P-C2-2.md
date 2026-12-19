@@ -8,9 +8,9 @@ nguoi_ra_soat:
 
 # Ghi chép phiên khám phá P-C2-2 (WebAdmin: Quản lý sản phẩm, biến thể, danh mục & phân quyền)
 
-- **Ngày thực hiện:** 2026-12-19 (16:30 – 16:33; bổ sung kiểm API shipper lúc 17:10)
+- **Ngày thực hiện:** 2026-12-19 (16:30 – 16:32 theo dấu thời gian tệp ảnh chụp gốc; bổ sung kiểm API shipper lúc 17:10)
 - **Người thực hiện:** Hà Doãn Quân
-- **Môi trường:** WebAdmin `http://localhost:5173` · Backend `http://localhost:3000` · Đã chạy `seed_qa.sql`
+- **Môi trường:** WebAdmin `http://localhost:5173` · Backend `http://localhost:3000` · CSDL Supabase riêng của Quân (`omnimart-test-quan`, đã chạy `init_schema.sql` + `seed.sql` + `seed_qa.sql` lúc 12:08 ngày 2026-12-19, 7/7 dòng kiểm tra khớp `mong_doi`)
 
 | Giờ | Thao tác | Quan sát | Nghi vấn | Ảnh (tên tệp trong HoSo_N07/bang_chung/) |
 |---|---|---|---|---|
@@ -24,4 +24,4 @@ nguoi_ra_soat:
 | 16:33 | Đăng xuất, thử đăng nhập `customer@gmail.com` / `123456` tại `http://localhost:5173/login`; đồng thời gọi API `GET http://localhost:3000/admin/products` bằng token `customer` | Trên UI: trang tải lại về `/login`, xoá trắng ô nhập và **không hiển thị thông báo lỗi** cho người dùng. Trên API: backend trả HTTP `403`. | Trải nghiệm đăng nhập sai vai trên WebAdmin thiếu thông báo lỗi rõ ràng. | `P-C2-2_06.png` |
 | 17:10 | Dùng token `shipper@gmail.com` gọi API `GET http://localhost:3000/admin/products` và `GET http://localhost:3000/admin/categories` | Cả hai endpoint đều trả HTTP `403`. | – | – |
 
-**Thời lượng thực tế:** 4 phút (16:30 – 16:33 + 1 phút kiểm API lúc 17:10)
+**Thời lượng thực tế:** 4 phút (16:30 – 16:32 theo dấu thời gian tạo tệp ảnh gốc + 1 phút kiểm API lúc 17:10)

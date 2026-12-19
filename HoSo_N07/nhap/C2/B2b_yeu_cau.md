@@ -2,7 +2,7 @@
 buoc: B2b
 cum: C2
 nguoi_viet: Hà Doãn Quân
-trang_thai: CAN_SUA
+trang_thai: CHO_RA_SOAT
 nguoi_ra_soat: Đặng Hải Đăng
 ---
 
@@ -198,10 +198,10 @@ nguoi_ra_soat: Đặng Hải Đăng
 
 ### [P-C2-1] Khám phá WebClient – Trang chủ, Danh mục, Chi tiết SP, Yêu thích
 - **Parent:** `[C2] Sản phẩm, danh mục, yêu thích` · **Assignee:** Hà Doãn Quân
-- **Ngày:** `2026-12-19` · **Thời lượng phút:** `5`
+- **Ngày:** `2026-12-19` · **Thời lượng phút:** `4`
 - **Description:**
   - **Hiến chương:** `HoSo_N07/nhap/C2/B2a_hien_chuong.md` mục 2 (phủ `US-201`, `US-202`, `US-203`).
-  - **Thời lượng thực tế:** 5 phút (16:26 – 16:30 + 1 phút kiểm API `GET /favorites` lúc 16:44).
+  - **Thời lượng thực tế:** 4 phút (16:27 – 16:29 theo dấu thời gian tệp ảnh gốc + 1 phút kiểm API `GET /favorites` lúc 16:44; chạy trên CSDL Supabase riêng `omnimart-test-quan` đã chạy `seed_qa.sql` lúc 12:08).
   - **Phát hiện chính:** Lọc/tìm kiếm `[QA]` và danh mục rỗng hoạt động đúng; tìm kiếm không có kết quả không có thông báo rỗng (`NV-201`); xác nhận H-15 giao diện không hiển thị tồn kho và không chặn thêm quá tồn kho (`NV-202`); `/product/999999` xử lý 404 đúng; tab Yêu thích rỗng hiển thị đúng; `GET /favorites` không token trả 401.
   - **YC/NV sinh ra:** `YC-201`..`YC-207`, `LN-201`, `LN-202`, `NV-201`, `NV-202`.
 
@@ -210,7 +210,7 @@ nguoi_ra_soat: Đặng Hải Đăng
 - **Ngày:** `2026-12-19` · **Thời lượng phút:** `4`
 - **Description:**
   - **Hiến chương:** `HoSo_N07/nhap/C2/B2a_hien_chuong.md` mục 3 (phủ `US-204`, `US-205`).
-  - **Thời lượng thực tế:** 4 phút (16:30 – 16:33 + 1 phút kiểm API `shipper` lúc 17:10).
+  - **Thời lượng thực tế:** 4 phút (16:30 – 16:32 theo dấu thời gian tệp ảnh gốc + 1 phút kiểm API `shipper` lúc 17:10; chạy trên CSDL Supabase riêng `omnimart-test-quan`).
   - **Phát hiện chính:** Tạo và xoá 2 bước sản phẩm hoạt động đúng; giá âm `-10000` trả HTTP 500 thay vì 400 (`NV-203`); lọc SP từ thẻ danh mục hoạt động đúng; `/admin/categories` thiếu chọn cha/sửa/xoá so với CNPM (`NV-204`); `thukho` vào bình thường; `cskh` gõ thẳng URL không bị redirect mà hiện trang rỗng kèm API 403 (`NV-205`); `customer` đăng nhập WebAdmin bị tải lại `/login` không có thông báo lỗi (`NV-207`) và API trả 403; `shipper` gọi `/admin/products` và `/admin/categories` nhận HTTP 403.
   - **YC/NV sinh ra:** `YC-208`..`YC-210`, `LN-203`, `NV-203`..`NV-207`.
 
@@ -250,4 +250,5 @@ nguoi_ra_soat: Đặng Hải Đăng
 ---
 
 ## 7. Lịch sử sửa
-- **2026-12-19:** Sửa theo góp ý rà soát của Đặng Hải Đăng (`B2b_yeu_cau_ra_soat.md`): (1) cập nhật giờ và `Thời lượng phút` thực tế cho `P-C2-1` (5 phút), `P-C2-2` (4 phút) khớp tệp ghi chép không chồng giờ; (2) bổ sung kiểm chứng thực tế HTTP 403 bằng `shipper@gmail.com` cho `YC-210`; (3) sửa `Số lần thử lại` của `LN-202` thành 1; (4) thêm `NV-206` (xoá `order_items` ảnh hưởng C5), `NV-207` (`customer` đăng nhập WebAdmin thiếu thông báo lỗi), bổ sung nguồn `init_schema.sql:145` cho `LN-203`, làm rõ nguồn phần 404 trong `YC-204`.
+- **2026-12-19 (lần 1):** Sửa theo góp ý rà soát của Đặng Hải Đăng (`B2b_yeu_cau_ra_soat.md`): (1) cập nhật giờ và `Thời lượng phút` thực tế cho `P-C2-1`, `P-C2-2`; (2) bổ sung kiểm chứng thực tế HTTP 403 bằng `shipper@gmail.com` cho `YC-210`; (3) sửa `Số lần thử lại` của `LN-202` thành 1; (4) thêm `NV-206`, `NV-207`, nguồn `init_schema.sql:145` cho `LN-203`, làm rõ nguồn phần 404 trong `YC-204`.
+- **2026-12-19 (lần 2):** Sửa theo góp ý lần rà 2 của Đặng Hải Đăng: (1) căn cứ trực tiếp dấu thời gian tạo tệp ảnh chụp gốc (`16:27:15` → `16:29:10` cho `P-C2-1`, `16:30:27` → `16:32:28` cho `P-C2-2`), ghi rõ nguồn giờ và cập nhật `P-C2-1` = 4 phút, `P-C2-2` = 4 phút; (2) ghi rõ Môi trường dùng CSDL Supabase riêng của Quân (`omnimart-test-quan`), đã chạy `seed_qa.sql` lúc 12:08 ngày 2026-12-19 (7/7 dòng khớp `mong_doi`).

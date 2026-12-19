@@ -74,8 +74,8 @@ nguoi_ra_soat:
     - `US-204-AC4` (Phân quyền): Cho trước người dùng có vai `cskh`, `shipper` hoặc `customer` – Khi truy cập `/admin/products` hoặc gọi API `/admin/products*` – Thì `cskh`/`shipper` không thấy menu `Sản phẩm`, API trả HTTP `403`, và `customer` bị chặn khỏi WebAdmin (`YC-210`).
   - **Trang/endpoint:** `/admin/products` · `/admin/products*`, `/admin/variants/:id`
   - **Ngoài phạm vi:** Mobile App; quản lý sản phẩm theo `seller`/shop (mục 9.3).
-  - **Nghi vấn liên quan:** `NV-203` (giá âm trả HTTP 500 thay vì 400), `NV-205` (`cskh` gõ thẳng URL không bị redirect trên UI).
-  - **Nguồn:** `BaoCao_OmniMart_CNPM.docx` mục 1.2, 2.1b; `WebAdmin/src/pages/Products.jsx:25-111`; `admin.js:198-419`; Quan sát `P-C2-2` dòng 1–3, 6–8.
+  - **Nghi vấn liên quan:** `NV-203` (giá âm trả HTTP 500 thay vì 400), `NV-205` (`cskh` gõ thẳng URL không bị redirect trên UI), `NV-206` (xoá sản phẩm xoá luôn `order_items` đơn cũ ảnh hưởng C5), `NV-207` (`customer` đăng nhập WebAdmin thiếu thông báo lỗi).
+  - **Nguồn:** `BaoCao_OmniMart_CNPM.docx` mục 1.2, 2.1b; `WebAdmin/src/pages/Products.jsx:25-111`; `admin.js:198-419`; Quan sát `P-C2-2` dòng 1–3, 6–9.
 
 ### [US-205] Là admin/thủ kho, tôi muốn xem và thêm danh mục
 - **Work type:** Story · **Parent:** `[C2] Sản phẩm, danh mục, yêu thích` · **Assignee:** Hà Doãn Quân · **Ưu tiên kiểm thử:** Cao · **Labels:** `c2`
@@ -88,8 +88,8 @@ nguoi_ra_soat:
     - `US-205-AC4` (Phân quyền): Cho trước người dùng có vai `cskh`, `shipper` hoặc `customer` – Khi truy cập `/admin/categories` hoặc gọi `GET/POST /admin/categories` – Thì `cskh`/`shipper` không thấy menu `Danh mục` và API trả HTTP `403`, còn `customer` bị chặn khỏi WebAdmin (`YC-210`).
   - **Trang/endpoint:** `/admin/categories` · `GET/POST /admin/categories`
   - **Ngoài phạm vi:** Sửa/xoá danh mục (web không có chức năng theo mục 9.3); Mobile App.
-  - **Nghi vấn liên quan:** `NV-204` (thiếu chọn `parent_id`/sửa/xoá so với CNPM), `NV-205` (`cskh` gõ thẳng URL không bị redirect trên UI).
-  - **Nguồn:** `BaoCao_OmniMart_CNPM.docx` mục 2.1b; `WebAdmin/src/pages/Categories.jsx:20-120`; `admin.js:721-739`; Quan sát `P-C2-2` dòng 4–8.
+  - **Nghi vấn liên quan:** `NV-204` (thiếu chọn `parent_id`/sửa/xoá so với CNPM), `NV-205` (`cskh` gõ thẳng URL không bị redirect trên UI), `NV-207` (`customer` đăng nhập WebAdmin thiếu thông báo lỗi).
+  - **Nguồn:** `BaoCao_OmniMart_CNPM.docx` mục 2.1b; `WebAdmin/src/pages/Categories.jsx:20-120`; `admin.js:721-739`; Quan sát `P-C2-2` dòng 4–9.
 
 ---
 
