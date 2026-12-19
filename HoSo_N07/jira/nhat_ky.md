@@ -1150,3 +1150,61 @@
 | 2026-12-19 21:38:08 | Trương Nguyễn Chí Nguyên | Sửa (Phân tích đầu vào – điền Ca tương ứng) | PT-304 | OMNI-379 | Thành công |
 | 2026-12-19 21:38:10 | Trương Nguyễn Chí Nguyên | Sửa (Phân tích đầu vào – điền Ca tương ứng) | PT-305 | OMNI-380 | Thành công |
 | 2026-12-19 21:38:12 | Trương Nguyễn Chí Nguyên | Sửa (Phân tích đầu vào – điền Ca tương ứng) | PT-306 | OMNI-381 | Thành công |
+| 2026-12-19 21:43:38 | Trương Nguyễn Chí Nguyên | Tạo (Bộ dữ liệu) | DL-301 | OMNI-499 | Thành công |
+| 2026-12-19 21:43:41 | Trương Nguyễn Chí Nguyên | Tạo (Bộ dữ liệu) | DL-302 | OMNI-500 | Thành công |
+| 2026-12-19 21:43:45 | Trương Nguyễn Chí Nguyên | Tạo (Bộ dữ liệu) | DL-303 | OMNI-501 | Thành công |
+| 2026-12-19 21:43:48 | Trương Nguyễn Chí Nguyên | Tạo (Bộ dữ liệu) | DL-304 | OMNI-502 | Thành công |
+| 2026-12-19 21:43:51 | Trương Nguyễn Chí Nguyên | Tạo (Bộ dữ liệu) | DL-305 | OMNI-503 | Thành công |
+| 2026-12-19 21:43:54 | Trương Nguyễn Chí Nguyên | Tạo (Bộ dữ liệu) | DL-306 | OMNI-504 | Thành công |
+| 2026-12-19 21:43:57 | Trương Nguyễn Chí Nguyên | Liên kết (relates to TC-301/OMNI-474) | DL-301 | OMNI-499 | Thành công |
+| 2026-12-19 21:43:57 | Trương Nguyễn Chí Nguyên | Liên kết (relates to TC-302/OMNI-475) | DL-301 | OMNI-499 | Thành công |
+| 2026-12-19 21:43:57 | Trương Nguyễn Chí Nguyên | Liên kết (relates to TC-303/OMNI-476) | DL-301 | OMNI-499 | Thành công |
+| 2026-12-19 21:43:57 | Trương Nguyễn Chí Nguyên | Liên kết (relates to TC-304/OMNI-477) | DL-301 | OMNI-499 | Thành công |
+| 2026-12-19 21:43:57 | Trương Nguyễn Chí Nguyên | Liên kết (relates to TC-306/OMNI-479) | DL-301 | OMNI-499 | Thành công |
+| 2026-12-19 21:43:57 | Trương Nguyễn Chí Nguyên | Liên kết (relates to TC-307/OMNI-480) | DL-301 | OMNI-499 | Thành công |
+| 2026-12-19 21:43:57 | Trương Nguyễn Chí Nguyên | Liên kết (relates to TC-308/OMNI-481) | DL-301 | OMNI-499 | Thành công |
+| 2026-12-19 21:43:57 | Trương Nguyễn Chí Nguyên | Liên kết (relates to TC-309/OMNI-482) | DL-301 | OMNI-499 | Thành công |
+| 2026-12-19 21:43:57 | Trương Nguyễn Chí Nguyên | Liên kết (relates to TC-311/OMNI-484) | DL-301 | OMNI-499 | Thành công |
+| 2026-12-19 21:43:57 | Trương Nguyễn Chí Nguyên | Liên kết (relates to TC-312/OMNI-485) | DL-301 | OMNI-499 | Thành công |
+| 2026-12-19 21:43:57 | Trương Nguyễn Chí Nguyên | Liên kết (relates to TC-313/OMNI-486) | DL-301 | OMNI-499 | Thành công |
+| 2026-12-19 21:43:57 | Trương Nguyễn Chí Nguyên | Liên kết (relates to TC-314/OMNI-487) | DL-301 | OMNI-499 | Thành công |
+| 2026-12-19 21:43:57 | Trương Nguyễn Chí Nguyên | Liên kết (relates to TC-315/OMNI-488) | DL-301 | OMNI-499 | Thành công |
+| 2026-12-19 21:43:57 | Trương Nguyễn Chí Nguyên | Liên kết (relates to TC-316/OMNI-489) | DL-301 | OMNI-499 | Thành công |
+| 2026-12-19 21:43:57 | Trương Nguyễn Chí Nguyên | Liên kết (relates to TC-317/OMNI-490) | DL-301 | OMNI-499 | Thành công |
+| 2026-12-19 21:43:57 | Trương Nguyễn Chí Nguyên | Liên kết (relates to TC-318/OMNI-491) | DL-301 | OMNI-499 | Thành công |
+| 2026-12-19 21:43:57 | Trương Nguyễn Chí Nguyên | Liên kết (relates to TC-319/OMNI-492) | DL-301 | OMNI-499 | Thành công |
+| 2026-12-19 21:43:57 | Trương Nguyễn Chí Nguyên | Liên kết (relates to TC-320/OMNI-493) | DL-301 | OMNI-499 | Thành công |
+| 2026-12-19 21:43:57 | Trương Nguyễn Chí Nguyên | Liên kết (relates to TC-321/OMNI-494) | DL-301 | OMNI-499 | Thành công |
+| 2026-12-19 21:43:57 | Trương Nguyễn Chí Nguyên | Liên kết (relates to TC-322/OMNI-495) | DL-301 | OMNI-499 | Thành công |
+| 2026-12-19 21:43:57 | Trương Nguyễn Chí Nguyên | Liên kết (relates to TC-323/OMNI-496) | DL-301 | OMNI-499 | Thành công |
+| 2026-12-19 21:43:57 | Trương Nguyễn Chí Nguyên | Liên kết (relates to TC-325/OMNI-498) | DL-301 | OMNI-499 | Thành công |
+| 2026-12-19 21:43:59 | Trương Nguyễn Chí Nguyên | Liên kết (relates to TC-311/OMNI-484) | DL-302 | OMNI-500 | Thành công |
+| 2026-12-19 21:43:59 | Trương Nguyễn Chí Nguyên | Liên kết (relates to TC-312/OMNI-485) | DL-302 | OMNI-500 | Thành công |
+| 2026-12-19 21:43:59 | Trương Nguyễn Chí Nguyên | Liên kết (relates to TC-313/OMNI-486) | DL-302 | OMNI-500 | Thành công |
+| 2026-12-19 21:43:59 | Trương Nguyễn Chí Nguyên | Liên kết (relates to TC-314/OMNI-487) | DL-302 | OMNI-500 | Thành công |
+| 2026-12-19 21:43:59 | Trương Nguyễn Chí Nguyên | Liên kết (relates to TC-315/OMNI-488) | DL-302 | OMNI-500 | Thành công |
+| 2026-12-19 21:43:59 | Trương Nguyễn Chí Nguyên | Liên kết (relates to TC-316/OMNI-489) | DL-302 | OMNI-500 | Thành công |
+| 2026-12-19 21:43:59 | Trương Nguyễn Chí Nguyên | Liên kết (relates to TC-317/OMNI-490) | DL-302 | OMNI-500 | Thành công |
+| 2026-12-19 21:43:59 | Trương Nguyễn Chí Nguyên | Liên kết (relates to TC-318/OMNI-491) | DL-302 | OMNI-500 | Thành công |
+| 2026-12-19 21:43:59 | Trương Nguyễn Chí Nguyên | Liên kết (relates to TC-319/OMNI-492) | DL-302 | OMNI-500 | Thành công |
+| 2026-12-19 21:43:59 | Trương Nguyễn Chí Nguyên | Liên kết (relates to TC-320/OMNI-493) | DL-302 | OMNI-500 | Thành công |
+| 2026-12-19 21:43:59 | Trương Nguyễn Chí Nguyên | Liên kết (relates to TC-321/OMNI-494) | DL-302 | OMNI-500 | Thành công |
+| 2026-12-19 21:43:59 | Trương Nguyễn Chí Nguyên | Liên kết (relates to TC-325/OMNI-498) | DL-302 | OMNI-500 | Thành công |
+| 2026-12-19 21:44:01 | Trương Nguyễn Chí Nguyên | Liên kết (relates to TC-301/OMNI-474) | DL-303 | OMNI-501 | Thành công |
+| 2026-12-19 21:44:01 | Trương Nguyễn Chí Nguyên | Liên kết (relates to TC-302/OMNI-475) | DL-303 | OMNI-501 | Thành công |
+| 2026-12-19 21:44:01 | Trương Nguyễn Chí Nguyên | Liên kết (relates to TC-303/OMNI-476) | DL-303 | OMNI-501 | Thành công |
+| 2026-12-19 21:44:01 | Trương Nguyễn Chí Nguyên | Liên kết (relates to TC-304/OMNI-477) | DL-303 | OMNI-501 | Thành công |
+| 2026-12-19 21:44:01 | Trương Nguyễn Chí Nguyên | Liên kết (relates to TC-305/OMNI-478) | DL-303 | OMNI-501 | Thành công |
+| 2026-12-19 21:44:01 | Trương Nguyễn Chí Nguyên | Liên kết (relates to TC-323/OMNI-496) | DL-303 | OMNI-501 | Thành công |
+| 2026-12-19 21:44:03 | Trương Nguyễn Chí Nguyên | Liên kết (relates to TC-316/OMNI-489) | DL-304 | OMNI-502 | Thành công |
+| 2026-12-19 21:44:03 | Trương Nguyễn Chí Nguyên | Liên kết (relates to TC-319/OMNI-492) | DL-304 | OMNI-502 | Thành công |
+| 2026-12-19 21:44:04 | Trương Nguyễn Chí Nguyên | Liên kết (relates to TC-307/OMNI-480) | DL-305 | OMNI-503 | Thành công |
+| 2026-12-19 21:44:04 | Trương Nguyễn Chí Nguyên | Liên kết (relates to TC-308/OMNI-481) | DL-305 | OMNI-503 | Thành công |
+| 2026-12-19 21:44:04 | Trương Nguyễn Chí Nguyên | Liên kết (relates to TC-309/OMNI-482) | DL-305 | OMNI-503 | Thành công |
+| 2026-12-19 21:44:07 | Trương Nguyễn Chí Nguyên | Liên kết (relates to TC-308/OMNI-481) | DL-306 | OMNI-504 | Thành công |
+| 2026-12-19 21:44:07 | Trương Nguyễn Chí Nguyên | Liên kết (relates to TC-310/OMNI-483) | DL-306 | OMNI-504 | Thành công |
+| 2026-12-19 21:44:07 | Trương Nguyễn Chí Nguyên | Liên kết (relates to TC-318/OMNI-491) | DL-306 | OMNI-504 | Thành công |
+| 2026-12-19 21:44:07 | Trương Nguyễn Chí Nguyên | Liên kết (relates to TC-319/OMNI-492) | DL-306 | OMNI-504 | Thành công |
+| 2026-12-19 21:44:07 | Trương Nguyễn Chí Nguyên | Liên kết (relates to TC-322/OMNI-495) | DL-306 | OMNI-504 | Thành công |
+| 2026-12-19 21:44:07 | Trương Nguyễn Chí Nguyên | Liên kết (relates to TC-324/OMNI-497) | DL-306 | OMNI-504 | Thành công |
+| 2026-12-19 21:44:07 | Trương Nguyễn Chí Nguyên | Liên kết (relates to TC-325/OMNI-498) | DL-306 | OMNI-504 | Thành công |
