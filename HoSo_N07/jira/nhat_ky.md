@@ -1216,6 +1216,7 @@
 ## 2026-12-19 22:00 – Nguyễn Phan Anh – J-PUSH B5 cụm C6 & C7 (space `OMNI`)
 - Cụm C6: tạo 3 Phân tích đầu vào (`PT-601`→`OMNI-558`, `PT-602`→`OMNI-559`, `PT-603`→`OMNI-560`), sửa Description 5 Kịch bản (`OMNI-544`, `OMNI-545`, `OMNI-546`, `OMNI-547`, `OMNI-549`) + 8 liên kết `Relates` → **Thành công**.
 - Cụm C7: tạo 3 Phân tích đầu vào (`PT-701`→`OMNI-561`, `PT-702`→`OMNI-562`, `PT-703`→`OMNI-564`), sửa Description 3 Kịch bản (`OMNI-552`, `OMNI-554`, `OMNI-555`) + 8 liên kết `Relates` → **Thành công**.
+
 ## 2026-12-19 22:02:52 – J-PUSH B8 cụm C5 (3 tạo, 75 liên kết)
 
 - 2026-12-19 22:02:52 | Đặng Hải Đăng | tạo (Bộ dữ liệu) Phải dọn Không, Riêng tư Có – đã ẩn danh | DL-501 | OMNI-556 | OK
@@ -1751,3 +1752,7 @@
 - 2026-12-19 22:10:00 | Lê Quang Trường | sửa (Phân tích đầu vào) Description điền mục Ca tương ứng | PT-108 | OMNI-416 | OK
 - 2026-12-19 22:10:00 | Lê Quang Trường | sửa (Phân tích đầu vào) Description điền mục Ca tương ứng | PT-109 | OMNI-417 | OK
 - 2026-12-19 22:10:00 | Lê Quang Trường | sửa (Phân tích đầu vào) Description điền mục Ca tương ứng | PT-110 | OMNI-418 | OK
+
+## 2026-12-19 22:08 – Nguyễn Phan Anh – J-PUSH B6 cụm C6 & C7 (space `OMNI`)
+- Cụm C6 (Parent `OMNI-65`): tạo 15 Ca kiểm thử (`TC-601`→`OMNI-565` .. `TC-615`→`OMNI-579`), cập nhật `Ca tương ứng` trên 3 Phân tích đầu vào (`OMNI-558`..`OMNI-560`) + 64 liên kết `Relates` (`11301`–`11364`) → **Thành công**.
+- Cụm C7 (Parent `OMNI-66`): tạo 15 Ca kiểm thử (`TC-701`→`OMNI-580` .. `TC-715`→`OMNI-594`), cập nhật `Ca tương ứng` trên 3 Phân tích đầu vào (`OMNI-561`, `OMNI-562`, `OMNI-564`) + 58 liên kết `Relates` (`11365`–`11422`) → **Thành công**.
