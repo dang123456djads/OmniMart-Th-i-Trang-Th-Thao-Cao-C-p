@@ -2,7 +2,7 @@
 buoc: B2c
 cum: C2
 nguoi_viet: Hà Doãn Quân
-trang_thai: DAT
+trang_thai: DA_DAY_JIRA
 nguoi_ra_soat: Đặng Hải Đăng
 ---
 
@@ -48,7 +48,7 @@ nguoi_ra_soat: Đặng Hải Đăng
   - **Trang/endpoint:** `/product/:id` · `GET /products/:id`, `GET /reviews/:id`
   - **Ngoài phạm vi:** Mobile App; chat theo sản phẩm (mục 9.3).
   - **Nghi vấn liên quan:** `NV-202` (H-15 – không hiển thị tồn kho và không chặn thêm quá tồn kho).
-  - **Nguồn:** `BaoCao_OmniMart_CNPM.docx` mục 2.1a; `ProductDetail.jsx:24-155`; `products.js:31-100`; Quan sát `P-C2-1` dòng 4–7.
+  - **Nguồn:** `BaoCao_OmniMart_CNPM.docx` mục 2.1a; `ProductDetail.jsx:24-155`; `products.js:31-100`; Quan sát `P-C2-1` dòng 4, 5, 7, 8.
 
 ### [US-203] Là customer, tôi muốn xem danh sách sản phẩm yêu thích
 - **Work type:** Story · **Parent:** `[C2] Sản phẩm, danh mục, yêu thích` · **Assignee:** Hà Doãn Quân · **Ưu tiên kiểm thử:** Trung bình · **Labels:** `c2`
@@ -61,7 +61,7 @@ nguoi_ra_soat: Đặng Hải Đăng
   - **Trang/endpoint:** `/profile` (tab Yêu thích) · `GET /favorites`
   - **Ngoài phạm vi:** Thêm/bỏ yêu thích (`POST /favorites/toggle` – web không có nút theo mục 9.3); Mobile App.
   - **Nghi vấn liên quan:** Không.
-  - **Nguồn:** `README.md` mục Kiến trúc WebClient; `Profile.jsx:41,75-78,352-355`; `favorites.js:55-73`; Quan sát `P-C2-1` dòng 8–9.
+  - **Nguồn:** `README.md` mục Kiến trúc WebClient; `Profile.jsx:41,75-78,352-355`; `favorites.js:55-73`; Quan sát `P-C2-1` dòng 6, 9.
 
 ### [US-204] Là admin/thủ kho, tôi muốn quản lý sản phẩm và biến thể
 - **Work type:** Story · **Parent:** `[C2] Sản phẩm, danh mục, yêu thích` · **Assignee:** Hà Doãn Quân · **Ưu tiên kiểm thử:** Cao · **Labels:** `c2`
@@ -133,4 +133,4 @@ nguoi_ra_soat: Đặng Hải Đăng
 ## 5. Thống kê, Tự kiểm & Câu hỏi cần chốt
 - **Thống kê:** 5 US (`US-201`..`US-205`), 19 AC (mỗi US 3–4 AC), phủ `10/10` YC của cụm C2 (100%).
 - **Tự kiểm:** Mọi Story đều có đủ ≥ 1 AC luồng chính, ≥ 1 AC biên/lỗi, ≥ 1 AC phân quyền; mọi AC đều trích mã `YC-xxx`/`LN-xxx` tồn tại trong `B2b_yeu_cau.md`; không viết Story cho mục 9.3.
-- **Câu hỏi cần chốt:** Cần hoàn tất rà soát (`Prompt R` → `DAT`) và đẩy `B2b_yeu_cau.md` lên Jira trước khi đẩy `B2c_user_story.md` để J-PUSH tạo được liên kết `US relates to YC`.
+- **Câu hỏi cần chốt:** Đã chốt (`B2b_yeu_cau.md` cụm C2 đã `DAT`; giữ thứ tự đẩy Jira: đẩy `B2b` trước rồi đẩy `B2c` để tạo liên kết `US relates to YC`).
