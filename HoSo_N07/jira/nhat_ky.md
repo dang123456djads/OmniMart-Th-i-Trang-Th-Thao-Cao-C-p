@@ -605,3 +605,40 @@
 - 2026-12-19 20:50:01 | Đặng Hải Đăng | sửa (Kịch bản) Số ca dự kiến 3 → 2, Description mục Cách tính | KB-515 | OMNI-304 | OK
 - 2026-12-19 20:50:01 | Đặng Hải Đăng | sửa (Kịch bản) Số ca dự kiến 4 → 2, Description mục Cách tính | KB-516 | OMNI-305 | OK
 - 2026-12-19 20:50:01 | Đặng Hải Đăng | sửa (Kịch bản) Số ca dự kiến 2 → 1, Description mục Cách tính | KB-517 | OMNI-306 | OK
+- 2026-12-19 20:55:00 | Lê Quang Trường | tạo (Story) | US-101 | OMNI-319 | OK
+- 2026-12-19 20:55:00 | Lê Quang Trường | tạo (Story) | US-102 | OMNI-320 | OK
+- 2026-12-19 20:55:00 | Lê Quang Trường | tạo (Story) | US-103 | OMNI-321 | OK
+- 2026-12-19 20:55:00 | Lê Quang Trường | tạo (Story) | US-104 | OMNI-322 | OK
+- 2026-12-19 20:55:00 | Lê Quang Trường | tạo (Story) | US-105 | OMNI-323 | OK
+- 2026-12-19 20:55:00 | Lê Quang Trường | liên kết (relates to) | US-101 ↔ YC-101 | OMNI-319 ↔ OMNI-253 | OK
+- 2026-12-19 20:55:00 | Lê Quang Trường | liên kết (relates to) | US-101 ↔ YC-102 | OMNI-319 ↔ OMNI-254 | OK
+- 2026-12-19 20:55:00 | Lê Quang Trường | liên kết (relates to) | US-101 ↔ YC-103 | OMNI-319 ↔ OMNI-255 | OK
+- 2026-12-19 20:55:00 | Lê Quang Trường | liên kết (relates to) | US-101 ↔ YC-104 | OMNI-319 ↔ OMNI-256 | OK
+- 2026-12-19 20:55:00 | Lê Quang Trường | liên kết (relates to) | US-101 ↔ YC-105 | OMNI-319 ↔ OMNI-257 | OK
+- 2026-12-19 20:55:00 | Lê Quang Trường | liên kết (relates to) | US-101 ↔ P-C1-1 | OMNI-319 ↔ OMNI-251 | OK
+- 2026-12-19 20:55:00 | Lê Quang Trường | liên kết (relates to) | US-102 ↔ YC-106 | OMNI-320 ↔ OMNI-258 | OK
+- 2026-12-19 20:55:00 | Lê Quang Trường | liên kết (relates to) | US-102 ↔ YC-107 | OMNI-320 ↔ OMNI-259 | OK
+- 2026-12-19 20:55:00 | Lê Quang Trường | liên kết (relates to) | US-102 ↔ YC-108 | OMNI-320 ↔ OMNI-260 | OK
+- 2026-12-19 20:55:00 | Lê Quang Trường | liên kết (relates to) | US-102 ↔ YC-109 | OMNI-320 ↔ OMNI-261 | OK
+- 2026-12-19 20:55:00 | Lê Quang Trường | liên kết (relates to) | US-102 ↔ YC-110 | OMNI-320 ↔ OMNI-262 | OK
+- 2026-12-19 20:55:00 | Lê Quang Trường | liên kết (relates to) | US-102 ↔ YC-111 | OMNI-320 ↔ OMNI-263 | OK
+- 2026-12-19 20:55:00 | Lê Quang Trường | liên kết (relates to) | US-102 ↔ P-C1-1 | OMNI-320 ↔ OMNI-251 | OK
+- 2026-12-19 20:55:00 | Lê Quang Trường | liên kết (relates to) | US-102 ↔ P-C1-2 | OMNI-320 ↔ OMNI-252 | OK
+- 2026-12-19 20:55:00 | Lê Quang Trường | liên kết (relates to) | US-103 ↔ YC-112 | OMNI-321 ↔ OMNI-264 | OK
+- 2026-12-19 20:55:00 | Lê Quang Trường | liên kết (relates to) | US-103 ↔ YC-113 | OMNI-321 ↔ OMNI-265 | OK
+- 2026-12-19 20:55:00 | Lê Quang Trường | liên kết (relates to) | US-103 ↔ YC-114 | OMNI-321 ↔ OMNI-266 | OK
+- 2026-12-19 20:55:00 | Lê Quang Trường | liên kết (relates to) | US-103 ↔ YC-115 | OMNI-321 ↔ OMNI-267 | OK
+- 2026-12-19 20:55:00 | Lê Quang Trường | liên kết (relates to) | US-103 ↔ YC-116 | OMNI-321 ↔ OMNI-268 | OK
+- 2026-12-19 20:55:00 | Lê Quang Trường | liên kết (relates to) | US-103 ↔ P-C1-1 | OMNI-321 ↔ OMNI-251 | OK
+- 2026-12-19 20:55:00 | Lê Quang Trường | liên kết (relates to) | US-104 ↔ YC-117 | OMNI-322 ↔ OMNI-269 | OK
+- 2026-12-19 20:55:00 | Lê Quang Trường | liên kết (relates to) | US-104 ↔ YC-118 | OMNI-322 ↔ OMNI-271 | OK
+- 2026-12-19 20:55:00 | Lê Quang Trường | liên kết (relates to) | US-104 ↔ YC-119 | OMNI-322 ↔ OMNI-272 | OK
+- 2026-12-19 20:55:00 | Lê Quang Trường | liên kết (relates to) | US-104 ↔ YC-120 | OMNI-322 ↔ OMNI-273 | OK
+- 2026-12-19 20:55:00 | Lê Quang Trường | liên kết (relates to) | US-104 ↔ YC-121 | OMNI-322 ↔ OMNI-274 | OK
+- 2026-12-19 20:55:00 | Lê Quang Trường | liên kết (relates to) | US-104 ↔ YC-124 | OMNI-322 ↔ OMNI-277 | OK
+- 2026-12-19 20:55:00 | Lê Quang Trường | liên kết (relates to) | US-104 ↔ P-C1-2 | OMNI-322 ↔ OMNI-252 | OK
+- 2026-12-19 20:55:00 | Lê Quang Trường | liên kết (relates to) | US-105 ↔ YC-122 | OMNI-323 ↔ OMNI-275 | OK
+- 2026-12-19 20:55:00 | Lê Quang Trường | liên kết (relates to) | US-105 ↔ YC-123 | OMNI-323 ↔ OMNI-276 | OK
+- 2026-12-19 20:55:00 | Lê Quang Trường | liên kết (relates to) | US-105 ↔ YC-124 | OMNI-323 ↔ OMNI-277 | OK
+- 2026-12-19 20:55:00 | Lê Quang Trường | liên kết (relates to) | US-105 ↔ YC-125 | OMNI-323 ↔ OMNI-279 | OK
+- 2026-12-19 20:55:00 | Lê Quang Trường | liên kết (relates to) | US-105 ↔ P-C1-2 | OMNI-323 ↔ OMNI-252 | OK
