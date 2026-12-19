@@ -987,3 +987,43 @@
 - 2026-12-19 21:36:19 | Đặng Hải Đăng | sửa (Phân tích đầu vào) Description điền mục Ca tương ứng | PT-506 | OMNI-329 | OK
 - 2026-12-19 21:36:19 | Đặng Hải Đăng | sửa (Phân tích đầu vào) Description điền mục Ca tương ứng | PT-507 | OMNI-330 | OK
 - 2026-12-19 21:36:19 | Đặng Hải Đăng | sửa (Phân tích đầu vào) Description điền mục Ca tương ứng | PT-508 | OMNI-331 | OK
+- 2026-12-19 21:30:00 | Lê Quang Trường | tạo (Phân tích đầu vào) | PT-101 | OMNI-408 | OK
+- 2026-12-19 21:30:00 | Lê Quang Trường | tạo (Phân tích đầu vào) | PT-102 | OMNI-409 | OK
+- 2026-12-19 21:30:00 | Lê Quang Trường | tạo (Phân tích đầu vào) | PT-103 | OMNI-410 | OK
+- 2026-12-19 21:30:00 | Lê Quang Trường | tạo (Phân tích đầu vào) | PT-104 | OMNI-411 | OK
+- 2026-12-19 21:30:00 | Lê Quang Trường | tạo (Phân tích đầu vào) | PT-105 | OMNI-413 | OK
+- 2026-12-19 21:30:00 | Lê Quang Trường | tạo (Phân tích đầu vào) | PT-106 | OMNI-414 | OK
+- 2026-12-19 21:30:00 | Lê Quang Trường | tạo (Phân tích đầu vào) | PT-107 | OMNI-415 | OK
+- 2026-12-19 21:30:00 | Lê Quang Trường | tạo (Phân tích đầu vào) | PT-108 | OMNI-416 | OK
+- 2026-12-19 21:30:00 | Lê Quang Trường | tạo (Phân tích đầu vào) | PT-109 | OMNI-417 | OK
+- 2026-12-19 21:30:00 | Lê Quang Trường | tạo (Phân tích đầu vào) | PT-110 | OMNI-418 | OK
+- 2026-12-19 21:30:00 | Lê Quang Trường | tạo (Nghi vấn) | NV-119 | OMNI-419 | OK
+- 2026-12-19 21:30:00 | Lê Quang Trường | tạo (Nghi vấn) | NV-120 | OMNI-420 | OK
+- 2026-12-19 21:30:00 | Lê Quang Trường | liên kết (relates to) | PT-101 ↔ YC-101 | OMNI-408 ↔ OMNI-253 | OK
+- 2026-12-19 21:30:00 | Lê Quang Trường | liên kết (relates to) | PT-101 ↔ YC-103 | OMNI-408 ↔ OMNI-255 | OK
+- 2026-12-19 21:30:00 | Lê Quang Trường | liên kết (relates to) | PT-102 ↔ YC-102 | OMNI-409 ↔ OMNI-254 | OK
+- 2026-12-19 21:30:00 | Lê Quang Trường | liên kết (relates to) | PT-102 ↔ YC-104 | OMNI-409 ↔ OMNI-256 | OK
+- 2026-12-19 21:30:00 | Lê Quang Trường | liên kết (relates to) | PT-103 ↔ YC-104 | OMNI-410 ↔ OMNI-256 | OK
+- 2026-12-19 21:30:00 | Lê Quang Trường | liên kết (relates to) | PT-104 ↔ YC-106 | OMNI-411 ↔ OMNI-258 | OK
+- 2026-12-19 21:30:00 | Lê Quang Trường | liên kết (relates to) | PT-104 ↔ YC-107 | OMNI-411 ↔ OMNI-259 | OK
+- 2026-12-19 21:30:00 | Lê Quang Trường | liên kết (relates to) | PT-104 ↔ YC-108 | OMNI-411 ↔ OMNI-260 | OK
+- 2026-12-19 21:30:00 | Lê Quang Trường | liên kết (relates to) | PT-104 ↔ YC-109 | OMNI-411 ↔ OMNI-261 | OK
+- 2026-12-19 21:30:00 | Lê Quang Trường | liên kết (relates to) | PT-105 ↔ YC-112 | OMNI-413 ↔ OMNI-264 | OK
+- 2026-12-19 21:30:00 | Lê Quang Trường | liên kết (relates to) | PT-105 ↔ YC-119 | OMNI-413 ↔ OMNI-272 | OK
+- 2026-12-19 21:30:00 | Lê Quang Trường | liên kết (relates to) | PT-105 ↔ YC-121 | OMNI-413 ↔ OMNI-274 | OK
+- 2026-12-19 21:30:00 | Lê Quang Trường | liên kết (relates to) | PT-105 ↔ YC-124 | OMNI-413 ↔ OMNI-277 | OK
+- 2026-12-19 21:30:00 | Lê Quang Trường | liên kết (relates to) | PT-106 ↔ YC-113 | OMNI-414 ↔ OMNI-265 | OK
+- 2026-12-19 21:30:00 | Lê Quang Trường | liên kết (relates to) | PT-106 ↔ YC-114 | OMNI-414 ↔ OMNI-266 | OK
+- 2026-12-19 21:30:00 | Lê Quang Trường | liên kết (relates to) | PT-107 ↔ YC-115 | OMNI-415 ↔ OMNI-267 | OK
+- 2026-12-19 21:30:00 | Lê Quang Trường | liên kết (relates to) | PT-108 ↔ YC-117 | OMNI-416 ↔ OMNI-269 | OK
+- 2026-12-19 21:30:00 | Lê Quang Trường | liên kết (relates to) | PT-109 ↔ YC-120 | OMNI-417 ↔ OMNI-273 | OK
+- 2026-12-19 21:30:00 | Lê Quang Trường | liên kết (relates to) | PT-110 ↔ YC-118 | OMNI-418 ↔ OMNI-271 | OK
+- 2026-12-19 21:30:00 | Lê Quang Trường | liên kết (relates to) | PT-110 ↔ YC-120 | OMNI-418 ↔ OMNI-273 | OK
+- 2026-12-19 21:30:00 | Lê Quang Trường | liên kết (relates to) | NV-119 ↔ YC-115 | OMNI-419 ↔ OMNI-267 | OK
+- 2026-12-19 21:30:00 | Lê Quang Trường | liên kết (relates to) | NV-120 ↔ YC-122 | OMNI-420 ↔ OMNI-275 | OK
+- 2026-12-19 21:30:00 | Lê Quang Trường | liên kết (relates to) | NV-120 ↔ YC-124 | OMNI-420 ↔ OMNI-277 | OK
+- 2026-12-19 21:30:00 | Lê Quang Trường | sửa (Kịch bản) Description thêm mục Phân tích B5 | KB-105 | OMNI-339 | OK
+- 2026-12-19 21:30:00 | Lê Quang Trường | sửa (Kịch bản) Description thêm mục Phân tích B5 | KB-107 | OMNI-341 | OK
+- 2026-12-19 21:30:00 | Lê Quang Trường | sửa (Kịch bản) Description thêm mục Phân tích B5 | KB-115 | OMNI-349 | OK
+- 2026-12-19 21:30:00 | Lê Quang Trường | sửa (Kịch bản) Description thêm mục Phân tích B5 | KB-116 | OMNI-350 | OK
+- 2026-12-19 21:30:00 | Lê Quang Trường | sửa (Kịch bản) Description thêm mục Phân tích B5 | KB-117 | OMNI-351 | OK
