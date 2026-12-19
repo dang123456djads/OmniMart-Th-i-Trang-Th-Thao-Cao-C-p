@@ -2,7 +2,7 @@
 buoc: B8
 cum: C2
 nguoi_viet: Hà Doãn Quân
-trang_thai: DAT
+trang_thai: DA_DAY_JIRA
 nguoi_ra_soat: Hà Doãn Quân (tự rà theo quyết định nhóm)
 ---
 
