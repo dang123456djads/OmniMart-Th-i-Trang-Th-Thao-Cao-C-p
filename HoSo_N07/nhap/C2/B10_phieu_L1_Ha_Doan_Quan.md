@@ -56,7 +56,7 @@ Hậu điều kiện. Giữ ba tiến trình chạy suốt buổi. Không cần 
 - Ngày giờ chạy: 20/12/2026 00:21:01
 - Kết quả thực tế quan sát được: GET /home HTTP 200 (Backend OK); POST /auth/login HTTP 200, role=customer; WebClient vào http://localhost:5174/; WebAdmin vào http://localhost:5173/admin.
 - Kết quả chạy (Đạt / Không đạt / Bị chặn / Không chạy được / Bỏ qua): Đạt
-- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Chưa (cập nhật song song sau khi đẩy Jira)
+- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Có (Cycle OMNI-CY-4)
 - Ảnh: HoSo_N07/bang_chung/TC-000-L1-Quan.png
 - Thời gian (phút): 0.16
 - Ghi chú (số lần thử lặp, nghi vấn): 3 tiến trình cổng 3000/5173/5174 hoạt động ổn định.
@@ -83,7 +83,7 @@ Hậu điều kiện. Giữ ba tiến trình chạy suốt buổi. Không cần 
 - Ngày giờ chạy: 20/12/2026 00:11:11
 - Kết quả thực tế quan sát được: Nhập valid10 (chữ thường): toast thành công=True, banner VALID10 (Giảm 10%)=True, giảm=30,000₫, phí ship=30,000₫, tổng thanh toán=300,000₫.
 - Kết quả chạy (Đạt / Không đạt / Bị chặn / Không chạy được / Bỏ qua): Đạt
-- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Chưa (cập nhật song song sau khi đẩy Jira)
+- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Có (Cycle OMNI-CY-4)
 - Ảnh: HoSo_N07/bang_chung/TC-403-L1.png
 - Thời gian (phút): 0.17
 - Ghi chú (số lần thử lặp, nghi vấn): –
@@ -110,7 +110,7 @@ Hậu điều kiện. Giữ ba tiến trình chạy suốt buổi. Không cần 
 - Ngày giờ chạy: 20/12/2026 00:21:11
 - Kết quả thực tế quan sát được: Mở /vouchers khi chưa đăng nhập không bị chuyển hướng; các mã hiển thị=['PCT100', 'CAP50', 'TODAY', 'VALID10', 'MIN300', 'SALE20', 'FREESHIP', 'WELCOME10']; EXPIRED bị ẩn=True.
 - Kết quả chạy (Đạt / Không đạt / Bị chặn / Không chạy được / Bỏ qua): Đạt
-- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Chưa (cập nhật song song sau khi đẩy Jira)
+- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Có (Cycle OMNI-CY-4)
 - Ảnh: HoSo_N07/bang_chung/TC-401-L1.png
 - Thời gian (phút): 0.05
 - Ghi chú (số lần thử lặp, nghi vấn): –
@@ -134,7 +134,7 @@ Hậu điều kiện. Giữ ba tiến trình chạy suốt buổi. Không cần 
 - Ngày giờ chạy: 20/12/2026 00:11:22
 - Kết quả thực tế quan sát được: Bấm Sao chép trên thẻ VALID10: toast chứa VALID10=True, nút đổi sang 'Đã lưu'=True.
 - Kết quả chạy (Đạt / Không đạt / Bị chặn / Không chạy được / Bỏ qua): Đạt
-- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Chưa (cập nhật song song sau khi đẩy Jira)
+- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Có (Cycle OMNI-CY-4)
 - Ảnh: HoSo_N07/bang_chung/TC-402-L1.png
 - Thời gian (phút): 0.05
 - Ghi chú (số lần thử lặp, nghi vấn): –
@@ -161,7 +161,7 @@ Hậu điều kiện. Giữ ba tiến trình chạy suốt buổi. Không cần 
 - Ngày giờ chạy: 20/12/2026 00:26:29
 - Kết quả thực tế quan sát được: Admin thấy EXPIRED + nhãn Hết hạn=True; tạo TEST_V15 alert='Tạo mã giảm giá thành công!'; xuất hiện trên WebClient /vouchers=True; sau khi xóa và xác nhận không còn trên Admin=True.
 - Kết quả chạy (Đạt / Không đạt / Bị chặn / Không chạy được / Bỏ qua): Đạt
-- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Chưa (cập nhật song song sau khi đẩy Jira)
+- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Có (Cycle OMNI-CY-4)
 - Ảnh: HoSo_N07/bang_chung/TC-415-L1.png
 - Thời gian (phút): 0.14
 - Ghi chú (số lần thử lặp, nghi vấn): Đã xóa sạch TEST_V15 ở bước 4.
@@ -185,7 +185,7 @@ Hậu điều kiện. Giữ ba tiến trình chạy suốt buổi. Không cần 
 - Ngày giờ chạy: 20/12/2026 00:21:15
 - Kết quả thực tế quan sát được: Tạo TEST_V0 với 0%: UI hiện alert 'Server error' (không báo quy tắc 1..100); API POST /admin/vouchers trả HTTP 500 body={'message': 'Server error'}.
 - Kết quả chạy (Đạt / Không đạt / Bị chặn / Không chạy được / Bỏ qua): Không đạt
-- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Chưa (cập nhật song song sau khi đẩy Jira)
+- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Có (Cycle OMNI-CY-4)
 - Ảnh: HoSo_N07/bang_chung/TC-416-L1.png
 - Thời gian (phút): 0.12
 - Ghi chú (số lần thử lặp, nghi vấn): Thử lặp 2/2 lần đều tái hiện (lần 1: 'Server error', lần 2: 'Server error'). Xác nhận giả thuyết H-10 (NV-404).
@@ -209,7 +209,7 @@ Hậu điều kiện. Giữ ba tiến trình chạy suốt buổi. Không cần 
 - Ngày giờ chạy: 20/12/2026 00:21:22
 - Kết quả thực tế quan sát được: Tạo TEST_V150 với 150%: UI hiện alert 'Server error'; API POST /admin/vouchers trả HTTP 500 body={'message': 'Server error'}.
 - Kết quả chạy (Đạt / Không đạt / Bị chặn / Không chạy được / Bỏ qua): Không đạt
-- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Chưa (cập nhật song song sau khi đẩy Jira)
+- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Có (Cycle OMNI-CY-4)
 - Ảnh: HoSo_N07/bang_chung/TC-417-L1.png
 - Thời gian (phút): 0.13
 - Ghi chú (số lần thử lặp, nghi vấn): Thử lặp 2/2 lần đều tái hiện (lần 1: 'Server error', lần 2: 'Server error'). Xác nhận giả thuyết H-10 (NV-404).
@@ -233,7 +233,7 @@ Hậu điều kiện. Giữ ba tiến trình chạy suốt buổi. Không cần 
 - Ngày giờ chạy: 20/12/2026 00:21:30
 - Kết quả thực tế quan sát được: Tạo mã trùng VALID10: UI hiện alert 'Server error' (không báo 'Mã voucher đã tồn tại'); API POST /admin/vouchers trả HTTP 500 body={'message': 'Server error'}.
 - Kết quả chạy (Đạt / Không đạt / Bị chặn / Không chạy được / Bỏ qua): Không đạt
-- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Chưa (cập nhật song song sau khi đẩy Jira)
+- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Có (Cycle OMNI-CY-4)
 - Ảnh: HoSo_N07/bang_chung/TC-418-L1.png
 - Thời gian (phút): 0.14
 - Ghi chú (số lần thử lặp, nghi vấn): Thử lặp 2/2 lần đều tái hiện (lần 1: 'Server error', lần 2: 'Server error'). Xác nhận giả thuyết H-10 (NV-404).
@@ -261,7 +261,7 @@ Hậu điều kiện. Giữ ba tiến trình chạy suốt buổi. Không cần 
 - Ngày giờ chạy: 20/12/2026 00:14:08
 - Kết quả thực tế quan sát được: Trên /checkout: phí ship=30,000₫, tổng=529,999₫; đặt COD tạo đơn #6 lưu total_price=529,999₫ trên /orders.
 - Kết quả chạy (Đạt / Không đạt / Bị chặn / Không chạy được / Bỏ qua): Đạt
-- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Chưa (cập nhật song song sau khi đẩy Jira)
+- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Có (Cycle OMNI-CY-4)
 - Ảnh: HoSo_N07/bang_chung/TC-311-L1.png
 - Thời gian (phút): 0.19
 - Ghi chú (số lần thử lặp, nghi vấn): –
@@ -286,7 +286,7 @@ Hậu điều kiện. Giữ ba tiến trình chạy suốt buổi. Không cần 
 - Ngày giờ chạy: 20/12/2026 00:11:28
 - Kết quả thực tế quan sát được: Sản phẩm [QA] Biên ship 500.000 trên /checkout: Phí vận chuyển=0₫ (Miễn phí), Tổng thanh toán=500,000₫.
 - Kết quả chạy (Đạt / Không đạt / Bị chặn / Không chạy được / Bỏ qua): Đạt
-- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Chưa (cập nhật song song sau khi đẩy Jira)
+- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Có (Cycle OMNI-CY-4)
 - Ảnh: HoSo_N07/bang_chung/TC-312-L1.png
 - Thời gian (phút): 0.12
 - Ghi chú (số lần thử lặp, nghi vấn): –
@@ -311,7 +311,7 @@ Hậu điều kiện. Giữ ba tiến trình chạy suốt buổi. Không cần 
 - Ngày giờ chạy: 20/12/2026 00:11:35
 - Kết quả thực tế quan sát được: Sản phẩm [QA] Biên ship 500.001 trên /checkout: Phí vận chuyển=0₫ (Miễn phí), Tổng thanh toán=500,001₫.
 - Kết quả chạy (Đạt / Không đạt / Bị chặn / Không chạy được / Bỏ qua): Đạt
-- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Chưa (cập nhật song song sau khi đẩy Jira)
+- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Có (Cycle OMNI-CY-4)
 - Ảnh: HoSo_N07/bang_chung/TC-313-L1.png
 - Thời gian (phút): 0.1
 - Ghi chú (số lần thử lặp, nghi vấn): –
@@ -336,7 +336,7 @@ Hậu điều kiện. Giữ ba tiến trình chạy suốt buổi. Không cần 
 - Ngày giờ chạy: 20/12/2026 00:11:41
 - Kết quả thực tế quan sát được: VIP mua [QA] Biên VIP 499.999 (giá gốc 600,000₫): hiển thị Đặc quyền VIP -100,001₫=True, Phí vận chuyển=30,000₫, Tổng thanh toán=529,999₫.
 - Kết quả chạy (Đạt / Không đạt / Bị chặn / Không chạy được / Bỏ qua): Đạt
-- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Chưa (cập nhật song song sau khi đẩy Jira)
+- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Có (Cycle OMNI-CY-4)
 - Ảnh: HoSo_N07/bang_chung/TC-314-L1.png
 - Thời gian (phút): 0.12
 - Ghi chú (số lần thử lặp, nghi vấn): –
@@ -361,7 +361,7 @@ Hậu điều kiện. Giữ ba tiến trình chạy suốt buổi. Không cần 
 - Ngày giờ chạy: 20/12/2026 00:11:48
 - Kết quả thực tế quan sát được: TH1 [QA] Biên VIP 500.000: phí ship=0₫, tổng=500,000₫; TH2 [QA] Biên VIP 500.001: phí ship=0₫, tổng=500,001₫.
 - Kết quả chạy (Đạt / Không đạt / Bị chặn / Không chạy được / Bỏ qua): Đạt
-- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Chưa (cập nhật song song sau khi đẩy Jira)
+- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Có (Cycle OMNI-CY-4)
 - Ảnh: HoSo_N07/bang_chung/TC-315-L1.png
 - Thời gian (phút): 0.18
 - Ghi chú (số lần thử lặp, nghi vấn): –
@@ -386,7 +386,7 @@ Hậu điều kiện. Giữ ba tiến trình chạy suốt buổi. Không cần 
 - Ngày giờ chạy: 20/12/2026 00:11:59
 - Kết quả thực tế quan sát được: TH1 (500,000₫ + PCT100): giảm=500,000₫, ship=0₫, tổng=0₫; TH2 (499,999₫ + PCT100): giảm=499,999₫, ship=30,000₫, tổng=30,000₫.
 - Kết quả chạy (Đạt / Không đạt / Bị chặn / Không chạy được / Bỏ qua): Đạt
-- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Chưa (cập nhật song song sau khi đẩy Jira)
+- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Có (Cycle OMNI-CY-4)
 - Ảnh: HoSo_N07/bang_chung/TC-316-L1.png
 - Thời gian (phút): 0.22
 - Ghi chú (số lần thử lặp, nghi vấn): –
@@ -412,7 +412,7 @@ Hậu điều kiện. Giữ ba tiến trình chạy suốt buổi. Không cần 
 - Ngày giờ chạy: 20/12/2026 00:14:20
 - Kết quả thực tế quan sát được: vipexpired@gmail.com mua [QA] Biên VIP 500.000 (giá gốc 600,000₫): FE /checkout hiện 500,000₫, đơn #7 lưu server total_price=600,000₫ (vẫn áp giá VIP dù đã hết hạn).
 - Kết quả chạy (Đạt / Không đạt / Bị chặn / Không chạy được / Bỏ qua): Không đạt
-- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Chưa (cập nhật song song sau khi đẩy Jira)
+- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Có (Cycle OMNI-CY-4)
 - Ảnh: HoSo_N07/bang_chung/TC-317-L1.png
 - Thời gian (phút): 0.22
 - Ghi chú (số lần thử lặp, nghi vấn): Thử lặp 2/2 lần (FE và BE đều không kiểm tra vip_expire_at). Xác nhận NV-304.
@@ -438,7 +438,7 @@ Hậu điều kiện. Giữ ba tiến trình chạy suốt buổi. Không cần 
 - Ngày giờ chạy: 20/12/2026 00:14:33
 - Kết quả thực tế quan sát được: Đặt COD [QA] Biên ship 500.000: toast thành công=True, chuyển hướng http://localhost:5174/orders, giỏ rỗng=True, đơn #8 status=pending, total=500,000₫.
 - Kết quả chạy (Đạt / Không đạt / Bị chặn / Không chạy được / Bỏ qua): Đạt
-- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Chưa (cập nhật song song sau khi đẩy Jira)
+- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Có (Cycle OMNI-CY-4)
 - Ảnh: HoSo_N07/bang_chung/TC-320-L1.png
 - Thời gian (phút): 0.18
 - Ghi chú (số lần thử lặp, nghi vấn): –
@@ -464,7 +464,7 @@ Hậu điều kiện. Giữ ba tiến trình chạy suốt buổi. Không cần 
 - Ngày giờ chạy: 20/12/2026 00:26:37
 - Kết quả thực tế quan sát được: Checkout hiện Techcombank+STK 1903567890102=True; API GET /orders/7 lưu payment_method=bank, status=pending; trang /orders/7 hiện địa chỉ thật 'Nguyễn Trãi'=False, nhãn chuyển khoản=False.
 - Kết quả chạy (Đạt / Không đạt / Bị chặn / Không chạy được / Bỏ qua): Không đạt
-- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Chưa (cập nhật song song sau khi đẩy Jira)
+- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Có (Cycle OMNI-CY-4)
 - Ảnh: HoSo_N07/bang_chung/TC-321-L1.png
 - Thời gian (phút): 0.26
 - Ghi chú (số lần thử lặp, nghi vấn): Thử lặp 2/2 lần. Xác nhận NV-307: /orders/:id không hiển thị đúng phương thức thanh toán chuyển khoản / địa chỉ thật của đơn.
@@ -490,7 +490,7 @@ Hậu điều kiện. Giữ ba tiến trình chạy suốt buổi. Không cần 
 - Ngày giờ chạy: 20/12/2026 00:22:11
 - Kết quả thực tế quan sát được: Size S (stock=0) thêm được vào giỏ; Size M (stock=1, SL=2) đặt hàng COD thành công tạo đơn #6 (600,000₫) thay vì bị chặn; kiểm tra GET /products/25 sau đặt thấy stock các biến thể giữ nguyên {XL: 100, L: 100, M: 1, S: 0} (không trừ tồn kho).
 - Kết quả chạy (Đạt / Không đạt / Bị chặn / Không chạy được / Bỏ qua): Không đạt
-- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Chưa (cập nhật song song sau khi đẩy Jira)
+- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Có (Cycle OMNI-CY-4)
 - Ảnh: HoSo_N07/bang_chung/TC-323-L1.png
 - Thời gian (phút): 0.41
 - Ghi chú (số lần thử lặp, nghi vấn): Thử lặp 2/2 lần đều tái hiện. Xác nhận NV-308 (YC-312).
@@ -517,7 +517,7 @@ Hậu điều kiện. Giữ ba tiến trình chạy suốt buổi. Không cần 
 - Ngày giờ chạy: 20/12/2026 00:12:12
 - Kết quả thực tế quan sát được: Áp MIN300 cho đơn 200,000₫: hiện toast 'Đơn hàng cần tối thiểu...'=True, giảm=0₫, tổng giữ nguyên=230,000₫.
 - Kết quả chạy (Đạt / Không đạt / Bị chặn / Không chạy được / Bỏ qua): Đạt
-- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Chưa (cập nhật song song sau khi đẩy Jira)
+- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Có (Cycle OMNI-CY-4)
 - Ảnh: HoSo_N07/bang_chung/TC-404-L1.png
 - Thời gian (phút): 0.2
 - Ghi chú (số lần thử lặp, nghi vấn): –
@@ -542,7 +542,7 @@ Hậu điều kiện. Giữ ba tiến trình chạy suốt buổi. Không cần 
 - Ngày giờ chạy: 20/12/2026 00:12:24
 - Kết quả thực tế quan sát được: Áp MIN300 tại biên 300,000₫ (Size L): giảm=30,000₫, phí ship=30,000₫, tổng thanh toán=300,000₫.
 - Kết quả chạy (Đạt / Không đạt / Bị chặn / Không chạy được / Bỏ qua): Đạt
-- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Chưa (cập nhật song song sau khi đẩy Jira)
+- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Có (Cycle OMNI-CY-4)
 - Ảnh: HoSo_N07/bang_chung/TC-405-L1.png
 - Thời gian (phút): 0.13
 - Ghi chú (số lần thử lặp, nghi vấn): –
@@ -567,7 +567,7 @@ Hậu điều kiện. Giữ ba tiến trình chạy suốt buổi. Không cần 
 - Ngày giờ chạy: 20/12/2026 00:12:32
 - Kết quả thực tế quan sát được: Áp CAP50 (20%, trần 50,000₫) cho đơn 500,000₫: giảm đúng trần=50,000₫, phí ship=0₫, tổng=450,000₫.
 - Kết quả chạy (Đạt / Không đạt / Bị chặn / Không chạy được / Bỏ qua): Đạt
-- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Chưa (cập nhật song song sau khi đẩy Jira)
+- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Có (Cycle OMNI-CY-4)
 - Ảnh: HoSo_N07/bang_chung/TC-406-L1.png
 - Thời gian (phút): 0.12
 - Ghi chú (số lần thử lặp, nghi vấn): –
@@ -592,7 +592,7 @@ Hậu điều kiện. Giữ ba tiến trình chạy suốt buổi. Không cần 
 - Ngày giờ chạy: 20/12/2026 00:12:39
 - Kết quả thực tế quan sát được: Áp PCT100 cho đơn 300,000₫ (Size L): giảm=300,000₫, phí ship giữ nguyên=30,000₫, tổng thanh toán=30,000₫.
 - Kết quả chạy (Đạt / Không đạt / Bị chặn / Không chạy được / Bỏ qua): Đạt
-- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Chưa (cập nhật song song sau khi đẩy Jira)
+- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Có (Cycle OMNI-CY-4)
 - Ảnh: HoSo_N07/bang_chung/TC-407-L1.png
 - Thời gian (phút): 0.13
 - Ghi chú (số lần thử lặp, nghi vấn): –
@@ -617,7 +617,7 @@ Hậu điều kiện. Giữ ba tiến trình chạy suốt buổi. Không cần 
 - Ngày giờ chạy: 20/12/2026 00:12:47
 - Kết quả thực tế quan sát được: VIP áp VALID10 cho [QA] Biên VIP 500.000: giảm voucher=50,000₫ (10% của 500,000₫ sau VIP), ship=0₫, tổng=450,000₫.
 - Kết quả chạy (Đạt / Không đạt / Bị chặn / Không chạy được / Bỏ qua): Đạt
-- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Chưa (cập nhật song song sau khi đẩy Jira)
+- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Có (Cycle OMNI-CY-4)
 - Ảnh: HoSo_N07/bang_chung/TC-408-L1.png
 - Thời gian (phút): 0.13
 - Ghi chú (số lần thử lặp, nghi vấn): –
@@ -642,7 +642,7 @@ Hậu điều kiện. Giữ ba tiến trình chạy suốt buổi. Không cần 
 - Ngày giờ chạy: 20/12/2026 00:12:55
 - Kết quả thực tế quan sát được: Áp EXPIRED: toast 'Voucher đã hết hạn'=True, giảm=0₫, tổng giữ nguyên=230,000₫.
 - Kết quả chạy (Đạt / Không đạt / Bị chặn / Không chạy được / Bỏ qua): Đạt
-- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Chưa (cập nhật song song sau khi đẩy Jira)
+- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Có (Cycle OMNI-CY-4)
 - Ảnh: HoSo_N07/bang_chung/TC-409-L1.png
 - Thời gian (phút): 0.22
 - Ghi chú (số lần thử lặp, nghi vấn): –
@@ -667,7 +667,7 @@ Hậu điều kiện. Giữ ba tiến trình chạy suốt buổi. Không cần 
 - Ngày giờ chạy: 20/12/2026 00:13:07
 - Kết quả thực tế quan sát được: Áp KHONGTONTAI: toast 'Voucher không tồn tại'=True, giảm=0₫, tổng giữ nguyên=230,000₫.
 - Kết quả chạy (Đạt / Không đạt / Bị chặn / Không chạy được / Bỏ qua): Đạt
-- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Chưa (cập nhật song song sau khi đẩy Jira)
+- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Có (Cycle OMNI-CY-4)
 - Ảnh: HoSo_N07/bang_chung/TC-410-L1.png
 - Thời gian (phút): 0.21
 - Ghi chú (số lần thử lặp, nghi vấn): –
@@ -711,7 +711,7 @@ Nguồn: bản nháp HoSo_N07/nhap/C5/B6_ca_kiem_thu.md. Chưa có lần chạy.
 - Ngày giờ chạy: 20/12/2026 00:21:44
 - Kết quả thực tế quan sát được: PUT /orders/1/status={cancelled} HTTP 200 {'message': 'Đơn hàng đã được hủy', 'status': 'cancelled'}; Dashboard /admin hiển thị Doanh thu 330,000₫=True, đơn chờ xử lý=0 (API /admin/dashboard={'totalUsers': 10, 'totalSellers': 0, 'totalProducts': 29, 'totalOrders': 5, 'todayRevenue': 1620000, 'totalRevenue': 330000, 'platformRevenue': 330000, 'pendingOrders': 0, 'completedOrders': 1, 'chartData': [{'name': 'Thứ 2', 'revenue': 0}, {'name': 'Thứ 3', 'revenue': 0}, {'name': 'Thứ 4', 'revenue': 0}, {'name': 'Thứ 5', 'revenue': 0}, {'name': 'Thứ 6', 'revenue': 0}, {'name': 'Thứ 7', 'revenue': 0}, {'name': 'Chủ Nhật', 'revenue': 330000}]}).
 - Kết quả chạy (Đạt / Không đạt / Bị chặn / Không chạy được / Bỏ qua): Đạt
-- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Chưa (cập nhật song song sau khi đẩy Jira)
+- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Có (Cycle OMNI-CY-4)
 - Ảnh: HoSo_N07/bang_chung/TC-530-L1.png
 - Thời gian (phút): 0.13
 - Ghi chú (số lần thử lặp, nghi vấn): Chạy trên CSDL sạch 5 đơn seed trước các ca tạo đơn C3.
@@ -738,7 +738,7 @@ Nguồn: bản nháp HoSo_N07/nhap/C5/B6_ca_kiem_thu.md. Chưa có lần chạy.
 - Ngày giờ chạy: 20/12/2026 00:21:38
 - Kết quả thực tế quan sát được: Sidebar thukho=['Tổng quan', 'Danh mục', 'Sản phẩm', 'Đơn hàng'] (ẩn Mã giảm giá=True); API GET /admin/vouchers HTTP 403 ({'message': 'Forbidden'}); gõ thẳng /admin/vouchers hiện 0 mã (bảng rỗng, không đá trang).
 - Kết quả chạy (Đạt / Không đạt / Bị chặn / Không chạy được / Bỏ qua): Đạt
-- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Chưa (cập nhật song song sau khi đẩy Jira)
+- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Có (Cycle OMNI-CY-4)
 - Ảnh: HoSo_N07/bang_chung/TC-419-L1.png
 - Thời gian (phút): 0.1
 - Ghi chú (số lần thử lặp, nghi vấn): Ghi nhận cho NV-405: UI không chuyển hướng nhưng không lộ dữ liệu vì API trả 403.
@@ -763,7 +763,7 @@ Nguồn: bản nháp HoSo_N07/nhap/C5/B6_ca_kiem_thu.md. Chưa có lần chạy.
 - Ngày giờ chạy: 20/12/2026 00:13:21
 - Kết quả thực tế quan sát được: GET /admin/vouchers (cskh@gmail.com) => HTTP 403 {'message': 'Forbidden'}; GET /admin/vouchers (shipper@gmail.com) => HTTP 403 {'message': 'Forbidden'}; GET /admin/vouchers (customer@gmail.com) => HTTP 403 {'message': 'Forbidden'}
 - Kết quả chạy (Đạt / Không đạt / Bị chặn / Không chạy được / Bỏ qua): Đạt
-- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Chưa (cập nhật song song sau khi đẩy Jira)
+- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Có (Cycle OMNI-CY-4)
 - Ảnh: HoSo_N07/bang_chung/TC-420-L1.png
 - Thời gian (phút): 0.23
 - Ghi chú (số lần thử lặp, nghi vấn): –
@@ -799,7 +799,7 @@ Invoke-RestMethod -Uri "http://localhost:3000/orders/$($r.order_id)" -Headers $h
 - Ngày giờ chạy: 20/12/2026 00:15:15
 - Kết quả thực tế quan sát được: POST /checkout giả mạo trả HTTP 200 {'message': 'Order created successfully', 'order_id': 10}; đơn lưu total_price=None (chấp nhận số tiền giả mạo 0₫ thay vì 529,999₫ hoặc từ chối 400).
 - Kết quả chạy (Đạt / Không đạt / Bị chặn / Không chạy được / Bỏ qua): Không đạt
-- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Chưa (cập nhật song song sau khi đẩy Jira)
+- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Có (Cycle OMNI-CY-4)
 - Ảnh: HoSo_N07/bang_chung/TC-318-L1.png
 - Thời gian (phút): 0.16
 - Ghi chú (số lần thử lặp, nghi vấn): Xác nhận lỗ hổng H-01 (NV-306): backend tin tưởng shipping_fee & discount_amount từ client.
@@ -824,7 +824,7 @@ Invoke-RestMethod -Uri "http://localhost:3000/orders/$($r.order_id)" -Headers $h
 - Ngày giờ chạy: 20/12/2026 00:15:25
 - Kết quả thực tế quan sát được: POST /checkout với voucher_code='EXPIRED' trả HTTP 200 {'message': 'Order created successfully', 'order_id': 11}; đơn lưu total_price=None (không từ chối HTTP 400).
 - Kết quả chạy (Đạt / Không đạt / Bị chặn / Không chạy được / Bỏ qua): Không đạt
-- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Chưa (cập nhật song song sau khi đẩy Jira)
+- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Có (Cycle OMNI-CY-4)
 - Ảnh: HoSo_N07/bang_chung/TC-319-L1.png
 - Thời gian (phút): 0.16
 - Ghi chú (số lần thử lặp, nghi vấn): Xác nhận lỗ hổng H-02 (NV-306): backend không kiểm tra lại hiệu lực voucher khi checkout.
@@ -857,7 +857,7 @@ Invoke-RestMethod -Method Post -Uri http://localhost:3000/checkout -Headers $h -
 - Ngày giờ chạy: 20/12/2026 00:13:35
 - Kết quả thực tế quan sát được: UI noaddress hiện toast thiếu địa chỉ=True; giỏ rỗng vào /checkout chuyển về /cart=True; API thiếu address_id HTTP 400 {'message': 'Missing address'}; API items=[] HTTP 400 {'message': 'Cart is empty'}.
 - Kết quả chạy (Đạt / Không đạt / Bị chặn / Không chạy được / Bỏ qua): Đạt
-- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Chưa (cập nhật song song sau khi đẩy Jira)
+- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Có (Cycle OMNI-CY-4)
 - Ảnh: HoSo_N07/bang_chung/TC-322-L1.png
 - Thời gian (phút): 0.19
 - Ghi chú (số lần thử lặp, nghi vấn): –
@@ -885,7 +885,7 @@ Invoke-RestMethod -Method Post -Uri http://localhost:3000/checkout -ContentType 
 - Ngày giờ chạy: 20/12/2026 00:13:46
 - Kết quả thực tế quan sát được: Truy cập /checkout khi chưa đăng nhập chuyển về http://localhost:5174/login; API POST /checkout không token trả HTTP 401 {'message': 'Unauthorized'}.
 - Kết quả chạy (Đạt / Không đạt / Bị chặn / Không chạy được / Bỏ qua): Đạt
-- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Chưa (cập nhật song song sau khi đẩy Jira)
+- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Có (Cycle OMNI-CY-4)
 - Ảnh: HoSo_N07/bang_chung/TC-324-L1.png
 - Thời gian (phút): 0.05
 - Ghi chú (số lần thử lặp, nghi vấn): –
@@ -918,7 +918,7 @@ $b = @{address_id=$a;payment_method="cod";discount_amount=0;shipping_fee=0;items
 - Ngày giờ chạy: 20/12/2026 00:15:34
 - Kết quả thực tế quan sát được: 3 lần gọi POST /checkout đều HTTP [200, 200, 200]: 3901.9 ms, 3840.3 ms, 3834.2 ms; trung bình = 3858.8 ms (vượt ngưỡng ≤ 2,000 ms).
 - Kết quả chạy (Đạt / Không đạt / Bị chặn / Không chạy được / Bỏ qua): Không đạt
-- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Chưa (cập nhật song song sau khi đẩy Jira)
+- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Có (Cycle OMNI-CY-4)
 - Ảnh: HoSo_N07/bang_chung/TC-325-L1.png
 - Thời gian (phút): 0.24
 - Ghi chú (số lần thử lặp, nghi vấn): Đo 3 lần liên tiếp đều vượt 2,000 ms (do độ trễ kết nối tới Supabase cloud từ backend local).
@@ -945,7 +945,7 @@ $b = @{address_id=$a;payment_method="cod";discount_amount=0;shipping_fee=0;items
 - Ngày giờ chạy: 20/12/2026 00:13:48
 - Kết quả thực tế quan sát được: POST /vouchers/apply không có Authorization trả HTTP 401 body={'message': 'Unauthorized'}.
 - Kết quả chạy (Đạt / Không đạt / Bị chặn / Không chạy được / Bỏ qua): Đạt
-- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Chưa (cập nhật song song sau khi đẩy Jira)
+- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Có (Cycle OMNI-CY-4)
 - Ảnh: HoSo_N07/bang_chung/TC-411-L1.png
 - Thời gian (phút): 0.05
 - Ghi chú (số lần thử lặp, nghi vấn): –
@@ -969,7 +969,7 @@ $b = @{address_id=$a;payment_method="cod";discount_amount=0;shipping_fee=0;items
 - Ngày giờ chạy: 20/12/2026 00:13:51
 - Kết quả thực tế quan sát được: POST /vouchers/apply subtotal=-100000 trả HTTP 200 body={'voucher': {'id': 4, 'code': 'VALID10', 'discount_percent': 10, 'max_discount': None, 'min_order': None, 'expired_at': '2027-12-19T16:42:34.74454+00:00', 'created_at': '2026-12-19T05:08:11.403062+00:00'}, 'discount_amount': -10000} (không từ chối HTTP 400).
 - Kết quả chạy (Đạt / Không đạt / Bị chặn / Không chạy được / Bỏ qua): Không đạt
-- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Chưa (cập nhật song song sau khi đẩy Jira)
+- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Có (Cycle OMNI-CY-4)
 - Ảnh: HoSo_N07/bang_chung/TC-412-L1.png
 - Thời gian (phút): 0.08
 - Ghi chú (số lần thử lặp, nghi vấn): Thử lặp 2/2 lần đều tái hiện (HTTP 200, 200). Căn cứ NV-402 / H-16.
@@ -993,7 +993,7 @@ $b = @{address_id=$a;payment_method="cod";discount_amount=0;shipping_fee=0;items
 - Ngày giờ chạy: 20/12/2026 00:13:55
 - Kết quả thực tế quan sát được: POST /vouchers/apply subtotal='abc' trả HTTP 200 body={'voucher': {'id': 4, 'code': 'VALID10', 'discount_percent': 10, 'max_discount': None, 'min_order': None, 'expired_at': '2027-12-19T16:42:34.74454+00:00', 'created_at': '2026-12-19T05:08:11.403062+00:00'}, 'discount_amount': None} (không từ chối HTTP 400).
 - Kết quả chạy (Đạt / Không đạt / Bị chặn / Không chạy được / Bỏ qua): Không đạt
-- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Chưa (cập nhật song song sau khi đẩy Jira)
+- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Có (Cycle OMNI-CY-4)
 - Ảnh: HoSo_N07/bang_chung/TC-413-L1.png
 - Thời gian (phút): 0.08
 - Ghi chú (số lần thử lặp, nghi vấn): Thử lặp 2/2 lần đều tái hiện (HTTP 200, 200). Căn cứ NV-402 / H-16.
@@ -1017,7 +1017,7 @@ $b = @{address_id=$a;payment_method="cod";discount_amount=0;shipping_fee=0;items
 - Ngày giờ chạy: 20/12/2026 00:14:00
 - Kết quả thực tế quan sát được: POST /vouchers/apply code=12345 trả HTTP 500 body={'message': 'Server error'} (lỗi 500 thay vì 400).
 - Kết quả chạy (Đạt / Không đạt / Bị chặn / Không chạy được / Bỏ qua): Không đạt
-- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Chưa (cập nhật song song sau khi đẩy Jira)
+- Đã cập nhật AIO Tests Cycle L1 (Có / Chưa – ánh xạ: Đạt=Passed, Không đạt=Failed, Bị chặn=Blocked, Không chạy được/Bỏ qua=Not Run): Có (Cycle OMNI-CY-4)
 - Ảnh: HoSo_N07/bang_chung/TC-414-L1.png
 - Thời gian (phút): 0.07
 - Ghi chú (số lần thử lặp, nghi vấn): Thử lặp 2/2 lần đều tái hiện (HTTP 500, 500). Căn cứ NV-402 / H-16.

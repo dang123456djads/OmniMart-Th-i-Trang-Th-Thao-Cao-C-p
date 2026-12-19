@@ -2089,3 +2089,5 @@
 - **2026-12-20 00:39 – Hà Doãn Quân – B10 (Lượt L1):** Tạo 37 sub-task `Lần chạy` (`OMNI-721`..`OMNI-757`: 25 Đạt, 12 Không đạt) và đính kèm 37 ảnh bằng chứng từ `HoSo_N07/nhap/C2/B10_lan_chay_Ha_Doan_Quan.md`.
 
 - **2026-12-20 01:07 – Hà Doãn Quân – B12c (Kịch bản tự động):** Tạo 5 `Kịch bản tự động` (`OMNI-758`..`OMNI-762`: KBA-01..KBA-05, 5/5 Ổn định), 14 liên kết `Relates` tới 14 TC và đính kèm 5 tệp `ket_qua_1..5.xml` từ `HoSo_N07/nhap/CHUNG/B12_kba.md`.
+
+- **2026-12-20 01:30 – Hà Doãn Quân – B11 (Báo cáo lỗi C3 & C4):** Tạo 5 `Bug` (BUG-401=OMNI-763, BUG-303=OMNI-764, BUG-304=OMNI-765, BUG-305=OMNI-766, BUG-306=OMNI-767), 21 liên kết `Relates` và đính kèm 8 ảnh bằng chứng từ `HoSo_N07/nhap/C4/B11_bug_Ha_Doan_Quan.md` và `HoSo_N07/nhap/C3/B11_bug_Ha_Doan_Quan.md`.
