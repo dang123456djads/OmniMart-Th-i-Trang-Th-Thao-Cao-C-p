@@ -1976,3 +1976,34 @@
 - 2026-12-20 00:07:11 | Đặng Hải Đăng | đính kèm | TC-527-L1.png | OMNI-680 | OK
 - 2026-12-20 00:07:12 | Đặng Hải Đăng | tạo (Lần chạy) | [L1][TC-528] | OMNI-681 | OK (parent OMNI-428, Đạt)
 - 2026-12-20 00:07:33 | Đặng Hải Đăng | đính kèm | TC-528-L1.png | OMNI-681 | OK
+
+## 2026-12-20 00:12:02 – Đặng Hải Đăng – J-PUSH B11 nâng YC & tạo 4 Bug cụm C5 (space OMNI)
+- 2026-12-20 00:12:23 | Đặng Hải Đăng | sửa (Yêu cầu) Mức tin cậy = Đã kiểm chứng | YC-508 | OMNI-125 | OK
+- 2026-12-20 00:12:23 | Đặng Hải Đăng | sửa (Yêu cầu) Mức tin cậy = Đã kiểm chứng | YC-512 | OMNI-129 | OK
+- 2026-12-20 00:12:24 | Đặng Hải Đăng | sửa (Yêu cầu) Mức tin cậy = Đã kiểm chứng | YC-514 | OMNI-131 | OK
+- 2026-12-20 00:12:26 | Đặng Hải Đăng | tạo (Bug) | BUG-501 | OMNI-710 | OK (Severity=Cao)
+- 2026-12-20 00:12:27 | Đặng Hải Đăng | liên kết (Relates) | BUG-501 ↔ OMNI-388 | OMNI-710 ↔ OMNI-388 | OK
+- 2026-12-20 00:12:27 | Đặng Hải Đăng | liên kết (Relates) | BUG-501 ↔ OMNI-389 | OMNI-710 ↔ OMNI-389 | OK
+- 2026-12-20 00:12:28 | Đặng Hải Đăng | liên kết (Relates) | BUG-501 ↔ OMNI-125 | OMNI-710 ↔ OMNI-125 | OK
+- 2026-12-20 00:12:29 | Đặng Hải Đăng | liên kết (Relates) | BUG-501 ↔ OMNI-669 | OMNI-710 ↔ OMNI-669 | OK
+- 2026-12-20 00:12:30 | Đặng Hải Đăng | liên kết (Relates) | BUG-501 ↔ OMNI-670 | OMNI-710 ↔ OMNI-670 | OK
+- 2026-12-20 00:12:32 | Đặng Hải Đăng | đính kèm | BUG-501.png | OMNI-710 | HTTP 200
+- 2026-12-20 00:12:33 | Đặng Hải Đăng | đính kèm | TC-516-L1.png | OMNI-710 | HTTP 200
+- 2026-12-20 00:12:35 | Đặng Hải Đăng | tạo (Bug) | BUG-502 | OMNI-714 | OK (Severity=Cao)
+- 2026-12-20 00:12:35 | Đặng Hải Đăng | liên kết (Relates) | BUG-502 ↔ OMNI-402 | OMNI-714 ↔ OMNI-402 | OK
+- 2026-12-20 00:12:36 | Đặng Hải Đăng | liên kết (Relates) | BUG-502 ↔ OMNI-129 | OMNI-714 ↔ OMNI-129 | OK
+- 2026-12-20 00:12:37 | Đặng Hải Đăng | liên kết (Relates) | BUG-502 ↔ OMNI-675 | OMNI-714 ↔ OMNI-675 | OK
+- 2026-12-20 00:12:39 | Đặng Hải Đăng | đính kèm | BUG-502.png | OMNI-714 | HTTP 200
+- 2026-12-20 00:12:40 | Đặng Hải Đăng | tạo (Bug) | BUG-503 | OMNI-715 | OK (Severity=Thấp)
+- 2026-12-20 00:12:41 | Đặng Hải Đăng | liên kết (Relates) | BUG-503 ↔ OMNI-403 | OMNI-715 ↔ OMNI-403 | OK
+- 2026-12-20 00:12:41 | Đặng Hải Đăng | liên kết (Relates) | BUG-503 ↔ OMNI-129 | OMNI-715 ↔ OMNI-129 | OK
+- 2026-12-20 00:12:42 | Đặng Hải Đăng | liên kết (Relates) | BUG-503 ↔ OMNI-676 | OMNI-715 ↔ OMNI-676 | OK
+- 2026-12-20 00:13:03 | Đặng Hải Đăng | đính kèm | BUG-503.png | OMNI-715 | HTTP 200
+- 2026-12-20 00:13:05 | Đặng Hải Đăng | tạo (Bug) | BUG-504 | OMNI-716 | OK (Severity=Nghiêm trọng)
+- 2026-12-20 00:13:05 | Đặng Hải Đăng | liên kết (Relates) | BUG-504 ↔ OMNI-423 | OMNI-716 ↔ OMNI-423 | OK
+- 2026-12-20 00:13:06 | Đặng Hải Đăng | liên kết (Relates) | BUG-504 ↔ OMNI-424 | OMNI-716 ↔ OMNI-424 | OK
+- 2026-12-20 00:13:06 | Đặng Hải Đăng | liên kết (Relates) | BUG-504 ↔ OMNI-131 | OMNI-716 ↔ OMNI-131 | OK
+- 2026-12-20 00:13:07 | Đặng Hải Đăng | liên kết (Relates) | BUG-504 ↔ OMNI-678 | OMNI-716 ↔ OMNI-678 | OK
+- 2026-12-20 00:13:08 | Đặng Hải Đăng | liên kết (Relates) | BUG-504 ↔ OMNI-679 | OMNI-716 ↔ OMNI-679 | OK
+- 2026-12-20 00:13:10 | Đặng Hải Đăng | đính kèm | BUG-504.png | OMNI-716 | HTTP 200
+- 2026-12-20 00:13:12 | Đặng Hải Đăng | đính kèm | TC-526-L1.png | OMNI-716 | HTTP 200
