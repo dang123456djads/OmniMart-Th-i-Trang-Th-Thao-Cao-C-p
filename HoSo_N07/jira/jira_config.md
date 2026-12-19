@@ -2,15 +2,25 @@
 
 ## A. Truy cập
 - Site: https://nhom6dacntt.atlassian.net
-- Space: OmniMart Kiểm thử N07 · khoá: OMNI · team-managed · Kanban
-- Chủ space (quản trị): Đặng Hải Đăng · Administrator thêm: Lê Quang Trường (Test Lead)
-- Thành viên ↔ tên hiển thị Jira: CHƯA CHỐT (bảng: Họ tên | Tên hiển thị Jira | Vai: Test Lead/Tester)
+- Space: OmniMart · khoá: OMNI · team-managed · Scrum (board 37) · gói Free (mọi người trên site là admin)
+- Chủ space (quản trị): Đặng Hải Đăng · Administrator thêm: không gán riêng (gói Free "Everyone's an admin": mọi người trên site đều quản trị được; Space settings → Access chỉ liệt kê Hải Đăng Đặng – Administrator, kiểm 19/12/2026)
+- Thành viên ↔ tên hiển thị Jira:
+
+| Họ tên | Tên hiển thị Jira | Vai |
+|---|---|---|
+| Đặng Hải Đăng | Hải Đăng Đặng (đã kiểm 19/12/2026) | Trưởng nhóm, chủ space |
+| Lê Quang Trường | Trường Lê Quang (Cần xác minh) | Test Lead |
+| Trương Nguyễn Chí Nguyên | Chí Nguyên (Cần xác minh) | Tester |
+| Hà Doãn Quân | Hà Doãn Quân (Cần xác minh) | Tester |
+| Nguyễn Phan Anh | Phan Anh Nguyễn (Cần xác minh) | Tester |
+
+  Ghi chú: 4 tên "Cần xác minh" lấy từ ghi nhận cũ; xác minh bằng ô Assignee của một work item OMNI (trang Access không liệt kê họ vì không có vai riêng). Giảng viên Đinh Thị Thuý cũng là thành viên site – không giao việc.
 - Đưa MSSV, email, điện thoại lên Jira: Không
 - Kênh ghi: connector Atlassian (mục G0.7 cách 1)
 - Mức xác nhận trước khi ghi: mỗi lần chạy J-PUSH
 
 ## B. Work type và trường (tên đúng như trên Jira)
-- Dùng nguyên tên ở bảng D3 của sổ tay: Có
+- Dùng nguyên tên ở bảng D3 của sổ tay: Có (Subtask có sẵn đã đổi tên thành "Lần chạy")
 - Severity: Nghiêm trọng, Cao, Trung bình, Thấp, Đề xuất cải tiến
 - Workflow Bug: NEW, NEED MORE INFO, CONFIRMED, DUPLICATE, NOT A BUG, REJECTED · trạng thái cuối của lỗi hợp lệ: CONFIRMED
 - Priority cho Bug: có dùng, Test Lead (Lê Quang Trường) đặt sau khi CONFIRMED
