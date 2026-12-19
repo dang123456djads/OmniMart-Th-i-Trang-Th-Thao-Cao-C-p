@@ -16,9 +16,25 @@ class ProductDetailPage(BasePage):
         self.open(f"/product/{product_id}")
         return self
 
-    def select_size(self, size: str) -> "ProductDetailPage":
-        size_btn = (By.XPATH, f"//button[normalize-space()='{size}']")  # ProductDetail.jsx:250-275
+    def _ensure_size_active(self, size: str) -> None:
+        from selenium.webdriver.support.ui import WebDriverWait
+
+        size_btn = (By.XPATH, f"//button[normalize-space()='{size}']")  # ProductDetail.jsx:257-266
         self.click(size_btn)
+
+        def _is_active(drv):
+            el = drv.find_element(*size_btn)
+            style = el.get_attribute("style") or ""
+            if "227, 102, 49" in style or "var(--primary)" in style:
+                return True
+            el.click()
+            return False
+
+        WebDriverWait(self.driver, self.timeout).until(_is_active)
+
+    def select_size(self, size: str) -> "ProductDetailPage":
+        self._desired_size = size
+        self._ensure_size_active(size)
         return self
 
     def increase_quantity(self, times: int = 1) -> "ProductDetailPage":
@@ -27,6 +43,9 @@ class ProductDetailPage(BasePage):
         return self
 
     def add_to_cart(self) -> "ProductDetailPage":
+        desired = getattr(self, "_desired_size", None)
+        if desired:
+            self._ensure_size_active(desired)
         self.click(self.ADD_TO_CART_BTN)
         return self
 
