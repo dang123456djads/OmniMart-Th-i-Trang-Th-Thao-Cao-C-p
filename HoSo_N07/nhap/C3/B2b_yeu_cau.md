@@ -2,8 +2,8 @@
 buoc: B2b
 cum: C3
 nguoi_viet: Trương Nguyễn Chí Nguyên
-trang_thai: CHO_RA_SOAT
-nguoi_ra_soat: Hà Doãn Quân
+trang_thai: DAT
+nguoi_ra_soat: Nguyễn Phan Anh
 ---
 
 # Bản nháp B2b – Yêu cầu, Luật nghiệp vụ, Nghi vấn & Phiên khám phá cụm C3 (Giỏ hàng & đặt hàng)

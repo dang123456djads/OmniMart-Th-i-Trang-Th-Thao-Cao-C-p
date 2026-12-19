@@ -2,8 +2,8 @@
 buoc: B2b
 cum: C5
 nguoi_viet: Đặng Hải Đăng
-trang_thai: CHO_RA_SOAT
-nguoi_ra_soat:
+trang_thai: DAT
+nguoi_ra_soat: Nguyễn Phan Anh
 ---
 
 # B2b – Yêu cầu, luật nghiệp vụ, nghi vấn và phiên khám phá – Cụm C5 Vòng đời đơn hàng

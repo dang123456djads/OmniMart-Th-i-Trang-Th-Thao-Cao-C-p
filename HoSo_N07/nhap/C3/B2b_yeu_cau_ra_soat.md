@@ -3,9 +3,9 @@ buoc: B2b
 cum: C3
 ban_nhap: HoSo_N07/nhap/C3/B2b_yeu_cau.md
 nguoi_viet: Trương Nguyễn Chí Nguyên
-nguoi_ra_soat: Hà Doãn Quân
+nguoi_ra_soat: Nguyễn Phan Anh (lần 2; lần 1: Hà Doãn Quân)
 ngay: 19/12/2026
-ket_luan: CAN_SUA
+ket_luan: DAT (lần rà 2)
 ---
 
 # Rà soát bản nháp B2b cụm C3
@@ -37,6 +37,25 @@ Tôi đã mở lại các nguồn được trích để kiểm chứng:
 | `NV-307` | (1) Đúng căn cứ | Mục `Vì sao` nêu `OrderDetail.jsx` hiển thị dữ liệu tĩnh nhưng chưa ghi số dòng cụ thể. | Bổ sung nguồn `OrderDetail.jsx:214-216, 226` (hardcode `"Minh Tú (Demo)"` và `"Thanh toán khi nhận hàng (COD)"`). | Nên sửa |
 | `LN-304` | (1) Đúng căn cứ | Trường `Số lần thử lại = 2`, nhưng hai phép thử ở `P-C3-1` dòng 9 và dòng 11 là cho 2 vế khác nhau của luật (thêm địa chỉ đầu tiên tự gắn `is_default` vs mở `/checkout` tự chọn địa chỉ mặc định), mỗi vế chỉ thử 1 lần. | Đặt `Số lần thử lại = 1` (hoặc ghi rõ mỗi vế thử 1 lần) để nhất quán cách đếm toàn nhóm. | Nên sửa |
 
-## Kết luận
+## Kết luận (lần rà 1 – Hà Doãn Quân)
 
 **CAN_SUA.** Bản nháp trình bày rất rõ ràng, đủ phạm vi và bằng chứng phong phú, nhưng còn **3 điểm Phải sửa** liên quan trực tiếp đến tính nhất quán dữ liệu trước khi đẩy Jira: khớp giờ/thời lượng của `P-C3-1`, `P-C3-2` với tệp ghi chép, và điều chỉnh `Mức tin cậy` của `YC-306`, `YC-311`, `YC-313` theo đúng quy định `cau_hinh_nhom.md` mục 4 (kèm căn cứ cho nhánh giỏ rỗng trên `/checkout` của `YC-311`). Sau khi sửa xong, chuyển lại `trang_thai: CHO_RA_SOAT` để tôi rà lại.
+
+---
+
+## Rà soát lần 2 (19/12/2026 – Nguyễn Phan Anh)
+
+Tôi đã mở lại các nguồn để kiểm chứng độc lập toàn bộ bản nháp `HoSo_N07/nhap/C3/B2b_yeu_cau.md` sau khi tác giả sửa theo góp ý lần 1:
+- Ghi chép phiên `B2a_ghi_chep_P-C3-1.md` (13 dòng, `17:08–17:18`), `B2a_ghi_chep_P-C3-2.md` (11 dòng, `17:18–17:32`), cùng 16 tệp ảnh bằng chứng trong `HoSo_N07/bang_chung/` (`P-C3-1_01.png`–`07.png`, `P-C3-2_01.png`–`09.png`).
+- Mã nguồn: `Checkout.jsx` (dòng 46, 48–57, 62–73, 84–85, 119–145, 148–175, 200–241, 284–340, 403–441), `OrderDetail.jsx` (dòng 214–216, 226), `checkout.js`, `addresses.js`.
+- Dữ liệu Jira trực tiếp trên space `OMNI`: mới có Epic `OMNI-62` (`[C3] Giỏ hàng & đặt hàng`), chưa có work item C3 nào trùng mã.
+
+### Bảng góp ý (lần rà 2)
+
+| Mã | Tiêu chí | Vấn đề | Đề xuất sửa | Phải sửa/Nên sửa |
+|---|---|---|---|---|
+| Toàn bộ (13 YC, 4 LN, 9 NV, 2 Phiên) | (1)–(5) & Phạm vi D2 | Cả 3 mục Phải sửa và 3 mục Nên sửa của lần rà 1 đều đã được sửa đầy đủ, khớp số dòng ghi chép, khớp số dòng mã nguồn, khớp mức tin cậy (`cau_hinh_nhom.md` mục 4), khớp thống kê và bảng liên kết mục 5; không trùng mã trên Jira; không có nội dung Mobile App hay mục 9.3. | Không phát hiện vấn đề mới. | — |
+
+### Kết luận (lần rà 2)
+
+**DAT.** Bản nháp `HoSo_N07/nhap/C3/B2b_yeu_cau.md` đạt đủ 5 tiêu chí rà soát và phạm vi D2, sẵn sàng để tác giả (Trương Nguyễn Chí Nguyên) chạy **Prompt J-PUSH** đẩy lên Jira.
