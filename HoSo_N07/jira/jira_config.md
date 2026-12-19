@@ -37,4 +37,4 @@
 - Bộ lọc JQL lưu: "Lỗi đang mở", "Lỗi Nghiêm trọng", "Lỗi không hợp lệ", "Ca Không đạt L1"
 - Dashboard: Filter Results (Lỗi đang mở), Two Dimensional Filter Statistics (Severity × Status), Pie chart (Bug theo label cụm)
 - Yêu cầu nộp của giảng viên: chỉ nộp link Jira (nhóm xác nhận 19/12/2026)
-- Dùng ứng dụng quản lý kiểm thử Marketplace: Không
+- Dùng ứng dụng quản lý kiểm thử Marketplace: Có – AIO Tests (dùng song song với work type Ca kiểm thử & Lần chạy trên Jira; đồng bộ Test Case từ snapshot Jira sang AIO Tests bằng Import CSV/Excel thủ công, cập nhật kết quả lượt L1 vào Cycle L1 trên AIO Tests; giữ nguyên mô hình D3 và script B13–B14)

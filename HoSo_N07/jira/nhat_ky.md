@@ -1,4 +1,4 @@
-# Nhật ký ghi Jira
+﻿# Nhật ký ghi Jira
 
 | Thời gian | Người | Thao tác | Mã nghiệp vụ | Khoá Jira | Kết quả |
 |---|---|---|---|---|---|
@@ -1917,3 +1917,5 @@
 - 2026-12-19 23:40:00 | Lê Quang Trường | tạo (Tài liệu) Loại tài liệu Thủ tục | DOC-04 | OMNI-614 | OK
 - 2026-12-19 23:40:00 | Lê Quang Trường | liên kết (relates to), link 11652 | DOC-04 ↔ DOC-03 | OMNI-614 ↔ OMNI-250 | OK
 - 2026-12-19 23:40:00 | Lê Quang Trường | liên kết (relates to), link 11653 | DOC-04 ↔ TC-000 | OMNI-614 ↔ OMNI-613 | OK
+| 2026-12-19 22:52:36 | Trương Nguyễn Chí Nguyên | Sửa (Tài liệu – cập nhật G0.8 AIO Tests) | DOC-00 | OMNI-68 | Thành công |
+| 2026-12-19 22:52:38 | Trương Nguyễn Chí Nguyên | Sửa (Tài liệu – cập nhật G0.8 AIO Tests) | DOC-01 | OMNI-67 | Thành công |
