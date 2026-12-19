@@ -1,0 +1,8 @@
+$env:AIO_API_TOKEN = "YzM3YzQ1ZmYtZDhiOC00ODcxLWI3NTMtNGU1MDMxZjdjOWY1LjFiZWNhZWI1LWFiN2YtNDNmZi1hNjdkLWY2MTA1OGZkYjU1OA=="
+
+1. Xem trước đồng bộ, không ghi:
+   python HoSo_N07/jira/tools/sync_aio_l1.py --refresh-jira --dry-run
+
+2. Đồng bộ:
+   python HoSo_N07/jira/tools/sync_aio_l1.py --refresh-jira --apply
+ 
