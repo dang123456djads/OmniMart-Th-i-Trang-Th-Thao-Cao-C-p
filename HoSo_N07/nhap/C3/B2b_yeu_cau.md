@@ -1,0 +1,426 @@
+---
+buoc: B2b
+cum: C3
+nguoi_viet: Trương Nguyễn Chí Nguyên
+trang_thai: CHO_RA_SOAT
+nguoi_ra_soat:
+---
+
+# Bản nháp B2b – Yêu cầu, Luật nghiệp vụ, Nghi vấn & Phiên khám phá cụm C3 (Giỏ hàng & đặt hàng)
+
+> Parent chung của toàn bộ work item cụm C3: Epic `[C3] Giỏ hàng & đặt hàng` (`OMNI-62`).
+> Assignee mặc định: `Chí Nguyên` (Trương Nguyễn Chí Nguyên).
+> Mức tin cậy áp dụng đúng `HoSo_N07/cau_hinh_nhom.md` mục 4; giá trị chọn đúng bảng D6 của `testing-deliverables-workflow-v2.md`.
+
+---
+
+## 1. Danh sách Yêu cầu (13 YC: `YC-301` → `YC-313`)
+
+### YC-301
+- **Work type:** Yêu cầu
+- **Summary:** `[YC-301] Khách đã đăng nhập thêm biến thể sản phẩm vào giỏ hàng, chỉnh số lượng và xoá sản phẩm trên /cart`
+- **Trường = giá trị:** `Loại YC = Chức năng`; `Mức tin cậy = Có tài liệu`; `Ưu tiên kiểm thử = Cao`; `Assignee = Chí Nguyên`
+- **Parent:** `[C3] Giỏ hàng & đặt hàng`
+- **Labels:** `c3`
+- **Description:**
+  - **Phát biểu:** Khách đã đăng nhập (customer/VIP) thêm sản phẩm kèm biến thể (size, màu) từ `/product/:id` vào giỏ hàng, xem danh sách trên `/cart`, tăng/giảm số lượng và xoá từng sản phẩm khỏi giỏ với tạm tính cập nhật tức thì.
+  - **Luật nghiệp vụ kèm theo:** Hai biến thể khác nhau của cùng sản phẩm tách thành 2 dòng riêng; bấm `-` khi số lượng đang là `1` sẽ xoá sản phẩm khỏi giỏ (`LN-303`); khi giỏ rỗng hiển thị trạng thái trống kèm nút `Tiếp tục mua sắm`.
+  - **Cách nhóm biết:** CNPM mục 2.1a (tr. 7), mục 5.1 (tr. 22); Quan sát `P-C3-1` dòng 4–6 (`P-C3-1_01.png`); `ProductDetail.jsx:57-105`, `CartContext.jsx:22-54`, `Cart.jsx:48-84`.
+  - **Điểm còn nghi vấn:** `NV-302` (`/cart` không hiển thị tên size/màu đã chọn trên từng dòng).
+
+### YC-302
+- **Work type:** Yêu cầu
+- **Summary:** `[YC-302] Giỏ hàng WebClient lưu trên localStorage và giữ nguyên số lượng sau khi tải lại trang`
+- **Trường = giá trị:** `Loại YC = Giao diện`; `Mức tin cậy = Suy ra từ hành vi`; `Ưu tiên kiểm thử = Trung bình`; `Assignee = Chí Nguyên`
+- **Parent:** `[C3] Giỏ hàng & đặt hàng`
+- **Labels:** `c3`
+- **Description:**
+  - **Phát biểu:** Khách sử dụng WebClient giữ nguyên danh sách sản phẩm và số lượng trong giỏ hàng (`omnimart_cart` trên `localStorage`) khi tải lại trang (F5) hoặc chuyển giữa các trang mua sắm.
+  - **Luật nghiệp vụ kèm theo:** Dữ liệu giỏ đọc/ghi đồng bộ với `localStorage` mỗi khi thêm, sửa số lượng hoặc xoá; badge số lượng trên thanh điều hướng khớp tổng số lượng sản phẩm trong giỏ.
+  - **Cách nhóm biết:** Quan sát `P-C3-1` dòng 5, 7 (`P-C3-1_02.png`); `CartContext.jsx:13-20`.
+  - **Điểm còn nghi vấn:** `NV-301` (đăng xuất không xoá `omnimart_cart` làm rò rỉ giỏ sang tài khoản khác); `NV-302` (`/cart` ghi cứng phí ship `Miễn phí`); `NV-305` (giỏ giữ giá cũ khi Admin sửa giá).
+
+### YC-303
+- **Work type:** Yêu cầu
+- **Summary:** `[YC-303] Khách chưa đăng nhập bị chặn thêm vào giỏ và bị chuyển về /login khi thanh toán từ /cart`
+- **Trường = giá trị:** `Loại YC = Bảo mật và phân quyền`; `Mức tin cậy = Suy ra từ hành vi`; `Ưu tiên kiểm thử = Cao`; `Assignee = Chí Nguyên`
+- **Parent:** `[C3] Giỏ hàng & đặt hàng`
+- **Labels:** `c3`
+- **Description:**
+  - **Phát biểu:** Khách chưa đăng nhập bị chặn thao tác thêm sản phẩm vào giỏ trên `/product/:id` (nút hiển thị `"Đăng nhập để mua hàng"`, bấm vào báo alert và chuyển `/login`) và bị chuyển về `/login` nếu bấm `"Thanh toán ngay"` từ `/cart`.
+  - **Luật nghiệp vụ kèm theo:** Chưa có phiên đăng nhập (`!user`) → không được thêm item vào giỏ và không được chuyển sang `/checkout`.
+  - **Cách nhóm biết:** Quan sát `P-C3-1` dòng 1–3; `ProductDetail.jsx:58-62`, `Cart.jsx:17-22`.
+  - **Điểm còn nghi vấn:** `NV-301` (nếu trình duyệt còn `omnimart_cart` từ phiên cũ, tài khoản khác đăng nhập vào vẫn thấy giỏ cũ).
+
+### YC-304
+- **Work type:** Yêu cầu
+- **Summary:** `[YC-304] Khách đã đăng nhập xem danh sách địa chỉ trên /checkout, tự chọn mặc định và đổi được địa chỉ giao hàng`
+- **Trường = giá trị:** `Loại YC = Chức năng`; `Mức tin cậy = Có tài liệu`; `Ưu tiên kiểm thử = Cao`; `Assignee = Chí Nguyên`
+- **Parent:** `[C3] Giỏ hàng & đặt hàng`
+- **Labels:** `c3`
+- **Description:**
+  - **Phát biểu:** Khách đã đăng nhập xem được toàn bộ địa chỉ giao hàng của chính mình (`GET /addresses`) trên `/checkout`; hệ thống tự động chọn sẵn địa chỉ gắn `Mặc định` (`is_default = true`) và cho phép chọn sang địa chỉ khác trước khi đặt hàng.
+  - **Luật nghiệp vụ kèm theo:** Tài khoản có ≥ 1 địa chỉ → ưu tiên chọn địa chỉ `is_default`, nếu không có thì chọn địa chỉ đầu tiên (`LN-304`); tài khoản có `0` địa chỉ hiển thị thông báo hướng dẫn thêm địa chỉ mới.
+  - **Cách nhóm biết:** README mục Tính năng nổi bật; CNPM mục 2.1a (tr. 7), mục 4.3 (tr. 20); Quan sát `P-C3-1` dòng 8, 11 (`P-C3-1_03.png`, `P-C3-1_05.png`); `Checkout.jsx:62-73`, `addresses.js:7-15`.
+  - **Điểm còn nghi vấn:** Không có.
+
+### YC-305
+- **Work type:** Yêu cầu
+- **Summary:** `[YC-305] Khách đã đăng nhập thêm địa chỉ giao hàng mới ngay trên /checkout khi nhập đủ 3 trường bắt buộc`
+- **Trường = giá trị:** `Loại YC = Chức năng`; `Mức tin cậy = Suy ra từ hành vi`; `Ưu tiên kiểm thử = Cao`; `Assignee = Chí Nguyên`
+- **Parent:** `[C3] Giỏ hàng & đặt hàng`
+- **Labels:** `c3`
+- **Description:**
+  - **Phát biểu:** Khách đã đăng nhập mở form `"Thêm địa chỉ mới"` trên `/checkout`, nhập họ tên người nhận (`full_name`), số điện thoại (`phone`), địa chỉ cụ thể (`address`) và lưu thành công lên server (`POST /addresses`), đồng thời tự chọn địa chỉ vừa tạo.
+  - **Luật nghiệp vụ kèm theo:** Bắt buộc đủ 3 trường (thiếu trường ở API trả `400 "Missing fields"`, để trống trên form bị HTML5 `required` chặn); địa chỉ đầu tiên của tài khoản tự đặt `is_default = true` (`LN-304`).
+  - **Cách nhóm biết:** Quan sát `P-C3-1` dòng 9–10, 13 (`P-C3-1_04.png`); `Checkout.jsx:119-145, 200-241`, `addresses.js:18-36`.
+  - **Điểm còn nghi vấn:** `NV-303` (form và API chấp nhận chuỗi toàn khoảng trắng `"   "` và số điện thoại sai định dạng `"abc"`).
+
+### YC-306
+- **Work type:** Yêu cầu
+- **Summary:** `[YC-306] Khách chưa đăng nhập bị chặn gọi GET/POST /addresses (HTTP 401); mỗi tài khoản chỉ thấy địa chỉ của mình`
+- **Trường = giá trị:** `Loại YC = Bảo mật và phân quyền`; `Mức tin cậy = Đã kiểm chứng`; `Ưu tiên kiểm thử = Cao`; `Assignee = Chí Nguyên`
+- **Parent:** `[C3] Giỏ hàng & đặt hàng`
+- **Labels:** `c3`
+- **Description:**
+  - **Phát biểu:** Khách chưa đăng nhập (không có JWT token hợp lệ) bị backend từ chối khi gọi `GET /addresses` và `POST /addresses` với mã HTTP `401` (`{"message":"Unauthorized"}`); khách đã đăng nhập chỉ truy vấn được địa chỉ gắn với `req.user.id` của chính mình.
+  - **Luật nghiệp vụ kèm theo:** Mọi request đến `/addresses` phải qua `authMiddleware()`; `GET /addresses` lọc theo `.eq("user_id", req.user.id)`.
+  - **Cách nhóm biết:** CNPM mục 2.2 (tr. 8), mục 4.3 (tr. 20); Quan sát `P-C3-1` dòng 13 (đã thử lặp 2 endpoint `GET` và `POST /addresses` không token đều trả `401`); `addresses.js:7-20`.
+  - **Điểm còn nghi vấn:** Không có.
+
+### YC-307
+- **Work type:** Yêu cầu
+- **Summary:** `[YC-307] Phí vận chuyển trên /checkout miễn phí khi tạm tính sau giảm VIP ≥ 500.000₫, ngược lại 30.000₫`
+- **Trường = giá trị:** `Loại YC = Luật nghiệp vụ`; `Mức tin cậy = Đã kiểm chứng`; `Ưu tiên kiểm thử = Cao`; `Assignee = Chí Nguyên`
+- **Parent:** `[C3] Giỏ hàng & đặt hàng`
+- **Labels:** `c3`
+- **Description:**
+  - **Phát biểu:** Khách hàng (thường hoặc VIP) trên `/checkout` được miễn phí vận chuyển (`0₫`) khi tạm tính sau giảm VIP đạt từ `500.000₫` trở lên, và chịu phí vận chuyển `30.000₫` khi tạm tính sau giảm VIP nhỏ hơn `500.000₫`.
+  - **Luật nghiệp vụ kèm theo:** Biên `499.999₫` → `30.000₫`; biên `500.000₫` và `500.001₫` → `Miễn phí` (`0₫`), áp dụng sau khi đã trừ giảm giá VIP (`LN-301`).
+  - **Cách nhóm biết:** Quan sát `P-C3-2` dòng 1–2 (`P-C3-2_01.png`, `P-C3-2_02.png`, `P-C3-2_03.png` – đã thử lặp có chủ đích 6 ca biên trên cả tài khoản thường và tài khoản VIP); `Checkout.jsx:84-85`.
+  - **Điểm còn nghi vấn:** `NV-302` (`/cart` luôn ghi cứng `Miễn phí`); `NV-306` (phí ship chỉ tính ở FE, server tin thẳng `shipping_fee` từ client).
+
+### YC-308
+- **Work type:** Yêu cầu
+- **Summary:** `[YC-308] Trang /checkout hiển thị hóa đơn chi tiết và tính tổng thanh toán đúng công thức sau VIP, ship và voucher`
+- **Trường = giá trị:** `Loại YC = Luật nghiệp vụ`; `Mức tin cậy = Có tài liệu`; `Ưu tiên kiểm thử = Cao`; `Assignee = Chí Nguyên`
+- **Parent:** `[C3] Giỏ hàng & đặt hàng`
+- **Labels:** `c3`
+- **Description:**
+  - **Phát biểu:** Khách hàng trên `/checkout` xem được hóa đơn chi tiết gồm tổng giá gốc, giảm giá VIP (nếu là VIP), giảm giá voucher (nếu áp), phí vận chuyển và tổng thanh toán cuối cùng không âm.
+  - **Luật nghiệp vụ kèm theo:** `Tổng thanh toán = max(0, tạm tính sau giảm VIP + phí vận chuyển − giảm giá voucher)`; voucher giảm trên tiền hàng, không trừ vào phí vận chuyển (`LN-302`).
+  - **Cách nhóm biết:** README mục Tính năng nổi bật; CNPM mục 5.1 (tr. 22); Quan sát `P-C3-2` dòng 1–3 (`P-C3-2_04.png`); `Checkout.jsx:174, 396-434`, `checkout.js:137`.
+  - **Điểm còn nghi vấn:** `NV-304` (tài khoản VIP hết hạn thấy giảm VIP trên `/checkout` nhưng server lưu giá gốc, chênh `+100.000₫`); `NV-305` (giỏ giữ giá cũ khi Admin đổi giá sản phẩm).
+
+### YC-309
+- **Work type:** Yêu cầu
+- **Summary:** `[YC-309] Backend POST /checkout phải tính và bảo toàn giá bán, giá VIP, phí ship và giảm giá phía server`
+- **Trường = giá trị:** `Loại YC = Bảo mật và phân quyền`; `Mức tin cậy = Có tài liệu`; `Ưu tiên kiểm thử = Cao`; `Assignee = Chí Nguyên`
+- **Parent:** `[C3] Giỏ hàng & đặt hàng`
+- **Labels:** `c3`
+- **Description:**
+  - **Phát biểu:** Hệ thống backend khi xử lý `POST /checkout` phải lấy giá sản phẩm/biến thể, kiểm tra hiệu lực VIP, tính phí vận chuyển và xác thực mã giảm giá từ CSDL ở phía server để chống giả mạo số tiền từ phía client.
+  - **Luật nghiệp vụ kèm theo:** Không chấp nhận `shipping_fee` hoặc `discount_amount` tuỳ ý do client gửi lên nếu không khớp quy tắc phí ship và điều kiện voucher hợp lệ trong CSDL.
+  - **Cách nhóm biết:** README mục Kiến trúc hệ thống (1. Backend API); CNPM mục 1.2 (tr. 5), mục 2.2 (tr. 8 – *"Giá VIP và tổng tiền đơn hàng tính phía Backend (server-side) – chống giả mạo từ client"*); Quan sát `P-C3-2` dòng 9–10 (đơn `#7` và `#8`); `checkout.js:13-14, 73-137`.
+  - **Điểm còn nghi vấn:** `NV-306` (hiện tại `POST /checkout` chỉ bảo toàn giá sản phẩm/VIP từ CSDL, còn `shipping_fee`, `discount_amount` và `voucher_code` tin thẳng từ request client).
+
+### YC-310
+- **Work type:** Yêu cầu
+- **Summary:** `[YC-310] Khách đã đăng nhập chọn COD hoặc Chuyển khoản ngân hàng và đặt hàng thành công tạo đơn pending`
+- **Trường = giá trị:** `Loại YC = Chức năng`; `Mức tin cậy = Có tài liệu`; `Ưu tiên kiểm thử = Cao`; `Assignee = Chí Nguyên`
+- **Parent:** `[C3] Giỏ hàng & đặt hàng`
+- **Labels:** `c3`
+- **Description:**
+  - **Phát biểu:** Khách đã đăng nhập có địa chỉ giao hàng và giỏ không rỗng chọn phương thức thanh toán `COD` hoặc `Chuyển khoản Ngân hàng` (`bank` – hiển thị thông tin Techcombank và mã nội dung `OM<6 ký tự cuối user.id>`) rồi bấm `"Xác nhận Đặt hàng"` để tạo đơn mới ở trạng thái `pending`, xoá rỗng giỏ hàng và chuyển về `/orders`.
+  - **Luật nghiệp vụ kèm theo:** Tạo đồng bộ bản ghi trong `orders` (`status = pending`, `payment_method = cod|bank`), `order_items` và `payments` (`status = pending`); hiển thị toast `"Đặt hàng thành công! Cảm ơn bạn đã ủng hộ OmniMart."`.
+  - **Cách nhóm biết:** README mục Tính năng nổi bật; CNPM mục 2.1a (tr. 7), mục 4.3 (tr. 20); Quan sát `P-C3-2` dòng 5–6 (`P-C3-2_07.png`); `Checkout.jsx:148-171, 276-331`, `checkout.js:140-180`.
+  - **Điểm còn nghi vấn:** `NV-307` (trang `/orders/:id` hardcode phương thức COD và địa chỉ mẫu `"Minh Tú (Demo)"`; WebAdmin `/admin/orders` không hiển thị phương thức thanh toán).
+
+### YC-311
+- **Work type:** Yêu cầu
+- **Summary:** `[YC-311] Hệ thống từ chối đặt hàng khi chưa chọn địa chỉ giao hàng hoặc giỏ hàng rỗng`
+- **Trường = giá trị:** `Loại YC = Luật nghiệp vụ`; `Mức tin cậy = Đã kiểm chứng`; `Ưu tiên kiểm thử = Cao`; `Assignee = Chí Nguyên`
+- **Parent:** `[C3] Giỏ hàng & đặt hàng`
+- **Labels:** `c3`
+- **Description:**
+  - **Phát biểu:** Khách đặt hàng khi chưa chọn địa chỉ giao hàng hoặc khi giỏ hàng rỗng sẽ bị từ chối ở cả giao diện và backend API kèm thông báo lỗi rõ ràng, không tạo đơn mới.
+  - **Luật nghiệp vụ kèm theo:** Trên `/checkout` chưa chọn địa chỉ → toast `"Vui lòng chọn hoặc thêm địa chỉ nhận hàng"`; truy cập `/checkout` khi giỏ rỗng → chuyển về `/cart`; API `POST /checkout` thiếu `address_id` → HTTP `400` `{"message":"Missing address"}`; `items: []` → HTTP `400` `{"message":"Cart is empty"}`.
+  - **Cách nhóm biết:** Quan sát `P-C3-1` dòng 8 (`P-C3-1_03.png`) và `P-C3-2` dòng 11 (đã kiểm chứng cả UI và API); `Checkout.jsx:53-57, 149-152`, `checkout.js:18-20, 58-60`.
+  - **Điểm còn nghi vấn:** Không có.
+
+### YC-312
+- **Work type:** Yêu cầu
+- **Summary:** `[YC-312] Hệ thống không cho đặt vượt tồn kho biến thể và trừ tồn kho khi đặt hàng thành công`
+- **Trường = giá trị:** `Loại YC = Luật nghiệp vụ`; `Mức tin cậy = Phỏng đoán`; `Ưu tiên kiểm thử = Cao`; `Assignee = Chí Nguyên`
+- **Parent:** `[C3] Giỏ hàng & đặt hàng`
+- **Labels:** `c3`
+- **Description:**
+  - **Phát biểu:** Khách hàng không thể đặt mua biến thể sản phẩm có tồn kho bằng `0` hoặc đặt số lượng lớn hơn tồn kho hiện có (`product_variants.stock`), và tồn kho biến thể phải giảm tương ứng sau khi đơn hàng được tạo thành công.
+  - **Luật nghiệp vụ kèm theo:** `quantity ≤ product_variants.stock` và `stock > 0` tại thời điểm `POST /checkout`; sau khi tạo đơn, `stock` mới = `stock` cũ − `quantity`.
+  - **Cách nhóm biết:** Cột `stock` trong `product_variants` (`seed_qa.sql:101-118`, giả thuyết `H-03`); Quan sát thực tế `P-C3-2` dòng 7–8 (`P-C3-2_08.png`, `P-C3-2_09.png`) cho thấy hiện hệ thống **chưa** kiểm tra và **chưa** trừ tồn kho. (Giữ mức `Phỏng đoán` vì README/CNPM không nêu rõ quy tắc trừ tồn kho ở checkout).
+  - **Điểm còn nghi vấn:** `NV-308` (cần nhóm/GV xác nhận đây là yêu cầu bắt buộc trước khi lập Bug cho `H-03`).
+
+### YC-313
+- **Work type:** Yêu cầu
+- **Summary:** `[YC-313] Khách chưa đăng nhập bị chặn truy cập /checkout (chuyển /login) và bị từ chối gọi POST /checkout (HTTP 401)`
+- **Trường = giá trị:** `Loại YC = Bảo mật và phân quyền`; `Mức tin cậy = Đã kiểm chứng`; `Ưu tiên kiểm thử = Cao`; `Assignee = Chí Nguyên`
+- **Parent:** `[C3] Giỏ hàng & đặt hàng`
+- **Labels:** `c3`
+- **Description:**
+  - **Phát biểu:** Khách chưa đăng nhập khi truy cập trực tiếp `/checkout` bị chuyển hướng ngay về `/login` kèm thông báo `"Vui lòng đăng nhập để thanh toán"`, và khi gọi trực tiếp API `POST /checkout` không có token bị từ chối với HTTP `401` (`{"message":"Unauthorized"}`).
+  - **Luật nghiệp vụ kèm theo:** Mọi request đặt hàng đều yêu cầu JWT hợp lệ qua `authMiddleware()`.
+  - **Cách nhóm biết:** CNPM mục 2.2 (tr. 8), mục 4.3 (tr. 20); Quan sát `P-C3-1` dòng 2 (UI) và `P-C3-2` dòng 11 (API); `Checkout.jsx:48-52`, `checkout.js:7`.
+  - **Điểm còn nghi vấn:** `NV-309` (nhấn F5 trực tiếp trên `/checkout` khi đã đăng nhập vẫn bị đẩy về `/login`).
+
+---
+
+## 2. Luật nghiệp vụ (4 LN: `LN-301` → `LN-304`)
+
+### LN-301
+- **Work type:** Luật nghiệp vụ
+- **Summary:** `[LN-301] Ngưỡng miễn phí vận chuyển 500.000₫ tính trên tạm tính sau giảm VIP`
+- **Trường = giá trị:** `Số lần thử lại = 6`; `Assignee = Chí Nguyên`
+- **Parent:** `[C3] Giỏ hàng & đặt hàng`
+- **Labels:** `c3`
+- **Description:**
+  - **Luật:** Trên `/checkout`, nếu `subtotalAfterVip ≥ 500.000₫` thì `shippingFee = 0₫` (`Miễn phí`), ngược lại `shippingFee = 30.000₫`.
+  - **Phép thử đã làm:** Thử lần lượt 6 sản phẩm `[QA]` ở `P-C3-2` dòng 1–2: khách thường (`499.999₫` → `30.000₫`; `500.000₫` → `0₫`; `500.001₫` → `0₫`) và khách VIP (`600.000₫` giảm VIP còn `499.999₫` → `30.000₫`; còn `500.000₫` → `0₫`; còn `500.001₫` → `0₫`).
+  - **Số lần thử lại:** 6
+  - **YC liên quan:** `YC-307`
+
+### LN-302
+- **Work type:** Luật nghiệp vụ
+- **Summary:** `[LN-302] Công thức tổng thanh toán không âm và voucher không giảm phí vận chuyển`
+- **Trường = giá trị:** `Số lần thử lại = 2`; `Assignee = Chí Nguyên`
+- **Parent:** `[C3] Giỏ hàng & đặt hàng`
+- **Labels:** `c3`
+- **Description:**
+  - **Luật:** `Tổng thanh toán = max(0, tạm tính sau giảm VIP + phí vận chuyển − giảm giá voucher)`. Voucher 100% (`PCT100`) chỉ giảm tối đa bằng tiền hàng sau VIP, không trừ vào phí vận chuyển `30.000₫`.
+  - **Phép thử đã làm:** Thử 2 trường hợp ở `P-C3-2` dòng 3 (`P-C3-2_04.png`): `[QA] Biên ship 500.000` + `PCT100` → `0₫`; `[QA] Biên ship 499.999` + `PCT100` → giảm `-499.999₫`, còn phí ship `30.000₫`, tổng `30.000₫`.
+  - **Số lần thử lại:** 2
+  - **YC liên quan:** `YC-308`
+
+### LN-303
+- **Work type:** Luật nghiệp vụ
+- **Summary:** `[LN-303] Giảm số lượng trên /cart xuống dưới 1 tự động xoá sản phẩm khỏi giỏ`
+- **Trường = giá trị:** `Số lần thử lại = 1`; `Assignee = Chí Nguyên`
+- **Parent:** `[C3] Giỏ hàng & đặt hàng`
+- **Labels:** `c3`
+- **Description:**
+  - **Luật:** Khi người dùng bấm nút `-` trên dòng sản phẩm có số lượng bằng `1` tại `/cart`, hệ thống gọi `removeFromCart(id)` và xoá ngay sản phẩm khỏi `omnimart_cart` không hiển thị hộp thoại xác nhận.
+  - **Phép thử đã làm:** Thử ở `P-C3-1` dòng 6: bấm `-` trên dòng `[QA] Tồn kho & biến thể` (`350.000₫`, SL `1`) → sản phẩm biến mất ngay, tạm tính giảm tương ứng.
+  - **Số lần thử lại:** 1
+  - **YC liên quan:** `YC-301`
+
+### LN-304
+- **Work type:** Luật nghiệp vụ
+- **Summary:** `[LN-304] Tự đặt mặc định cho địa chỉ đầu tiên và ưu tiên chọn địa chỉ mặc định trên /checkout`
+- **Trường = giá trị:** `Số lần thử lại = 2`; `Assignee = Chí Nguyên`
+- **Parent:** `[C3] Giỏ hàng & đặt hàng`
+- **Labels:** `c3`
+- **Description:**
+  - **Luật:** Khi thêm địa chỉ đầu tiên cho tài khoản có `0` địa chỉ (`addresses.length === 0`), hệ thống tự gửi `is_default: true`. Khi mở `/checkout` với tài khoản có nhiều địa chỉ, hệ thống tự chọn địa chỉ có `is_default = true` bất kể vị trí trong danh sách.
+  - **Phép thử đã làm:** Thử 2 lần ở `P-C3-1` dòng 9 (`noaddress@gmail.com` thêm địa chỉ đầu tiên tự gắn badge `Mặc định`) và dòng 11 (`customer@gmail.com` tự chọn địa chỉ `12 Nguyễn Trãi…` có badge `Mặc định` dù nằm thứ 2).
+  - **Số lần thử lại:** 2
+  - **YC liên quan:** `YC-304`, `YC-305`
+
+---
+
+## 3. Nghi vấn (9 NV: `NV-301` → `NV-309`)
+
+### NV-301
+- **Work type:** Nghi vấn
+- **Summary:** `[NV-301] Giỏ hàng localStorage không xoá khi đăng xuất, gây rò rỉ giỏ sang tài khoản khác`
+- **Trường = giá trị:** `Assignee = Chí Nguyên`
+- **Parent:** `[C3] Giỏ hàng & đặt hàng`
+- **Labels:** `c3`
+- **Description:**
+  - **Điểm chưa rõ:** Đăng xuất `customer@gmail.com` rồi đăng nhập `noaddress@gmail.com` trên cùng trình duyệt vẫn thấy sản phẩm trong giỏ cũ (`P-C3-1` dòng 7, `P-C3-1_02.png`).
+  - **Vì sao:** `CartContext.jsx:13-20` lưu giỏ hàng chung một khoá `omnimart_cart` không gắn `user_id` và `Logout` không gọi `clearCart()`.
+  - **Cách xử lý:** Ghi nhận vào ca kiểm thử biên/bảo mật ở B6; thống nhất với Test Lead xem có báo lỗi theo `YC-302`/`YC-303` hay không.
+  - **Ảnh hưởng:** Khách dùng chung máy có thể đặt nhầm sản phẩm của tài khoản trước.
+  - **YC liên quan:** `YC-302`, `YC-303`
+
+### NV-302
+- **Work type:** Nghi vấn
+- **Summary:** `[NV-302] Trang /cart không hiển thị biến thể size/màu và ghi cứng Phí vận chuyển: Miễn phí`
+- **Trường = giá trị:** `Assignee = Chí Nguyên`
+- **Parent:** `[C3] Giỏ hàng & đặt hàng`
+- **Labels:** `c3`
+- **Description:**
+  - **Điểm chưa rõ:** Khi thêm 2 biến thể (size L `300.000₫` và XL `350.000₫`), `/cart` không hiện size/màu (`P-C3-1_01.png`); đồng thời với đơn `300.000₫` hoặc `499.999₫` (`/cart` vẫn ghi cứng `Phí vận chuyển: Miễn phí`, trái với `/checkout` tính `30.000₫`, `P-C3-1_02.png`).
+  - **Vì sao:** `Cart.jsx:56-58` không render `selectedSize`/`selectedColor` và `Cart.jsx:95-98` hardcode chuỗi `"Miễn phí"`.
+  - **Cách xử lý:** Thiết kế TC đối chiếu hiển thị `/cart` với `/checkout` ở B6; kiểm tra mâu thuẫn với `YC-307`.
+  - **Ảnh hưởng:** Khách hàng bị nhầm tưởng miễn phí ship và không biết đang mua size/màu nào trên `/cart`.
+  - **YC liên quan:** `YC-301`, `YC-302`, `YC-307`
+
+### NV-303
+- **Work type:** Nghi vấn
+- **Summary:** `[NV-303] Thêm địa chỉ chấp nhận toàn khoảng trắng và số điện thoại không đúng định dạng`
+- **Trường = giá trị:** `Assignee = Chí Nguyên`
+- **Parent:** `[C3] Giỏ hàng & đặt hàng`
+- **Labels:** `c3`
+- **Description:**
+  - **Điểm chưa rõ:** Form `"Thêm địa chỉ mới"` và `POST /addresses` chấp nhận lưu địa chỉ toàn dấu cách `"   "` và SĐT `"abc"` (`P-C3-1` dòng 9, `P-C3-1_04.png`).
+  - **Vì sao:** `Checkout.jsx:121` và `addresses.js:20` chỉ kiểm `!full_name || !phone || !address` mà không `trim()` và không kiểm regex SĐT.
+  - **Cách xử lý:** Đưa vào phân tích đầu vào (B5) và ca kiểm thử lớp không hợp lệ (B6).
+  - **Ảnh hưởng:** Tạo địa chỉ rác khiến shipper không liên hệ hoặc không giao được hàng.
+  - **YC liên quan:** `YC-305`
+
+### NV-304
+- **Work type:** Nghi vấn
+- **Summary:** `[NV-304] Lệch tổng tiền 100.000₫ giữa /checkout và đơn hàng lưu trên server với tài khoản VIP hết hạn`
+- **Trường = giá trị:** `Assignee = Chí Nguyên`
+- **Parent:** `[C3] Giỏ hàng & đặt hàng`
+- **Labels:** `c3`
+- **Description:**
+  - **Điểm chưa rõ:** Tài khoản `vipexpired@gmail.com` thấy tổng thanh toán `500.000₫` trên `/checkout` (`P-C3-2_05.png`), nhưng sau khi đặt hàng, **Đơn #9** lưu trên server lại là `600.000₫` (`P-C3-2_06.png`).
+  - **Vì sao:** `Checkout.jsx:46` chỉ kiểm `user?.membership_type === 'vip'` (bỏ qua `vip_expire_at`), trong khi `checkout.js:29-31` có kiểm `new Date(vip_expire_at) > new Date()`.
+  - **Cách xử lý:** Đưa vào TC ưu tiên Cao ở B6 để xác nhận và báo lỗi ở B11 căn cứ `YC-308` (`Có tài liệu`).
+  - **Ảnh hưởng:** Khách bị tính tiền cao hơn số tiền đã xác nhận ở màn hình thanh toán.
+  - **YC liên quan:** `YC-308`
+
+### NV-305
+- **Work type:** Nghi vấn
+- **Summary:** `[NV-305] Đổi giá sản phẩm trên WebAdmin không đồng bộ giá biến thể; giỏ localStorage giữ giá cũ`
+- **Trường = giá trị:** `Assignee = Chí Nguyên`
+- **Parent:** `[C3] Giỏ hàng & đặt hàng`
+- **Labels:** `c3`
+- **Description:**
+  - **Điểm chưa rõ:** Khi Admin đổi giá `[QA] Biên ship 499.999` thành `600.000₫`, biến thể `M / Đen` vẫn giữ giá `499.999₫` (và UI Admin không có nút sửa giá biến thể); giỏ `localStorage` giữ nguyên giá `499.999₫` và đơn `#6` vẫn lưu `529.999₫` (`P-C3-1` dòng 12, `P-C3-1_06.png`, `P-C3-1_07.png`).
+  - **Vì sao:** `CartContext` lưu snapshot giá lúc thêm giỏ; `checkout.js:116-123` ưu tiên `product_variants.price` nếu có `variant_id`.
+  - **Cách xử lý:** Thiết kế TC thử cả sản phẩm có biến thể và không có biến thể (hoặc đổi giá biến thể qua API `PUT /admin/variants/:id`) ở B6 để kiểm chứng thêm giả thuyết `H-18`.
+  - **Ảnh hưởng:** Có nguy cơ lệch giá hiển thị trên `/checkout` và giá đơn hàng khi biến thể thay đổi giá.
+  - **YC liên quan:** `YC-302`, `YC-308`
+
+### NV-306
+- **Work type:** Nghi vấn
+- **Summary:** `[NV-306] POST /checkout tin trực tiếp shipping_fee, discount_amount từ client và không kiểm lại voucher (H-01, H-02)`
+- **Trường = giá trị:** `Assignee = Chí Nguyên`
+- **Parent:** `[C3] Giỏ hàng & đặt hàng`
+- **Labels:** `c3`
+- **Description:**
+  - **Điểm chưa rõ:** Gọi `POST /checkout` với `shipping_fee: 0`, `discount_amount: 499999` (không voucher) tạo thành công **Đơn #7** với `total_price: 0`; gửi `voucher_code: "EXPIRED"`, `discount_amount: 50000` tạo thành công **Đơn #8** (`P-C3-2` dòng 9–10).
+  - **Vì sao:** `checkout.js:13-14, 137` dùng thẳng `shipping_fee` và `discount_amount` từ `req.body`, không gọi lại logic kiểm tra voucher/phí ship trên server; mâu thuẫn trực tiếp với CNPM mục 2.2 (tr. 8).
+  - **Cách xử lý:** Thiết kế TC API bảo mật ưu tiên Cao ở B6 và kiểm thử hộp trắng `WB-F02` (B7) để làm căn cứ báo lỗi Nghiêm trọng ở B11 (theo `YC-309` mức `Có tài liệu`).
+  - **Ảnh hưởng:** Nghiêm trọng – kẻ xấu có thể đặt bất kỳ đơn hàng nào với giá `0₫` hoặc dùng mã giảm giá hết hạn.
+  - **YC liên quan:** `YC-309`
+
+### NV-307
+- **Work type:** Nghi vấn
+- **Summary:** `[NV-307] Trang chi tiết đơn /orders/:id hardcode phương thức COD và địa chỉ mẫu dù đơn lưu chuyển khoản`
+- **Trường = giá trị:** `Assignee = Chí Nguyên`
+- **Parent:** `[C3] Giỏ hàng & đặt hàng`
+- **Labels:** `c3`
+- **Description:**
+  - **Điểm chưa rõ:** Đơn `#11` đặt bằng `Chuyển khoản Ngân hàng` (`GET /orders/11` trả `payment_method: "bank"`), nhưng mở `/orders/11` lại hiện `"Thanh toán khi nhận hàng (COD)"` và địa chỉ `"Minh Tú (Demo)"` (`P-C3-2` dòng 6).
+  - **Vì sao:** Giao diện `OrderDetail.jsx` hiển thị dữ liệu tĩnh thay vì dữ liệu từ API.
+  - **Cách xử lý:** Phối hợp cụm C5 (vòng đời đơn hàng – `US-501`) khi thiết kế TC kiểm tra chi tiết đơn sau đặt hàng.
+  - **Ảnh hưởng:** Khách hàng xem sai phương thức thanh toán và sai địa chỉ nhận hàng sau khi đặt.
+  - **YC liên quan:** `YC-310`
+
+### NV-308
+- **Work type:** Nghi vấn
+- **Summary:** `[NV-308] Đặt hàng không kiểm tra và không trừ tồn kho biến thể (H-03)`
+- **Trường = giá trị:** `Assignee = Chí Nguyên`
+- **Parent:** `[C3] Giỏ hàng & đặt hàng`
+- **Labels:** `c3`
+- **Description:**
+  - **Điểm chưa rõ:** Đặt được size `S` tồn kho `0` (**Đơn #12**) và size `M` tồn kho `1` với SL `2` (**Đơn #13**); sau khi đặt, tồn kho size `M` trên WebAdmin vẫn nguyên là `1` (`P-C3-2` dòng 7–8, `P-C3-2_08.png`, `P-C3-2_09.png`).
+  - **Vì sao:** `checkout.js` không truy vấn/so sánh `product_variants.stock` và không có câu lệnh giảm `stock`; tuy nhiên README/CNPM không mô tả rõ quy tắc trừ tồn kho nên `YC-312` đang ở mức `Phỏng đoán`.
+  - **Cách xử lý:** Đưa vào mục "Câu hỏi cần chốt" để nhóm/GV xác nhận có nâng `YC-312` thành yêu cầu nghiệp vụ chuẩn hay ghi nhận là thiếu chức năng ngoài đặc tả (không báo Bug trực tiếp khi `YC-312` còn ở mức `Phỏng đoán`).
+  - **Ảnh hưởng:** Có thể bán vượt tồn kho thực tế dẫn đến không có hàng giao.
+  - **YC liên quan:** `YC-312`
+
+### NV-309
+- **Work type:** Nghi vấn
+- **Summary:** `[NV-309] Nhấn F5 trực tiếp trên /checkout đẩy người dùng đã đăng nhập về /login`
+- **Trường = giá trị:** `Assignee = Chí Nguyên`
+- **Parent:** `[C3] Giỏ hàng & đặt hàng`
+- **Labels:** `c3`
+- **Description:**
+  - **Điểm chưa rõ:** Khi đã đăng nhập (`localStorage` còn `omnimart_token` và `omnimart_user`) và nhấn F5 trên `/checkout`, trang tự chuyển hướng về `/login` (`P-C3-1` dòng 10).
+  - **Vì sao:** `Checkout.jsx:48-52` kiểm tra `if (!user)` ngay lúc mount trước khi `AuthContext` hoàn tất khôi phục trạng thái đăng nhập (đồng thời ở `P-C3-1` dòng 2 toast bị nhân đôi do StrictMode).
+  - **Cách xử lý:** Đưa vào TC trạng thái phiên trên `/checkout` ở B6; ghi chú rõ cho nhóm tự động Selenium (B12) tránh reload trực tiếp `/checkout`.
+  - **Ảnh hưởng:** Trải nghiệm kém – khách lỡ F5 ở bước thanh toán bị văng ra trang đăng nhập.
+  - **YC liên quan:** `YC-313`
+
+---
+
+## 4. Phiên khám phá (2 phiên: `P-C3-1`, `P-C3-2`)
+
+### P-C3-1
+- **Work type:** Phiên khám phá
+- **Summary:** `[P-C3-1] Khám phá Giỏ hàng (US-301) và Địa chỉ giao hàng (US-302)`
+- **Trường = giá trị:** `Ngày = 2026-12-19`; `Thời lượng phút = 12`; `Assignee = Chí Nguyên`
+- **Parent:** `[C3] Giỏ hàng & đặt hàng`
+- **Labels:** `c3`
+- **Description:**
+  - **Hiến chương:** Phủ `US-301` (quản lý giỏ hàng `localStorage`, phân quyền chưa đăng nhập, đổi tài khoản, đổi giá sản phẩm `H-18`) và `US-302` (chọn địa chỉ mặc định/phụ, tài khoản 0 địa chỉ, thêm địa chỉ hợp lệ & không hợp lệ, phân quyền API `/addresses`) trên WebClient `http://localhost:5174`, WebAdmin `http://localhost:5173`, Backend `http://localhost:3000`.
+  - **Thời lượng thực tế:** 12 phút (`17:08 – 17:20`, ngày 19/12/2026).
+  - **Phát hiện chính:** (1) Đăng xuất không xoá `omnimart_cart` gây rò rỉ giỏ hàng sang tài khoản khác (`P-C3-1_02.png`); (2) `/cart` không hiện size/màu và ghi cứng `Phí vận chuyển: Miễn phí` (`P-C3-1_01.png`, `P-C3-1_02.png`); (3) Lưu được địa chỉ toàn khoảng trắng và SĐT `"abc"` (`P-C3-1_04.png`); (4) F5 trực tiếp `/checkout` đẩy người đã đăng nhập về `/login`; (5) Đổi giá gốc sản phẩm không đồng bộ sang biến thể (`P-C3-1_06.png`, `P-C3-1_07.png`); (6) API `GET/POST /addresses` không token trả đúng `401`.
+  - **YC / NV sinh ra:** `YC-301`, `YC-302`, `YC-303`, `YC-304`, `YC-305`, `YC-306`, `YC-311`, `YC-313`; `LN-303`, `LN-304`; `NV-301`, `NV-302`, `NV-303`, `NV-305`, `NV-309`.
+
+### P-C3-2
+- **Work type:** Phiên khám phá
+- **Summary:** `[P-C3-2] Khám phá Phí ship, Tổng tiền (US-303) và Đặt hàng (US-304)`
+- **Trường = giá trị:** `Ngày = 2026-12-19`; `Thời lượng phút = 16`; `Assignee = Chí Nguyên`
+- **Parent:** `[C3] Giỏ hàng & đặt hàng`
+- **Labels:** `c3`
+- **Description:**
+  - **Hiến chương:** Phủ `US-303` (biên phí ship `499.999 / 500.000 / 500.001` cho khách thường & VIP `H-04`, voucher `PCT100`, VIP hết hạn) và `US-304` (đặt hàng COD & chuyển khoản, tồn kho `0` và vượt tồn `H-03`, giả mạo `shipping_fee`/`discount_amount` `H-01`, voucher hết hạn `H-02`, phân quyền API `/checkout`).
+  - **Thời lượng thực tế:** 16 phút (`17:18 – 17:34`, ngày 19/12/2026).
+  - **Phát hiện chính:** (1) Biên phí ship `≥ 500.000₫` sau giảm VIP hoạt động đúng trên `/checkout` (`P-C3-2_01.png`–`03.png`); (2) `PCT100` chỉ giảm tiền hàng, không giảm phí ship (`P-C3-2_04.png`); (3) VIP hết hạn (`vipexpired@gmail.com`) bị lệch `+100.000₫` giữa `/checkout` (`500.000₫`) và **Đơn #9** (`600.000₫`, `P-C3-2_05.png`–`06.png`); (4) Trang `/orders/11` hardcode COD và địa chỉ mẫu; (5) Đặt được hàng tồn kho `0` (**Đơn #12**) và vượt tồn `1` (**Đơn #13**), tồn kho không trừ (`P-C3-2_08.png`–`09.png`); (6) `POST /checkout` chấp nhận giả mạo `total_price: 0` (**Đơn #7**) và voucher `EXPIRED` (**Đơn #8**); (7) Thiếu token/địa chỉ/giỏ rỗng trả đúng `401`/`400`.
+  - **YC / NV sinh ra:** `YC-307`, `YC-308`, `YC-309`, `YC-310`, `YC-311`, `YC-312`, `YC-313`; `LN-301`, `LN-302`; `NV-304`, `NV-306`, `NV-307`, `NV-308`.
+
+---
+
+## 5. Liên kết cần tạo trên Jira
+
+| Nguồn | Loại liên kết | Đích |
+|---|---|---|
+| `YC-301`, `YC-302`, `YC-303`, `YC-304`, `YC-305`, `YC-306`, `YC-311`, `YC-313` | `relates to` | `P-C3-1` |
+| `YC-307`, `YC-308`, `YC-309`, `YC-310`, `YC-311`, `YC-312`, `YC-313` | `relates to` | `P-C3-2` |
+| `LN-301` | `relates to` | `YC-307` |
+| `LN-302` | `relates to` | `YC-308` |
+| `LN-303` | `relates to` | `YC-301` |
+| `LN-304` | `relates to` | `YC-304`, `YC-305` |
+| `NV-301` | `relates to` | `YC-302`, `YC-303` |
+| `NV-302` | `relates to` | `YC-301`, `YC-302`, `YC-307` |
+| `NV-303` | `relates to` | `YC-305` |
+| `NV-304` | `relates to` | `YC-308` |
+| `NV-305` | `relates to` | `YC-302`, `YC-308` |
+| `NV-306` | `relates to` | `YC-309` |
+| `NV-307` | `relates to` | `YC-310` |
+| `NV-308` | `relates to` | `YC-312` |
+| `NV-309` | `relates to` | `YC-313` |
+
+---
+
+## 6. Thống kê, tự kiểm & câu hỏi cần chốt
+
+### Thống kê cụm C3 (13 YC, 4 LN, 9 NV, 2 Phiên)
+- **Theo Loại YC:** Chức năng: `4` (`YC-301`, `YC-304`, `YC-305`, `YC-310`) · Luật nghiệp vụ: `4` (`YC-307`, `YC-308`, `YC-311`, `YC-312`) · Bảo mật và phân quyền: `4` (`YC-303`, `YC-306`, `YC-309`, `YC-313`) · Giao diện: `1` (`YC-302`) · Phi chức năng: `0` (xem câu hỏi cần chốt).
+- **Theo Mức tin cậy:** Có tài liệu: `5` (`YC-301`, `YC-304`, `YC-308`, `YC-309`, `YC-310`) · Đã kiểm chứng: `4` (`YC-306`, `YC-307`, `YC-311`, `YC-313`) · Suy ra từ hành vi: `3` (`YC-302`, `YC-303`, `YC-305`) · Phỏng đoán: `1` (`YC-312`).
+- **Theo Ưu tiên kiểm thử:** Cao: `12` · Trung bình: `1` (`YC-302`) · Thấp: `0`.
+
+### Bảng tự kiểm (theo Prompt B2b & D5 mục 12)
+
+| # | Tiêu chí kiểm tra | Kết quả | Ghi chú |
+|---|---|---|---|
+| 1 | Đúng hệ mã cụm C3 (`YC-301…`, `LN-301…`, `NV-301…`, `P-C3-1/2`) và giá trị chọn D6 | Đạt | Đã đối chiếu bảng A3, D3, D6 |
+| 2 | Mọi YC có đủ 4 phần Description và mức tin cậy đúng `cau_hinh_nhom.md` mục 4 | Đạt | Không nâng mức khống |
+| 3 | Cả 4 Story cụm C3 (`US-301` → `US-304`) đều có ≥ 1 YC `Bảo mật và phân quyền` | Đạt | `YC-303` (US-301), `YC-306` (US-302), `YC-309` (US-303), `YC-313` (US-304) |
+| 4 | Không đưa chức năng Mobile App và mục 9.3 (`/cart/*`, sửa/xoá địa chỉ, nhánh DB cart) | Đạt | Đã loại hoàn toàn |
+| 5 | Phiên khám phá `P-C3-1`, `P-C3-2` có `Ngày`, `Thời lượng phút`, phát hiện chính & YC/NV sinh ra | Đạt | 12 phút & 16 phút, ngày `2026-12-19` |
+| 6 | Có danh sách liên kết `YC ↔ P`, `LN ↔ YC`, `NV ↔ YC` | Đạt | Bảng mục 5 |
+
+### Nguồn đã đọc
+- `HoSo_N07/toi.local.md`, `HoSo_N07/cau_hinh_nhom.md` (mục 1, 2, 4, 9), `HoSo_N07/jira/jira_config.md`
+- `HoSo_N07/nhap/C3/B2a_hien_chuong.md`, `B2a_ghi_chep_P-C3-1.md`, `B2a_ghi_chep_P-C3-2.md`
+- `OmniMart_BTL-main/README.md`, `OmniMart_BTL-main/BaoCao_OmniMart_CNPM.docx` (mục 1.2, 2.1a, 2.2, 4.3, 5.1)
+- `CartContext.jsx`, `Cart.jsx`, `Checkout.jsx`, `ProductDetail.jsx`, `checkout.js`, `addresses.js`, `seed_qa.sql`
+
+### Câu hỏi cần chốt
+1. **YC Phi chức năng (hiệu năng checkout):** CNPM mục 2.2 (tr. 8) có nhắc tiêu chí "Tốc độ phản hồi" nhưng không có con số ngưỡng cụ thể (ms/giây). Nhóm có muốn chốt một ngưỡng đo được cho thời gian phản hồi `POST /checkout` (VD ≤ 2 giây trên môi trường local) để bổ sung `YC-314` loại `Phi chức năng` không?
+2. **Mức tin cậy của `YC-312` (`NV-308` – kiểm tra & trừ tồn kho):** Hiện `YC-312` để mức `Phỏng đoán` vì README/CNPM không nêu rõ quy tắc trừ tồn kho ở checkout. Nhóm/Test Lead có chốt đưa vào phạm vi báo lỗi ở B11 hay chỉ ghi nhận là nghi vấn thiếu chức năng?
