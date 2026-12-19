@@ -13,10 +13,9 @@ def test_TC_501_customer_xem_du_bon_don_hang(logged_in_customer, order_history_p
 @pytest.mark.extended
 @pytest.mark.c5
 @pytest.mark.client
-def test_TC_502_don_1_pending_co_nut_huy_khong_co_danh_gia(logged_in_customer, order_detail_page):
-    order_detail_page.open_order(1)
-    assert order_detail_page.has_cancel_button()
-    assert not order_detail_page.has_review_button()
+def test_TC_502_don_1_pending_co_nut_huy_khong_co_danh_gia(customer_pending_order):
+    assert customer_pending_order.has_cancel_button()
+    assert not customer_pending_order.has_review_button()
 
 
 @pytest.mark.extended
@@ -47,9 +46,10 @@ def test_TC_505_customer_khong_xem_duoc_don_5_cua_vip(logged_in_customer, order_
 @pytest.mark.extended
 @pytest.mark.c5
 @pytest.mark.client
-def test_TC_506_customer_co_modal_xac_nhan_huy_don_1(logged_in_customer, order_detail_page):
-    order_detail_page.open_order(1)
-    assert order_detail_page.has_cancel_button()
+def test_TC_506_customer_co_modal_xac_nhan_huy_don_1(customer_pending_order):
+    assert customer_pending_order.has_cancel_button()
+    customer_pending_order.open_cancel_modal()
+    assert customer_pending_order.has_cancel_modal()
 
 
 @pytest.mark.extended

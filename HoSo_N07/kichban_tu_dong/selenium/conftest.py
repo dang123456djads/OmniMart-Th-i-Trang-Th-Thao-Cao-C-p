@@ -258,3 +258,15 @@ def logged_in_thukho(admin_login_page):
 def logged_in_shipper(admin_login_page):
     acc = get_account("shipper")
     return admin_login_page.open_login().login_as_staff(acc["email"], acc["password"])
+
+
+@pytest.fixture
+def customer_pending_order(logged_in_customer, order_history_page):
+    """Mở chi tiết 1 đơn pending của customer; nếu chưa có (VD đơn #1 đã bị hủy) thì đặt mới 1 đơn COD."""
+    order_history_page.open_orders()
+    if not order_history_page.has_pending_order():
+        detail = logged_in_customer.open_home().open_product_by_name("[QA] Biên ship 500.000")
+        checkout = detail.add_to_cart().go_to_cart().go_to_checkout()
+        checkout.place_order()
+        order_history_page.wait_path_equals("/orders")
+    return order_history_page.open_first_pending_order()
