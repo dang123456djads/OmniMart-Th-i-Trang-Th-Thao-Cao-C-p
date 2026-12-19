@@ -815,3 +815,175 @@
 | 2026-12-19 21:23:10 | Trương Nguyễn Chí Nguyên | Sửa (Kịch bản – bổ sung bảng B5) | KB-302 | OMNI-356 | Thành công |
 | 2026-12-19 21:23:12 | Trương Nguyễn Chí Nguyên | Sửa (Kịch bản – bổ sung bảng B5) | KB-308 | OMNI-362 | Thành công |
 | 2026-12-19 21:23:14 | Trương Nguyễn Chí Nguyên | Sửa (Kịch bản – bổ sung bảng B5) | KB-310 | OMNI-364 | Thành công |
+## 2026-12-19 21:36:19 – J-PUSH B6 cụm C5 (31 tạo, 131 liên kết, 8 sửa)
+
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | tạo (Ca kiểm thử) Luồng chính, Trung bình, tự động Có | TC-501 | OMNI-368 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | tạo (Ca kiểm thử) Luồng chính, Trung bình, tự động Có | TC-502 | OMNI-369 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | tạo (Ca kiểm thử) Luồng thay thế, Trung bình, tự động Có | TC-503 | OMNI-370 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | tạo (Ca kiểm thử) Bảng quyết định, Cao, tự động Có | TC-504 | OMNI-371 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | tạo (Ca kiểm thử) Bảng quyết định, Cao, tự động Có | TC-505 | OMNI-372 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | tạo (Ca kiểm thử) Chuyển trạng thái, Cao, tự động Có | TC-506 | OMNI-373 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | tạo (Ca kiểm thử) Chuyển trạng thái, Cao, tự động Có | TC-507 | OMNI-376 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | tạo (Ca kiểm thử) Bảng quyết định, Trung bình, tự động Không | TC-508 | OMNI-378 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | tạo (Ca kiểm thử) Bảng quyết định, Trung bình, tự động Không | TC-509 | OMNI-382 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | tạo (Ca kiểm thử) Luồng chính, Trung bình, tự động Có | TC-510 | OMNI-383 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | tạo (Ca kiểm thử) Luồng thay thế, Trung bình, tự động Có | TC-511 | OMNI-384 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | tạo (Ca kiểm thử) Chuyển trạng thái, Cao, tự động Có | TC-512 | OMNI-385 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | tạo (Ca kiểm thử) Chuyển trạng thái, Cao, tự động Có | TC-513 | OMNI-386 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | tạo (Ca kiểm thử) Chuyển trạng thái, Cao, tự động Có | TC-514 | OMNI-387 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | tạo (Ca kiểm thử) Chuyển trạng thái, Cao, tự động Không | TC-515 | OMNI-388 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | tạo (Ca kiểm thử) Chuyển trạng thái, Cao, tự động Không | TC-516 | OMNI-389 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | tạo (Ca kiểm thử) Bảng quyết định, Cao, tự động Không | TC-517 | OMNI-397 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | tạo (Ca kiểm thử) Bảng quyết định, Cao, tự động Không | TC-518 | OMNI-398 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | tạo (Ca kiểm thử) Luồng chính, Trung bình, tự động Có | TC-519 | OMNI-399 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | tạo (Ca kiểm thử) Luồng chính, Cao, tự động Có | TC-520 | OMNI-400 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | tạo (Ca kiểm thử) Ngoại lệ, Cao, tự động Không | TC-521 | OMNI-401 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | tạo (Ca kiểm thử) Chuyển trạng thái, Cao, tự động Không | TC-522 | OMNI-402 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | tạo (Ca kiểm thử) Lớp tương đương không hợp lệ, Cao, tự động Không | TC-523 | OMNI-403 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | tạo (Ca kiểm thử) Chuyển trạng thái, Cao, tự động Có | TC-524 | OMNI-422 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | tạo (Ca kiểm thử) Chuyển trạng thái, Cao, tự động Không | TC-525 | OMNI-423 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | tạo (Ca kiểm thử) Chuyển trạng thái, Cao, tự động Không | TC-526 | OMNI-424 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | tạo (Ca kiểm thử) Bảng quyết định, Cao, tự động Không | TC-527 | OMNI-425 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | tạo (Ca kiểm thử) Bảng quyết định, Cao, tự động Không | TC-528 | OMNI-428 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | tạo (Ca kiểm thử) Luồng chính, Trung bình, tự động Có | TC-529 | OMNI-432 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | tạo (Ca kiểm thử) Biên, Trung bình, tự động Không | TC-530 | OMNI-434 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | tạo (Ca kiểm thử) Luồng thay thế, Trung bình, tự động Có | TC-531 | OMNI-436 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to KB-501 (OMNI-270), link 10531 | TC-501 | OMNI-368 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to YC-501 (OMNI-118), link 10552 | TC-501 | OMNI-368 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to US-501 (OMNI-190), link 10554 | TC-501 | OMNI-368 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to KB-502 (OMNI-278), link 10556 | TC-502 | OMNI-369 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to YC-502 (OMNI-119), link 10558 | TC-502 | OMNI-369 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to US-501 (OMNI-190), link 10559 | TC-502 | OMNI-369 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to PT-501 (OMNI-324), link 10560 | TC-502 | OMNI-369 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to KB-502 (OMNI-278), link 10561 | TC-503 | OMNI-370 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to YC-502 (OMNI-119), link 10562 | TC-503 | OMNI-370 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to US-501 (OMNI-190), link 10563 | TC-503 | OMNI-370 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to PT-501 (OMNI-324), link 10564 | TC-503 | OMNI-370 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to KB-503 (OMNI-280), link 10565 | TC-504 | OMNI-371 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to YC-503 (OMNI-120), link 10566 | TC-504 | OMNI-371 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to US-501 (OMNI-190), link 10567 | TC-504 | OMNI-371 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to US-502 (OMNI-191), link 10568 | TC-504 | OMNI-371 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to PT-505 (OMNI-328), link 10569 | TC-504 | OMNI-371 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to KB-503 (OMNI-280), link 10570 | TC-505 | OMNI-372 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to YC-503 (OMNI-120), link 10571 | TC-505 | OMNI-372 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to US-501 (OMNI-190), link 10572 | TC-505 | OMNI-372 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to PT-501 (OMNI-324), link 10573 | TC-505 | OMNI-372 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to KB-504 (OMNI-281), link 10574 | TC-506 | OMNI-373 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to YC-504 (OMNI-121), link 10575 | TC-506 | OMNI-373 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to US-502 (OMNI-191), link 10576 | TC-506 | OMNI-373 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to KB-504 (OMNI-281), link 10577 | TC-507 | OMNI-376 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to YC-504 (OMNI-121), link 10578 | TC-507 | OMNI-376 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to US-502 (OMNI-191), link 10579 | TC-507 | OMNI-376 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to KB-505 (OMNI-282), link 10580 | TC-508 | OMNI-378 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to YC-505 (OMNI-122), link 10581 | TC-508 | OMNI-378 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to US-502 (OMNI-191), link 10582 | TC-508 | OMNI-378 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to PT-501 (OMNI-324), link 10583 | TC-508 | OMNI-378 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to PT-502 (OMNI-325), link 10584 | TC-508 | OMNI-378 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to PT-505 (OMNI-328), link 10585 | TC-508 | OMNI-378 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to KB-505 (OMNI-282), link 10586 | TC-509 | OMNI-382 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to YC-505 (OMNI-122), link 10587 | TC-509 | OMNI-382 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to YC-504 (OMNI-121), link 10588 | TC-509 | OMNI-382 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to US-502 (OMNI-191), link 10589 | TC-509 | OMNI-382 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to PT-501 (OMNI-324), link 10590 | TC-509 | OMNI-382 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to PT-502 (OMNI-325), link 10591 | TC-509 | OMNI-382 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to KB-506 (OMNI-283), link 10592 | TC-510 | OMNI-383 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to YC-506 (OMNI-123), link 10593 | TC-510 | OMNI-383 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to US-503 (OMNI-192), link 10594 | TC-510 | OMNI-383 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to PT-504 (OMNI-327), link 10595 | TC-510 | OMNI-383 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to KB-506 (OMNI-283), link 10596 | TC-511 | OMNI-384 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to YC-506 (OMNI-123), link 10597 | TC-511 | OMNI-384 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to US-503 (OMNI-192), link 10598 | TC-511 | OMNI-384 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to PT-504 (OMNI-327), link 10599 | TC-511 | OMNI-384 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to KB-507 (OMNI-284), link 10600 | TC-512 | OMNI-385 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to YC-507 (OMNI-124), link 10601 | TC-512 | OMNI-385 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to US-503 (OMNI-192), link 10602 | TC-512 | OMNI-385 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to PT-503 (OMNI-326), link 10603 | TC-512 | OMNI-385 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to KB-507 (OMNI-284), link 10604 | TC-513 | OMNI-386 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to YC-507 (OMNI-124), link 10605 | TC-513 | OMNI-386 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to US-503 (OMNI-192), link 10606 | TC-513 | OMNI-386 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to PT-503 (OMNI-326), link 10607 | TC-513 | OMNI-386 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to KB-507 (OMNI-284), link 10608 | TC-514 | OMNI-387 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to YC-507 (OMNI-124), link 10609 | TC-514 | OMNI-387 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to US-503 (OMNI-192), link 10610 | TC-514 | OMNI-387 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to PT-503 (OMNI-326), link 10611 | TC-514 | OMNI-387 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to KB-508 (OMNI-285), link 10612 | TC-515 | OMNI-388 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to YC-508 (OMNI-125), link 10613 | TC-515 | OMNI-388 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to US-503 (OMNI-192), link 10614 | TC-515 | OMNI-388 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to PT-503 (OMNI-326), link 10615 | TC-515 | OMNI-388 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to PT-501 (OMNI-324), link 10616 | TC-515 | OMNI-388 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to KB-508 (OMNI-285), link 10617 | TC-516 | OMNI-389 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to YC-508 (OMNI-125), link 10618 | TC-516 | OMNI-389 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to US-503 (OMNI-192), link 10619 | TC-516 | OMNI-389 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to PT-503 (OMNI-326), link 10620 | TC-516 | OMNI-389 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to KB-509 (OMNI-286), link 10621 | TC-517 | OMNI-397 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to YC-509 (OMNI-126), link 10622 | TC-517 | OMNI-397 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to US-503 (OMNI-192), link 10623 | TC-517 | OMNI-397 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to PT-505 (OMNI-328), link 10624 | TC-517 | OMNI-397 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to KB-509 (OMNI-286), link 10625 | TC-518 | OMNI-398 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to YC-509 (OMNI-126), link 10626 | TC-518 | OMNI-398 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to YC-517 (OMNI-134), link 10627 | TC-518 | OMNI-398 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to US-503 (OMNI-192), link 10628 | TC-518 | OMNI-398 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to US-506 (OMNI-195), link 10629 | TC-518 | OMNI-398 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to PT-505 (OMNI-328), link 10630 | TC-518 | OMNI-398 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to KB-510 (OMNI-287), link 10631 | TC-519 | OMNI-399 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to YC-510 (OMNI-127), link 10632 | TC-519 | OMNI-399 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to US-504 (OMNI-193), link 10633 | TC-519 | OMNI-399 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to PT-508 (OMNI-331), link 10634 | TC-519 | OMNI-399 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to KB-511 (OMNI-288), link 10635 | TC-520 | OMNI-400 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to YC-511 (OMNI-128), link 10636 | TC-520 | OMNI-400 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to US-504 (OMNI-193), link 10637 | TC-520 | OMNI-400 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to PT-508 (OMNI-331), link 10638 | TC-520 | OMNI-400 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to KB-511 (OMNI-288), link 10639 | TC-521 | OMNI-401 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to YC-511 (OMNI-128), link 10640 | TC-521 | OMNI-401 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to US-504 (OMNI-193), link 10641 | TC-521 | OMNI-401 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to PT-501 (OMNI-324), link 10642 | TC-521 | OMNI-401 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to KB-512 (OMNI-289), link 10643 | TC-522 | OMNI-402 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to YC-512 (OMNI-129), link 10644 | TC-522 | OMNI-402 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to US-504 (OMNI-193), link 10645 | TC-522 | OMNI-402 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to PT-501 (OMNI-324), link 10646 | TC-522 | OMNI-402 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to KB-512 (OMNI-289), link 10647 | TC-523 | OMNI-403 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to YC-512 (OMNI-129), link 10648 | TC-523 | OMNI-403 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to US-504 (OMNI-193), link 10649 | TC-523 | OMNI-403 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to PT-501 (OMNI-324), link 10650 | TC-523 | OMNI-403 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to KB-513 (OMNI-292), link 10651 | TC-524 | OMNI-422 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to YC-513 (OMNI-130), link 10652 | TC-524 | OMNI-422 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to US-505 (OMNI-194), link 10653 | TC-524 | OMNI-422 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to PT-508 (OMNI-331), link 10654 | TC-524 | OMNI-422 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to KB-514 (OMNI-303), link 10655 | TC-525 | OMNI-423 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to YC-514 (OMNI-131), link 10656 | TC-525 | OMNI-423 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to US-505 (OMNI-194), link 10657 | TC-525 | OMNI-423 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to PT-508 (OMNI-331), link 10658 | TC-525 | OMNI-423 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to KB-514 (OMNI-303), link 10659 | TC-526 | OMNI-424 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to YC-514 (OMNI-131), link 10660 | TC-526 | OMNI-424 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to US-505 (OMNI-194), link 10661 | TC-526 | OMNI-424 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to PT-508 (OMNI-331), link 10662 | TC-526 | OMNI-424 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to KB-515 (OMNI-304), link 10663 | TC-527 | OMNI-425 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to YC-515 (OMNI-132), link 10664 | TC-527 | OMNI-425 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to US-504 (OMNI-193), link 10665 | TC-527 | OMNI-425 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to US-505 (OMNI-194), link 10666 | TC-527 | OMNI-425 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to PT-505 (OMNI-328), link 10667 | TC-527 | OMNI-425 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to KB-515 (OMNI-304), link 10668 | TC-528 | OMNI-428 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to YC-515 (OMNI-132), link 10669 | TC-528 | OMNI-428 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to US-505 (OMNI-194), link 10670 | TC-528 | OMNI-428 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to PT-505 (OMNI-328), link 10671 | TC-528 | OMNI-428 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to KB-516 (OMNI-305), link 10672 | TC-529 | OMNI-432 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to YC-516 (OMNI-133), link 10673 | TC-529 | OMNI-432 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to US-506 (OMNI-195), link 10674 | TC-529 | OMNI-432 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to PT-506 (OMNI-329), link 10675 | TC-529 | OMNI-432 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to PT-507 (OMNI-330), link 10676 | TC-529 | OMNI-432 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to KB-516 (OMNI-305), link 10677 | TC-530 | OMNI-434 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to YC-516 (OMNI-133), link 10678 | TC-530 | OMNI-434 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to US-506 (OMNI-195), link 10679 | TC-530 | OMNI-434 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to PT-506 (OMNI-329), link 10680 | TC-530 | OMNI-434 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to PT-507 (OMNI-330), link 10681 | TC-530 | OMNI-434 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to KB-517 (OMNI-306), link 10682 | TC-531 | OMNI-436 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to YC-517 (OMNI-134), link 10683 | TC-531 | OMNI-436 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | liên kết relates to US-506 (OMNI-195), link 10684 | TC-531 | OMNI-436 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | sửa (Phân tích đầu vào) Description điền mục Ca tương ứng | PT-501 | OMNI-324 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | sửa (Phân tích đầu vào) Description điền mục Ca tương ứng | PT-502 | OMNI-325 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | sửa (Phân tích đầu vào) Description điền mục Ca tương ứng | PT-503 | OMNI-326 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | sửa (Phân tích đầu vào) Description điền mục Ca tương ứng | PT-504 | OMNI-327 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | sửa (Phân tích đầu vào) Description điền mục Ca tương ứng | PT-505 | OMNI-328 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | sửa (Phân tích đầu vào) Description điền mục Ca tương ứng | PT-506 | OMNI-329 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | sửa (Phân tích đầu vào) Description điền mục Ca tương ứng | PT-507 | OMNI-330 | OK
+- 2026-12-19 21:36:19 | Đặng Hải Đăng | sửa (Phân tích đầu vào) Description điền mục Ca tương ứng | PT-508 | OMNI-331 | OK
