@@ -364,3 +364,37 @@
 | 2026-12-19 19:03:00 | Trương Nguyễn Chí Nguyên | Liên kết (relates to YC-313/OMNI-170) | US-304 | OMNI-189 | Thành công |
 | 2026-12-19 19:03:00 | Trương Nguyễn Chí Nguyên | Liên kết (relates to P-C3-1/OMNI-184) | US-304 | OMNI-189 | Thành công |
 | 2026-12-19 19:03:00 | Trương Nguyễn Chí Nguyên | Liên kết (relates to P-C3-2/OMNI-185) | US-304 | OMNI-189 | Thành công |
+
+- 2026-12-19 19:20:29 | Đặng Hải Đăng | tạo (Story) | US-501 | OMNI-190 | OK
+- 2026-12-19 19:20:29 | Đặng Hải Đăng | tạo (Story) | US-502 | OMNI-191 | OK
+- 2026-12-19 19:20:29 | Đặng Hải Đăng | tạo (Story) | US-503 | OMNI-192 | OK
+- 2026-12-19 19:20:29 | Đặng Hải Đăng | tạo (Story) | US-504 | OMNI-193 | OK
+- 2026-12-19 19:20:29 | Đặng Hải Đăng | tạo (Story) | US-505 | OMNI-194 | OK
+- 2026-12-19 19:20:29 | Đặng Hải Đăng | tạo (Story) | US-506 | OMNI-195 | OK
+- 2026-12-19 19:20:29 | Đặng Hải Đăng | liên kết relates to | US-501->YC-501 | OMNI-190->OMNI-118 | OK
+- 2026-12-19 19:20:29 | Đặng Hải Đăng | liên kết relates to | US-501->YC-502 | OMNI-190->OMNI-119 | OK
+- 2026-12-19 19:20:29 | Đặng Hải Đăng | liên kết relates to | US-501->YC-503 | OMNI-190->OMNI-120 | OK
+- 2026-12-19 19:20:29 | Đặng Hải Đăng | liên kết relates to | US-501->P-C5-1 | OMNI-190->OMNI-156 | OK
+- 2026-12-19 19:20:29 | Đặng Hải Đăng | liên kết relates to | US-502->YC-503 | OMNI-191->OMNI-120 | OK
+- 2026-12-19 19:20:29 | Đặng Hải Đăng | liên kết relates to | US-502->YC-504 | OMNI-191->OMNI-121 | OK
+- 2026-12-19 19:20:29 | Đặng Hải Đăng | liên kết relates to | US-502->YC-505 | OMNI-191->OMNI-122 | OK
+- 2026-12-19 19:20:29 | Đặng Hải Đăng | liên kết relates to | US-502->P-C5-1 | OMNI-191->OMNI-156 | OK
+- 2026-12-19 19:20:29 | Đặng Hải Đăng | liên kết relates to | US-503->YC-506 | OMNI-192->OMNI-123 | OK
+- 2026-12-19 19:20:29 | Đặng Hải Đăng | liên kết relates to | US-503->YC-507 | OMNI-192->OMNI-124 | OK
+- 2026-12-19 19:20:29 | Đặng Hải Đăng | liên kết relates to | US-503->YC-508 | OMNI-192->OMNI-125 | OK
+- 2026-12-19 19:20:29 | Đặng Hải Đăng | liên kết relates to | US-503->YC-509 | OMNI-192->OMNI-126 | OK
+- 2026-12-19 19:20:29 | Đặng Hải Đăng | liên kết relates to | US-503->P-C5-1 | OMNI-192->OMNI-156 | OK
+- 2026-12-19 19:20:29 | Đặng Hải Đăng | liên kết relates to | US-503->P-C5-2 | OMNI-192->OMNI-157 | OK
+- 2026-12-19 19:20:29 | Đặng Hải Đăng | liên kết relates to | US-504->YC-510 | OMNI-193->OMNI-127 | OK
+- 2026-12-19 19:20:29 | Đặng Hải Đăng | liên kết relates to | US-504->YC-511 | OMNI-193->OMNI-128 | OK
+- 2026-12-19 19:20:29 | Đặng Hải Đăng | liên kết relates to | US-504->YC-512 | OMNI-193->OMNI-129 | OK
+- 2026-12-19 19:20:29 | Đặng Hải Đăng | liên kết relates to | US-504->YC-515 | OMNI-193->OMNI-132 | OK
+- 2026-12-19 19:20:29 | Đặng Hải Đăng | liên kết relates to | US-504->P-C5-2 | OMNI-193->OMNI-157 | OK
+- 2026-12-19 19:20:29 | Đặng Hải Đăng | liên kết relates to | US-505->YC-513 | OMNI-194->OMNI-130 | OK
+- 2026-12-19 19:20:29 | Đặng Hải Đăng | liên kết relates to | US-505->YC-514 | OMNI-194->OMNI-131 | OK
+- 2026-12-19 19:20:29 | Đặng Hải Đăng | liên kết relates to | US-505->YC-515 | OMNI-194->OMNI-132 | OK
+- 2026-12-19 19:20:29 | Đặng Hải Đăng | liên kết relates to | US-505->P-C5-2 | OMNI-194->OMNI-157 | OK
+- 2026-12-19 19:20:29 | Đặng Hải Đăng | liên kết relates to | US-506->YC-516 | OMNI-195->OMNI-133 | OK
+- 2026-12-19 19:20:29 | Đặng Hải Đăng | liên kết relates to | US-506->YC-517 | OMNI-195->OMNI-134 | OK
+- 2026-12-19 19:20:29 | Đặng Hải Đăng | liên kết relates to | US-506->P-C5-1 | OMNI-195->OMNI-156 | OK
+- 2026-12-19 19:20:29 | Đặng Hải Đăng | liên kết relates to | US-506->P-C5-2 | OMNI-195->OMNI-157 | OK

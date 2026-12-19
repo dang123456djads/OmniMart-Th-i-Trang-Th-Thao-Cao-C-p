@@ -2,7 +2,7 @@
 buoc: B2c
 cum: C5
 nguoi_viet: Đặng Hải Đăng
-trang_thai: CHO_RA_SOAT
+trang_thai: DA_DAY_JIRA
 nguoi_ra_soat:
 ---
 
@@ -224,3 +224,16 @@ Có 6 Story (US-501 đến US-506) với 26 AC: US-503 và US-504 mỗi Story 5 
 3. Bốn AC biên/lỗi về luật trạng thái đơn (US-503-AC4, US-504-AC4, US-505-AC2, US-505-AC3) và US-502-AC3 dựa trên YC Phỏng đoán. Ca kiểm thử từ các AC này chỉ kết luận được lỗi sau khi nhóm chốt kỳ vọng (câu hỏi số 3 của B2b).
 4. US-506-AC2 và AC3 lấy kỳ vọng từ YC-516 (Có tài liệu), trong khi quan sát cho thấy ô chờ xử lý luôn ghi 0 (NV-515). Ca kiểm thử từ US-506-AC2 dự kiến sẽ Không đạt.
 5. C5 không có Story riêng cho vai VIP. VIP xem và hủy đơn giống customer nhưng chưa có YC nào nói vậy. Để B2d kiểm vai VIP ở cụm C6, hay bổ sung YC cho C5?
+
+## 6. Đã đẩy lên Jira
+
+J-PUSH chạy lúc 19:20 ngày 19/12/2026 sau khi Đăng đồng ý trong chat. Đã tạo 6 Story dưới Epic OMNI-64 và 27 liên kết relates to, tất cả thành công, không có lỗi. Nhật ký ở `HoSo_N07/jira/nhat_ky.md`.
+
+| Mã | Khóa Jira |
+|---|---|
+| US-501 | OMNI-190 |
+| US-502 | OMNI-191 |
+| US-503 | OMNI-192 |
+| US-504 | OMNI-193 |
+| US-505 | OMNI-194 |
+| US-506 | OMNI-195 |
