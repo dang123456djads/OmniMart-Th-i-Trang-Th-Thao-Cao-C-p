@@ -1090,7 +1090,7 @@ Environment điền sẵn theo định dạng trong jira_config.md. KHÔNG đi�
 ```text
 Đọc HoSo_N07/toi.local.md và QUY TẮC CHUNG (mục D5). Với phiếu chạy của tôi có trang_thai DAT trong HoSo_N07/nhap/*/B10_phieu_L1_*.md:
 1. Kiểm lại: mọi ca có ngày giờ; kết quả thực tế là mô tả quan sát (không phải "như mong đợi"); kết quả chạy đúng 5 giá trị; ca Không đạt/
-   Bị chặn có ảnh tồn tại đúng tên trong HoSo_N07/bang_chung/; thời gian là số; ô "Đã cập nhật AIO Tests Cycle L1" đều ghi "Có". Thiếu thì báo tôi, dừng.
+   Bị chặn có ảnh tồn tại đúng tên trong HoSo_N07/bang_chung/; thời gian là số; kiểm tra ô "Đã cập nhật AIO Tests Cycle L1" (nếu đang ghi "Chưa" thì nhắc chạy bước B10c ngay sau khi đẩy Jira). Thiếu trường bắt buộc thì báo tôi, dừng.
 2. Ca có thực tế khác mong đợi nhưng ghi Đạt (hoặc ngược lại) → báo tôi xác nhận, dừng.
 3. Chuyển phiếu thành bản nháp đẩy Jira HoSo_N07/nhap/<cụm>/B10_lan_chay_<họ tên>.md (khối trạng thái buoc B10, trang_thai DAT):
    mỗi ca một sub-task "Lần chạy" dưới TC: Summary "[L1][TC-xxx] <Summary TC>"; trường Kết quả chạy, Thời gian chạy phút, Environment;
@@ -1099,7 +1099,21 @@ Environment điền sẵn theo định dạng trong jira_config.md. KHÔNG đi�
 Sau đó nhắc tôi chạy Prompt J-PUSH.
 ```
 
-**Xong khi:** mọi TC được giao có sub-task Lần chạy L1 trên Jira và kết quả thực thi đã được cập nhật đầy đủ vào Cycle `L1` trên AIO Tests.
+### B10c – Đồng bộ kết quả thực thi L1 và Bug sang AIO Tests Cycle `L1` (mọi thành viên chạy sau B10b / B11)
+
+```text
+Đọc HoSo_N07/toi.local.md và HoSo_N07/jira/jira_config.md. Chạy Prompt J-PULL (hoặc đọc phiếu B10_phieu_L1_<tên tôi>.md / B10_lan_chay_<tên tôi>.md và danh sách Bug đã đẩy trên Jira trong HoSo_N07/jira/snapshot/latest/lan_chay.json, bug.json) để lấy toàn bộ các Lần chạy L1 và Bug của tôi.
+Mở trình duyệt vào Jira space OMNI (https://nhom6dacntt.atlassian.net) → mục AIO Tests → Cycles → chọn Cycle "L1 - Thực thi toàn hệ thống OmniMart" (OMNI-CY-4). Nếu chưa đăng nhập thì dừng hỏi tôi đăng nhập trước.
+Với TỪNG ca kiểm thử [TC-xxx] thuộc phần của tôi trong Cycle L1:
+1. Cập nhật trạng thái thực thi theo ánh xạ: Đạt → Passed · Không đạt → Failed · Bị chặn → Blocked · Không chạy được / Bỏ qua → Not Run.
+2. Với các ca Failed / Blocked: ghi ngắn gọn kết quả thực tế quan sát được vào ô Comment / Actual Result của Run 1.
+3. Với các ca Failed đã có Bug trên Jira (B11): bấm Add Defect (tab gắn Jira issue có sẵn) và gắn đúng khoá Bug OMNI-xxx tương ứng với [TC-xxx] đó (không tạo Bug trùng mới).
+4. Kiểm tra lại báo cáo Execution Summary và mục Defects của Cycle OMNI-CY-4 xem số lượng Passed / Failed / Blocked / Defects đã tăng khớp với dữ liệu Jira của tôi.
+5. Cập nhật ô "Đã cập nhật AIO Tests Cycle L1" thành "Có" trong phiếu HoSo_N07/nhap/<cụm>/B10_phieu_L1_*.md của tôi.
+Báo lại: số ca đã cập nhật theo từng trạng thái, danh sách khoá Bug đã gắn Defect, và ca nào bị thiếu/lỗi (nếu có).
+```
+
+**Xong khi:** mọi TC được giao có sub-task Lần chạy L1 trên Jira và kết quả thực thi đã được cập nhật đầy đủ vào Cycle `L1` (`OMNI-CY-4`) trên AIO Tests.
 
 ## B11. Báo cáo lỗi
 
@@ -1126,7 +1140,7 @@ Viết HoSo_N07/nhap/<cụm của YC bị vi phạm>/B11_bug_<họ tên không d
 
 **Sau khi đẩy:**
 - Trường mở từng Bug mới trên Jira, chuyển NEW → CONFIRMED / NEED MORE INFO / DUPLICATE / NOT A BUG / REJECTED và đặt Priority.
-- **Đồng bộ lên AIO Tests:** Với mỗi Bug đã có khoá Jira (`OMNI-xxx`), người tạo Bug mở đúng ca `Failed` tương ứng trong **AIO Tests → Cycles → L1** → bấm **Add Defect** → gắn khoá Bug `OMNI-xxx` để báo cáo & truy vết trên AIO Tests phản ánh đầy đủ lỗi.
+- **Đồng bộ lên AIO Tests:** Sau khi đẩy Bug lên Jira, chạy lại **Prompt B10c** (hoặc mở tay từng ca `Failed` trong **AIO Tests → Cycles → `OMNI-CY-4`** → bấm **Add Defect** → gắn khoá Bug `OMNI-xxx`) để báo cáo & mục **Defects** trên AIO Tests phản ánh đầy đủ lỗi.
 
 **Xong khi:** mọi Lần chạy Không đạt liên kết tới Bug (trên cả Jira và AIO Tests Cycle `L1`), hoặc có NV ghi lý do.
 
