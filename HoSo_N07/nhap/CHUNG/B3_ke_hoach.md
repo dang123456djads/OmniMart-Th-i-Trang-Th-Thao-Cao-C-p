@@ -2,7 +2,7 @@
 buoc: B3
 cum: CHUNG
 nguoi_viet: Đặng Hải Đăng
-trang_thai: CHO_RA_SOAT
+trang_thai: DA_DAY_JIRA
 nguoi_ra_soat:
 ---
 
@@ -163,7 +163,7 @@ Tất cả nằm trong space OMNI, theo mô hình D3. Giảng viên chỉ nhận
 |---|---|---|
 | Người lập | Đặng Hải Đăng | 19/12/2026 |
 | Người rà soát | | |
-| Nhóm duyệt | | |
+| Nhóm duyệt | Cả nhóm (Đăng báo "duyệt đạt hết" trong chat) | 19/12/2026 |
 
 ### 17. Lịch sử phiên bản
 
@@ -336,3 +336,19 @@ Chưa chạy J-PULL đầy đủ nên `jira/snapshot/latest/` chưa có; số li
 2. "Hải Đăngg" trong `BaoCao_OmniMart_CNPM.docx` (người viết `admin.js` và `shipper.js`) có phải Đặng Hải Đăng không? Nếu phải thì C5 cũng có phần tự kiểm, cần thêm người chạy chéo cho US-503 đến US-505.
 3. Ai thêm YC Phi chức năng có ngưỡng, và thêm ở cụm nào? Đề xuất: thời gian tải dashboard (C5), thời gian phản hồi `/checkout` (C3), thời gian tải trang chủ (C2).
 4. Cặp rà soát chéo cố định cho B4 đến B6 có theo đề xuất ở RR-03 (Phan Anh rà C3, Trường rà US-506) không?
+
+## Đã đẩy lên Jira
+
+J-PUSH chạy lúc 20:28 ngày 19/12/2026 sau khi Đăng đồng ý trong chat. Đã tạo 9 work item, tất cả thành công. Trên Jira, mục 14 của DOC-03 ghi khóa của từng RR, mục 16 ghi "Nhóm duyệt: Cả nhóm, 19/12/2026" và mục 17 ghi phiên bản 1.0.
+
+| Mã | Khóa Jira |
+|---|---|
+| RR-01 | OMNI-242 |
+| RR-02 | OMNI-243 |
+| RR-03 | OMNI-244 |
+| RR-04 | OMNI-245 |
+| RR-05 | OMNI-246 |
+| RR-06 | OMNI-247 |
+| RR-07 | OMNI-248 |
+| RR-08 | OMNI-249 |
+| DOC-03 | OMNI-250 |
