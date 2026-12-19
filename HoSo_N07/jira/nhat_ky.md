@@ -1,4 +1,4 @@
-﻿# Nhật ký ghi Jira
+# Nhật ký ghi Jira
 
 | Thời gian | Người | Thao tác | Mã nghiệp vụ | Khoá Jira | Kết quả |
 |---|---|---|---|---|---|
@@ -398,3 +398,7 @@
 - 2026-12-19 19:20:29 | Đặng Hải Đăng | liên kết relates to | US-506->YC-517 | OMNI-195->OMNI-134 | OK
 - 2026-12-19 19:20:29 | Đặng Hải Đăng | liên kết relates to | US-506->P-C5-1 | OMNI-195->OMNI-156 | OK
 - 2026-12-19 19:20:29 | Đặng Hải Đăng | liên kết relates to | US-506->P-C5-2 | OMNI-195->OMNI-157 | OK
+
+## 2026-12-19 19:32 – Nguyễn Phan Anh – J-PUSH B2b cụm C6 & C7 (space `OMNI`)
+- Cụm C6 (Parent `OMNI-65`): tạo 21 work item (`P-C6-1`→`OMNI-196`, `P-C6-2`→`OMNI-197`, `YC-601`→`OMNI-198` .. `YC-609`→`OMNI-206`, `LN-601`→`OMNI-207` .. `LN-603`→`OMNI-209`, `NV-601`→`OMNI-210` .. `NV-607`→`OMNI-216`) + 32 liên kết `Relates` (`10216`–`10247`) → **Thành công**.
+- Cụm C7 (Parent `OMNI-66`): tạo 19 work item (`P-C7-1`→`OMNI-217`, `P-C7-2`→`OMNI-218`, `YC-701`→`OMNI-219` .. `YC-709`→`OMNI-227`, `LN-701`→`OMNI-228` .. `LN-703`→`OMNI-230`, `NV-701`→`OMNI-231` .. `NV-705`→`OMNI-235`) + 22 liên kết `Relates` (`10248`–`10269`) → **Thành công**.
