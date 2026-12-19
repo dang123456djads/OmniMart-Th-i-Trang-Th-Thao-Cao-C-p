@@ -199,6 +199,19 @@ Loại YC: Bảo mật và phân quyền. Mức tin cậy: Suy ra từ hành vi.
 
 **Điểm còn nghi vấn.** NV-517: chưa rõ CSKH, thủ kho và shipper có được xem doanh thu hay không.
 
+### [YC-518] API chính của vòng đời đơn hàng phản hồi trong 2000 ms trên môi trường local
+Loại YC: Phi chức năng. Mức tin cậy: Suy ra từ hành vi. Ưu tiên kiểm thử: Trung bình.
+
+**Phát biểu.** Trên môi trường local (backend ở `http://localhost:3000`, dữ liệu `seed_qa.sql`), mỗi API đọc chính của cụm trả phản hồi trong tối đa 2000 ms. Năm API được đo là `GET /orders` và `GET /orders/1` với customer, `GET /admin/orders` và `GET /admin/dashboard` với admin, `GET /shipper/orders/pending` với shipper. Mỗi API gọi một lần làm nóng, sau đó đo 5 lần liên tiếp. Yêu cầu đạt khi cả 5 lần đo của mọi API đều không quá 2000 ms.
+
+**Căn cứ ngưỡng.** CNPM mục 2.2 nêu tiêu chí Hiệu năng là "Tốc độ phản hồi" nhưng không ghi con số. Ngưỡng 2000 ms do nhóm thống nhất bổ sung để đáp ứng cổng D9 mục 2, không phải con số của tài liệu dự án.
+
+**Cách đo.** Cách 1 dùng PowerShell. Lấy token bằng lệnh `$t = (Invoke-RestMethod -Method Post -Uri http://localhost:3000/auth/login -ContentType 'application/json' -Body '{"email":"dang@gmail.com","password":"123456"}').token`, rồi đo bằng `(Measure-Command { Invoke-RestMethod -Uri http://localhost:3000/admin/dashboard -Headers @{Authorization="Bearer $t"} }).TotalMilliseconds`. Đổi email sang `customer@gmail.com` hoặc `shipper@gmail.com` và đổi đường dẫn cho các API còn lại. Cách 2 dùng Chrome DevTools: mở tab Network, bật "Disable cache", tải trang `/orders` của WebClient hoặc `/admin`, `/admin/orders`, `/admin/shipper` của WebAdmin, rồi đọc cột Time của yêu cầu API tương ứng.
+
+**Cách nhóm biết.** CNPM mục 2.2. Mã `orders.js:8`, `orders.js:78`, `admin.js:9`, `admin.js:512`, `shipper.js:13`. Quan sát P-C5-2 dòng 26 (17:52:24): admin mở `/admin` phải chờ hơn 6 giây ở "Đang tải dữ liệu...", ảnh `P-C5-2_08.png`. Đây là thời gian tải trang quan sát một lần, chưa phải số đo API.
+
+**Điểm còn nghi vấn.** NV-516: trang dashboard tải lâu.
+
 ## 2. Luật nghiệp vụ (work type Luật nghiệp vụ)
 
 ### [LN-501] Khách chỉ hủy được đơn của mình khi đơn chờ xử lý hoặc đã thanh toán
@@ -462,19 +475,19 @@ NV relates to YC: NV-501 với YC-501, YC-504. NV-502 và NV-503 với YC-502. N
 
 ### Thống kê
 
-Có 17 YC (YC-501 đến YC-517), 4 LN, 17 NV và 2 phiên khám phá.
+Có 18 YC (YC-501 đến YC-518), 4 LN, 17 NV và 2 phiên khám phá.
 
-Theo loại YC: Chức năng 9, Bảo mật và phân quyền 5, Luật nghiệp vụ 3, Giao diện 0, Phi chức năng 0.
+Theo loại YC: Chức năng 9, Bảo mật và phân quyền 5, Luật nghiệp vụ 3, Giao diện 0, Phi chức năng 1 (YC-518).
 
-Theo mức tin cậy: Có tài liệu 7 (YC-501, 502, 506, 510, 511, 513, 516), Suy ra từ hành vi 6 (YC-503, 504, 507, 509, 515, 517), Phỏng đoán 4 (YC-505, 508, 512, 514), Đã kiểm chứng 0.
+Theo mức tin cậy: Có tài liệu 7 (YC-501, 502, 506, 510, 511, 513, 516), Suy ra từ hành vi 7 (YC-503, 504, 507, 509, 515, 517, 518), Phỏng đoán 4 (YC-505, 508, 512, 514), Đã kiểm chứng 0.
 
-Theo ưu tiên kiểm thử: Cao 10, Trung bình 7, Thấp 0.
+Theo ưu tiên kiểm thử: Cao 10, Trung bình 8, Thấp 0.
 
 ### Tự kiểm
 
 | Tiêu chí | Kết quả | Ghi chú |
 |---|---|---|
-| Mã đúng dải C5, Summary bắt đầu bằng mã | Đạt | YC-501 đến 517, LN-501 đến 504, NV-501 đến 517 |
+| Mã đúng dải C5, Summary bắt đầu bằng mã | Đạt | YC-501 đến 518, LN-501 đến 504, NV-501 đến 517 |
 | Giá trị chọn theo D6, mức tin cậy theo cau_hinh_nhom.md mục 4 | Đạt | Bốn YC luật trạng thái và API hủy để Phỏng đoán vì không có tài liệu hoặc chưa quan sát |
 | Mỗi Story của C5 có ít nhất một YC Bảo mật và phân quyền | Đạt | US-501: YC-503. US-502: YC-505, YC-503. US-503: YC-509. US-504 và US-505: YC-515. US-506: YC-517 |
 | Mỗi khẳng định có nguồn | Đạt | Quan sát dẫn số dòng và giờ, mã dẫn file:dòng |
@@ -488,7 +501,7 @@ Theo ưu tiên kiểm thử: Cao 10, Trung bình 7, Thấp 0.
 
 ### Câu hỏi cần chốt
 
-1. Cụm chưa có YC Phi chức năng. Dashboard một lần tải hơn 6 giây (P-C5-2 dòng 26), nhưng chưa có căn cứ chọn ngưỡng. Nhóm có chốt ngưỡng chung về thời gian tải ở B2d không?
+1. Cụm chưa có YC Phi chức năng. Dashboard một lần tải hơn 6 giây (P-C5-2 dòng 26), nhưng chưa có căn cứ chọn ngưỡng. Nhóm có chốt ngưỡng chung về thời gian tải ở B2d không? Đã chốt 19/12/2026: nhóm thống nhất ngưỡng 2000 ms cho API chính trên môi trường local, ghi ở YC-518.
 2. YC-505 (API hủy đơn chặn người không phải chủ) mới ở mức Phỏng đoán. Có cần thử bằng API trước B2c để nâng mức không, hay giữ nguyên và để B6 kiểm?
 3. YC-508, YC-512, YC-514 là luật về trạng thái đơn mà CNPM không ghi rõ, nên đang ở mức Phỏng đoán. Nhóm có đồng ý dùng luồng nút trên giao diện làm kỳ vọng không? Nếu không, các NV-506, NV-510, NV-512, NV-513 chưa đủ căn cứ để báo lỗi ở B11.
 4. Seed không có đơn paid nên chưa thử hủy đơn paid. Có thêm đơn paid vào dữ liệu thử không?
@@ -498,3 +511,10 @@ Theo ưu tiên kiểm thử: Cao 10, Trung bình 7, Thấp 0.
 ## 7. Đã đẩy lên Jira
 
 Ngày 19/12/2026, J-PUSH đã tạo 40 work item và 54 liên kết relates to trên space OMNI, dưới Epic OMNI-64. YC-501 đến YC-517 là OMNI-118 đến OMNI-134. LN-501 đến LN-504 là OMNI-135 đến OMNI-138. NV-501 đến NV-517 là OMNI-139 đến OMNI-155. P-C5-1 là OMNI-156, P-C5-2 là OMNI-157. Bảng ánh xạ đầy đủ ở `HoSo_N07/jira/id_map.json`, từng thao tác ở `HoSo_N07/jira/nhat_ky.md`. Ảnh bằng chứng chưa được đính kèm lên Jira.
+
+Ngày 19/12/2026, J-PUSH bổ sung tạo YC-518 là OMNI-354, loại Phi chức năng, dưới Epic OMNI-64. Đợt này không tạo liên kết.
+
+## Lịch sử sửa
+
+- 19/12/2026: Thêm YC-518 loại Phi chức năng (ngưỡng 2000 ms cho 5 API đọc chính, đo bằng PowerShell Measure-Command hoặc Chrome DevTools) để đạt cổng D9 mục 2. Cập nhật mục Thống kê, dòng tự kiểm về mã và câu hỏi số 1. Trạng thái về DAT để chờ J-PUSH thao tác này.
+- 19/12/2026: J-PUSH tạo YC-518 = OMNI-354, đã đọc lại trên Jira. Trạng thái về DA_DAY_JIRA.
