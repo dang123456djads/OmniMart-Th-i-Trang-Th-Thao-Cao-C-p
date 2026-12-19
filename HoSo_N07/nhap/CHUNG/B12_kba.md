@@ -2,7 +2,7 @@
 buoc: B12
 cum: CHUNG
 nguoi_viet: Hà Doãn Quân
-trang_thai: DAT
+trang_thai: DA_DAY_JIRA
 nguoi_ra_soat: Hà Doãn Quân (tự duyệt, bỏ qua rà soát theo quyết định nhóm)
 ---
 
