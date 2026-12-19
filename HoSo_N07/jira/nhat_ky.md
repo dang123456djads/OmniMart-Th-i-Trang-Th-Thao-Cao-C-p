@@ -758,3 +758,43 @@
 - 2026-12-19 21:20:00 | Lê Quang Trường | liên kết (relates to) | KB-117 ↔ YC-124 | OMNI-351 ↔ OMNI-277 | OK
 - 2026-12-19 21:20:00 | Lê Quang Trường | liên kết (relates to) | KB-118 ↔ US-105 | OMNI-352 ↔ OMNI-323 | OK
 - 2026-12-19 21:20:00 | Lê Quang Trường | liên kết (relates to) | KB-118 ↔ YC-125 | OMNI-352 ↔ OMNI-279 | OK
+| 2026-12-19 21:13:43 | Trương Nguyễn Chí Nguyên | Tạo (Yêu cầu) | YC-314 | OMNI-353 | Thành công |
+| 2026-12-19 21:13:46 | Trương Nguyễn Chí Nguyên | Liên kết (relates to P-C3-2/OMNI-185) | YC-314 | OMNI-353 | Thành công |
+| 2026-12-19 21:16:05 | Trương Nguyễn Chí Nguyên | Tạo (Kịch bản) | KB-301 | OMNI-355 | Thành công |
+| 2026-12-19 21:16:08 | Trương Nguyễn Chí Nguyên | Tạo (Kịch bản) | KB-302 | OMNI-356 | Thành công |
+| 2026-12-19 21:16:10 | Trương Nguyễn Chí Nguyên | Tạo (Kịch bản) | KB-303 | OMNI-357 | Thành công |
+| 2026-12-19 21:16:13 | Trương Nguyễn Chí Nguyên | Tạo (Kịch bản) | KB-304 | OMNI-358 | Thành công |
+| 2026-12-19 21:16:16 | Trương Nguyễn Chí Nguyên | Tạo (Kịch bản) | KB-305 | OMNI-359 | Thành công |
+| 2026-12-19 21:16:18 | Trương Nguyễn Chí Nguyên | Tạo (Kịch bản) | KB-306 | OMNI-360 | Thành công |
+| 2026-12-19 21:16:21 | Trương Nguyễn Chí Nguyên | Tạo (Kịch bản) | KB-307 | OMNI-361 | Thành công |
+| 2026-12-19 21:16:23 | Trương Nguyễn Chí Nguyên | Tạo (Kịch bản) | KB-308 | OMNI-362 | Thành công |
+| 2026-12-19 21:16:26 | Trương Nguyễn Chí Nguyên | Tạo (Kịch bản) | KB-309 | OMNI-363 | Thành công |
+| 2026-12-19 21:16:28 | Trương Nguyễn Chí Nguyên | Tạo (Kịch bản) | KB-310 | OMNI-364 | Thành công |
+| 2026-12-19 21:16:31 | Trương Nguyễn Chí Nguyên | Tạo (Kịch bản) | KB-311 | OMNI-365 | Thành công |
+| 2026-12-19 21:16:33 | Trương Nguyễn Chí Nguyên | Tạo (Kịch bản) | KB-312 | OMNI-366 | Thành công |
+| 2026-12-19 21:16:35 | Trương Nguyễn Chí Nguyên | Liên kết (relates to US-301/OMNI-186) | KB-301 | OMNI-355 | Thành công |
+| 2026-12-19 21:16:35 | Trương Nguyễn Chí Nguyên | Liên kết (relates to YC-301/OMNI-158) | KB-301 | OMNI-355 | Thành công |
+| 2026-12-19 21:16:37 | Trương Nguyễn Chí Nguyên | Liên kết (relates to US-301/OMNI-186) | KB-302 | OMNI-356 | Thành công |
+| 2026-12-19 21:16:37 | Trương Nguyễn Chí Nguyên | Liên kết (relates to YC-302/OMNI-159) | KB-302 | OMNI-356 | Thành công |
+| 2026-12-19 21:16:39 | Trương Nguyễn Chí Nguyên | Liên kết (relates to US-301/OMNI-186) | KB-303 | OMNI-357 | Thành công |
+| 2026-12-19 21:16:39 | Trương Nguyễn Chí Nguyên | Liên kết (relates to YC-303/OMNI-160) | KB-303 | OMNI-357 | Thành công |
+| 2026-12-19 21:16:41 | Trương Nguyễn Chí Nguyên | Liên kết (relates to US-302/OMNI-187) | KB-304 | OMNI-358 | Thành công |
+| 2026-12-19 21:16:41 | Trương Nguyễn Chí Nguyên | Liên kết (relates to YC-304/OMNI-161) | KB-304 | OMNI-358 | Thành công |
+| 2026-12-19 21:16:43 | Trương Nguyễn Chí Nguyên | Liên kết (relates to US-302/OMNI-187) | KB-305 | OMNI-359 | Thành công |
+| 2026-12-19 21:16:43 | Trương Nguyễn Chí Nguyên | Liên kết (relates to YC-305/OMNI-162) | KB-305 | OMNI-359 | Thành công |
+| 2026-12-19 21:16:45 | Trương Nguyễn Chí Nguyên | Liên kết (relates to US-302/OMNI-187) | KB-306 | OMNI-360 | Thành công |
+| 2026-12-19 21:16:45 | Trương Nguyễn Chí Nguyên | Liên kết (relates to YC-306/OMNI-163) | KB-306 | OMNI-360 | Thành công |
+| 2026-12-19 21:16:47 | Trương Nguyễn Chí Nguyên | Liên kết (relates to US-303/OMNI-188) | KB-307 | OMNI-361 | Thành công |
+| 2026-12-19 21:16:47 | Trương Nguyễn Chí Nguyên | Liên kết (relates to YC-307/OMNI-164) | KB-307 | OMNI-361 | Thành công |
+| 2026-12-19 21:16:49 | Trương Nguyễn Chí Nguyên | Liên kết (relates to US-303/OMNI-188) | KB-308 | OMNI-362 | Thành công |
+| 2026-12-19 21:16:49 | Trương Nguyễn Chí Nguyên | Liên kết (relates to YC-308/OMNI-165) | KB-308 | OMNI-362 | Thành công |
+| 2026-12-19 21:16:50 | Trương Nguyễn Chí Nguyên | Liên kết (relates to US-303/OMNI-188) | KB-309 | OMNI-363 | Thành công |
+| 2026-12-19 21:16:50 | Trương Nguyễn Chí Nguyên | Liên kết (relates to YC-309/OMNI-166) | KB-309 | OMNI-363 | Thành công |
+| 2026-12-19 21:16:53 | Trương Nguyễn Chí Nguyên | Liên kết (relates to US-304/OMNI-189) | KB-310 | OMNI-364 | Thành công |
+| 2026-12-19 21:16:53 | Trương Nguyễn Chí Nguyên | Liên kết (relates to YC-310/OMNI-167) | KB-310 | OMNI-364 | Thành công |
+| 2026-12-19 21:16:53 | Trương Nguyễn Chí Nguyên | Liên kết (relates to YC-311/OMNI-168) | KB-310 | OMNI-364 | Thành công |
+| 2026-12-19 21:16:54 | Trương Nguyễn Chí Nguyên | Liên kết (relates to US-304/OMNI-189) | KB-311 | OMNI-365 | Thành công |
+| 2026-12-19 21:16:54 | Trương Nguyễn Chí Nguyên | Liên kết (relates to YC-312/OMNI-169) | KB-311 | OMNI-365 | Thành công |
+| 2026-12-19 21:16:54 | Trương Nguyễn Chí Nguyên | Liên kết (relates to YC-313/OMNI-170) | KB-311 | OMNI-365 | Thành công |
+| 2026-12-19 21:16:56 | Trương Nguyễn Chí Nguyên | Liên kết (relates to US-304/OMNI-189) | KB-312 | OMNI-366 | Thành công |
+| 2026-12-19 21:16:56 | Trương Nguyễn Chí Nguyên | Liên kết (relates to YC-314/OMNI-353) | KB-312 | OMNI-366 | Thành công |

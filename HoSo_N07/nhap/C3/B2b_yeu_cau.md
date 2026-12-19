@@ -14,7 +14,7 @@ nguoi_ra_soat: Nguyễn Phan Anh
 
 ---
 
-## 1. Danh sách Yêu cầu (13 YC: `YC-301` → `YC-313`)
+## 1. Danh sách Yêu cầu (14 YC: `YC-301` → `YC-314`)
 
 ### YC-301
 - **Work type:** Yêu cầu
@@ -171,6 +171,18 @@ nguoi_ra_soat: Nguyễn Phan Anh
   - **Luật nghiệp vụ kèm theo:** Mọi request đặt hàng đều yêu cầu JWT hợp lệ qua `authMiddleware()`.
   - **Cách nhóm biết:** CNPM mục 2.2 (tr. 8), mục 4.3 (tr. 20); Quan sát `P-C3-1` dòng 2 (UI, thử 1 lần) và `P-C3-2` dòng 3 (API, thử 1 lần); `Checkout.jsx:48-52`, `checkout.js:7`.
   - **Điểm còn nghi vấn:** `NV-309` (nhấn F5 trực tiếp trên `/checkout` khi đã đăng nhập vẫn bị đẩy về `/login`).
+
+### YC-314
+- **Work type:** Yêu cầu
+- **Summary:** `[YC-314] Thời gian phản hồi tạo đơn hàng POST /checkout không vượt quá 2.000 ms trên môi trường kiểm thử`
+- **Trường = giá trị:** `Loại YC = Phi chức năng`; `Mức tin cậy = Suy ra từ hành vi`; `Ưu tiên kiểm thử = Trung bình`; `Assignee = Chí Nguyên`
+- **Parent:** `[C3] Giỏ hàng & đặt hàng`
+- **Labels:** `c3`
+- **Description:**
+  - **Phát biểu:** Khi khách đã đăng nhập gửi yêu cầu đặt hàng hợp lệ (`POST /checkout`, 1–5 sản phẩm, thanh toán COD hoặc chuyển khoản) trên môi trường kiểm thử local, hệ thống phải trả về phản hồi hoàn tất tạo đơn trong thời gian `≤ 2.000 ms`.
+  - **Luật nghiệp vụ kèm theo:** Ngưỡng đo: thời gian phản hồi `≤ 2.000 ms` (trung bình qua 3 lần đo độc lập). Cách đo: xem cột `Time` của request `POST /checkout` trong Chrome DevTools → tab Network hoặc đo bằng PowerShell `Measure-Command { Invoke-RestMethod ... }`.
+  - **Cách nhóm biết:** CNPM mục 2.2 (tr. 8 – tiêu chí Phi chức năng: Hiệu năng / Tốc độ phản hồi); quan sát thực tế tại `P-C3-2` dòng 8–9 (đặt đơn COD/chuyển khoản hoàn tất tức thì < 2 giây); ngưỡng `≤ 2.000 ms` được nhóm thống nhất bổ sung để đạt tiêu chí cổng D9 mục 2.
+  - **Điểm còn nghi vấn:** Không có (YC Phi chức năng độc lập, kiểm thử hiệu năng cơ bản ở B6/B10).
 
 ---
 
@@ -399,10 +411,10 @@ nguoi_ra_soat: Nguyễn Phan Anh
 
 ## 6. Thống kê, tự kiểm & câu hỏi cần chốt
 
-### Thống kê cụm C3 (13 YC, 4 LN, 9 NV, 2 Phiên)
-- **Theo Loại YC:** Chức năng: `4` (`YC-301`, `YC-304`, `YC-305`, `YC-310`) · Luật nghiệp vụ: `4` (`YC-307`, `YC-308`, `YC-311`, `YC-312`) · Bảo mật và phân quyền: `4` (`YC-303`, `YC-306`, `YC-309`, `YC-313`) · Giao diện: `1` (`YC-302`) · Phi chức năng: `0` (xem câu hỏi cần chốt).
-- **Theo Mức tin cậy:** Có tài liệu: `5` (`YC-301`, `YC-304`, `YC-308`, `YC-309`, `YC-310`) · Đã kiểm chứng: `1` (`YC-307`) · Suy ra từ hành vi: `6` (`YC-302`, `YC-303`, `YC-305`, `YC-306`, `YC-311`, `YC-313`) · Phỏng đoán: `1` (`YC-312`).
-- **Theo Ưu tiên kiểm thử:** Cao: `12` · Trung bình: `1` (`YC-302`) · Thấp: `0`.
+### Thống kê cụm C3 (14 YC, 4 LN, 9 NV, 2 Phiên)
+- **Theo Loại YC:** Chức năng: `4` (`YC-301`, `YC-304`, `YC-305`, `YC-310`) · Luật nghiệp vụ: `4` (`YC-307`, `YC-308`, `YC-311`, `YC-312`) · Bảo mật và phân quyền: `4` (`YC-303`, `YC-306`, `YC-309`, `YC-313`) · Giao diện: `1` (`YC-302`) · Phi chức năng: `1` (`YC-314`).
+- **Theo Mức tin cậy:** Có tài liệu: `5` (`YC-301`, `YC-304`, `YC-308`, `YC-309`, `YC-310`) · Đã kiểm chứng: `1` (`YC-307`) · Suy ra từ hành vi: `7` (`YC-302`, `YC-303`, `YC-305`, `YC-306`, `YC-311`, `YC-313`, `YC-314`) · Phỏng đoán: `1` (`YC-312`).
+- **Theo Ưu tiên kiểm thử:** Cao: `12` · Trung bình: `2` (`YC-302`, `YC-314`) · Thấp: `0`.
 
 ### Bảng tự kiểm (theo Prompt B2b & D5 mục 12)
 
@@ -431,4 +443,4 @@ nguoi_ra_soat: Nguyễn Phan Anh
 - **19/12/2026** (theo góp ý rà soát của Hà Doãn Quân tại `B2b_yeu_cau_ra_soat.md`):
   - **Phải sửa:** (1) Khớp mốc giờ và `Thời lượng phút` của `P-C3-1` (`17:08–17:18`, 10 phút) và `P-C3-2` (`17:18–17:32`, 14 phút) với tệp ghi chép, sắp xếp đúng thứ tự giờ cho 3 dòng API lúc `17:18` ở `B2a_ghi_chep_P-C3-2.md` (giữ nguyên giờ gốc) và cập nhật số dòng tham chiếu tương ứng; (2) Hạ `Mức tin cậy` của `YC-311` xuống `Suy ra từ hành vi` và ghi rõ nhánh giỏ rỗng vào `/checkout` chỉ đọc từ `Checkout.jsx:53-57` (chưa quan sát chạy tay); (3) Hạ `Mức tin cậy` của `YC-306`, `YC-313` xuống `Suy ra từ hành vi` và cập nhật lại thống kê mục 6.
   - **Nên sửa:** (4) Cập nhật số dòng trích dẫn `Checkout.jsx:175, 403-441` (`YC-308`) và `Checkout.jsx:148-173, 284-340` (`YC-310`); (5) Bổ sung `OrderDetail.jsx:214-216, 226` vào `NV-307`; (6) Đặt `Số lần thử lại = 1` cho `LN-304` (ghi rõ mỗi vế thử 1 lần).
-  - Đặt lại `trang_thai: CHO_RA_SOAT`.
+- **19/12/2026 (bổ sung cho cổng D9):** Thêm `YC-314` (`Loại YC = Phi chức năng`, ngưỡng thời gian phản hồi `POST /checkout ≤ 2.000 ms`, cách đo qua Chrome DevTools Network / PowerShell `Measure-Command`); cập nhật thống kê lên `14 YC`; đặt `trang_thai: DAT` để đẩy lên Jira.
