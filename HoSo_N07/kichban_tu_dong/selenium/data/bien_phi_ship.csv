@@ -1,0 +1,4 @@
+tc_id,product_name,expected_shipping_fee,expected_total
+TC-311,[QA] Biên ship 499.999,30000,529999
+TC-312,[QA] Biên ship 500.000,0,500000
+TC-313,[QA] Biên ship 500.001,0,500001

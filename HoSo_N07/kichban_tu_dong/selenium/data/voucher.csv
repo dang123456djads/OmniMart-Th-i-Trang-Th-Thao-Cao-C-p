@@ -1,0 +1,4 @@
+tc_id,product_name,size,voucher_code,expected_valid,expected_discount,expected_toast
+TC-403,[QA] Tồn kho & biến thể,L,valid10,true,30000,Áp dụng mã giảm giá thành công!
+TC-404,[QA] Không có giá VIP,M,MIN300,false,0,Đơn hàng cần tối thiểu
+TC-409,[QA] Không có giá VIP,M,EXPIRED,false,0,Voucher đã hết hạn

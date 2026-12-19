@@ -1,0 +1,11 @@
+role,email,password
+customer,customer@gmail.com,123456
+vip,vip@gmail.com,123456
+vipexpired,vipexpired@gmail.com,123456
+locked,locked@gmail.com,123456
+noaddress,noaddress@gmail.com,123456
+admin,dang@gmail.com,123456
+shipper,shipper@gmail.com,123456
+shipper2,shipper2@gmail.com,123456
+thukho,thukho@gmail.com,123456
+cskh,cskh@gmail.com,123456
