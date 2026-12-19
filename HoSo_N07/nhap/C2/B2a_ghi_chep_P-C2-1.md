@@ -8,7 +8,7 @@ nguoi_ra_soat:
 
 # Ghi chép phiên khám phá P-C2-1 (WebClient: Trang chủ, Danh mục, Chi tiết SP, Yêu thích)
 
-- **Ngày thực hiện:** 2026-12-19 (16:27 – 16:29 theo dấu thời gian tệp ảnh chụp gốc; bổ sung kiểm API lúc 16:44)
+- **Ngày thực hiện:** 2026-12-19 (16:27 – 16:29 theo dấu thời gian tệp ảnh chụp gốc, xem bằng chứng `P-C2_dau_thoi_gian_anh_goc.png`; bổ sung kiểm API lúc 16:44)
 - **Người thực hiện:** Hà Doãn Quân
 - **Môi trường:** WebClient `http://localhost:5174` · Backend `http://localhost:3000` · CSDL Supabase riêng của Quân (`omnimart-test-quan`, đã chạy `init_schema.sql` + `seed.sql` + `seed_qa.sql` lúc 12:08 ngày 2026-12-19, 7/7 dòng kiểm tra khớp `mong_doi`, chưa thay đổi dữ liệu trước khi mở phiên)
 
@@ -24,4 +24,4 @@ nguoi_ra_soat:
 | 16:29 | Truy cập `http://localhost:5174/product/999999` | Hiện thông báo `"Không thể tải thông tin sản phẩm. Vui lòng thử lại sau."` cùng nút `"Quay lại trang chủ"`; console ghi nhận HTTP 404. | – | `P-C2-1_06.png` (16:29:10) |
 | 16:44 | Gọi API `GET http://localhost:3000/favorites` không kèm token | Backend trả HTTP `401` (từ chối truy cập chưa đăng nhập). | – | – |
 
-**Thời lượng thực tế:** 4 phút (16:27 – 16:29 theo dấu thời gian tạo tệp ảnh gốc + 1 phút kiểm API lúc 16:44)
+**Thời lượng thực tế:** 4 phút (16:27 – 16:29 theo dấu thời gian tạo tệp ảnh gốc trong `P-C2_dau_thoi_gian_anh_goc.png` + 1 phút kiểm API lúc 16:44; ghi chú: `P-C2-1_01.png` và `P-C2-1_02.png` đều chụp trong cùng bước tìm kiếm `step_4` lúc 16:27:15 nên cùng giây)

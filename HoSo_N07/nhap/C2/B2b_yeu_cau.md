@@ -2,7 +2,7 @@
 buoc: B2b
 cum: C2
 nguoi_viet: Hà Doãn Quân
-trang_thai: CAN_SUA
+trang_thai: CHO_RA_SOAT
 nguoi_ra_soat: Đặng Hải Đăng
 ---
 
@@ -252,3 +252,4 @@ nguoi_ra_soat: Đặng Hải Đăng
 ## 7. Lịch sử sửa
 - **2026-12-19 (lần 1):** Sửa theo góp ý rà soát của Đặng Hải Đăng (`B2b_yeu_cau_ra_soat.md`): (1) cập nhật giờ và `Thời lượng phút` thực tế cho `P-C2-1`, `P-C2-2`; (2) bổ sung kiểm chứng thực tế HTTP 403 bằng `shipper@gmail.com` cho `YC-210`; (3) sửa `Số lần thử lại` của `LN-202` thành 1; (4) thêm `NV-206`, `NV-207`, nguồn `init_schema.sql:145` cho `LN-203`, làm rõ nguồn phần 404 trong `YC-204`.
 - **2026-12-19 (lần 2):** Sửa theo góp ý lần rà 2 của Đặng Hải Đăng: (1) căn cứ trực tiếp dấu thời gian tạo tệp ảnh chụp gốc (`16:27:15` → `16:29:10` cho `P-C2-1`, `16:30:27` → `16:32:28` cho `P-C2-2`), ghi rõ nguồn giờ và cập nhật `P-C2-1` = 4 phút, `P-C2-2` = 4 phút; (2) ghi rõ Môi trường dùng CSDL Supabase riêng của Quân (`omnimart-test-quan`), đã chạy `seed_qa.sql` lúc 12:08 ngày 2026-12-19 (7/7 dòng khớp `mong_doi`).
+- **2026-12-19 (lần 3):** Sửa theo góp ý lần rà 3 của Đặng Hải Đăng: (1) sửa giờ các dòng trong `B2a_ghi_chep_P-C2-2.md` khớp chính xác dấu thời gian ảnh gốc (`16:30:27` → `16:32:28`, không còn dòng `16:33`); (2) lưu ảnh bằng chứng danh sách tệp kèm cột `CreationTime`/`LastWriteTime` vào `HoSo_N07/bang_chung/P-C2_dau_thoi_gian_anh_goc.png` và giải thích `_01`/`_02` cùng giây `16:27:15`.
