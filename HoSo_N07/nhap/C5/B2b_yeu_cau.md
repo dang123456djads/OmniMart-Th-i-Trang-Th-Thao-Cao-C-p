@@ -2,7 +2,7 @@
 buoc: B2b
 cum: C5
 nguoi_viet: Đặng Hải Đăng
-trang_thai: DAT
+trang_thai: DA_DAY_JIRA
 nguoi_ra_soat: Nguyễn Phan Anh
 ---
 
@@ -494,3 +494,7 @@ Theo ưu tiên kiểm thử: Cao 10, Trung bình 7, Thấp 0.
 4. Seed không có đơn paid nên chưa thử hủy đơn paid. Có thêm đơn paid vào dữ liệu thử không?
 5. P-C5-1 dòng 15: nút "Đăng xuất" của WebAdmin phản hồi chậm, phải bấm nhiều lần. Việc này thuộc cụm C1. Chuyển cho Trường ghi nhận?
 6. Admin hoàn tất hộ đơn của shipper khác (NV-514) và các vai không phải admin xem được doanh thu (NV-517): đây là quyền thiết kế hay lỗi phân quyền?
+
+## 7. Đã đẩy lên Jira
+
+Ngày 19/12/2026, J-PUSH đã tạo 40 work item và 54 liên kết relates to trên space OMNI, dưới Epic OMNI-64. YC-501 đến YC-517 là OMNI-118 đến OMNI-134. LN-501 đến LN-504 là OMNI-135 đến OMNI-138. NV-501 đến NV-517 là OMNI-139 đến OMNI-155. P-C5-1 là OMNI-156, P-C5-2 là OMNI-157. Bảng ánh xạ đầy đủ ở `HoSo_N07/jira/id_map.json`, từng thao tác ở `HoSo_N07/jira/nhat_ky.md`. Ảnh bằng chứng chưa được đính kèm lên Jira.

@@ -247,3 +247,98 @@
 | 2026-12-19 18:22:43 | Trương Nguyễn Chí Nguyên | Liên kết (relates to YC-310/OMNI-167) | NV-307 | OMNI-181 | Thành công |
 | 2026-12-19 18:22:45 | Trương Nguyễn Chí Nguyên | Liên kết (relates to YC-312/OMNI-169) | NV-308 | OMNI-182 | Thành công |
 | 2026-12-19 18:22:48 | Trương Nguyễn Chí Nguyên | Liên kết (relates to YC-313/OMNI-170) | NV-309 | OMNI-183 | Thành công |
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | ghi chú | J-PUSH B2b C5: 40 work item và 54 liên kết đẩy qua connector Atlassian, xong trước giờ ghi nhật ký; các dòng dưới cùng ghi theo giờ ghi nhật ký | – | – | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | tạo (Yêu cầu) | YC-501 | OMNI-118 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | tạo (Yêu cầu) | YC-502 | OMNI-119 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | tạo (Yêu cầu) | YC-503 | OMNI-120 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | tạo (Yêu cầu) | YC-504 | OMNI-121 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | tạo (Yêu cầu) | YC-505 | OMNI-122 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | tạo (Yêu cầu) | YC-506 | OMNI-123 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | tạo (Yêu cầu) | YC-507 | OMNI-124 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | tạo (Yêu cầu) | YC-508 | OMNI-125 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | tạo (Yêu cầu) | YC-509 | OMNI-126 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | tạo (Yêu cầu) | YC-510 | OMNI-127 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | tạo (Yêu cầu) | YC-511 | OMNI-128 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | tạo (Yêu cầu) | YC-512 | OMNI-129 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | tạo (Yêu cầu) | YC-513 | OMNI-130 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | tạo (Yêu cầu) | YC-514 | OMNI-131 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | tạo (Yêu cầu) | YC-515 | OMNI-132 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | tạo (Yêu cầu) | YC-516 | OMNI-133 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | tạo (Yêu cầu) | YC-517 | OMNI-134 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | tạo (Luật nghiệp vụ) | LN-501 | OMNI-135 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | tạo (Luật nghiệp vụ) | LN-502 | OMNI-136 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | tạo (Luật nghiệp vụ) | LN-503 | OMNI-137 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | tạo (Luật nghiệp vụ) | LN-504 | OMNI-138 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | tạo (Nghi vấn) | NV-501 | OMNI-139 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | tạo (Nghi vấn) | NV-502 | OMNI-140 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | tạo (Nghi vấn) | NV-503 | OMNI-141 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | tạo (Nghi vấn) | NV-504 | OMNI-142 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | tạo (Nghi vấn) | NV-505 | OMNI-143 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | tạo (Nghi vấn) | NV-506 | OMNI-144 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | tạo (Nghi vấn) | NV-507 | OMNI-145 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | tạo (Nghi vấn) | NV-508 | OMNI-146 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | tạo (Nghi vấn) | NV-509 | OMNI-147 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | tạo (Nghi vấn) | NV-510 | OMNI-148 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | tạo (Nghi vấn) | NV-511 | OMNI-149 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | tạo (Nghi vấn) | NV-512 | OMNI-150 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | tạo (Nghi vấn) | NV-513 | OMNI-151 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | tạo (Nghi vấn) | NV-514 | OMNI-152 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | tạo (Nghi vấn) | NV-515 | OMNI-153 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | tạo (Nghi vấn) | NV-516 | OMNI-154 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | tạo (Nghi vấn) | NV-517 | OMNI-155 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | tạo (Phiên khám phá) | P-C5-1 | OMNI-156 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | tạo (Phiên khám phá) | P-C5-2 | OMNI-157 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | liên kết relates to | YC-501->P-C5-1 | OMNI-118->OMNI-156 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | liên kết relates to | YC-502->P-C5-1 | OMNI-119->OMNI-156 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | liên kết relates to | YC-503->P-C5-1 | OMNI-120->OMNI-156 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | liên kết relates to | YC-504->P-C5-1 | OMNI-121->OMNI-156 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | liên kết relates to | YC-505->P-C5-1 | OMNI-122->OMNI-156 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | liên kết relates to | YC-506->P-C5-1 | OMNI-123->OMNI-156 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | liên kết relates to | YC-507->P-C5-1 | OMNI-124->OMNI-156 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | liên kết relates to | YC-509->P-C5-1 | OMNI-126->OMNI-156 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | liên kết relates to | YC-516->P-C5-1 | OMNI-133->OMNI-156 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | liên kết relates to | YC-517->P-C5-1 | OMNI-134->OMNI-156 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | liên kết relates to | YC-508->P-C5-2 | OMNI-125->OMNI-157 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | liên kết relates to | YC-510->P-C5-2 | OMNI-127->OMNI-157 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | liên kết relates to | YC-511->P-C5-2 | OMNI-128->OMNI-157 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | liên kết relates to | YC-512->P-C5-2 | OMNI-129->OMNI-157 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | liên kết relates to | YC-513->P-C5-2 | OMNI-130->OMNI-157 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | liên kết relates to | YC-514->P-C5-2 | OMNI-131->OMNI-157 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | liên kết relates to | YC-515->P-C5-2 | OMNI-132->OMNI-157 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | liên kết relates to | YC-503->P-C5-2 | OMNI-120->OMNI-157 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | liên kết relates to | YC-504->P-C5-2 | OMNI-121->OMNI-157 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | liên kết relates to | YC-507->P-C5-2 | OMNI-124->OMNI-157 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | liên kết relates to | YC-509->P-C5-2 | OMNI-126->OMNI-157 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | liên kết relates to | YC-516->P-C5-2 | OMNI-133->OMNI-157 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | liên kết relates to | YC-517->P-C5-2 | OMNI-134->OMNI-157 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | liên kết relates to | LN-501->YC-504 | OMNI-135->OMNI-121 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | liên kết relates to | LN-501->YC-505 | OMNI-135->OMNI-122 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | liên kết relates to | LN-502->YC-507 | OMNI-136->OMNI-124 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | liên kết relates to | LN-502->YC-508 | OMNI-136->OMNI-125 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | liên kết relates to | LN-503->YC-511 | OMNI-137->OMNI-128 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | liên kết relates to | LN-503->YC-512 | OMNI-137->OMNI-129 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | liên kết relates to | LN-504->YC-513 | OMNI-138->OMNI-130 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | liên kết relates to | LN-504->YC-514 | OMNI-138->OMNI-131 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | liên kết relates to | LN-504->YC-515 | OMNI-138->OMNI-132 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | liên kết relates to | NV-501->YC-501 | OMNI-139->OMNI-118 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | liên kết relates to | NV-501->YC-504 | OMNI-139->OMNI-121 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | liên kết relates to | NV-502->YC-502 | OMNI-140->OMNI-119 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | liên kết relates to | NV-503->YC-502 | OMNI-141->OMNI-119 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | liên kết relates to | NV-504->YC-503 | OMNI-142->OMNI-120 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | liên kết relates to | NV-505->YC-509 | OMNI-143->OMNI-126 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | liên kết relates to | NV-506->YC-504 | OMNI-144->OMNI-121 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | liên kết relates to | NV-506->YC-507 | OMNI-144->OMNI-124 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | liên kết relates to | NV-506->YC-508 | OMNI-144->OMNI-125 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | liên kết relates to | NV-507->YC-509 | OMNI-145->OMNI-126 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | liên kết relates to | NV-507->YC-515 | OMNI-145->OMNI-132 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | liên kết relates to | NV-508->YC-510 | OMNI-146->OMNI-127 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | liên kết relates to | NV-509->YC-511 | OMNI-147->OMNI-128 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | liên kết relates to | NV-510->YC-512 | OMNI-148->OMNI-129 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | liên kết relates to | NV-511->YC-512 | OMNI-149->OMNI-129 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | liên kết relates to | NV-512->YC-514 | OMNI-150->OMNI-131 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | liên kết relates to | NV-512->YC-516 | OMNI-150->OMNI-133 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | liên kết relates to | NV-513->YC-514 | OMNI-151->OMNI-131 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | liên kết relates to | NV-514->YC-515 | OMNI-152->OMNI-132 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | liên kết relates to | NV-515->YC-516 | OMNI-153->OMNI-133 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | liên kết relates to | NV-516->YC-516 | OMNI-154->OMNI-133 | OK
+- 2026-12-19 18:18:39 | Đặng Hải Đăng | liên kết relates to | NV-517->YC-517 | OMNI-155->OMNI-134 | OK
