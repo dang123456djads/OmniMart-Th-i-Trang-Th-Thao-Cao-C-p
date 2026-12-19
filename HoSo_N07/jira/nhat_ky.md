@@ -1,4 +1,4 @@
-﻿# Nhật ký ghi Jira
+# Nhật ký ghi Jira
 
 | Thời gian | Người | Thao tác | Mã nghiệp vụ | Khoá Jira | Kết quả |
 |---|---|---|---|---|---|
