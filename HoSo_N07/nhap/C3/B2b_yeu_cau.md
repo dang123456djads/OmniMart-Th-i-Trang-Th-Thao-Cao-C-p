@@ -2,7 +2,7 @@
 buoc: B2b
 cum: C3
 nguoi_viet: Trương Nguyễn Chí Nguyên
-trang_thai: DAT
+trang_thai: DA_DAY_JIRA
 nguoi_ra_soat: Nguyễn Phan Anh
 ---
 
