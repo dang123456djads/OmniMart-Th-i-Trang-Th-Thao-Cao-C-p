@@ -298,7 +298,7 @@ Khi đẩy Jira, mỗi TC ghi đủ các lệnh đã thay giá trị, để ca t
   3. Bấm "Logout" trên Navbar.
   4. Mở DevTools, tab Application, mục Local Storage.
 - **Kết quả mong đợi:**
-  - URL là `http://localhost:5174/login`. Navbar hiện "Login / Signup".
+  - URL là `http://localhost:5174/login`. (trang đăng nhập), không còn nút "Logout" (sửa 20/12/2026 theo quyết định Test Lead).
   - Local Storage không còn `omnimart_token` và `omnimart_user`, nhưng vẫn còn `omnimart_cart` có sản phẩm vừa thêm.
   - Đây là chuyển S1 → S0. Căn cứ YC-110.
 - **Hậu điều kiện:** xoá `omnimart_cart` trong Local Storage.

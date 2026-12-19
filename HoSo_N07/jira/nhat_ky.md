@@ -1,14 +1,5 @@
 
-- 2026-12-20 02:24:00 | Lê Quang Trường (Claude theo uỷ quyền) | chuyển trạng thái NEW → CONFIRMED, Priority Medium | BUG-101 | OMNI-768 | OK
-- 2026-12-20 02:24:00 | Lê Quang Trường (Claude theo uỷ quyền) | sửa (Yêu cầu) Mức tin cậy Phỏng đoán → Đã kiểm chứng (Test Lead chốt) | YC-119 | OMNI-272 | OK (lần 1 lỗi 400 "Specify a valid id or name for Mức tin cậy", gửi lại bằng id 10052)
-- 2026-12-20 02:24:00 | Lê Quang Trường (Claude theo uỷ quyền) | sửa (Yêu cầu) Mức tin cậy Phỏng đoán → Đã kiểm chứng (Test Lead chốt) | YC-121 | OMNI-274 | OK (lần 1 lỗi 400 như trên, gửi lại bằng id 10052)
-- 2026-12-20 02:24:00 | Lê Quang Trường (Claude theo uỷ quyền) | tạo (Bug) Severity Cao, Luôn tái hiện, nhãn functional c1 | BUG-102 | OMNI-769 | OK
-- 2026-12-20 02:24:00 | Lê Quang Trường (Claude theo uỷ quyền) | tạo (Bug) Severity Cao, Luôn tái hiện, nhãn functional c1 | BUG-103 | OMNI-770 | OK
-- 2026-12-20 02:24:00 | Lê Quang Trường (Claude theo uỷ quyền) | liên kết (relates to), link 11741 | BUG-102 ↔ TC-130 | OMNI-769 ↔ OMNI-534 | OK
-- 2026-12-20 02:24:00 | Lê Quang Trường (Claude theo uỷ quyền) | liên kết (relates to), link 11742 | BUG-102 ↔ YC-119 | OMNI-769 ↔ OMNI-272 | OK
-- 2026-12-20 02:24:00 | Lê Quang Trường (Claude theo uỷ quyền) | liên kết (relates to), link 11743 | BUG-102 ↔ L1-TC-130 | OMNI-769 ↔ OMNI-633 | OK
-- 2026-12-20 02:24:00 | Lê Quang Trường (Claude theo uỷ quyền) | liên kết (relates to), link 11744 | BUG-103 ↔ TC-131 | OMNI-770 ↔ OMNI-535 | OK
-- 2026-12-20 02:24:00 | Lê Quang Trường (Claude theo uỷ quyền) | liên kết (relates to), link 11745 | BUG-103 ↔ YC-121 | OMNI-770 ↔ OMNI-274 | OK
-- 2026-12-20 02:24:00 | Lê Quang Trường (Claude theo uỷ quyền) | liên kết (relates to), link 11746 | BUG-103 ↔ L1-TC-131 | OMNI-770 ↔ OMNI-634 | OK
-- 2026-12-20 02:24:00 | Lê Quang Trường (Claude theo uỷ quyền) | đính kèm BUG-102.png, attachment 10220 | BUG-102 | OMNI-769 | OK
-- 2026-12-20 02:24:00 | Lê Quang Trường (Claude theo uỷ quyền) | đính kèm BUG-103.png, attachment 10221 | BUG-103 | OMNI-770 | OK
+- 2026-12-20 02:40:00 | Lê Quang Trường (Claude theo uỷ quyền, giao diện AIO trên Chrome) | AIO Tests OMNI-CY-4: kiểm tra 39 ca C1 (36 Passed, 3 Failed, 0 Not Run) và TC-000 Passed, khớp Jira | L1-C1 | OMNI-CY-4 | OK
+- 2026-12-20 02:40:00 | Lê Quang Trường (Claude theo uỷ quyền, giao diện AIO trên Chrome) | AIO Tests Add Defect | TC-122 (OMNI-TC-542) → BUG-101 | OMNI-768 | OK
+- 2026-12-20 02:40:00 | Lê Quang Trường (Claude theo uỷ quyền, giao diện AIO trên Chrome) | AIO Tests Add Defect | TC-130 (OMNI-TC-547) → BUG-102 | OMNI-769 | OK
+- 2026-12-20 02:40:00 | Lê Quang Trường (Claude theo uỷ quyền, giao diện AIO trên Chrome) | AIO Tests Add Defect | TC-131 (OMNI-TC-548) → BUG-103 | OMNI-770 | OK

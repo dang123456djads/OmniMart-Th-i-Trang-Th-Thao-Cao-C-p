@@ -746,13 +746,16 @@ Tổng thời gian chạy ca: 42 phút.
 
 ## Quyết định của Test Lead (20/12/2026)
 
-1. TC-110: **giữ Đạt**. Lê Quang Trường tự sửa kỳ vọng của TC-110 trên Jira thành "về trang đăng nhập, không còn nút Logout" (Claude không sửa test case).
+1. TC-110: **giữ Đạt**. Kỳ vọng TC-110 (OMNI-514) đã sửa thành "về trang đăng nhập, không còn nút Logout" ngày 20/12/2026; Claude sửa theo yêu cầu trực tiếp của Lê Quang Trường.
 2. TC-130, TC-131: nâng `YC-119`, `YC-121` lên `Đã kiểm chứng`, mở 2 Bug tách riêng (`BUG-102`, `BUG-103`, xem `B11_bug_Le_Quang_Truong.md`).
 3. Các ca chỉ ghi quan sát (TC-103, 104, 118, 120 bước 3, 121): **giữ Đạt**.
-4. AIO Tests Cycle L1: Lê Quang Trường tự cập nhật (B10c). Đã cập nhật AIO Tests Cycle L1: **Chưa** (chờ Trường báo).
+4. AIO Tests Cycle L1 (OMNI-CY-4): Đã cập nhật AIO Tests Cycle L1: **Có** (kiểm tra 20/12/2026 02:40).
+   - Trạng thái 39 ca C1 đã được script `sync_aio_l1.py` của Nguyên đồng bộ từ trước (người thực hiện "CN", nhãn Automated). Claude kiểm tra trên giao diện: lọc "TC-1" ra 39 ca, Not Run 0, Failed 3 (TC-122, TC-130, TC-131), còn lại 36 Passed; khớp Jira. TC-000 Passed (do Quân cập nhật).
+   - Claude gắn Defect bằng tay trên Chrome của Trường (theo yêu cầu của Trường): TC-122 → OMNI-768, TC-130 → OMNI-769, TC-131 → OMNI-770.
 
 ## Lịch sử
 
 - 19/12/2026 23:15 – Claude (uỷ quyền của Lê Quang Trường): chạy TC-000 và 39 ca C1, điền phiếu. Tự duyệt, DAT.
 - 19/12/2026 23:45 – J-PUSH: tạo 40 Lần chạy OMNI-615..OMNI-654 (TC-000 → OMNI-615, theo thứ tự DOC-04), đính kèm 34 ảnh chính; 6 ca API không có ảnh. Chuyển DA_DAY_JIRA.
 - 20/12/2026 – Ghi quyết định của Test Lead; đã xoá 2 ảnh thử trong kho avatars.
+- 20/12/2026 02:40 – Kiểm tra AIO Tests Cycle L1 khớp Jira; gắn 3 Defect. Ô "Đã cập nhật AIO Tests Cycle L1" = Có.

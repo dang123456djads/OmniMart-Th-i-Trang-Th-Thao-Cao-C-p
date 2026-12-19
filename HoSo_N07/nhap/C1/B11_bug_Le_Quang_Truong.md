@@ -198,3 +198,4 @@ nguoi_ra_soat: Tự duyệt (bỏ qua rà soát theo yêu cầu)
 - 20/12/2026 02:06 – J-PUSH: tạo `BUG-101` = `OMNI-768`, 3 liên kết, 1 ảnh. Chuyển DA_DAY_JIRA.
 - 20/12/2026 – Ghi quyết định của Test Lead: CONFIRMED BUG-101; nâng YC-119, YC-121; soạn BUG-102, BUG-103 (mục 1b). Chuyển lại DAT, chờ đẩy đợt 2.
 - 20/12/2026 02:24 – J-PUSH đợt 2: CONFIRMED OMNI-768; nâng YC-119, YC-121; tạo BUG-102 = OMNI-769, BUG-103 = OMNI-770, 6 liên kết, 2 ảnh. Chuyển DA_DAY_JIRA.
+- 20/12/2026 02:40 – OMNI-769, OMNI-770 chuyển CONFIRMED; AIO Tests OMNI-CY-4 đã gắn Defect cho TC-122, TC-130, TC-131. Mọi Lần chạy Không đạt đã liên kết Bug trên cả Jira và AIO (điều kiện "Xong khi" của B11).
