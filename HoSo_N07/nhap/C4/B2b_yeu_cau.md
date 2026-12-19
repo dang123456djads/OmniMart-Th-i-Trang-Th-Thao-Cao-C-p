@@ -2,7 +2,7 @@
 buoc: B2b
 cum: C4
 nguoi_viet: Hà Doãn Quân
-trang_thai: CAN_SUA
+trang_thai: CHO_RA_SOAT
 nguoi_ra_soat: Đặng Hải Đăng
 ---
 
@@ -35,7 +35,7 @@ nguoi_ra_soat: Đặng Hải Đăng
   - **Phát biểu:** Là khách hàng đã đăng nhập (`customer` hoặc `vip`), khi nhập mã voucher hợp lệ (không phân biệt hoa thường) tại `/checkout`, hệ thống tính `discount_amount = Math.floor(subtotal * discount_percent / 100)`, áp trần `max_discount` nếu có, tính trên tạm tính sau giảm VIP, và chỉ giảm trên tiền hàng (không trừ phí ship).
   - **Luật nghiệp vụ kèm theo:** `LN-402` (công thức tính giảm giá, trần `max_discount`, tính trên subtotal sau VIP, `PCT100` giảm tối đa 100% tiền hàng và vẫn giữ phí ship `30,000₫` nếu subtotal < `500,000₫`).
   - **Cách nhóm biết:** `BaoCao_OmniMart_CNPM.docx` mục 1.2, 2.1a; `MobileApp/backend/src/routes/vouchers.js:130-165`; `WebClient/src/pages/Checkout.jsx:88-96`; Quan sát `P-C4-1` dòng 2, 3, 4, 5 (`P-C4-1_02.png`, `P-C4-1_03.png`, `P-C4-1_04.png`).
-  - **Điểm còn nghi vấn:** `NV-401` (voucher không được kiểm lại ở `POST /checkout` – H-02).
+  - **Điểm còn nghi vấn:** `NV-401` (voucher không được kiểm lại ở `POST /checkout` – H-02); `NV-406` (hard reload `/checkout` khi đã đăng nhập bị đẩy về `/login`, ảnh hưởng luồng áp voucher – chuyển phối hợp cụm C3).
 
 ### [YC-404] Từ chối áp dụng voucher không tồn tại, hết hạn hoặc chưa đủ giá trị đơn tối thiểu
 - **Loại YC:** Luật nghiệp vụ · **Mức tin cậy:** Có tài liệu · **Ưu tiên kiểm thử:** Cao
@@ -43,7 +43,7 @@ nguoi_ra_soat: Đặng Hải Đăng
 - **Description:**
   - **Phát biểu:** Là khách hàng đã đăng nhập, khi áp dụng mã không tồn tại (`KHONGTONTAI`) hệ thống trả HTTP `404` (`"Voucher không tồn tại"`); khi mã đã hết hạn (`EXPIRED`) trả HTTP `400` (`"Voucher đã hết hạn"`); khi `subtotal < min_order` (VD `200,000₫` với `MIN300`) trả HTTP `400` (`"Đơn hàng cần tối thiểu 300,000₫ để dùng voucher này"`), còn `subtotal == min_order` (`300,000₫`) được chấp nhận.
   - **Luật nghiệp vụ kèm theo:** `LN-402` (thứ tự kiểm tra: tồn tại → hết hạn → đơn tối thiểu `subtotal >= min_order`).
-  - **Cách nhóm biết:** `BaoCao_OmniMart_CNPM.docx` mục kiểm thử API voucher; `MobileApp/backend/src/routes/vouchers.js:143-155`; Quan sát `P-C4-1` dòng 2, 3 (`P-C4-1_02.png`).
+  - **Cách nhóm biết:** Nguyên văn thông báo lỗi trên giao diện từ Quan sát `P-C4-1` dòng 2, 3 (`P-C4-1_02.png`); các mã HTTP `404`/`400` đọc từ `MobileApp/backend/src/routes/vouchers.js:143-155`; đối chiếu thêm `BaoCao_OmniMart_CNPM.docx` mục kiểm thử API voucher.
   - **Điểm còn nghi vấn:** `NV-402` (`POST /vouchers/apply` không kiểm kiểu dữ liệu `code` và `subtotal`, chấp nhận `subtotal` âm/chuỗi – H-16).
 
 ### [YC-405] Kiểm tra hợp lệ đầu vào `code` và `subtotal` ở `POST /vouchers/apply`
@@ -79,7 +79,7 @@ nguoi_ra_soat: Đặng Hải Đăng
 - **Description:**
   - **Phát biểu:** Chỉ vai `admin` mới thấy mục `"Mã giảm giá"` trên Sidebar và được phép gọi `/admin/vouchers*`; các vai `thukho`, `cskh`, `shipper`, `customer` bị từ chối với HTTP `403` khi gọi API quản trị voucher.
   - **Luật nghiệp vụ kèm theo:** Tất cả endpoint `/admin/vouchers*` gắn `authMiddleware(["admin"])`.
-  - **Cách nhóm biết:** `WebAdmin/src/components/Sidebar.jsx:27-44`; `MobileApp/backend/src/routes/admin.js:689,698,711`; Quan sát `P-C4-2` dòng 5, 6 (`P-C4-2_03.png`).
+  - **Cách nhóm biết:** `WebAdmin/src/components/Sidebar.jsx:27-44`; `MobileApp/backend/src/routes/admin.js:689,698,711`; Quan sát `P-C4-2` dòng 5, 6, 7 (`thukho`, `customer`, `cskh`, `shipper`; ảnh `P-C4-2_03.png`).
   - **Điểm còn nghi vấn:** `NV-405` (`thukho` gõ thẳng URL `/admin/vouchers` không bị redirect trên UI, vẫn hiện khung trang rỗng kèm console 403).
 
 ---
@@ -133,7 +133,7 @@ nguoi_ra_soat: Đặng Hải Đăng
 - **Parent:** `[C4] Voucher` · **Assignee:** Hà Doãn Quân
 - **Description:**
   - **Điểm chưa rõ:** CNPM mục 2.1b ghi "Chỉnh sửa và xóa voucher" và `vouchers.js:89` có `PUT /admin/vouchers/:id`, nhưng giao diện `WebAdmin/src/pages/Vouchers.jsx` chỉ có nút Xoá.
-  - **Vì sao:** Giao diện WebAdmin chưa cài đặt modal sửa voucher và `admin.js` không có route `PUT /admin/vouchers/:id`.
+  - **Vì sao:** API sửa voucher (`PUT /admin/vouchers/:id`) vẫn hoạt động ở backend vì request đi tiếp qua `vouchers.js:89` (`server.js:42`), chỉ giao diện `WebAdmin/src/pages/Vouchers.jsx` không có nút/modal sửa voucher.
   - **Cách xử lý:** Bám phạm vi backlog `US-403` ("Admin tạo và xoá voucher"), ghi nhận chênh lệch với CNPM ở báo cáo tổng kết.
   - **Ảnh hưởng:** `YC-406`.
   - **YC liên quan:** `YC-406`.
@@ -156,26 +156,35 @@ nguoi_ra_soat: Đặng Hải Đăng
   - **Ảnh hưởng:** Phân quyền giao diện WebAdmin (`YC-408`).
   - **YC liên quan:** `YC-408`.
 
+### [NV-406] Tải lại trực tiếp URL `/checkout` khi đã đăng nhập bị đẩy về `/login`
+- **Parent:** `[C4] Voucher` · **Assignee:** Hà Doãn Quân
+- **Description:**
+  - **Điểm chưa rõ:** Khi đã đăng nhập `customer@gmail.com`, nếu truy cập trực tiếp (hard reload) `http://localhost:5174/checkout` thì bị đẩy về `/login` kèm toast `"Vui lòng đăng nhập để thanh toán"`, trong khi điều hướng từ `/cart` sang `/checkout` hoạt động bình thường (`P-C4-1` dòng 2).
+  - **Vì sao:** Trang `/checkout` kiểm tra state `user` trước khi `AuthContext` nạp xong phiên đăng nhập sau khi tải lại trang.
+  - **Cách xử lý:** Chuyển nghi vấn cho Trương Nguyễn Chí Nguyên (chủ cụm C3 – Giỏ hàng & đặt hàng) phối hợp kiểm tra; ghi nhận ảnh hưởng tới việc áp voucher tại `/checkout`.
+  - **Ảnh hưởng:** Luồng vào trang thanh toán để áp voucher (`YC-403`).
+  - **YC liên quan:** `YC-403`.
+
 ---
 
 ## 4. Phiên khám phá (Work type: Phiên khám phá)
 
 ### [P-C4-1] Khám phá WebClient – Xem & Áp dụng Voucher
 - **Parent:** `[C4] Voucher` · **Assignee:** Hà Doãn Quân
-- **Ngày:** `2026-12-19` · **Thời lượng phút:** `45`
+- **Ngày:** `2026-12-19` · **Thời lượng phút:** `8`
 - **Description:**
   - **Hiến chương:** `HoSo_N07/nhap/C4/B2a_hien_chuong.md` mục 2 (phủ `US-401`, `US-402`).
-  - **Thời lượng thực tế:** 45 phút.
-  - **Phát hiện chính:** `/vouchers` hiện 8 mã còn hạn và ẩn `EXPIRED`, nút sao chép hoạt động đúng; áp mã trên `/checkout` xử lý đúng `MIN300` (biên 200k/300k), `CAP50` (trần 50k), `PCT100` (không trừ phí ship), `valid10` (không phân biệt hoa thường), `EXPIRED`, `KHONGTONTAI`, và tính trên tạm tính sau VIP (`500k` → giảm `50k`); `POST /vouchers/apply` không token trả 401; xác nhận H-16 (`subtotal` âm/chuỗi trả 200, `code` số trả 500).
-  - **YC/NV sinh ra:** `YC-401`..`YC-405`, `LN-401`, `LN-402`, `NV-401`, `NV-402`.
+  - **Thời lượng thực tế:** 8 phút (16:34 – 16:41 + 1 phút kiểm API `POST /vouchers/apply` lúc 16:44).
+  - **Phát hiện chính:** `/vouchers` hiện 8 mã còn hạn và ẩn `EXPIRED`, nút sao chép hoạt động đúng; áp mã trên `/checkout` xử lý đúng `MIN300` (biên 200k/300k), `CAP50` (trần 50k), `PCT100` (không trừ phí ship), `valid10` (không phân biệt hoa thường), `EXPIRED`, `KHONGTONTAI`, và tính trên tạm tính sau VIP (`500k` → giảm `50k`); `POST /vouchers/apply` không token trả 401; xác nhận H-16 (`subtotal` âm/chuỗi trả 200, `code` số trả 500); phát hiện hard reload `/checkout` đẩy về `/login` (`NV-406`).
+  - **YC/NV sinh ra:** `YC-401`..`YC-405`, `LN-401`, `LN-402`, `NV-401`, `NV-402`, `NV-406`.
 
 ### [P-C4-2] Khám phá WebAdmin – Quản lý Voucher & Phân quyền
 - **Parent:** `[C4] Voucher` · **Assignee:** Hà Doãn Quân
-- **Ngày:** `2026-12-19` · **Thời lượng phút:** `45`
+- **Ngày:** `2026-12-19` · **Thời lượng phút:** `4`
 - **Description:**
   - **Hiến chương:** `HoSo_N07/nhap/C4/B2a_hien_chuong.md` mục 3 (phủ `US-403`).
-  - **Thời lượng thực tế:** 45 phút.
-  - **Phát hiện chính:** `/admin/vouchers` hiện đủ 9 mã (gồm `EXPIRED`), chỉ có nút Xoá (không có Sửa – `NV-403`); tạo/xoá `TEST_V15` thành công; tạo `150%`/`0%`/trùng `VALID10` bị DB chặn nhưng trả HTTP 500 `"Server error"` thay vì 400 (`NV-404`); `thukho` gõ thẳng URL vẫn thấy khung trang rỗng kèm API 403 (`NV-405`); `customer` gọi API trả 403.
+  - **Thời lượng thực tế:** 4 phút (16:41 – 16:44 + 1 phút kiểm API `cskh`/`shipper` lúc 17:10).
+  - **Phát hiện chính:** `/admin/vouchers` hiện đủ 9 mã (gồm `EXPIRED`), chỉ có nút Xoá (không có Sửa – `NV-403`); tạo/xoá `TEST_V15` thành công; tạo `150%`/`0%`/trùng `VALID10` bị DB chặn nhưng trả HTTP 500 `"Server error"` thay vì 400 (`NV-404`); `thukho` gõ thẳng URL vẫn thấy khung trang rỗng kèm API 403 (`NV-405`); `customer`, `cskh`, `shipper` gọi API `GET /admin/vouchers` đều nhận HTTP 403.
   - **YC/NV sinh ra:** `YC-406`..`YC-408`, `LN-403`, `NV-403`..`NV-405`.
 
 ---
@@ -186,7 +195,7 @@ nguoi_ra_soat: Đặng Hải Đăng
 - `LN-401` `relates to` `YC-401`, `YC-406`
 - `LN-402` `relates to` `YC-403`, `YC-404`, `YC-405`
 - `LN-403` `relates to` `YC-406`, `YC-407`
-- `NV-401` `relates to` `YC-403` · `NV-402` `relates to` `YC-404`, `YC-405` · `NV-403` `relates to` `YC-406` · `NV-404` `relates to` `YC-407` · `NV-405` `relates to` `YC-408`
+- `NV-401` `relates to` `YC-403` · `NV-402` `relates to` `YC-404`, `YC-405` · `NV-403` `relates to` `YC-406` · `NV-404` `relates to` `YC-407` · `NV-405` `relates to` `YC-408` · `NV-406` `relates to` `YC-403`
 
 ---
 
@@ -197,12 +206,12 @@ nguoi_ra_soat: Đặng Hải Đăng
   - Theo Loại YC: `Luật nghiệp vụ` (4), `Chức năng` (2), `Bảo mật và phân quyền` (2).
   - Theo Mức tin cậy: `Có tài liệu` (5), `Suy ra từ hành vi` (2), `Phỏng đoán` (1 — `YC-405`).
   - Theo Ưu tiên kiểm thử: `Cao` (7), `Trung bình` (1).
-- **LN:** 3 (`LN-401`..`LN-403`) · **NV:** 5 (`NV-401`..`NV-405`) · **Phiên khám phá:** 2 (`P-C4-1`, `P-C4-2`).
+- **LN:** 3 (`LN-401`..`LN-403`) · **NV:** 6 (`NV-401`..`NV-406`) · **Phiên khám phá:** 2 (`P-C4-1`, `P-C4-2`).
 
 ### Tự kiểm
 | Tiêu chí | Đạt / Chưa | Ghi chú |
 |---|---|---|
-| Mọi mã đúng dải C4 (`401`..), Summary có `[mã]` | Đạt | `YC-401`..`YC-408`, `LN-401`..`LN-403`, `NV-401`..`NV-405` |
+| Mọi mã đúng dải C4 (`401`..), Summary có `[mã]` | Đạt | `YC-401`..`YC-408`, `LN-401`..`LN-403`, `NV-401`..`NV-406` |
 | Giá trị chọn đúng D6, mức tin cậy đúng `cau_hinh_nhom.md` mục 4 | Đạt | `YC-405` giữ `Phỏng đoán` |
 | Mỗi Story (`US-401`..`US-403`) đều có YC `Bảo mật và phân quyền` | Đạt | `YC-402` (US-401, 402), `YC-408` (US-403) |
 | Không có nội dung Mobile App | Đạt | Chỉ trong phạm vi WebClient/WebAdmin |
@@ -210,3 +219,8 @@ nguoi_ra_soat: Đặng Hải Đăng
 ### Câu hỏi cần chốt
 1. `YC-405` (H-16 – `subtotal` âm/chuỗi, `code` số) đang ở mức `Phỏng đoán`; cần đối chiếu với kết quả hộp trắng `WB-F01` của Phan Anh (B7) để thống nhất cách báo lỗi ở B11.
 2. Cụm C4 chưa có căn cứ đặt ngưỡng cho YC `Phi chức năng`; nhờ nhóm chốt ở B2d.
+
+---
+
+## 7. Lịch sử sửa
+- **2026-12-19:** Sửa theo góp ý rà soát của Đặng Hải Đăng (`B2b_yeu_cau_ra_soat.md`): (1) cập nhật giờ và `Thời lượng phút` thực tế cho `P-C4-1` (8 phút), `P-C4-2` (4 phút) khớp tệp ghi chép không chồng giờ; (2) bổ sung kiểm chứng thực tế HTTP 403 bằng `cskh@gmail.com` và `shipper@gmail.com` cho `YC-408`; (3) sửa "Vì sao" của `NV-403` (API `PUT /admin/vouchers/:id` vẫn có qua `vouchers.js:89`, chỉ WebAdmin thiếu nút Sửa); (4) tách rõ nguồn thông báo quan sát và mã HTTP đọc từ `vouchers.js:143-155` ở `YC-404`; (5) thêm `NV-406` (hard reload `/checkout` đẩy về `/login`, ghi chú phối hợp cụm C3).

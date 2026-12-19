@@ -2,7 +2,7 @@
 buoc: B2b
 cum: C2
 nguoi_viet: Hà Doãn Quân
-trang_thai: CAN_SUA
+trang_thai: CHO_RA_SOAT
 nguoi_ra_soat: Đặng Hải Đăng
 ---
 
@@ -43,7 +43,7 @@ nguoi_ra_soat: Đặng Hải Đăng
 - **Description:**
   - **Phát biểu:** Là khách, khi mở `/product/:id`, hệ thống hiển thị tên, ảnh gallery, giá thường, giá VIP (nếu có), lựa chọn Size/Màu của biến thể và danh sách đánh giá; khi `id` không tồn tại (`/product/999999`), hệ thống trả 404 và hiển thị `"Không thể tải thông tin sản phẩm. Vui lòng thử lại sau."` kèm nút `"Quay lại trang chủ"`.
   - **Luật nghiệp vụ kèm theo:** Giá bán hiển thị cập nhật theo biến thể được chọn (VD biến thể XL giá `350,000₫` khác giá gốc `300,000₫`).
-  - **Cách nhóm biết:** `BaoCao_OmniMart_CNPM.docx` mục 2.1a; `WebClient/src/pages/ProductDetail.jsx:24-155`; `MobileApp/backend/src/routes/products.js:31-100`; Quan sát `P-C2-1` dòng 4, 6, 7 (`P-C2-1_05.png`, `P-C2-1_06.png`).
+  - **Cách nhóm biết:** Phần xem thông tin, chọn biến thể, giá bán và đánh giá theo `BaoCao_OmniMart_CNPM.docx` mục 2.1a (`WebClient/src/pages/ProductDetail.jsx:24-155`, `MobileApp/backend/src/routes/products.js:31-100`); riêng hành vi xử lý ID không tồn tại (`404` và thông báo `"Không thể tải thông tin sản phẩm. Vui lòng thử lại sau."`) suy ra từ Quan sát `P-C2-1` dòng 7 (`P-C2-1_06.png`) và `products.js:63-65`.
   - **Điểm còn nghi vấn:** `NV-202` (không hiển thị tồn kho và không chặn số lượng mua vượt tồn kho – H-15).
 
 ### [YC-205] Chi tiết sản phẩm phải giới hạn số lượng mua theo tồn kho biến thể
@@ -80,7 +80,7 @@ nguoi_ra_soat: Đặng Hải Đăng
   - **Phát biểu:** Là `admin` hoặc `thukho`, khi mở `/admin/products`, hệ thống cho phép xem danh sách sản phẩm, lọc theo `categoryId`, tạo mới sản phẩm (`POST /admin/products`), cập nhật (`PUT /admin/products/:id`), quản lý biến thể (`/admin/products/:id/variants`, `/admin/variants/:id`), và xoá sản phẩm với xác nhận 2 bước (`"Gỡ bỏ"` → `"Xác nhận xóa?"`, cascade `order_items`, `cart`, `reviews`, `product_variants`).
   - **Luật nghiệp vụ kèm theo:** `LN-203` (xoá 2 bước tự hoàn lại trạng thái `"Gỡ bỏ"` sau 3 giây nếu không xác nhận; giá sản phẩm không được âm).
   - **Cách nhóm biết:** `BaoCao_OmniMart_CNPM.docx` mục 1.2, 2.1b; `WebAdmin/src/pages/Products.jsx:25-111`; `MobileApp/backend/src/routes/admin.js:198-419`; Quan sát `P-C2-2` dòng 1, 2, 3, 6 (`P-C2-2_01.png`, `P-C2-2_04.png`).
-  - **Điểm còn nghi vấn:** `NV-203` (nhập giá âm `-10000` không được chặn ở client và backend trả HTTP 500 thay vì 400).
+  - **Điểm còn nghi vấn:** `NV-203` (nhập giá âm `-10000` không được chặn ở client và backend trả HTTP 500 thay vì 400); `NV-206` (xoá sản phẩm xoá luôn `order_items` của đơn cũ ở `admin.js:398`, ảnh hưởng lịch sử đơn cụm C5).
 
 ### [YC-209] Admin và Thủ kho xem danh sách, lọc sản phẩm theo danh mục và thêm danh mục mới
 - **Loại YC:** Chức năng · **Mức tin cậy:** Có tài liệu · **Ưu tiên kiểm thử:** Trung bình
@@ -97,8 +97,8 @@ nguoi_ra_soat: Đặng Hải Đăng
 - **Description:**
   - **Phát biểu:** Chỉ vai `admin` và `thukho` mới thấy menu `Sản phẩm`, `Danh mục` trên Sidebar và được phép gọi API `/admin/products*`, `/admin/variants/*`, `/admin/categories`; vai `cskh`, `shipper`, `customer` bị từ chối với HTTP `403` ở backend và `customer` bị chặn khỏi WebAdmin (`/login`).
   - **Luật nghiệp vụ kèm theo:** `authMiddleware(["admin", "seller", "thukho"])` cho GET/POST/PUT sản phẩm & biến thể; `authMiddleware(["admin", "thukho"])` cho DELETE sản phẩm và POST danh mục.
-  - **Cách nhóm biết:** `WebAdmin/src/App.jsx:22-26`; `WebAdmin/src/components/Sidebar.jsx:27-44`; `MobileApp/backend/src/routes/admin.js:198-419,721-739`; Quan sát `P-C2-2` dòng 6, 7, 8 (`P-C2-2_04.png`, `P-C2-2_05.png`, `P-C2-2_06.png`).
-  - **Điểm còn nghi vấn:** `NV-205` (vai `cskh`/`shipper` gõ thẳng URL `/admin/products` hoặc `/admin/categories` không bị chuyển hướng trên UI mà vẫn thấy khung trang rỗng kèm lỗi console 403).
+  - **Cách nhóm biết:** `WebAdmin/src/App.jsx:22-26`; `WebAdmin/src/components/Sidebar.jsx:27-44`; `MobileApp/backend/src/routes/admin.js:198-419,721-739`; Quan sát `P-C2-2` dòng 6, 7, 8, 9 (`thukho`, `cskh`, `customer`, `shipper`; ảnh `P-C2-2_04.png`, `P-C2-2_05.png`, `P-C2-2_06.png`).
+  - **Điểm còn nghi vấn:** `NV-205` (vai `cskh`/`shipper` gõ thẳng URL `/admin/products` hoặc `/admin/categories` không bị chuyển hướng trên UI mà vẫn thấy khung trang rỗng kèm lỗi console 403); `NV-207` (`customer` đăng nhập WebAdmin bị tải lại `/login` không có thông báo lỗi).
 
 ---
 
@@ -112,16 +112,16 @@ nguoi_ra_soat: Đặng Hải Đăng
   - **YC liên quan:** `YC-201`, `YC-202`.
 
 ### [LN-202] Biến thể sản phẩm có giá riêng và tồn kho không âm
-- **Số lần thử lại:** 2 · **Parent:** `[C2] Sản phẩm, danh mục, yêu thích` · **Assignee:** Hà Doãn Quân
+- **Số lần thử lại:** 1 · **Parent:** `[C2] Sản phẩm, danh mục, yêu thích` · **Assignee:** Hà Doãn Quân
 - **Description:**
   - **Luật:** Mỗi biến thể trong `product_variants` có `price` (có thể khác giá gốc SP) và `stock >= 0` (ràng buộc `CHECK` trong schema). Tuy nhiên trên WebClient, `ProductDetail.jsx` hiện không hiển thị `stock` và không giới hạn `quantity <= stock` khi thêm vào giỏ.
-  - **Phép thử đã làm:** Trên `[QA] Tồn kho & biến thể` (`/product/25`), thử 2 lần với Size `S` (`stock = 0`) và Size `M` (`stock = 1`), đều tăng được `quantity = 3` và thêm thành công vào giỏ (`P-C2-1` dòng 4, 5).
+  - **Phép thử đã làm:** Trên `[QA] Tồn kho & biến thể` (`/product/25`), thử 1 lượt với hai biến thể Size `S` (`stock = 0`) và Size `M` (`stock = 1`), đều tăng được `quantity = 3` và thêm thành công vào giỏ (`P-C2-1` dòng 4, 5).
   - **YC liên quan:** `YC-204`, `YC-205`.
 
 ### [LN-203] Xoá sản phẩm 2 bước trên WebAdmin và ràng buộc giá không âm
 - **Số lần thử lại:** 1 · **Parent:** `[C2] Sản phẩm, danh mục, yêu thích` · **Assignee:** Hà Doãn Quân
 - **Description:**
-  - **Luật:** Xoá sản phẩm trên `/admin/products` yêu cầu bấm 2 lần trong vòng 3 giây (`"Gỡ bỏ"` → `"Xác nhận xóa?"`) và thực hiện xoá cascade ở backend (`order_items`, `cart`, `reviews`, `product_variants`, `products`). Tạo sản phẩm với giá âm (`-10000`) bị từ chối ở tầng CSDL/server (HTTP 500).
+  - **Luật:** Xoá sản phẩm trên `/admin/products` yêu cầu bấm 2 lần trong vòng 3 giây (`"Gỡ bỏ"` → `"Xác nhận xóa?"`) và thực hiện xoá cascade ở backend (`order_items`, `cart`, `reviews`, `product_variants`, `products`). Tạo sản phẩm với giá âm (`-10000`) bị từ chối bởi ràng buộc CSDL `check (price >= 0)` (`MobileApp/backend/supabase/migrations/20261215000000_init_schema.sql:145`) và backend trả HTTP 500.
   - **Phép thử đã làm:** Tạo `TEST_SP_01` (`250000`) thành công, thử tạo `TEST_SP_NEG` (`-10000`) bị từ chối với HTTP 500, xoá `TEST_SP_01` bằng 2 lần bấm (`P-C2-2` dòng 1, 2, 3).
   - **YC liên quan:** `YC-208`.
 
@@ -174,27 +174,45 @@ nguoi_ra_soat: Đặng Hải Đăng
   - **Ảnh hưởng:** Phân quyền giao diện WebAdmin (`YC-210`).
   - **YC liên quan:** `YC-210`.
 
+### [NV-206] Xoá sản phẩm xoá luôn `order_items` của các đơn hàng cũ
+- **Parent:** `[C2] Sản phẩm, danh mục, yêu thích` · **Assignee:** Hà Doãn Quân
+- **Description:**
+  - **Điểm chưa rõ:** Khi `admin`/`thukho` xoá sản phẩm (`DELETE /admin/products/:id`), backend chạy `supabase.from("order_items").delete().in("variant_id", variantIds)` (`admin.js:398`), khiến các đơn hàng đã đặt trước đó bị mất dòng sản phẩm.
+  - **Vì sao:** Mã nguồn ghi chú đây là cách xoá cưỡng bức cho môi trường dev/test thay vì xoá mềm (soft delete) hoặc chặn xoá khi đã có đơn.
+  - **Cách xử lý:** Phối hợp cụm C5 (Vòng đời đơn hàng) lưu ý rủi ro mất dữ liệu lịch sử đơn; cân nhắc đưa vào ca kiểm thử ngoại lệ hoặc báo cáo tổng kết.
+  - **Ảnh hưởng:** Toàn vẹn dữ liệu đơn hàng giữa C2 và C5 (`YC-208`).
+  - **YC liên quan:** `YC-208`.
+
+### [NV-207] `customer` đăng nhập WebAdmin bị tải lại `/login` không có thông báo lỗi
+- **Parent:** `[C2] Sản phẩm, danh mục, yêu thích` · **Assignee:** Hà Doãn Quân
+- **Description:**
+  - **Điểm chưa rõ:** Khi `customer@gmail.com` đăng nhập tại `http://localhost:5173/login`, trang tải lại về `/login`, xoá trắng ô nhập và không hiển thị bất kỳ thông báo từ chối quyền nào (`P-C2-2` dòng 8, `P-C2-2_06.png`).
+  - **Vì sao:** `ProtectedLayout` (`WebAdmin/src/App.jsx:23-26`) chuyển hướng thẳng về `/login` khi `!allowedRoles.includes(user.role)` mà không kèm thông báo.
+  - **Cách xử lý:** Phối hợp cụm C1 (Tài khoản & phân quyền) ghi nhận ở B6/B11.
+  - **Ảnh hưởng:** Trải nghiệm thông báo lỗi phân quyền trên WebAdmin (`YC-210`).
+  - **YC liên quan:** `YC-210`.
+
 ---
 
 ## 4. Phiên khám phá (Work type: Phiên khám phá)
 
 ### [P-C2-1] Khám phá WebClient – Trang chủ, Danh mục, Chi tiết SP, Yêu thích
 - **Parent:** `[C2] Sản phẩm, danh mục, yêu thích` · **Assignee:** Hà Doãn Quân
-- **Ngày:** `2026-12-19` · **Thời lượng phút:** `45`
+- **Ngày:** `2026-12-19` · **Thời lượng phút:** `5`
 - **Description:**
   - **Hiến chương:** `HoSo_N07/nhap/C2/B2a_hien_chuong.md` mục 2 (phủ `US-201`, `US-202`, `US-203`).
-  - **Thời lượng thực tế:** 45 phút.
+  - **Thời lượng thực tế:** 5 phút (16:26 – 16:30 + 1 phút kiểm API `GET /favorites` lúc 16:44).
   - **Phát hiện chính:** Lọc/tìm kiếm `[QA]` và danh mục rỗng hoạt động đúng; tìm kiếm không có kết quả không có thông báo rỗng (`NV-201`); xác nhận H-15 giao diện không hiển thị tồn kho và không chặn thêm quá tồn kho (`NV-202`); `/product/999999` xử lý 404 đúng; tab Yêu thích rỗng hiển thị đúng; `GET /favorites` không token trả 401.
   - **YC/NV sinh ra:** `YC-201`..`YC-207`, `LN-201`, `LN-202`, `NV-201`, `NV-202`.
 
 ### [P-C2-2] Khám phá WebAdmin – Quản lý sản phẩm, biến thể, danh mục & phân quyền
 - **Parent:** `[C2] Sản phẩm, danh mục, yêu thích` · **Assignee:** Hà Doãn Quân
-- **Ngày:** `2026-12-19` · **Thời lượng phút:** `45`
+- **Ngày:** `2026-12-19` · **Thời lượng phút:** `4`
 - **Description:**
   - **Hiến chương:** `HoSo_N07/nhap/C2/B2a_hien_chuong.md` mục 3 (phủ `US-204`, `US-205`).
-  - **Thời lượng thực tế:** 45 phút.
-  - **Phát hiện chính:** Tạo và xoá 2 bước sản phẩm hoạt động đúng; giá âm `-10000` trả HTTP 500 thay vì 400 (`NV-203`); lọc SP từ thẻ danh mục hoạt động đúng; `/admin/categories` thiếu chọn cha/sửa/xoá so với CNPM (`NV-204`); `thukho` vào bình thường; `cskh` gõ thẳng URL không bị redirect mà hiện trang rỗng kèm API 403 (`NV-205`); `customer` đăng nhập WebAdmin bị tải lại `/login` không có thông báo lỗi và API trả 403.
-  - **YC/NV sinh ra:** `YC-208`..`YC-210`, `LN-203`, `NV-203`..`NV-205`.
+  - **Thời lượng thực tế:** 4 phút (16:30 – 16:33 + 1 phút kiểm API `shipper` lúc 17:10).
+  - **Phát hiện chính:** Tạo và xoá 2 bước sản phẩm hoạt động đúng; giá âm `-10000` trả HTTP 500 thay vì 400 (`NV-203`); lọc SP từ thẻ danh mục hoạt động đúng; `/admin/categories` thiếu chọn cha/sửa/xoá so với CNPM (`NV-204`); `thukho` vào bình thường; `cskh` gõ thẳng URL không bị redirect mà hiện trang rỗng kèm API 403 (`NV-205`); `customer` đăng nhập WebAdmin bị tải lại `/login` không có thông báo lỗi (`NV-207`) và API trả 403; `shipper` gọi `/admin/products` và `/admin/categories` nhận HTTP 403.
+  - **YC/NV sinh ra:** `YC-208`..`YC-210`, `LN-203`, `NV-203`..`NV-207`.
 
 ---
 
@@ -204,7 +222,7 @@ nguoi_ra_soat: Đặng Hải Đăng
 - `LN-201` `relates to` `YC-201`, `YC-202`
 - `LN-202` `relates to` `YC-204`, `YC-205`
 - `LN-203` `relates to` `YC-208`
-- `NV-201` `relates to` `YC-201` · `NV-202` `relates to` `YC-204`, `YC-205` · `NV-203` `relates to` `YC-208` · `NV-204` `relates to` `YC-209` · `NV-205` `relates to` `YC-210`
+- `NV-201` `relates to` `YC-201` · `NV-202` `relates to` `YC-204`, `YC-205` · `NV-203` `relates to` `YC-208` · `NV-204` `relates to` `YC-209` · `NV-205` `relates to` `YC-210` · `NV-206` `relates to` `YC-208` · `NV-207` `relates to` `YC-210`
 
 ---
 
@@ -215,12 +233,12 @@ nguoi_ra_soat: Đặng Hải Đăng
   - Theo Loại YC: `Chức năng` (6), `Bảo mật và phân quyền` (3), `Luật nghiệp vụ` (1).
   - Theo Mức tin cậy: `Có tài liệu` (6), `Suy ra từ hành vi` (3), `Phỏng đoán` (1 — `YC-205`).
   - Theo Ưu tiên kiểm thử: `Cao` (5), `Trung bình` (5).
-- **LN:** 3 (`LN-201`..`LN-203`) · **NV:** 5 (`NV-201`..`NV-205`) · **Phiên khám phá:** 2 (`P-C2-1`, `P-C2-2`).
+- **LN:** 3 (`LN-201`..`LN-203`) · **NV:** 7 (`NV-201`..`NV-207`) · **Phiên khám phá:** 2 (`P-C2-1`, `P-C2-2`).
 
 ### Tự kiểm
 | Tiêu chí | Đạt / Chưa | Ghi chú |
 |---|---|---|
-| Mọi mã đúng dải C2 (`201`..), Summary có `[mã]` | Đạt | `YC-201`..`YC-210`, `LN-201`..`LN-203`, `NV-201`..`NV-205` |
+| Mọi mã đúng dải C2 (`201`..), Summary có `[mã]` | Đạt | `YC-201`..`YC-210`, `LN-201`..`LN-203`, `NV-201`..`NV-207` |
 | Giá trị chọn đúng D6, mức tin cậy đúng `cau_hinh_nhom.md` mục 4 | Đạt | `YC-205` giữ `Phỏng đoán` |
 | Mỗi Story (`US-201`..`US-205`) đều có YC `Bảo mật và phân quyền` | Đạt | `YC-203` (US-201, 202), `YC-207` (US-203), `YC-210` (US-204, 205) |
 | Không có nội dung Mobile App hay mục 9.3 | Đạt | Đã loại trừ `/favorites/toggle`, sửa/xoá danh mục |
@@ -228,3 +246,8 @@ nguoi_ra_soat: Đặng Hải Đăng
 ### Câu hỏi cần chốt
 1. Cụm C2 chưa có căn cứ chọn ngưỡng cho YC `Phi chức năng` (VD thời gian tải trang `/home` hay `/products`); nhờ nhóm chốt ở B2d có cần bổ sung ngưỡng chung không.
 2. `YC-205` (H-15 – không chặn số lượng vượt tồn kho) đang ở mức `Phỏng đoán`; cần nhóm thống nhất có nâng mức sau khi đối chiếu kỳ vọng nghiệp vụ trước khi lập Bug ở B11 không.
+
+---
+
+## 7. Lịch sử sửa
+- **2026-12-19:** Sửa theo góp ý rà soát của Đặng Hải Đăng (`B2b_yeu_cau_ra_soat.md`): (1) cập nhật giờ và `Thời lượng phút` thực tế cho `P-C2-1` (5 phút), `P-C2-2` (4 phút) khớp tệp ghi chép không chồng giờ; (2) bổ sung kiểm chứng thực tế HTTP 403 bằng `shipper@gmail.com` cho `YC-210`; (3) sửa `Số lần thử lại` của `LN-202` thành 1; (4) thêm `NV-206` (xoá `order_items` ảnh hưởng C5), `NV-207` (`customer` đăng nhập WebAdmin thiếu thông báo lỗi), bổ sung nguồn `init_schema.sql:145` cho `LN-203`, làm rõ nguồn phần 404 trong `YC-204`.

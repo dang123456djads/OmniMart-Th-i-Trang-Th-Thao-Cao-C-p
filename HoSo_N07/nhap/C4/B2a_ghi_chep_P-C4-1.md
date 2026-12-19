@@ -8,7 +8,7 @@ nguoi_ra_soat:
 
 # Ghi chép phiên khám phá P-C4-1 (WebClient: Xem & Áp dụng Voucher)
 
-- **Ngày thực hiện:** 2026-12-19
+- **Ngày thực hiện:** 2026-12-19 (16:34 – 16:41; bổ sung kiểm API lúc 16:44)
 - **Người thực hiện:** Hà Doãn Quân
 - **Môi trường:** WebClient `http://localhost:5174` · Backend `http://localhost:3000` · Đã chạy `seed_qa.sql`
 
@@ -22,4 +22,4 @@ nguoi_ra_soat:
 | 16:44 | Gọi API `POST http://localhost:3000/vouchers/apply` không kèm token với `{ "code": "VALID10", "subtotal": 300000 }` | Backend trả HTTP `401`. | – | – |
 | 16:44 | Dùng token `customer@gmail.com` gọi `POST http://localhost:3000/vouchers/apply` với 3 payload dị biệt (H-16): `subtotal: -100000`, `subtotal: "abc"`, `code: 12345` | - `subtotal = -100000` → HTTP `200`, trả `discount_amount: -10000` (giảm giá âm!).<br>- `subtotal = "abc"` → HTTP `200`, trả `discount_amount: null` (`Math.floor(NaN)`).<br>- `code = 12345` → HTTP `500` (lỗi `code.toUpperCase is not a function`). | Xác nhận giả thuyết H-16: `POST /vouchers/apply` không kiểm kiểu dữ liệu của `code` và `subtotal`, không chặn `subtotal <= 0`. | – |
 
-**Thời lượng thực tế:** 45 phút
+**Thời lượng thực tế:** 8 phút (16:34 – 16:41 + 1 phút kiểm API lúc 16:44)

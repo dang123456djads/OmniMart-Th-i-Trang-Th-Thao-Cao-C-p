@@ -8,7 +8,7 @@ nguoi_ra_soat:
 
 # Ghi chép phiên khám phá P-C2-2 (WebAdmin: Quản lý sản phẩm, biến thể, danh mục & phân quyền)
 
-- **Ngày thực hiện:** 2026-12-19
+- **Ngày thực hiện:** 2026-12-19 (16:30 – 16:33; bổ sung kiểm API shipper lúc 17:10)
 - **Người thực hiện:** Hà Doãn Quân
 - **Môi trường:** WebAdmin `http://localhost:5173` · Backend `http://localhost:3000` · Đã chạy `seed_qa.sql`
 
@@ -22,5 +22,6 @@ nguoi_ra_soat:
 | 16:33 | Đăng xuất, đăng nhập `thukho@gmail.com` / `123456`, kiểm tra Sidebar và mở `/admin/products` | Sidebar hiện 4 mục: `Tổng quan`, `Danh mục`, `Sản phẩm`, `Đơn hàng`. Trang `/admin/products` tải bình thường 29 sản phẩm. | – | `P-C2-2_04.png` |
 | 16:33 | Đăng xuất, đăng nhập `cskh@gmail.com` / `123456`, kiểm tra Sidebar rồi gõ thẳng URL `/admin/products` và `/admin/categories` | Sidebar chỉ hiện `Tổng quan`, `Đơn hàng`, `CSKH Chat`. Khi gõ thẳng URL: UI **không chuyển hướng/chặn**, vẫn dựng khung trang kèm nút thêm mới và hiện danh sách rỗng (`"Không tìm thấy sản phẩm nào"` / `"Chưa có danh mục nào"`), trong khi console báo HTTP `403` (`Categories.jsx:25`). | `ProtectedLayout` (`WebAdmin/src/App.jsx:23-26`) chỉ chặn `customer`, không chặn route theo vai giữa các nhân viên nội bộ (chỉ ẩn menu ở Sidebar và phụ thuộc API trả 403). | `P-C2-2_05.png` |
 | 16:33 | Đăng xuất, thử đăng nhập `customer@gmail.com` / `123456` tại `http://localhost:5173/login`; đồng thời gọi API `GET http://localhost:3000/admin/products` bằng token `customer` | Trên UI: trang tải lại về `/login`, xoá trắng ô nhập và **không hiển thị thông báo lỗi** cho người dùng. Trên API: backend trả HTTP `403`. | Trải nghiệm đăng nhập sai vai trên WebAdmin thiếu thông báo lỗi rõ ràng. | `P-C2-2_06.png` |
+| 17:10 | Dùng token `shipper@gmail.com` gọi API `GET http://localhost:3000/admin/products` và `GET http://localhost:3000/admin/categories` | Cả hai endpoint đều trả HTTP `403`. | – | – |
 
-**Thời lượng thực tế:** 45 phút
+**Thời lượng thực tế:** 4 phút (16:30 – 16:33 + 1 phút kiểm API lúc 17:10)

@@ -8,7 +8,7 @@ nguoi_ra_soat:
 
 # Ghi chép phiên khám phá P-C4-2 (WebAdmin: Quản lý Voucher & Phân quyền)
 
-- **Ngày thực hiện:** 2026-12-19
+- **Ngày thực hiện:** 2026-12-19 (16:41 – 16:44; bổ sung kiểm API cskh/shipper lúc 17:10)
 - **Người thực hiện:** Hà Doãn Quân
 - **Môi trường:** WebAdmin `http://localhost:5173` · Backend `http://localhost:3000` · Đã chạy `seed_qa.sql`
 
@@ -20,5 +20,6 @@ nguoi_ra_soat:
 | 16:43 | Bấm nút xoá trên `TEST_V15` và xác nhận | Hiện `window.confirm`: `'Bạn có chắc muốn xóa mã giảm giá "TEST_V15"?'`. Bấm OK → `TEST_V15` bị xoá khỏi danh sách (còn lại 9 voucher ban đầu). | – | – |
 | 16:43 | Đăng xuất, đăng nhập `thukho@gmail.com` / `123456`, kiểm tra Sidebar rồi gõ thẳng URL `http://localhost:5173/admin/vouchers` | Sidebar không có mục `"Mã giảm giá"`. Khi gõ thẳng URL: UI không chuyển hướng, vẫn mở khung trang `"Quản lý mã giảm giá"` kèm nút `"+ Thêm mã mới"` và chữ `"Chưa có mã giảm giá nào được tạo"`; console báo HTTP `403` (`Vouchers.jsx:25`). | Tương tự C2: `ProtectedLayout` không chặn theo vai cho `/admin/vouchers`, chỉ dựa vào API trả `403`. | `P-C4-2_03.png` |
 | 16:44 | Gọi API `GET http://localhost:3000/admin/vouchers` bằng token `customer@gmail.com` | Backend trả HTTP `403`. | – | – |
+| 17:10 | Dùng token `cskh@gmail.com` và `shipper@gmail.com` gọi API `GET http://localhost:3000/admin/vouchers` | Cả hai tài khoản đều nhận HTTP `403`. | – | – |
 
-**Thời lượng thực tế:** 45 phút
+**Thời lượng thực tế:** 4 phút (16:41 – 16:44 + 1 phút kiểm API lúc 17:10)
