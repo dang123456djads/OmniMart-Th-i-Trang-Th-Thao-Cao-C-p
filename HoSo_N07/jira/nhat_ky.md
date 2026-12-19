@@ -642,3 +642,50 @@
 - 2026-12-19 20:55:00 | Lê Quang Trường | liên kết (relates to) | US-105 ↔ YC-124 | OMNI-323 ↔ OMNI-277 | OK
 - 2026-12-19 20:55:00 | Lê Quang Trường | liên kết (relates to) | US-105 ↔ YC-125 | OMNI-323 ↔ OMNI-279 | OK
 - 2026-12-19 20:55:00 | Lê Quang Trường | liên kết (relates to) | US-105 ↔ P-C1-2 | OMNI-323 ↔ OMNI-252 | OK
+
+## 2026-12-19 21:02:10 – J-PUSH B5 cụm C5 (10 tạo, 23 liên kết, 11 sửa)
+
+- 2026-12-19 21:02:10 | Đặng Hải Đăng | tạo (Phân tích đầu vào) | PT-501 | OMNI-324 | OK
+- 2026-12-19 21:02:10 | Đặng Hải Đăng | tạo (Phân tích đầu vào) | PT-502 | OMNI-325 | OK
+- 2026-12-19 21:02:10 | Đặng Hải Đăng | tạo (Phân tích đầu vào) | PT-503 | OMNI-326 | OK
+- 2026-12-19 21:02:10 | Đặng Hải Đăng | tạo (Phân tích đầu vào) | PT-504 | OMNI-327 | OK
+- 2026-12-19 21:02:10 | Đặng Hải Đăng | tạo (Phân tích đầu vào) | PT-505 | OMNI-328 | OK
+- 2026-12-19 21:02:10 | Đặng Hải Đăng | tạo (Phân tích đầu vào) | PT-506 | OMNI-329 | OK
+- 2026-12-19 21:02:10 | Đặng Hải Đăng | tạo (Phân tích đầu vào) | PT-507 | OMNI-330 | OK
+- 2026-12-19 21:02:10 | Đặng Hải Đăng | tạo (Phân tích đầu vào) | PT-508 | OMNI-331 | OK
+- 2026-12-19 21:02:10 | Đặng Hải Đăng | tạo (Nghi vấn) | NV-518 | OMNI-332 | OK
+- 2026-12-19 21:02:10 | Đặng Hải Đăng | tạo (Nghi vấn) | NV-519 | OMNI-333 | OK
+- 2026-12-19 21:02:10 | Đặng Hải Đăng | liên kết relates to | PT-501 → YC-502 | OMNI-324 → OMNI-119 | OK
+- 2026-12-19 21:02:10 | Đặng Hải Đăng | liên kết relates to | PT-501 → YC-503 | OMNI-324 → OMNI-120 | OK
+- 2026-12-19 21:02:10 | Đặng Hải Đăng | liên kết relates to | PT-501 → YC-505 | OMNI-324 → OMNI-122 | OK
+- 2026-12-19 21:02:10 | Đặng Hải Đăng | liên kết relates to | PT-501 → YC-508 | OMNI-324 → OMNI-125 | OK
+- 2026-12-19 21:02:10 | Đặng Hải Đăng | liên kết relates to | PT-501 → YC-512 | OMNI-324 → OMNI-129 | OK
+- 2026-12-19 21:02:10 | Đặng Hải Đăng | liên kết relates to | PT-501 → YC-514 | OMNI-324 → OMNI-131 | OK
+- 2026-12-19 21:02:10 | Đặng Hải Đăng | liên kết relates to | PT-502 → YC-505 | OMNI-325 → OMNI-122 | OK
+- 2026-12-19 21:02:10 | Đặng Hải Đăng | liên kết relates to | PT-503 → YC-507 | OMNI-326 → OMNI-124 | OK
+- 2026-12-19 21:02:10 | Đặng Hải Đăng | liên kết relates to | PT-503 → YC-508 | OMNI-326 → OMNI-125 | OK
+- 2026-12-19 21:02:10 | Đặng Hải Đăng | liên kết relates to | PT-504 → YC-506 | OMNI-327 → OMNI-123 | OK
+- 2026-12-19 21:02:10 | Đặng Hải Đăng | liên kết relates to | PT-505 → YC-503 | OMNI-328 → OMNI-120 | OK
+- 2026-12-19 21:02:10 | Đặng Hải Đăng | liên kết relates to | PT-505 → YC-505 | OMNI-328 → OMNI-122 | OK
+- 2026-12-19 21:02:10 | Đặng Hải Đăng | liên kết relates to | PT-505 → YC-509 | OMNI-328 → OMNI-126 | OK
+- 2026-12-19 21:02:10 | Đặng Hải Đăng | liên kết relates to | PT-505 → YC-515 | OMNI-328 → OMNI-132 | OK
+- 2026-12-19 21:02:10 | Đặng Hải Đăng | liên kết relates to | PT-505 → YC-517 | OMNI-328 → OMNI-134 | OK
+- 2026-12-19 21:02:10 | Đặng Hải Đăng | liên kết relates to | PT-506 → YC-516 | OMNI-329 → OMNI-133 | OK
+- 2026-12-19 21:02:10 | Đặng Hải Đăng | liên kết relates to | PT-507 → YC-516 | OMNI-330 → OMNI-133 | OK
+- 2026-12-19 21:02:10 | Đặng Hải Đăng | liên kết relates to | PT-508 → YC-510 | OMNI-331 → OMNI-127 | OK
+- 2026-12-19 21:02:10 | Đặng Hải Đăng | liên kết relates to | NV-518 → YC-507 | OMNI-332 → OMNI-124 | OK
+- 2026-12-19 21:02:10 | Đặng Hải Đăng | liên kết relates to | NV-518 → YC-510 | OMNI-332 → OMNI-127 | OK
+- 2026-12-19 21:02:10 | Đặng Hải Đăng | liên kết relates to | NV-518 → YC-511 | OMNI-332 → OMNI-128 | OK
+- 2026-12-19 21:02:10 | Đặng Hải Đăng | liên kết relates to | NV-519 → YC-507 | OMNI-333 → OMNI-124 | OK
+- 2026-12-19 21:02:10 | Đặng Hải Đăng | liên kết relates to | NV-519 → YC-513 | OMNI-333 → OMNI-130 | OK
+- 2026-12-19 21:02:10 | Đặng Hải Đăng | sửa (Kịch bản) Description thêm mục Phân tích B5 (bảng quyết định) | KB-503 | OMNI-280 | OK
+- 2026-12-19 21:02:10 | Đặng Hải Đăng | sửa (Kịch bản) Description thêm mục Phân tích B5 (bảng chuyển trạng thái) | KB-504 | OMNI-281 | OK
+- 2026-12-19 21:02:10 | Đặng Hải Đăng | sửa (Kịch bản) Description thêm mục Phân tích B5 (bảng quyết định) | KB-505 | OMNI-282 | OK
+- 2026-12-19 21:02:10 | Đặng Hải Đăng | sửa (Kịch bản) Description thêm mục Phân tích B5 (bảng chuyển trạng thái) | KB-507 | OMNI-284 | OK
+- 2026-12-19 21:02:10 | Đặng Hải Đăng | sửa (Kịch bản) Description thêm mục Phân tích B5 (bảng chuyển trạng thái) | KB-508 | OMNI-285 | OK
+- 2026-12-19 21:02:10 | Đặng Hải Đăng | sửa (Kịch bản) Description thêm mục Phân tích B5 (bảng quyết định) | KB-509 | OMNI-286 | OK
+- 2026-12-19 21:02:10 | Đặng Hải Đăng | sửa (Kịch bản) Description thêm mục Phân tích B5 (bảng chuyển trạng thái) | KB-511 | OMNI-288 | OK
+- 2026-12-19 21:02:10 | Đặng Hải Đăng | sửa (Kịch bản) Description thêm mục Phân tích B5 (bảng chuyển trạng thái) | KB-512 | OMNI-289 | OK
+- 2026-12-19 21:02:10 | Đặng Hải Đăng | sửa (Kịch bản) Description thêm mục Phân tích B5 (bảng chuyển trạng thái) | KB-513 | OMNI-292 | OK
+- 2026-12-19 21:02:10 | Đặng Hải Đăng | sửa (Kịch bản) Description thêm mục Phân tích B5 (bảng chuyển trạng thái) | KB-514 | OMNI-303 | OK
+- 2026-12-19 21:02:10 | Đặng Hải Đăng | sửa (Kịch bản) Description thêm mục Phân tích B5 (bảng quyết định) | KB-515 | OMNI-304 | OK
