@@ -1913,3 +1913,7 @@
 ## 2026-12-19 22:28 – Nguyễn Phan Anh – J-PUSH B8 cụm C6 & C7 (space `OMNI`)
 - Cụm C6 (Parent `OMNI-65`): tạo 1 Bộ dữ liệu (`DL-601`→`OMNI-610`) + 32 liên kết `Relates` (`11573`–`11604`, tái sử dụng `DL-301`, `DL-302`, `DL-303`, `DL-304`, `DL-401`, `DL-501`) → **Thành công**.
 - Cụm C7 (Parent `OMNI-66`): tạo 2 Bộ dữ liệu (`DL-701`→`OMNI-611`, `DL-702`→`OMNI-612`) + 47 liên kết `Relates` (`11605`–`11651`, tái sử dụng `DL-301`, `DL-303`, `DL-501`, `DL-502`) → **Thành công**.
+- 2026-12-19 23:40:00 | Lê Quang Trường | tạo (Ca kiểm thử) Loại ca Luồng chính, Ưu tiên Cao, Tự động hoá được Không | TC-000 | OMNI-613 | OK
+- 2026-12-19 23:40:00 | Lê Quang Trường | tạo (Tài liệu) Loại tài liệu Thủ tục | DOC-04 | OMNI-614 | OK
+- 2026-12-19 23:40:00 | Lê Quang Trường | liên kết (relates to), link 11652 | DOC-04 ↔ DOC-03 | OMNI-614 ↔ OMNI-250 | OK
+- 2026-12-19 23:40:00 | Lê Quang Trường | liên kết (relates to), link 11653 | DOC-04 ↔ TC-000 | OMNI-614 ↔ OMNI-613 | OK
