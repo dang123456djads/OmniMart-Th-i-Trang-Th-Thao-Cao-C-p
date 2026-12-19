@@ -22,7 +22,7 @@ Bản này gồm ba phần:
 
 Mục 2 và mục 3 sẽ được chép vào Description của kịch bản tương ứng khi J-PUSH (hành động "sửa" KB, thêm mục "Phân tích B5", giữ phần cũ). Mục 4 đề xuất 2 NV mới cho những hành vi mã cho phép mà CNPM không mô tả.
 
-Kết quả mong đợi lấy theo YC và LN. Chỗ nào chỉ biết hành vi từ mã thì ghi "theo mã" và không dùng để kết luận lỗi. Mọi PT có work type Phân tích đầu vào, Parent là Epic `[C1] Tài khoản & phân quyền` (OMNI-60), Assignee là Lê Quang Trường, Labels là `c1`. Mục "Ca tương ứng" để trống, điền ở B6.
+Kết quả mong đợi lấy theo YC và LN. Chỗ nào chỉ biết hành vi từ mã thì ghi "theo mã" và không dùng để kết luận lỗi. Mọi PT có work type Phân tích đầu vào, Parent là Epic `[C1] Tài khoản & phân quyền` (OMNI-60), Assignee là Lê Quang Trường, Labels là `c1`. Mục "Ca tương ứng" đã điền ở B6 (19/12/2026).
 
 C1 không có miền tiền tệ, nên không có biên VND. Các biên ở đây là độ dài chuỗi, số dòng và giới hạn của thư viện.
 
@@ -51,7 +51,7 @@ C1 không có miền tiền tệ, nên không có biên VND. Các biên ở đâ
   - X3 trả 400 "Email đã tồn tại" (`auth.js:83-85`).
   - X4 vượt bước kiểm trùng vì so chuỗi gốc (`auth.js:80`), rồi bị ràng buộc `unique` chặn, trả 400 "Tạo tài khoản thất bại" kèm `details` lỗi CSDL (`auth.js:103-108`, NV-101).
   - X5 chưa có YC. Đề xuất ghi quan sát, không kết luận lỗi.
-- **Ca tương ứng.** (điền ở B6)
+- **Ca tương ứng.** V1 → TC-101 (OMNI-505); X3 → TC-106 (OMNI-510); X4 → TC-107 (OMNI-511). X1, X2, V2, X5 không thành ca, lý do ở B6 mục 3.1.
 - **Liên kết:** YC-101, YC-103.
 
 ### PT-102 – Mật khẩu và nhập lại mật khẩu khi đăng ký → `OMNI-409`
@@ -73,7 +73,7 @@ C1 không có miền tiền tệ, nên không có biên VND. Các biên ở đâ
   - X2: bị từ chối (YC-104, LN-102).
   - 1 ký tự: hệ thống hiện chấp nhận. Chỉ ghi hành vi vì ngưỡng CHƯA CÓ CĂN CỨ (NV-102).
 - **Chỗ chỉ chặn ở giao diện.** So khớp X1 chỉ có ở `SignUp.jsx:20-23`. API không có trường nhập lại nên không áp dụng.
-- **Ca tương ứng.** (điền ở B6)
+- **Ca tương ứng.** V1 → TC-101 (OMNI-505); X1 → TC-102 (OMNI-506); biên 1 ký tự → TC-103 (OMNI-507). Biên 72/73 byte và X3 không thành ca, lý do ở B6 mục 3.1.
 - **Liên kết:** YC-102, YC-104.
 
 ### PT-103 – Họ tên khi đăng ký → `OMNI-410`
@@ -90,7 +90,7 @@ C1 không có miền tiền tệ, nên không có biên VND. Các biên ở đâ
 - **Giá trị biên.** Độ dài sau khi cắt: 0 (dưới, X2), 1 (tại, `A`), 2 (trên, `AB`).
 - **Giá trị đại diện.** `Lê Văn Thử`, `   `, `A`.
 - **Kết quả mong đợi theo YC.** Trống thì bị từ chối (YC-104). Toàn dấu cách hiện được chấp nhận; quy tắc tên CHƯA CÓ CĂN CỨ, chỉ ghi hành vi.
-- **Ca tương ứng.** (điền ở B6)
+- **Ca tương ứng.** V1 → TC-101 (OMNI-505); X1 → TC-105 (OMNI-509, qua API); X2 → TC-104 (OMNI-508).
 - **Liên kết:** YC-104.
 
 ### PT-104 – Email và mật khẩu khi đăng nhập → `OMNI-411`
@@ -113,7 +113,7 @@ C1 không có miền tiền tệ, nên không có biên VND. Các biên ở đâ
   - X2, X3: bị từ chối, ở lại `/login` (YC-107).
   - X4: bị từ chối (YC-109).
   - X6: bị từ chối ở cả hai web (YC-108).
-- **Ca tương ứng.** (điền ở B6)
+- **Ca tương ứng.** V1 → TC-109 (OMNI-513), TC-116 (OMNI-520); X2 → TC-112 (OMNI-516); X3 → TC-111 (OMNI-515); X4 → TC-113 (OMNI-517); X6 → TC-114 (OMNI-518), TC-115 (OMNI-519). X1, X5 và trường hợp khoá kèm sai mật khẩu không thành ca, lý do ở B6 mục 3.1.
 - **Liên kết:** YC-106, YC-107, YC-108, YC-109.
 
 ### PT-105 – Token và vai của người gọi API cần đăng nhập → `OMNI-413`
@@ -134,7 +134,7 @@ C1 không có miền tiền tệ, nên không có biên VND. Các biên ở đâ
 - **Giá trị biên.** Hạn token 7 ngày: 7 ngày trừ 1 giây, đúng 7 ngày, 7 ngày cộng 1 giây. Không kiểm được nếu không đổi đồng hồ máy chủ, đề xuất để ngoài phạm vi L1 (câu hỏi 3).
 - **Giá trị đại diện.** Không header; `Bearer abc`; token của customer gọi `/admin/users`; token của `test_` vừa bị khoá.
 - **Kết quả mong đợi theo YC.** X1 thì 401 (YC-112). X4 thì 403, không có dữ liệu (YC-124). X5, X6 theo YC-119, YC-121 mức Phỏng đoán, chưa dùng kết luận lỗi.
-- **Ca tương ứng.** (điền ở B6)
+- **Ca tương ứng.** X1 → TC-123 (OMNI-527); X2 → TC-124 (OMNI-528); X4 → TC-137 (OMNI-541), TC-138 (OMNI-542); X5 → TC-130 (OMNI-534); X6 → TC-131 (OMNI-535). X3 và biên hạn 7 ngày không thành ca, lý do ở B6 mục 3.1.
 - **Liên kết:** YC-112, YC-119, YC-121, YC-124.
 
 ### PT-106 – Họ tên và số điện thoại khi cập nhật hồ sơ → `OMNI-414`
@@ -155,7 +155,7 @@ C1 không có miền tiền tệ, nên không có biên VND. Các biên ở đâ
   - Độ dài số điện thoại, nếu nhóm chốt quy tắc 10 chữ số: 9, 10, 11 chữ số. Hiện CHƯA CÓ CĂN CỨ nên chỉ ghi hành vi.
 - **Giá trị đại diện.** `Customer Sửa` / `0912345678`; `Customer Sửa` / `abc`; `""`.
 - **Kết quả mong đợi theo YC.** V1 thì lưu và hiện toast "Cập nhật hồ sơ thành công!" (YC-113). X1 bị chặn (YC-114). X3 hiện được chấp nhận, chỉ ghi hành vi.
-- **Ca tương ứng.** (điền ở B6)
+- **Ca tương ứng.** V1 → TC-117 (OMNI-521); X1 → TC-119 (OMNI-523, qua API); X3 → TC-118 (OMNI-522). V2, X2, X4 không thành ca, lý do ở B6 mục 3.1.
 - **Liên kết:** YC-113, YC-114.
 
 ### PT-107 – Tệp ảnh đại diện → `OMNI-415`
@@ -172,7 +172,7 @@ C1 không có miền tiền tệ, nên không có biên VND. Các biên ở đâ
 - **Giá trị đại diện.** `avatar.jpg` 100 KB; `note.txt`; không tệp.
 - **Kết quả mong đợi theo YC.** V1 thì toast "Cập nhật ảnh đại diện thành công!" và ảnh được thay (YC-115). X1 chưa có YC, chỉ ghi hành vi.
 - **Theo mã, cần lưu ý ở B6.** URL ảnh mới chỉ được gán vào trạng thái trang (`Profile.jsx:112`). Không có lệnh nào ghi URL vào cột `users.avatar`, vì `PUT /user/profile` chỉ gửi `name`, `phone` (`Profile.jsx:88-91`). Ca của KB-110 nên tải lại trang sau khi tải ảnh để quan sát. Xem NV-119 ở mục 4.
-- **Ca tương ứng.** (điền ở B6)
+- **Ca tương ứng.** V1 → TC-120 (OMNI-524); X1 → TC-121 (OMNI-525). X2, X3 không thành ca, lý do ở B6 mục 3.1.
 - **Liên kết:** YC-115.
 
 ### PT-108 – Chuỗi tìm kiếm người dùng → `OMNI-416`
@@ -191,7 +191,7 @@ C1 không có miền tiền tệ, nên không có biên VND. Các biên ở đâ
 - **Giá trị biên.** Số dòng hiện ra quanh giới hạn 20 (`admin.js:146`, NV-111): 19, 20, 21 người dùng. Seed có 10 tài khoản. Muốn chạm biên phải tạo thêm tài khoản `test_`, nên đề xuất để khám phá.
 - **Giá trị đại diện.** `Khách`, `khách`, `zzz`, `a,b`.
 - **Kết quả mong đợi theo YC.** V2 lọc ra đúng 4 dòng; X1 hiện "Không tìm thấy người dùng" (YC-117).
-- **Ca tương ứng.** (điền ở B6)
+- **Ca tương ứng.** V2 → TC-125 (OMNI-529); X1 → TC-126 (OMNI-530). V1, V3, V4, X2 và biên 20 dòng không thành ca, lý do ở B6 mục 3.1.
 - **Liên kết:** YC-117.
 
 ### PT-109 – Giá trị vai khi đổi vai → `OMNI-417`
@@ -211,7 +211,7 @@ C1 không có miền tiền tệ, nên không có biên VND. Các biên ở đâ
 - **Giá trị biên.** Không có biên số. Biên chuỗi: `admin` (tại), `admi` (thiếu một ký tự), `admin ` (thừa khoảng trắng). So sánh trong `includes` là so tuyệt đối nên hai giá trị sau bị từ chối.
 - **Giá trị đại diện.** `cskh`, `superadmin`, `Admin`.
 - **Kết quả mong đợi theo YC.** V1 đến V3 thì lưu ngay, không hỏi xác nhận (YC-120). X1 đến X4 thì 400 "Invalid role" (YC-120, LN-104).
-- **Ca tương ứng.** (điền ở B6)
+- **Ca tương ứng.** V1 → TC-127 (OMNI-531); X1 → TC-128 (OMNI-532); X2 → TC-129 (OMNI-533); V2 → TC-131 (OMNI-535, bước chuẩn bị). V3, X3, X4 không thành ca, lý do ở B6 mục 3.1.
 - **Liên kết:** YC-120.
 
 ### PT-110 – Mã người dùng trong API khoá và đổi vai → `OMNI-418`
@@ -228,7 +228,7 @@ C1 không có miền tiền tệ, nên không có biên VND. Các biên ở đâ
 - **Giá trị biên.** Không có biên số.
 - **Giá trị đại diện.** UUID của `test_c1_b5`; `00000000-0000-0000-0000-000000000000`; `abc`.
 - **Kết quả mong đợi theo YC.** V1: khoá thì `is_active` đảo ngay; đổi vai thì lưu ngay (YC-118, YC-120). X1, X2, X3 chưa có YC, chỉ ghi hành vi. Không thử X3 trên tài khoản seed `dang@gmail.com`; nếu cần thì dùng một tài khoản `test_` vai admin.
-- **Ca tương ứng.** (điền ở B6)
+- **Ca tương ứng.** V1 → TC-115 (OMNI-519), TC-127 (OMNI-531). X1, X2, X3 không thành ca, lý do ở B6 mục 3.1.
 - **Liên kết:** YC-118, YC-120.
 
 ## 2. Bảng quyết định

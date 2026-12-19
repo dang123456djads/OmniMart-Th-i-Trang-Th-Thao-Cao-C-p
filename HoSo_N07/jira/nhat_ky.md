@@ -1550,3 +1550,204 @@
 - 2026-12-19 22:03:08 | Hà Doãn Quân | liên kết relates to | TC-420->KB-405 | OMNI-473->OMNI-450 | OK
 - 2026-12-19 22:03:09 | Hà Doãn Quân | liên kết relates to | TC-420->YC-408 | OMNI-473->OMNI-98 | OK
 - 2026-12-19 22:03:10 | Hà Doãn Quân | liên kết relates to | TC-420->US-403 | OMNI-473->OMNI-117 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | tạo (Ca kiểm thử) | TC-101 | OMNI-505 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | tạo (Ca kiểm thử) | TC-102 | OMNI-506 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | tạo (Ca kiểm thử) | TC-103 | OMNI-507 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | tạo (Ca kiểm thử) | TC-104 | OMNI-508 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | tạo (Ca kiểm thử) | TC-105 | OMNI-509 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | tạo (Ca kiểm thử) | TC-106 | OMNI-510 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | tạo (Ca kiểm thử) | TC-107 | OMNI-511 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | tạo (Ca kiểm thử) | TC-108 | OMNI-512 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | tạo (Ca kiểm thử) | TC-109 | OMNI-513 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | tạo (Ca kiểm thử) | TC-110 | OMNI-514 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | tạo (Ca kiểm thử) | TC-111 | OMNI-515 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | tạo (Ca kiểm thử) | TC-112 | OMNI-516 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | tạo (Ca kiểm thử) | TC-113 | OMNI-517 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | tạo (Ca kiểm thử) | TC-114 | OMNI-518 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | tạo (Ca kiểm thử) | TC-115 | OMNI-519 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | tạo (Ca kiểm thử) | TC-116 | OMNI-520 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | tạo (Ca kiểm thử) | TC-117 | OMNI-521 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | tạo (Ca kiểm thử) | TC-118 | OMNI-522 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | tạo (Ca kiểm thử) | TC-119 | OMNI-523 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | tạo (Ca kiểm thử) | TC-120 | OMNI-524 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | tạo (Ca kiểm thử) | TC-121 | OMNI-525 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | tạo (Ca kiểm thử) | TC-122 | OMNI-526 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | tạo (Ca kiểm thử) | TC-123 | OMNI-527 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | tạo (Ca kiểm thử) | TC-124 | OMNI-528 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | tạo (Ca kiểm thử) | TC-125 | OMNI-529 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | tạo (Ca kiểm thử) | TC-126 | OMNI-530 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | tạo (Ca kiểm thử) | TC-127 | OMNI-531 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | tạo (Ca kiểm thử) | TC-128 | OMNI-532 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | tạo (Ca kiểm thử) | TC-129 | OMNI-533 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | tạo (Ca kiểm thử) | TC-130 | OMNI-534 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | tạo (Ca kiểm thử) | TC-131 | OMNI-535 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | tạo (Ca kiểm thử) | TC-132 | OMNI-536 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | tạo (Ca kiểm thử) | TC-133 | OMNI-537 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | tạo (Ca kiểm thử) | TC-134 | OMNI-538 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | tạo (Ca kiểm thử) | TC-135 | OMNI-539 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | tạo (Ca kiểm thử) | TC-136 | OMNI-540 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | tạo (Ca kiểm thử) | TC-137 | OMNI-541 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | tạo (Ca kiểm thử) | TC-138 | OMNI-542 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | tạo (Ca kiểm thử) | TC-139 | OMNI-543 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-101 ↔ KB-101 | OMNI-505 ↔ OMNI-335 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-101 ↔ YC-101 | OMNI-505 ↔ OMNI-253 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-101 ↔ US-101 | OMNI-505 ↔ OMNI-319 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-101 ↔ PT-101 | OMNI-505 ↔ OMNI-408 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-101 ↔ PT-102 | OMNI-505 ↔ OMNI-409 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-101 ↔ PT-103 | OMNI-505 ↔ OMNI-410 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-102 ↔ KB-102 | OMNI-506 ↔ OMNI-336 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-102 ↔ YC-102 | OMNI-506 ↔ OMNI-254 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-102 ↔ US-101 | OMNI-506 ↔ OMNI-319 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-102 ↔ PT-102 | OMNI-506 ↔ OMNI-409 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-103 ↔ KB-102 | OMNI-507 ↔ OMNI-336 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-103 ↔ YC-104 | OMNI-507 ↔ OMNI-256 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-103 ↔ US-101 | OMNI-507 ↔ OMNI-319 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-103 ↔ PT-102 | OMNI-507 ↔ OMNI-409 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-104 ↔ KB-102 | OMNI-508 ↔ OMNI-336 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-104 ↔ YC-104 | OMNI-508 ↔ OMNI-256 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-104 ↔ US-101 | OMNI-508 ↔ OMNI-319 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-104 ↔ PT-103 | OMNI-508 ↔ OMNI-410 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-105 ↔ KB-102 | OMNI-509 ↔ OMNI-336 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-105 ↔ YC-104 | OMNI-509 ↔ OMNI-256 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-105 ↔ US-101 | OMNI-509 ↔ OMNI-319 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-105 ↔ PT-103 | OMNI-509 ↔ OMNI-410 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-106 ↔ KB-103 | OMNI-510 ↔ OMNI-337 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-106 ↔ YC-103 | OMNI-510 ↔ OMNI-255 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-106 ↔ US-101 | OMNI-510 ↔ OMNI-319 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-106 ↔ PT-101 | OMNI-510 ↔ OMNI-408 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-107 ↔ KB-103 | OMNI-511 ↔ OMNI-337 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-107 ↔ YC-103 | OMNI-511 ↔ OMNI-255 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-107 ↔ US-101 | OMNI-511 ↔ OMNI-319 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-107 ↔ PT-101 | OMNI-511 ↔ OMNI-408 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-108 ↔ KB-104 | OMNI-512 ↔ OMNI-338 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-108 ↔ YC-105 | OMNI-512 ↔ OMNI-257 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-108 ↔ US-101 | OMNI-512 ↔ OMNI-319 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-109 ↔ KB-105 | OMNI-513 ↔ OMNI-339 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-109 ↔ YC-106 | OMNI-513 ↔ OMNI-258 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-109 ↔ US-102 | OMNI-513 ↔ OMNI-320 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-109 ↔ PT-104 | OMNI-513 ↔ OMNI-411 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-110 ↔ KB-105 | OMNI-514 ↔ OMNI-339 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-110 ↔ YC-110 | OMNI-514 ↔ OMNI-262 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-110 ↔ US-102 | OMNI-514 ↔ OMNI-320 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-111 ↔ KB-106 | OMNI-515 ↔ OMNI-340 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-111 ↔ YC-107 | OMNI-515 ↔ OMNI-259 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-111 ↔ US-102 | OMNI-515 ↔ OMNI-320 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-111 ↔ PT-104 | OMNI-515 ↔ OMNI-411 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-112 ↔ KB-106 | OMNI-516 ↔ OMNI-340 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-112 ↔ YC-107 | OMNI-516 ↔ OMNI-259 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-112 ↔ US-102 | OMNI-516 ↔ OMNI-320 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-112 ↔ PT-104 | OMNI-516 ↔ OMNI-411 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-113 ↔ KB-106 | OMNI-517 ↔ OMNI-340 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-113 ↔ YC-109 | OMNI-517 ↔ OMNI-261 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-113 ↔ US-102 | OMNI-517 ↔ OMNI-320 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-113 ↔ PT-104 | OMNI-517 ↔ OMNI-411 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-114 ↔ KB-107 | OMNI-518 ↔ OMNI-341 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-114 ↔ YC-108 | OMNI-518 ↔ OMNI-260 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-114 ↔ US-102 | OMNI-518 ↔ OMNI-320 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-114 ↔ PT-104 | OMNI-518 ↔ OMNI-411 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-115 ↔ KB-107 | OMNI-519 ↔ OMNI-341 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-115 ↔ YC-118 | OMNI-519 ↔ OMNI-271 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-115 ↔ YC-108 | OMNI-519 ↔ OMNI-260 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-115 ↔ US-104 | OMNI-519 ↔ OMNI-322 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-115 ↔ PT-110 | OMNI-519 ↔ OMNI-418 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-116 ↔ KB-108 | OMNI-520 ↔ OMNI-342 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-116 ↔ YC-111 | OMNI-520 ↔ OMNI-263 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-116 ↔ US-102 | OMNI-520 ↔ OMNI-320 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-116 ↔ PT-104 | OMNI-520 ↔ OMNI-411 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-117 ↔ KB-109 | OMNI-521 ↔ OMNI-343 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-117 ↔ YC-113 | OMNI-521 ↔ OMNI-265 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-117 ↔ US-103 | OMNI-521 ↔ OMNI-321 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-117 ↔ PT-106 | OMNI-521 ↔ OMNI-414 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-118 ↔ KB-109 | OMNI-522 ↔ OMNI-343 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-118 ↔ YC-114 | OMNI-522 ↔ OMNI-266 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-118 ↔ US-103 | OMNI-522 ↔ OMNI-321 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-118 ↔ PT-106 | OMNI-522 ↔ OMNI-414 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-119 ↔ KB-109 | OMNI-523 ↔ OMNI-343 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-119 ↔ YC-114 | OMNI-523 ↔ OMNI-266 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-119 ↔ US-103 | OMNI-523 ↔ OMNI-321 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-119 ↔ PT-106 | OMNI-523 ↔ OMNI-414 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-120 ↔ KB-110 | OMNI-524 ↔ OMNI-344 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-120 ↔ YC-115 | OMNI-524 ↔ OMNI-267 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-120 ↔ US-103 | OMNI-524 ↔ OMNI-321 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-120 ↔ PT-107 | OMNI-524 ↔ OMNI-415 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-121 ↔ KB-110 | OMNI-525 ↔ OMNI-344 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-121 ↔ YC-115 | OMNI-525 ↔ OMNI-267 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-121 ↔ US-103 | OMNI-525 ↔ OMNI-321 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-121 ↔ PT-107 | OMNI-525 ↔ OMNI-415 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-122 ↔ KB-111 | OMNI-526 ↔ OMNI-345 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-122 ↔ YC-116 | OMNI-526 ↔ OMNI-268 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-122 ↔ US-103 | OMNI-526 ↔ OMNI-321 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-123 ↔ KB-112 | OMNI-527 ↔ OMNI-346 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-123 ↔ YC-112 | OMNI-527 ↔ OMNI-264 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-123 ↔ US-103 | OMNI-527 ↔ OMNI-321 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-123 ↔ PT-105 | OMNI-527 ↔ OMNI-413 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-124 ↔ KB-112 | OMNI-528 ↔ OMNI-346 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-124 ↔ YC-112 | OMNI-528 ↔ OMNI-264 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-124 ↔ US-103 | OMNI-528 ↔ OMNI-321 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-124 ↔ PT-105 | OMNI-528 ↔ OMNI-413 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-125 ↔ KB-113 | OMNI-529 ↔ OMNI-347 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-125 ↔ YC-117 | OMNI-529 ↔ OMNI-269 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-125 ↔ US-104 | OMNI-529 ↔ OMNI-322 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-125 ↔ PT-108 | OMNI-529 ↔ OMNI-416 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-126 ↔ KB-113 | OMNI-530 ↔ OMNI-347 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-126 ↔ YC-117 | OMNI-530 ↔ OMNI-269 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-126 ↔ US-104 | OMNI-530 ↔ OMNI-322 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-126 ↔ PT-108 | OMNI-530 ↔ OMNI-416 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-127 ↔ KB-114 | OMNI-531 ↔ OMNI-348 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-127 ↔ YC-120 | OMNI-531 ↔ OMNI-273 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-127 ↔ US-104 | OMNI-531 ↔ OMNI-322 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-127 ↔ PT-109 | OMNI-531 ↔ OMNI-417 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-127 ↔ PT-110 | OMNI-531 ↔ OMNI-418 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-128 ↔ KB-114 | OMNI-532 ↔ OMNI-348 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-128 ↔ YC-120 | OMNI-532 ↔ OMNI-273 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-128 ↔ US-104 | OMNI-532 ↔ OMNI-322 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-128 ↔ PT-109 | OMNI-532 ↔ OMNI-417 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-129 ↔ KB-114 | OMNI-533 ↔ OMNI-348 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-129 ↔ YC-120 | OMNI-533 ↔ OMNI-273 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-129 ↔ US-104 | OMNI-533 ↔ OMNI-322 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-129 ↔ PT-109 | OMNI-533 ↔ OMNI-417 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-130 ↔ KB-115 | OMNI-534 ↔ OMNI-349 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-130 ↔ YC-119 | OMNI-534 ↔ OMNI-272 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-130 ↔ US-104 | OMNI-534 ↔ OMNI-322 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-130 ↔ PT-105 | OMNI-534 ↔ OMNI-413 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-131 ↔ KB-115 | OMNI-535 ↔ OMNI-349 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-131 ↔ YC-121 | OMNI-535 ↔ OMNI-274 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-131 ↔ US-104 | OMNI-535 ↔ OMNI-322 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-131 ↔ PT-105 | OMNI-535 ↔ OMNI-413 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-132 ↔ KB-116 | OMNI-536 ↔ OMNI-350 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-132 ↔ YC-123 | OMNI-536 ↔ OMNI-276 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-132 ↔ US-105 | OMNI-536 ↔ OMNI-323 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-133 ↔ KB-116 | OMNI-537 ↔ OMNI-350 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-133 ↔ YC-123 | OMNI-537 ↔ OMNI-276 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-133 ↔ US-105 | OMNI-537 ↔ OMNI-323 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-134 ↔ KB-116 | OMNI-538 ↔ OMNI-350 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-134 ↔ YC-123 | OMNI-538 ↔ OMNI-276 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-134 ↔ US-105 | OMNI-538 ↔ OMNI-323 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-135 ↔ KB-116 | OMNI-539 ↔ OMNI-350 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-135 ↔ YC-123 | OMNI-539 ↔ OMNI-276 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-135 ↔ US-105 | OMNI-539 ↔ OMNI-323 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-136 ↔ KB-117 | OMNI-540 ↔ OMNI-351 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-136 ↔ YC-122 | OMNI-540 ↔ OMNI-275 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-136 ↔ US-105 | OMNI-540 ↔ OMNI-323 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-137 ↔ KB-117 | OMNI-541 ↔ OMNI-351 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-137 ↔ YC-124 | OMNI-541 ↔ OMNI-277 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-137 ↔ US-105 | OMNI-541 ↔ OMNI-323 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-137 ↔ US-104 | OMNI-541 ↔ OMNI-322 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-137 ↔ PT-105 | OMNI-541 ↔ OMNI-413 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-138 ↔ KB-117 | OMNI-542 ↔ OMNI-351 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-138 ↔ YC-124 | OMNI-542 ↔ OMNI-277 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-138 ↔ US-105 | OMNI-542 ↔ OMNI-323 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-138 ↔ PT-105 | OMNI-542 ↔ OMNI-413 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-139 ↔ KB-118 | OMNI-543 ↔ OMNI-352 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-139 ↔ YC-125 | OMNI-543 ↔ OMNI-279 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | liên kết (relates to) | TC-139 ↔ US-105 | OMNI-543 ↔ OMNI-323 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | sửa (Phân tích đầu vào) Description điền mục Ca tương ứng | PT-101 | OMNI-408 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | sửa (Phân tích đầu vào) Description điền mục Ca tương ứng | PT-102 | OMNI-409 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | sửa (Phân tích đầu vào) Description điền mục Ca tương ứng | PT-103 | OMNI-410 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | sửa (Phân tích đầu vào) Description điền mục Ca tương ứng | PT-104 | OMNI-411 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | sửa (Phân tích đầu vào) Description điền mục Ca tương ứng | PT-105 | OMNI-413 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | sửa (Phân tích đầu vào) Description điền mục Ca tương ứng | PT-106 | OMNI-414 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | sửa (Phân tích đầu vào) Description điền mục Ca tương ứng | PT-107 | OMNI-415 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | sửa (Phân tích đầu vào) Description điền mục Ca tương ứng | PT-108 | OMNI-416 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | sửa (Phân tích đầu vào) Description điền mục Ca tương ứng | PT-109 | OMNI-417 | OK
+- 2026-12-19 22:10:00 | Lê Quang Trường | sửa (Phân tích đầu vào) Description điền mục Ca tương ứng | PT-110 | OMNI-418 | OK
