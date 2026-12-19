@@ -5,7 +5,7 @@ ban_nhap: HoSo_N07/nhap/C2/B2b_yeu_cau.md
 nguoi_viet: Hà Doãn Quân
 nguoi_ra_soat: Đặng Hải Đăng
 ngay: 19/12/2026
-ket_luan: CAN_SUA (lần rà 3)
+ket_luan: DAT (lần rà 4)
 ---
 
 # Rà soát bản nháp B2b cụm C2
@@ -61,3 +61,16 @@ Tôi không tự kiểm được giờ tạo tệp. Ảnh PNG trong repo không 
 ## Kết luận lần rà 3
 
 CAN_SUA. Còn một điểm Phải sửa là giờ trong ghi chép P-C2-2. Sửa xong là đạt. B2c C2 sẽ rà ngay sau đó.
+
+## Lần rà 4 (19/12/2026, bản sửa ở commit 136f70c)
+
+Điểm Phải sửa của lần rà 3 đã xong. Ghi chép P-C2-2 không còn dòng 16:33. Giờ từng dòng nằm trong khoảng 16:30 đến 16:32, khớp với giờ ảnh. Bằng chứng `P-C2_dau_thoi_gian_anh_goc.png` liệt kê giờ tạo và giờ ghi của 13 tệp ảnh gốc, khớp với giờ ghi trong hai tệp ghi chép.
+
+| Vị trí | Tiêu chí | Vấn đề | Đề xuất | Mức |
+|---|---|---|---|---|
+| Ghi chép P-C2-1, P-C2-2, mục Người thực hiện | (1) Có nguồn | Tên tệp ảnh gốc có dạng `step_4_shot_1`, `step_4_shot_2`, và hai ảnh này được tạo cách nhau 3 mili giây. Đây là dấu hiệu ảnh được chụp bằng công cụ tự động. | Nếu phiên có dùng công cụ hay tác tử tự động điều khiển trình duyệt, ghi rõ vào phần Người thực hiện hoặc Môi trường để ghi chép đúng thực tế. | Nên sửa |
+| Các mục Cách nhóm biết trích "P-C2-1 dòng ..." | (1) Có nguồn | Lần sửa trước đã đổi thứ tự dòng trong P-C2-1: Yêu thích từ dòng 8 lên dòng 6, VIP thành dòng 7, trang 404 thành dòng 8. Số dòng được trích chưa đổi theo, ví dụ YC-204 vẫn ghi dòng 7 cho trang 404, YC-206 vẫn ghi dòng 8 cho Yêu thích. Tên ảnh đi kèm vẫn đúng. | Cập nhật số dòng theo thứ tự mới. | Nên sửa |
+
+## Kết luận lần rà 4
+
+DAT. Không còn điểm Phải sửa. Có thể rà B2c C2.
