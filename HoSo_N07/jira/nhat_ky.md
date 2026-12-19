@@ -2007,3 +2007,54 @@
 - 2026-12-20 00:13:08 | Đặng Hải Đăng | liên kết (Relates) | BUG-504 ↔ OMNI-679 | OMNI-716 ↔ OMNI-679 | OK
 - 2026-12-20 00:13:10 | Đặng Hải Đăng | đính kèm | BUG-504.png | OMNI-716 | HTTP 200
 - 2026-12-20 00:13:12 | Đặng Hải Đăng | đính kèm | TC-526-L1.png | OMNI-716 | HTTP 200
+| 2026-12-20 00:11:01 | Trương Nguyễn Chí Nguyên | Tạo (Lần chạy) | L1-TC-201 | OMNI-682 | Thành công (Đạt, parent OMNI-412) |
+| 2026-12-20 00:11:04 | Trương Nguyễn Chí Nguyên | Tạo (Lần chạy) | L1-TC-301 | OMNI-683 | Thành công (Đạt, parent OMNI-474) |
+| 2026-12-20 00:11:07 | Trương Nguyễn Chí Nguyên | Tạo (Lần chạy) | L1-TC-202 | OMNI-684 | Thành công (Đạt, parent OMNI-421) |
+| 2026-12-20 00:11:10 | Trương Nguyễn Chí Nguyên | Tạo (Lần chạy) | L1-TC-203 | OMNI-685 | Thành công (Đạt, parent OMNI-426) |
+| 2026-12-20 00:11:13 | Trương Nguyễn Chí Nguyên | Tạo (Lần chạy) | L1-TC-204 | OMNI-686 | Thành công (Đạt, parent OMNI-427) |
+| 2026-12-20 00:11:16 | Trương Nguyễn Chí Nguyên | Tạo (Lần chạy) | L1-TC-205 | OMNI-687 | Thành công (Đạt, parent OMNI-429) |
+| 2026-12-20 00:11:19 | Trương Nguyễn Chí Nguyên | Tạo (Lần chạy) | L1-TC-206 | OMNI-688 | Thành công (Đạt, parent OMNI-430) |
+| 2026-12-20 00:11:22 | Trương Nguyễn Chí Nguyên | Tạo (Lần chạy) | L1-TC-209 | OMNI-689 | Thành công (Đạt, parent OMNI-435) |
+| 2026-12-20 00:11:25 | Trương Nguyễn Chí Nguyên | Tạo (Lần chạy) | L1-TC-212 | OMNI-690 | Thành công (Không đạt, parent OMNI-439) |
+| 2026-12-20 00:11:28 | Trương Nguyễn Chí Nguyên | Tạo (Lần chạy) | L1-TC-213 | OMNI-691 | Thành công (Đạt, parent OMNI-440) |
+| 2026-12-20 00:11:31 | Trương Nguyễn Chí Nguyên | Tạo (Lần chạy) | L1-TC-215 | OMNI-692 | Thành công (Đạt, parent OMNI-442) |
+| 2026-12-20 00:11:35 | Trương Nguyễn Chí Nguyên | Tạo (Lần chạy) | L1-TC-302 | OMNI-693 | Thành công (Đạt, parent OMNI-475) |
+| 2026-12-20 00:11:38 | Trương Nguyễn Chí Nguyên | Tạo (Lần chạy) | L1-TC-305 | OMNI-694 | Thành công (Đạt, parent OMNI-478) |
+| 2026-12-20 00:11:41 | Trương Nguyễn Chí Nguyên | Tạo (Lần chạy) | L1-TC-529 | OMNI-695 | Thành công (Đạt, parent OMNI-432) |
+| 2026-12-20 00:11:44 | Trương Nguyễn Chí Nguyên | Tạo (Lần chạy) | L1-TC-531 | OMNI-696 | Thành công (Đạt, parent OMNI-436) |
+| 2026-12-20 00:11:47 | Trương Nguyễn Chí Nguyên | Tạo (Lần chạy) | L1-TC-207 | OMNI-697 | Thành công (Không đạt, parent OMNI-431) |
+| 2026-12-20 00:11:50 | Trương Nguyễn Chí Nguyên | Tạo (Lần chạy) | L1-TC-208 | OMNI-698 | Thành công (Không đạt, parent OMNI-433) |
+| 2026-12-20 00:11:53 | Trương Nguyễn Chí Nguyên | Tạo (Lần chạy) | L1-TC-211 | OMNI-699 | Thành công (Đạt, parent OMNI-438) |
+| 2026-12-20 00:11:56 | Trương Nguyễn Chí Nguyên | Tạo (Lần chạy) | L1-TC-214 | OMNI-700 | Thành công (Đạt, parent OMNI-441) |
+| 2026-12-20 00:11:59 | Trương Nguyễn Chí Nguyên | Tạo (Lần chạy) | L1-TC-303 | OMNI-701 | Thành công (Đạt, parent OMNI-476) |
+| 2026-12-20 00:12:02 | Trương Nguyễn Chí Nguyên | Tạo (Lần chạy) | L1-TC-304 | OMNI-702 | Thành công (Không đạt, parent OMNI-477) |
+| 2026-12-20 00:12:06 | Trương Nguyễn Chí Nguyên | Tạo (Lần chạy) | L1-TC-306 | OMNI-703 | Thành công (Đạt, parent OMNI-479) |
+| 2026-12-20 00:12:09 | Trương Nguyễn Chí Nguyên | Tạo (Lần chạy) | L1-TC-307 | OMNI-704 | Thành công (Đạt, parent OMNI-480) |
+| 2026-12-20 00:12:12 | Trương Nguyễn Chí Nguyên | Tạo (Lần chạy) | L1-TC-309 | OMNI-705 | Thành công (Không đạt, parent OMNI-482) |
+| 2026-12-20 00:12:15 | Trương Nguyễn Chí Nguyên | Tạo (Lần chạy) | L1-TC-216 | OMNI-706 | Thành công (Đạt, parent OMNI-443) |
+| 2026-12-20 00:12:18 | Trương Nguyễn Chí Nguyên | Tạo (Lần chạy) | L1-TC-217 | OMNI-707 | Thành công (Không đạt, parent OMNI-444) |
+| 2026-12-20 00:12:21 | Trương Nguyễn Chí Nguyên | Tạo (Lần chạy) | L1-TC-218 | OMNI-708 | Thành công (Đạt, parent OMNI-445) |
+| 2026-12-20 00:12:24 | Trương Nguyễn Chí Nguyên | Tạo (Lần chạy) | L1-TC-518 | OMNI-709 | Thành công (Đạt, parent OMNI-398) |
+| 2026-12-20 00:12:28 | Trương Nguyễn Chí Nguyên | Tạo (Lần chạy) | L1-TC-210 | OMNI-711 | Thành công (Đạt, parent OMNI-437) |
+| 2026-12-20 00:12:31 | Trương Nguyễn Chí Nguyên | Tạo (Lần chạy) | L1-TC-308 | OMNI-712 | Thành công (Đạt, parent OMNI-481) |
+| 2026-12-20 00:12:34 | Trương Nguyễn Chí Nguyên | Tạo (Lần chạy) | L1-TC-310 | OMNI-713 | Thành công (Đạt, parent OMNI-483) |
+| 2026-12-20 00:12:37 | Trương Nguyễn Chí Nguyên | Đính kèm ảnh | L1-TC-201 | OMNI-682 | Thành công (TC-201-L1.png) |
+| 2026-12-20 00:12:40 | Trương Nguyễn Chí Nguyên | Đính kèm ảnh | L1-TC-301 | OMNI-683 | Thành công (TC-301-L1.png) |
+| 2026-12-20 00:12:43 | Trương Nguyễn Chí Nguyên | Đính kèm ảnh | L1-TC-202 | OMNI-684 | Thành công (TC-202-L1.png) |
+| 2026-12-20 00:12:46 | Trương Nguyễn Chí Nguyên | Đính kèm ảnh | L1-TC-203 | OMNI-685 | Thành công (TC-203-L1.png) |
+| 2026-12-20 00:12:49 | Trương Nguyễn Chí Nguyên | Đính kèm ảnh | L1-TC-209 | OMNI-689 | Thành công (TC-209-L1.png) |
+| 2026-12-20 00:12:52 | Trương Nguyễn Chí Nguyên | Đính kèm ảnh | L1-TC-212 | OMNI-690 | Thành công (TC-212-L1.png) |
+| 2026-12-20 00:12:55 | Trương Nguyễn Chí Nguyên | Đính kèm ảnh | L1-TC-529 | OMNI-695 | Thành công (TC-529-L1.png) |
+| 2026-12-20 00:12:58 | Trương Nguyễn Chí Nguyên | Đính kèm ảnh | L1-TC-531 | OMNI-696 | Thành công (TC-531-L1.png) |
+| 2026-12-20 00:13:00 | Trương Nguyễn Chí Nguyên | Đính kèm ảnh | L1-TC-207 | OMNI-697 | Thành công (TC-207-L1.png) |
+| 2026-12-20 00:13:04 | Trương Nguyễn Chí Nguyên | Đính kèm ảnh | L1-TC-208 | OMNI-698 | Thành công (TC-208-L1.png) |
+| 2026-12-20 00:13:07 | Trương Nguyễn Chí Nguyên | Đính kèm ảnh | L1-TC-211 | OMNI-699 | Thành công (TC-211-L1.png) |
+| 2026-12-20 00:13:10 | Trương Nguyễn Chí Nguyên | Đính kèm ảnh | L1-TC-214 | OMNI-700 | Thành công (TC-214-L1.png) |
+| 2026-12-20 00:13:13 | Trương Nguyễn Chí Nguyên | Đính kèm ảnh | L1-TC-304 | OMNI-702 | Thành công (TC-304-L1.png) |
+| 2026-12-20 00:13:16 | Trương Nguyễn Chí Nguyên | Đính kèm ảnh | L1-TC-306 | OMNI-703 | Thành công (TC-306-L1.png) |
+| 2026-12-20 00:13:19 | Trương Nguyễn Chí Nguyên | Đính kèm ảnh | L1-TC-307 | OMNI-704 | Thành công (TC-307-L1.png) |
+| 2026-12-20 00:13:22 | Trương Nguyễn Chí Nguyên | Đính kèm ảnh | L1-TC-309 | OMNI-705 | Thành công (TC-309-L1.png) |
+| 2026-12-20 00:13:25 | Trương Nguyễn Chí Nguyên | Đính kèm ảnh | L1-TC-217 | OMNI-707 | Thành công (TC-217-L1.png) |
+| 2026-12-20 00:13:28 | Trương Nguyễn Chí Nguyên | Đính kèm ảnh | L1-TC-217 | OMNI-707 | Thành công (TC-217-L1_shipper.png) |
+| 2026-12-20 00:13:32 | Trương Nguyễn Chí Nguyên | Đính kèm ảnh | L1-TC-218 | OMNI-708 | Thành công (TC-218-L1.png) |
+| 2026-12-20 00:13:35 | Trương Nguyễn Chí Nguyên | Đính kèm ảnh | L1-TC-518 | OMNI-709 | Thành công (TC-518-L1.png) |
