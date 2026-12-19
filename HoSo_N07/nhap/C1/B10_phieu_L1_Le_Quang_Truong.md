@@ -735,8 +735,8 @@ Tổng thời gian chạy ca: 42 phút.
 
 ## Việc dọn còn lại
 
-- Kho `avatars` của Supabase: xoá tay `avatar_4932ab0b-0e66-48c8-9157-1e0e0ad2ca9f_1797696661571.jpeg` (TC-120) và `avatar_4932ab0b-0e66-48c8-9157-1e0e0ad2ca9f_1797696678744.plain` (TC-121).
-- Tài khoản thử tạo ra: `test_c1_101, 103, 104, 108, 115, 127, 130, 130_r2, 130_r3, 131, 131_r2, 131_r3, 131_r4`. Lần chạy `seed_qa.sql` sau sẽ xoá chúng.
+- Kho `avatars` của Supabase: **đã xoá** 2 tệp `avatar_4932ab0b-0e66-48c8-9157-1e0e0ad2ca9f_1797696661571.jpeg` (TC-120) và `avatar_4932ab0b-0e66-48c8-9157-1e0e0ad2ca9f_1797696678744.plain` (TC-121) ngày 20/12/2026, theo yêu cầu của Lê Quang Trường. Claude xoá qua module Supabase của backend (không đọc, không in `.env`); kiểm tra lại: kho không còn tệp nào của customer.
+- Tài khoản thử tạo ra: `test_c1_101, 103, 104, 108, 115, 127, 130, 130_r2, 130_r3, 131, 131_r2, 131_r3, 131_r4`. Lần chạy `seed_qa.sql` sau sẽ xoá chúng. Theo quyết định ngày 20/12/2026: **giữ lại**, không xoá tay (làm bằng chứng cho BUG-102, BUG-103).
 
 ## Cần Trường xác nhận
 
@@ -744,7 +744,15 @@ Tổng thời gian chạy ca: 42 phút.
 2. TC-130, TC-131: thực tế khác kỳ vọng nên ghi Không đạt. YC-119, YC-121 có Mức tin cậy Phỏng đoán, nên B11 sẽ đưa hai ca này vào "Cần xác nhận trước khi báo lỗi", chưa tạo Bug.
 3. Các ca "chỉ ghi quan sát, không kết luận lỗi" (TC-103, 104, 118, 120 bước 3, 121) ghi Đạt, vì đã ghi đủ quan sát mà ca yêu cầu.
 
+## Quyết định của Test Lead (20/12/2026)
+
+1. TC-110: **giữ Đạt**. Lê Quang Trường tự sửa kỳ vọng của TC-110 trên Jira thành "về trang đăng nhập, không còn nút Logout" (Claude không sửa test case).
+2. TC-130, TC-131: nâng `YC-119`, `YC-121` lên `Đã kiểm chứng`, mở 2 Bug tách riêng (`BUG-102`, `BUG-103`, xem `B11_bug_Le_Quang_Truong.md`).
+3. Các ca chỉ ghi quan sát (TC-103, 104, 118, 120 bước 3, 121): **giữ Đạt**.
+4. AIO Tests Cycle L1: Lê Quang Trường tự cập nhật (B10c). Đã cập nhật AIO Tests Cycle L1: **Chưa** (chờ Trường báo).
+
 ## Lịch sử
 
 - 19/12/2026 23:15 – Claude (uỷ quyền của Lê Quang Trường): chạy TC-000 và 39 ca C1, điền phiếu. Tự duyệt, DAT.
 - 19/12/2026 23:45 – J-PUSH: tạo 40 Lần chạy OMNI-615..OMNI-654 (TC-000 → OMNI-615, theo thứ tự DOC-04), đính kèm 34 ảnh chính; 6 ca API không có ảnh. Chuyển DA_DAY_JIRA.
+- 20/12/2026 – Ghi quyết định của Test Lead; đã xoá 2 ảnh thử trong kho avatars.

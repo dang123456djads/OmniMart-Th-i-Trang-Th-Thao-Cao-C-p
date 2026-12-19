@@ -169,7 +169,7 @@ Mọi YC: **Parent:** `[C1] Tài khoản & phân quyền` · **Assignee:** Lê Q
   - **Điểm còn nghi vấn:** `NV-115` (không hỏi xác nhận).
 
 ### [YC-119] Tài khoản bị khoá mất quyền dùng phiên đăng nhập đang mở → `OMNI-272`
-- **Loại YC:** Bảo mật và phân quyền · **Mức tin cậy:** Phỏng đoán · **Ưu tiên kiểm thử:** Cao
+- **Loại YC:** Bảo mật và phân quyền · **Mức tin cậy:** Đã kiểm chứng (nâng từ Phỏng đoán ngày 20/12/2026, Test Lead chốt sau L1) · **Ưu tiên kiểm thử:** Cao
 - **Description:**
   - **Phát biểu:** Là người dùng đang đăng nhập, khi admin khoá tài khoản, các yêu cầu tiếp theo của tài khoản đó (xem, sửa hồ sơ) cần bị từ chối.
   - **Luật nghiệp vụ kèm theo:** Kỳ vọng này suy từ ý nghĩa "khoá tài khoản" (CNPM mục 2.1 b), tài liệu không nói rõ phạm vi – CHƯA CÓ CĂN CỨ về phạm vi. Thực tế: `LN-103`.
@@ -185,7 +185,7 @@ Mọi YC: **Parent:** `[C1] Tài khoản & phân quyền` · **Assignee:** Lê Q
   - **Điểm còn nghi vấn:** `NV-114`, `NV-115`.
 
 ### [YC-121] Đổi vai có hiệu lực với phiên đăng nhập đang mở → `OMNI-274`
-- **Loại YC:** Bảo mật và phân quyền · **Mức tin cậy:** Phỏng đoán · **Ưu tiên kiểm thử:** Cao
+- **Loại YC:** Bảo mật và phân quyền · **Mức tin cậy:** Đã kiểm chứng (nâng từ Phỏng đoán ngày 20/12/2026, Test Lead chốt sau L1) · **Ưu tiên kiểm thử:** Cao
 - **Description:**
   - **Phát biểu:** Là người dùng bị admin hạ vai (VD Shipper → Customer), hệ thống cần ngừng cho dùng chức năng của vai cũ ngay, không chờ đăng nhập lại.
   - **Luật nghiệp vụ kèm theo:** Tài liệu không nói thời điểm vai mới có hiệu lực – CHƯA CÓ CĂN CỨ. Thực tế: `LN-104`.

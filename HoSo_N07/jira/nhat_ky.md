@@ -1,6 +1,14 @@
 
-- 2026-12-20 02:06:00 | Lê Quang Trường (Claude theo uỷ quyền) | tạo (Bug) Severity Trung bình, Luôn tái hiện, nhãn missing c1 | BUG-101 | OMNI-768 | OK
-- 2026-12-20 02:06:00 | Lê Quang Trường (Claude theo uỷ quyền) | liên kết (relates to), link 11738 | BUG-101 ↔ TC-122 | OMNI-768 ↔ OMNI-526 | OK
-- 2026-12-20 02:06:00 | Lê Quang Trường (Claude theo uỷ quyền) | liên kết (relates to), link 11739 | BUG-101 ↔ YC-116 | OMNI-768 ↔ OMNI-268 | OK
-- 2026-12-20 02:06:00 | Lê Quang Trường (Claude theo uỷ quyền) | liên kết (relates to), link 11740 | BUG-101 ↔ L1-TC-122 | OMNI-768 ↔ OMNI-629 | OK
-- 2026-12-20 02:06:00 | Lê Quang Trường (Claude theo uỷ quyền) | đính kèm BUG-101.png, attachment 10219 | BUG-101 | OMNI-768 | OK
+- 2026-12-20 02:24:00 | Lê Quang Trường (Claude theo uỷ quyền) | chuyển trạng thái NEW → CONFIRMED, Priority Medium | BUG-101 | OMNI-768 | OK
+- 2026-12-20 02:24:00 | Lê Quang Trường (Claude theo uỷ quyền) | sửa (Yêu cầu) Mức tin cậy Phỏng đoán → Đã kiểm chứng (Test Lead chốt) | YC-119 | OMNI-272 | OK (lần 1 lỗi 400 "Specify a valid id or name for Mức tin cậy", gửi lại bằng id 10052)
+- 2026-12-20 02:24:00 | Lê Quang Trường (Claude theo uỷ quyền) | sửa (Yêu cầu) Mức tin cậy Phỏng đoán → Đã kiểm chứng (Test Lead chốt) | YC-121 | OMNI-274 | OK (lần 1 lỗi 400 như trên, gửi lại bằng id 10052)
+- 2026-12-20 02:24:00 | Lê Quang Trường (Claude theo uỷ quyền) | tạo (Bug) Severity Cao, Luôn tái hiện, nhãn functional c1 | BUG-102 | OMNI-769 | OK
+- 2026-12-20 02:24:00 | Lê Quang Trường (Claude theo uỷ quyền) | tạo (Bug) Severity Cao, Luôn tái hiện, nhãn functional c1 | BUG-103 | OMNI-770 | OK
+- 2026-12-20 02:24:00 | Lê Quang Trường (Claude theo uỷ quyền) | liên kết (relates to), link 11741 | BUG-102 ↔ TC-130 | OMNI-769 ↔ OMNI-534 | OK
+- 2026-12-20 02:24:00 | Lê Quang Trường (Claude theo uỷ quyền) | liên kết (relates to), link 11742 | BUG-102 ↔ YC-119 | OMNI-769 ↔ OMNI-272 | OK
+- 2026-12-20 02:24:00 | Lê Quang Trường (Claude theo uỷ quyền) | liên kết (relates to), link 11743 | BUG-102 ↔ L1-TC-130 | OMNI-769 ↔ OMNI-633 | OK
+- 2026-12-20 02:24:00 | Lê Quang Trường (Claude theo uỷ quyền) | liên kết (relates to), link 11744 | BUG-103 ↔ TC-131 | OMNI-770 ↔ OMNI-535 | OK
+- 2026-12-20 02:24:00 | Lê Quang Trường (Claude theo uỷ quyền) | liên kết (relates to), link 11745 | BUG-103 ↔ YC-121 | OMNI-770 ↔ OMNI-274 | OK
+- 2026-12-20 02:24:00 | Lê Quang Trường (Claude theo uỷ quyền) | liên kết (relates to), link 11746 | BUG-103 ↔ L1-TC-131 | OMNI-770 ↔ OMNI-634 | OK
+- 2026-12-20 02:24:00 | Lê Quang Trường (Claude theo uỷ quyền) | đính kèm BUG-102.png, attachment 10220 | BUG-102 | OMNI-769 | OK
+- 2026-12-20 02:24:00 | Lê Quang Trường (Claude theo uỷ quyền) | đính kèm BUG-103.png, attachment 10221 | BUG-103 | OMNI-770 | OK
