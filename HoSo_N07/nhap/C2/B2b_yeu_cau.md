@@ -2,7 +2,7 @@
 buoc: B2b
 cum: C2
 nguoi_viet: Hà Doãn Quân
-trang_thai: CHO_RA_SOAT
+trang_thai: CAN_SUA
 nguoi_ra_soat: Đặng Hải Đăng
 ---
 

@@ -5,7 +5,7 @@ ban_nhap: HoSo_N07/nhap/C2/B2b_yeu_cau.md
 nguoi_viet: Hà Doãn Quân
 nguoi_ra_soat: Đặng Hải Đăng
 ngay: 19/12/2026
-ket_luan: CAN_SUA (lần rà 2)
+ket_luan: CAN_SUA (lần rà 3)
 ---
 
 # Rà soát bản nháp B2b cụm C2
@@ -46,3 +46,18 @@ Còn một điểm. Ở P-C2-1, giờ của bảy dòng quan sát bị đổi sa
 ## Kết luận lần rà 2
 
 CAN_SUA. Chỉ còn một điểm Phải sửa là nguồn của giờ quan sát trong P-C2-1. Phiên ngắn hoặc chạy xen nhau vẫn chấp nhận được, miễn là ghi đúng. Sửa xong chuyển lại CHO_RA_SOAT.
+
+## Lần rà 3 (19/12/2026, bản sửa ở commit 85e3c66)
+
+Quân đã nêu nguồn giờ là dấu thời gian tạo tệp ảnh gốc, và ghi rõ CSDL Supabase riêng `omnimart-test-quan` chạy seed lúc 12:08. Câu hỏi về CSDL ở lần rà 2 đã có trả lời. Giờ trong P-C2-1 nay khớp với giờ ghi cạnh từng ảnh. Thời lượng ở B2b khớp ghi chép. Cách lấy giờ từ tệp ảnh chấp nhận được, miễn là giờ các dòng và giờ ảnh không mâu thuẫn nhau.
+
+Tôi không tự kiểm được giờ tạo tệp. Ảnh PNG trong repo không lưu giờ chụp bên trong tệp, và giờ tệp trên máy người khác là giờ pull về. Vì vậy cần một bằng chứng để người khác đối chiếu.
+
+| Vị trí | Tiêu chí | Vấn đề | Đề xuất | Mức |
+|---|---|---|---|---|
+| Ghi chép P-C2-2, phần đầu và ba dòng 16:33 | (1) Có nguồn | Phần đầu ghi phiên chạy 16:30 đến 16:32 theo giờ ảnh, và Lịch sử sửa ghi ảnh cuối lúc 16:32:28. Nhưng ba dòng có ảnh P-C2-2_04, _05, _06 vẫn ghi 16:33, tức là sau giờ kết thúc. | Ghi giờ ảnh cạnh từng ảnh như đã làm ở P-C2-1, rồi sửa giờ dòng hoặc giờ kết thúc cho khớp. | Phải sửa |
+| Ghi chép P-C2-1, ảnh _01 và _02 | (1) Có nguồn | Hai ảnh khác nhau cùng ghi 16:27:15. Nếu đây là giờ lưu tệp chứ không phải giờ chụp, giờ các dòng có thể lệch. | Kiểm lại giờ hai ảnh. Lưu một ảnh chụp danh sách tệp kèm cột giờ tạo, ví dụ cửa sổ Explorer hoặc lệnh `dir /T:C`, vào `bang_chung` làm căn cứ. | Nên sửa |
+
+## Kết luận lần rà 3
+
+CAN_SUA. Còn một điểm Phải sửa là giờ trong ghi chép P-C2-2. Sửa xong là đạt. B2c C2 sẽ rà ngay sau đó.

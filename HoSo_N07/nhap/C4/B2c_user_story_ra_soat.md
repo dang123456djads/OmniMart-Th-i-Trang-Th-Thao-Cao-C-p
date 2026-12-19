@@ -27,3 +27,7 @@ Bản nháp đạt các điều kiện chính. Ba Story US-401 đến US-403 đ�
 ## Kết luận
 
 DAT. Không có điểm Phải sửa. Ba điểm Nên sửa nên làm trước J-PUSH. Thứ tự đẩy Jira giữ đúng sổ tay: đẩy B2b C4 trước, rồi mới đẩy B2c để tạo được liên kết US relates to YC.
+
+## Ghi chú sau rà (commit 85e3c66)
+
+Quân đã sửa cả ba điểm Nên sửa: thêm NV-406 vào US-402, sửa nguồn US-403 thành dòng 1–7, và ghi câu hỏi cần chốt là đã chốt. Trạng thái giữ DAT.
