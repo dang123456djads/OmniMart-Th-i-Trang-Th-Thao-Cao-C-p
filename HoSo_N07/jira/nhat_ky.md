@@ -2058,3 +2058,9 @@
 | 2026-12-20 00:13:28 | Trương Nguyễn Chí Nguyên | Đính kèm ảnh | L1-TC-217 | OMNI-707 | Thành công (TC-217-L1_shipper.png) |
 | 2026-12-20 00:13:32 | Trương Nguyễn Chí Nguyên | Đính kèm ảnh | L1-TC-218 | OMNI-708 | Thành công (TC-218-L1.png) |
 | 2026-12-20 00:13:35 | Trương Nguyễn Chí Nguyên | Đính kèm ảnh | L1-TC-518 | OMNI-709 | Thành công (TC-518-L1.png) |
+
+## 2026-12-20 00:20:08 – Đặng Hải Đăng – Duyệt thay Test Lead 4 Bug cụm C5 (NEW → CONFIRMED + Priority)
+- 2026-12-20 00:20:29 | Đặng Hải Đăng (duyệt thay Test Lead) | chuyển trạng thái NEW → CONFIRMED & Priority=Highest | BUG-504 | OMNI-716 | OK
+- 2026-12-20 00:20:31 | Đặng Hải Đăng (duyệt thay Test Lead) | chuyển trạng thái NEW → CONFIRMED & Priority=High | BUG-501 | OMNI-710 | OK
+- 2026-12-20 00:20:32 | Đặng Hải Đăng (duyệt thay Test Lead) | chuyển trạng thái NEW → CONFIRMED & Priority=High | BUG-502 | OMNI-714 | OK
+- 2026-12-20 00:20:33 | Đặng Hải Đăng (duyệt thay Test Lead) | chuyển trạng thái NEW → CONFIRMED & Priority=Low | BUG-503 | OMNI-715 | OK
