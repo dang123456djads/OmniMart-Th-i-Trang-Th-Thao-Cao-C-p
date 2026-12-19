@@ -2085,3 +2085,5 @@
 | 2026-12-20 00:25:45 | Trương Nguyễn Chí Nguyên | Đính kèm ảnh | BUG-202 | OMNI-718 | Thành công (BUG-202_shipper.png) |
 | 2026-12-20 00:25:48 | Trương Nguyễn Chí Nguyên | Đính kèm ảnh | BUG-301 | OMNI-719 | Thành công (BUG-301.png) |
 | 2026-12-20 00:25:50 | Trương Nguyễn Chí Nguyên | Đính kèm ảnh | BUG-302 | OMNI-720 | Thành công (BUG-302.png) |
+
+- **2026-12-20 00:39 – Hà Doãn Quân – B10 (Lượt L1):** Tạo 37 sub-task `Lần chạy` (`OMNI-721`..`OMNI-757`: 25 Đạt, 12 Không đạt) và đính kèm 37 ảnh bằng chứng từ `HoSo_N07/nhap/C2/B10_lan_chay_Ha_Doan_Quan.md`.
