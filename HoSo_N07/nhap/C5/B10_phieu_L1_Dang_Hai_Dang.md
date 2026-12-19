@@ -2,7 +2,7 @@
 buoc: B10
 cum: C5
 nguoi_viet: Đặng Hải Đăng
-trang_thai: DAT
+trang_thai: DA_DAY_JIRA
 nguoi_ra_soat: Đặng Hải Đăng (tự duyệt, bỏ qua rà soát theo yêu cầu)
 ---
 

@@ -1919,3 +1919,60 @@
 - 2026-12-19 23:40:00 | Lê Quang Trường | liên kết (relates to), link 11653 | DOC-04 ↔ TC-000 | OMNI-614 ↔ OMNI-613 | OK
 | 2026-12-19 22:52:36 | Trương Nguyễn Chí Nguyên | Sửa (Tài liệu – cập nhật G0.8 AIO Tests) | DOC-00 | OMNI-68 | Thành công |
 | 2026-12-19 22:52:38 | Trương Nguyễn Chí Nguyên | Sửa (Tài liệu – cập nhật G0.8 AIO Tests) | DOC-01 | OMNI-67 | Thành công |
+
+## 2026-12-20 00:02:16 – Đặng Hải Đăng – J-PUSH B10 lượt L1 cụm C5 (space OMNI)
+- 2026-12-20 00:02:16 | Đặng Hải Đăng | bỏ qua (trùng) | [L1][TC-000] | OMNI-615 | Đã có trên Jira
+- 2026-12-20 00:02:17 | Đặng Hải Đăng | tạo (Lần chạy) | [L1][TC-501] | OMNI-655 | OK (parent OMNI-368, Đạt)
+- 2026-12-20 00:02:19 | Đặng Hải Đăng | đính kèm | TC-501-L1.png | OMNI-655 | OK
+- 2026-12-20 00:02:20 | Đặng Hải Đăng | tạo (Lần chạy) | [L1][TC-502] | OMNI-656 | OK (parent OMNI-369, Đạt)
+- 2026-12-20 00:02:22 | Đặng Hải Đăng | đính kèm | TC-502-L1.png | OMNI-656 | OK
+- 2026-12-20 00:02:23 | Đặng Hải Đăng | tạo (Lần chạy) | [L1][TC-503] | OMNI-657 | OK (parent OMNI-370, Đạt)
+- 2026-12-20 00:02:45 | Đặng Hải Đăng | đính kèm | TC-503-L1.png | OMNI-657 | OK
+- 2026-12-20 00:02:46 | Đặng Hải Đăng | tạo (Lần chạy) | [L1][TC-504] | OMNI-658 | OK (parent OMNI-371, Đạt)
+- 2026-12-20 00:03:07 | Đặng Hải Đăng | đính kèm | TC-504-L1.png | OMNI-658 | OK
+- 2026-12-20 00:03:09 | Đặng Hải Đăng | tạo (Lần chạy) | [L1][TC-505] | OMNI-659 | OK (parent OMNI-372, Đạt)
+- 2026-12-20 00:03:10 | Đặng Hải Đăng | đính kèm | TC-505-L1.png | OMNI-659 | OK
+- 2026-12-20 00:03:12 | Đặng Hải Đăng | tạo (Lần chạy) | [L1][TC-506] | OMNI-660 | OK (parent OMNI-373, Đạt)
+- 2026-12-20 00:03:33 | Đặng Hải Đăng | đính kèm | TC-506-L1.png | OMNI-660 | OK
+- 2026-12-20 00:03:34 | Đặng Hải Đăng | tạo (Lần chạy) | [L1][TC-507] | OMNI-661 | OK (parent OMNI-376, Đạt)
+- 2026-12-20 00:03:56 | Đặng Hải Đăng | đính kèm | TC-507-L1.png | OMNI-661 | OK
+- 2026-12-20 00:03:57 | Đặng Hải Đăng | tạo (Lần chạy) | [L1][TC-508] | OMNI-662 | OK (parent OMNI-378, Đạt)
+- 2026-12-20 00:03:59 | Đặng Hải Đăng | đính kèm | TC-508-L1.png | OMNI-662 | OK
+- 2026-12-20 00:04:00 | Đặng Hải Đăng | tạo (Lần chạy) | [L1][TC-509] | OMNI-663 | OK (parent OMNI-382, Đạt)
+- 2026-12-20 00:04:01 | Đặng Hải Đăng | đính kèm | TC-509-L1.png | OMNI-663 | OK
+- 2026-12-20 00:04:03 | Đặng Hải Đăng | tạo (Lần chạy) | [L1][TC-510] | OMNI-664 | OK (parent OMNI-383, Đạt)
+- 2026-12-20 00:04:04 | Đặng Hải Đăng | đính kèm | TC-510-L1.png | OMNI-664 | OK
+- 2026-12-20 00:04:05 | Đặng Hải Đăng | tạo (Lần chạy) | [L1][TC-511] | OMNI-665 | OK (parent OMNI-384, Đạt)
+- 2026-12-20 00:04:07 | Đặng Hải Đăng | đính kèm | TC-511-L1.png | OMNI-665 | OK
+- 2026-12-20 00:04:08 | Đặng Hải Đăng | tạo (Lần chạy) | [L1][TC-512] | OMNI-666 | OK (parent OMNI-385, Đạt)
+- 2026-12-20 00:04:30 | Đặng Hải Đăng | đính kèm | TC-512-L1.png | OMNI-666 | OK
+- 2026-12-20 00:04:31 | Đặng Hải Đăng | tạo (Lần chạy) | [L1][TC-513] | OMNI-667 | OK (parent OMNI-386, Đạt)
+- 2026-12-20 00:04:33 | Đặng Hải Đăng | đính kèm | TC-513-L1.png | OMNI-667 | OK
+- 2026-12-20 00:04:34 | Đặng Hải Đăng | tạo (Lần chạy) | [L1][TC-514] | OMNI-668 | OK (parent OMNI-387, Đạt)
+- 2026-12-20 00:04:55 | Đặng Hải Đăng | đính kèm | TC-514-L1.png | OMNI-668 | OK
+- 2026-12-20 00:04:57 | Đặng Hải Đăng | tạo (Lần chạy) | [L1][TC-515] | OMNI-669 | OK (parent OMNI-388, Không đạt)
+- 2026-12-20 00:05:19 | Đặng Hải Đăng | đính kèm | TC-515-L1.png | OMNI-669 | OK
+- 2026-12-20 00:05:20 | Đặng Hải Đăng | tạo (Lần chạy) | [L1][TC-516] | OMNI-670 | OK (parent OMNI-389, Không đạt)
+- 2026-12-20 00:05:22 | Đặng Hải Đăng | đính kèm | TC-516-L1.png | OMNI-670 | OK
+- 2026-12-20 00:05:23 | Đặng Hải Đăng | tạo (Lần chạy) | [L1][TC-517] | OMNI-671 | OK (parent OMNI-397, Đạt)
+- 2026-12-20 00:05:24 | Đặng Hải Đăng | đính kèm | TC-517-L1.png | OMNI-671 | OK
+- 2026-12-20 00:05:26 | Đặng Hải Đăng | tạo (Lần chạy) | [L1][TC-519] | OMNI-672 | OK (parent OMNI-399, Đạt)
+- 2026-12-20 00:05:27 | Đặng Hải Đăng | đính kèm | TC-519-L1.png | OMNI-672 | OK
+- 2026-12-20 00:05:29 | Đặng Hải Đăng | tạo (Lần chạy) | [L1][TC-520] | OMNI-673 | OK (parent OMNI-400, Đạt)
+- 2026-12-20 00:05:31 | Đặng Hải Đăng | đính kèm | TC-520-L1.png | OMNI-673 | OK
+- 2026-12-20 00:05:32 | Đặng Hải Đăng | tạo (Lần chạy) | [L1][TC-521] | OMNI-674 | OK (parent OMNI-401, Đạt)
+- 2026-12-20 00:05:53 | Đặng Hải Đăng | đính kèm | TC-521-L1.png | OMNI-674 | OK
+- 2026-12-20 00:05:54 | Đặng Hải Đăng | tạo (Lần chạy) | [L1][TC-522] | OMNI-675 | OK (parent OMNI-402, Không đạt)
+- 2026-12-20 00:06:16 | Đặng Hải Đăng | đính kèm | TC-522-L1.png | OMNI-675 | OK
+- 2026-12-20 00:06:17 | Đặng Hải Đăng | tạo (Lần chạy) | [L1][TC-523] | OMNI-676 | OK (parent OMNI-403, Không đạt)
+- 2026-12-20 00:06:19 | Đặng Hải Đăng | đính kèm | TC-523-L1.png | OMNI-676 | OK
+- 2026-12-20 00:06:20 | Đặng Hải Đăng | tạo (Lần chạy) | [L1][TC-524] | OMNI-677 | OK (parent OMNI-422, Đạt)
+- 2026-12-20 00:06:43 | Đặng Hải Đăng | đính kèm | TC-524-L1.png | OMNI-677 | OK
+- 2026-12-20 00:06:44 | Đặng Hải Đăng | tạo (Lần chạy) | [L1][TC-525] | OMNI-678 | OK (parent OMNI-423, Không đạt)
+- 2026-12-20 00:06:45 | Đặng Hải Đăng | đính kèm | TC-525-L1.png | OMNI-678 | OK
+- 2026-12-20 00:06:46 | Đặng Hải Đăng | tạo (Lần chạy) | [L1][TC-526] | OMNI-679 | OK (parent OMNI-424, Không đạt)
+- 2026-12-20 00:07:08 | Đặng Hải Đăng | đính kèm | TC-526-L1.png | OMNI-679 | OK
+- 2026-12-20 00:07:09 | Đặng Hải Đăng | tạo (Lần chạy) | [L1][TC-527] | OMNI-680 | OK (parent OMNI-425, Đạt)
+- 2026-12-20 00:07:11 | Đặng Hải Đăng | đính kèm | TC-527-L1.png | OMNI-680 | OK
+- 2026-12-20 00:07:12 | Đặng Hải Đăng | tạo (Lần chạy) | [L1][TC-528] | OMNI-681 | OK (parent OMNI-428, Đạt)
+- 2026-12-20 00:07:33 | Đặng Hải Đăng | đính kèm | TC-528-L1.png | OMNI-681 | OK
