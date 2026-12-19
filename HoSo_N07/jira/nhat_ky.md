@@ -1216,3 +1216,83 @@
 ## 2026-12-19 22:00 – Nguyễn Phan Anh – J-PUSH B5 cụm C6 & C7 (space `OMNI`)
 - Cụm C6: tạo 3 Phân tích đầu vào (`PT-601`→`OMNI-558`, `PT-602`→`OMNI-559`, `PT-603`→`OMNI-560`), sửa Description 5 Kịch bản (`OMNI-544`, `OMNI-545`, `OMNI-546`, `OMNI-547`, `OMNI-549`) + 8 liên kết `Relates` → **Thành công**.
 - Cụm C7: tạo 3 Phân tích đầu vào (`PT-701`→`OMNI-561`, `PT-702`→`OMNI-562`, `PT-703`→`OMNI-564`), sửa Description 3 Kịch bản (`OMNI-552`, `OMNI-554`, `OMNI-555`) + 8 liên kết `Relates` → **Thành công**.
+## 2026-12-19 22:02:52 – J-PUSH B8 cụm C5 (3 tạo, 75 liên kết)
+
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | tạo (Bộ dữ liệu) Phải dọn Không, Riêng tư Có – đã ẩn danh | DL-501 | OMNI-556 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | tạo (Bộ dữ liệu) Phải dọn Có, Riêng tư Không | DL-502 | OMNI-557 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | tạo (Bộ dữ liệu) Phải dọn Có, Riêng tư Không | DL-503 | OMNI-563 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-501 (OMNI-368), link 11151 | DL-301 | OMNI-499 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-502 (OMNI-369), link 11153 | DL-301 | OMNI-499 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-503 (OMNI-370), link 11155 | DL-301 | OMNI-499 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-505 (OMNI-372), link 11157 | DL-301 | OMNI-499 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-506 (OMNI-373), link 11159 | DL-301 | OMNI-499 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-507 (OMNI-376), link 11161 | DL-301 | OMNI-499 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-508 (OMNI-378), link 11163 | DL-301 | OMNI-499 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-509 (OMNI-382), link 11165 | DL-301 | OMNI-499 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-518 (OMNI-398), link 11167 | DL-301 | OMNI-499 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-524 (OMNI-422), link 11169 | DL-301 | OMNI-499 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-530 (OMNI-434), link 11172 | DL-301 | OMNI-499 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-510 (OMNI-383), link 11177 | DL-501 | OMNI-556 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-511 (OMNI-384), link 11179 | DL-501 | OMNI-556 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-512 (OMNI-385), link 11181 | DL-501 | OMNI-556 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-513 (OMNI-386), link 11184 | DL-501 | OMNI-556 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-514 (OMNI-387), link 11187 | DL-501 | OMNI-556 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-515 (OMNI-388), link 11190 | DL-501 | OMNI-556 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-516 (OMNI-389), link 11192 | DL-501 | OMNI-556 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-517 (OMNI-397), link 11196 | DL-501 | OMNI-556 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-519 (OMNI-399), link 11200 | DL-501 | OMNI-556 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-520 (OMNI-400), link 11202 | DL-501 | OMNI-556 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-521 (OMNI-401), link 11203 | DL-501 | OMNI-556 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-522 (OMNI-402), link 11204 | DL-501 | OMNI-556 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-523 (OMNI-403), link 11205 | DL-501 | OMNI-556 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-524 (OMNI-422), link 11206 | DL-501 | OMNI-556 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-525 (OMNI-423), link 11207 | DL-501 | OMNI-556 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-526 (OMNI-424), link 11208 | DL-501 | OMNI-556 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-527 (OMNI-425), link 11209 | DL-501 | OMNI-556 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-528 (OMNI-428), link 11210 | DL-501 | OMNI-556 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-529 (OMNI-432), link 11211 | DL-501 | OMNI-556 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-530 (OMNI-434), link 11212 | DL-501 | OMNI-556 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-531 (OMNI-436), link 11213 | DL-501 | OMNI-556 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-501 (OMNI-368), link 11217 | DL-502 | OMNI-557 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-502 (OMNI-369), link 11218 | DL-502 | OMNI-557 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-503 (OMNI-370), link 11219 | DL-502 | OMNI-557 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-504 (OMNI-371), link 11220 | DL-502 | OMNI-557 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-505 (OMNI-372), link 11221 | DL-502 | OMNI-557 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-506 (OMNI-373), link 11222 | DL-502 | OMNI-557 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-507 (OMNI-376), link 11223 | DL-502 | OMNI-557 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-508 (OMNI-378), link 11224 | DL-502 | OMNI-557 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-509 (OMNI-382), link 11225 | DL-502 | OMNI-557 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-510 (OMNI-383), link 11226 | DL-502 | OMNI-557 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-511 (OMNI-384), link 11227 | DL-502 | OMNI-557 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-512 (OMNI-385), link 11228 | DL-502 | OMNI-557 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-513 (OMNI-386), link 11229 | DL-502 | OMNI-557 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-514 (OMNI-387), link 11231 | DL-502 | OMNI-557 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-515 (OMNI-388), link 11232 | DL-502 | OMNI-557 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-516 (OMNI-389), link 11234 | DL-502 | OMNI-557 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-517 (OMNI-397), link 11235 | DL-502 | OMNI-557 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-519 (OMNI-399), link 11236 | DL-502 | OMNI-557 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-520 (OMNI-400), link 11237 | DL-502 | OMNI-557 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-521 (OMNI-401), link 11238 | DL-502 | OMNI-557 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-522 (OMNI-402), link 11239 | DL-502 | OMNI-557 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-523 (OMNI-403), link 11240 | DL-502 | OMNI-557 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-524 (OMNI-422), link 11241 | DL-502 | OMNI-557 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-525 (OMNI-423), link 11242 | DL-502 | OMNI-557 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-526 (OMNI-424), link 11243 | DL-502 | OMNI-557 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-527 (OMNI-425), link 11244 | DL-502 | OMNI-557 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-528 (OMNI-428), link 11245 | DL-502 | OMNI-557 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-529 (OMNI-432), link 11246 | DL-502 | OMNI-557 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-530 (OMNI-434), link 11248 | DL-502 | OMNI-557 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-531 (OMNI-436), link 11251 | DL-502 | OMNI-557 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-508 (OMNI-378), link 11254 | DL-503 | OMNI-563 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-509 (OMNI-382), link 11256 | DL-503 | OMNI-563 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-515 (OMNI-388), link 11257 | DL-503 | OMNI-563 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-516 (OMNI-389), link 11258 | DL-503 | OMNI-563 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-517 (OMNI-397), link 11259 | DL-503 | OMNI-563 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-518 (OMNI-398), link 11260 | DL-503 | OMNI-563 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-521 (OMNI-401), link 11261 | DL-503 | OMNI-563 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-522 (OMNI-402), link 11262 | DL-503 | OMNI-563 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-523 (OMNI-403), link 11263 | DL-503 | OMNI-563 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-526 (OMNI-424), link 11264 | DL-503 | OMNI-563 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-527 (OMNI-425), link 11265 | DL-503 | OMNI-563 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-528 (OMNI-428), link 11266 | DL-503 | OMNI-563 | OK
+- 2026-12-19 22:02:52 | Đặng Hải Đăng | liên kết relates to TC-530 (OMNI-434), link 11267 | DL-503 | OMNI-563 | OK
