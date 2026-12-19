@@ -1274,6 +1274,21 @@ Chạy lặp 5 lần (mỗi lần trước khi chạy nên reset dữ liệu n�
 python tools/tong_hop.py
 ```
 
+**Đẩy tự động kết quả JUnit XML sang AIO Tests (`OMNI-CY-5` – `B12 - Selenium Automation`) ngay sau khi chạy:** đặt token lấy từ *AIO Tests → My Settings → API Token* vào biến môi trường (không lưu vào tệp hay Git), rồi chạy `curl.exe`:
+
+```powershell
+$env:AIO_API_TOKEN = "<token-lay-tu-AIO-Tests-My-Settings>"
+curl.exe -X POST "https://tcms.aiojiraapps.com/aio-tcms/api/v1/project/OMNI/testcycle/OMNI-CY-5/import/results?type=JUnit" `
+  -H "Authorization: AioAuth $env:AIO_API_TOKEN" `
+  -H "Accept: application/json" `
+  -F "file=@bao_cao/ket_qua_1.xml" `
+  -F "createNewRun=true" `
+  -F "addCaseToCycle=true" `
+  -F "createCase=true"
+```
+
+*(Đổi `createNewRun=false` nếu muốn ghi đè lần chạy hiện tại thay vì tạo thêm Run mới; nếu chạy lặp 5 lần có thể ghép vào cuối vòng lặp `ForEach-Object` để cập nhật trạng thái lên AIO Tests ngay sau mỗi lần chạy.)*
+
 Nếu PowerShell chặn `Activate.ps1`: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` rồi chạy lại.
 
 ### B12d – Kiểm tra tuân thủ Page Object (người khác Quân chạy)
@@ -1305,7 +1320,7 @@ Page Object dùng · Lệnh chạy · Tiền điều kiện môi trường · Ng
 Ca thất bại ổn định trùng Bug đã có → liên kết; thất bại mới → mục "Cần kiểm tay trước khi báo lỗi" (không tự tạo Bug).
 ```
 
-**Xong khi:** B12d kết luận Đạt; mọi KBA trên Jira có số liệu thật.
+**Xong khi:** B12d kết luận Đạt; mọi KBA trên Jira có số liệu thật và kết quả JUnit XML đã được đẩy vào Cycle Automation (`OMNI-CY-5`) trên AIO Tests.
 
 ## B13. Chỉ số và cập nhật rủi ro
 
