@@ -1,4 +1,4 @@
-﻿# Nhật ký ghi Jira
+# Nhật ký ghi Jira
 
 | Thời gian | Người | Thao tác | Mã nghiệp vụ | Khoá Jira | Kết quả |
 |---|---|---|---|---|---|
@@ -1899,3 +1899,6 @@
 - 2026-12-19 23:05:00 | Lê Quang Trường | liên kết (relates to), link 11552 | DL-104 ↔ TC-124 | OMNI-604 ↔ OMNI-528 | OK
 - 2026-12-19 23:05:00 | Lê Quang Trường | liên kết (relates to), link 11553 | DL-104 ↔ TC-128 | OMNI-604 ↔ OMNI-532 | OK
 - 2026-12-19 23:05:00 | Lê Quang Trường | liên kết (relates to), link 11554 | DL-104 ↔ TC-129 | OMNI-604 ↔ OMNI-533 | OK
+
+## 2026-12-19 22:22 – Nguyễn Phan Anh – J-PUSH B7 hộp trắng Jest (space `OMNI`)
+- Tạo 5 Hàm hộp trắng (`WB-F01`→`OMNI-605`, `WB-F02`→`OMNI-606`, `WB-F03`→`OMNI-607`, `WB-F04`→`OMNI-608`, `WB-F05`→`OMNI-609`) kèm đủ trường `N, E, V(G), Số đường cơ bản, % câu lệnh, % nhánh` + 18 liên kết `Relates` tới các `YC` liên quan → **Thành công**.
