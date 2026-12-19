@@ -2,8 +2,8 @@
 buoc: B2c
 cum: C4
 nguoi_viet: Hà Doãn Quân
-trang_thai: CHO_RA_SOAT
-nguoi_ra_soat:
+trang_thai: DAT
+nguoi_ra_soat: Đặng Hải Đăng
 ---
 
 # B2c – User Story – Cụm C4 (Voucher)

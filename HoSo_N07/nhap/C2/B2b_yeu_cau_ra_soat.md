@@ -5,7 +5,7 @@ ban_nhap: HoSo_N07/nhap/C2/B2b_yeu_cau.md
 nguoi_viet: Hà Doãn Quân
 nguoi_ra_soat: Đặng Hải Đăng
 ngay: 19/12/2026
-ket_luan: CAN_SUA
+ket_luan: CAN_SUA (lần rà 2)
 ---
 
 # Rà soát bản nháp B2b cụm C2
@@ -31,3 +31,18 @@ Phần lớn bản nháp tốt. Mã YC, LN, NV đúng dải 2xx. Giá trị Lo�
 ## Kết luận
 
 CAN_SUA. Ba điểm Phải sửa đều là chỗ dữ liệu đẩy lên Jira chưa khớp ghi chép: thời lượng phiên, phần shipper của YC-210, và số lần thử của LN-202. Sửa xong thì chuyển lại trạng thái CHO_RA_SOAT. B2c của C2 dựa trên B2b, nên tôi sẽ rà sau khi B2b đạt.
+
+## Lần rà 2 (19/12/2026, bản sửa ở commit a11c58d)
+
+Quân đã sửa đủ các góp ý nội dung. LN-202 còn 1 lần thử. YC-210 có thêm dòng 17:10 thử bằng shipper. LN-203 có nguồn `init_schema.sql:145`. YC-204 tách rõ phần đọc từ CNPM và phần quan sát. NV-206 và NV-207 được thêm. Chú thích ở `admin.js:397` khớp với điều NV-206 nêu. Thời lượng phiên đã khớp giờ trong ghi chép.
+
+Còn một điểm. Ở P-C2-1, giờ của bảy dòng quan sát bị đổi sau lần rà 1. Dòng thêm vào giỏ đổi từ 16:31 sang 16:29, dòng vip đổi từ 16:32 sang 16:29, và phiên kết thúc lúc 16:30 thay vì 16:33. Mục Lịch sử sửa ghi lý do là để "khớp tệp ghi chép không chồng giờ". Như vậy giờ mới được chỉnh cho khỏi chồng nhau, chứ không lấy từ một nguồn nào. Ghi chép là bằng chứng gốc, nên giờ của từng dòng không được chỉnh sau phiên nếu không có căn cứ.
+
+| Vị trí | Tiêu chí | Vấn đề | Đề xuất | Mức |
+|---|---|---|---|---|
+| Ghi chép P-C2-1, các dòng 16:26 đến 16:30; B2b mục P-C2-1 | (1) Có nguồn | Giờ quan sát bị đổi sau rà soát để tránh chồng giờ, không nêu nguồn của giờ mới. | Nếu có căn cứ như giờ tạo ảnh hay lịch sử trình duyệt thì ghi nguồn đó vào ghi chép. Nếu không có, trả lại giờ gốc 16:27 đến 16:33, giữ thời lượng thật, và ghi một câu rằng P-C2-1 và P-C2-2 chạy xen nhau từ 16:30 đến 16:33. | Phải sửa |
+| Đầu hai tệp ghi chép | (1) Có nguồn | Ghi chép nói đã chạy seed_qa.sql trước 16:26. Lúc 16:45, CSDL dùng cho phiên C5 vẫn còn 140 đơn, tức là chưa chạy seed. | Cần xác minh Quân dùng CSDL Supabase nào và chạy seed lúc nào. Ghi rõ vào phần Môi trường. | Nên sửa |
+
+## Kết luận lần rà 2
+
+CAN_SUA. Chỉ còn một điểm Phải sửa là nguồn của giờ quan sát trong P-C2-1. Phiên ngắn hoặc chạy xen nhau vẫn chấp nhận được, miễn là ghi đúng. Sửa xong chuyển lại CHO_RA_SOAT.

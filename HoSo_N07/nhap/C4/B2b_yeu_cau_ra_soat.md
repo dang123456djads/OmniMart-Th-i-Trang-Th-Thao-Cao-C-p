@@ -5,7 +5,7 @@ ban_nhap: HoSo_N07/nhap/C4/B2b_yeu_cau.md
 nguoi_viet: Hà Doãn Quân
 nguoi_ra_soat: Đặng Hải Đăng
 ngay: 19/12/2026
-ket_luan: CAN_SUA
+ket_luan: DAT (lần rà 2)
 ---
 
 # Rà soát bản nháp B2b cụm C4
@@ -34,3 +34,19 @@ Mã YC, LN, NV đúng dải 4xx. Giá trị chọn đúng D6. Thống kê khớp
 ## Kết luận
 
 CAN_SUA. Hai điểm Phải sửa giống với B2b C2: thời lượng phiên không khớp giờ ghi chép, và YC phân quyền khẳng định cho những vai chưa thử. Sửa xong thì chuyển lại trạng thái CHO_RA_SOAT. B2c C4 dựa trên bản này nên sẽ rà sau khi B2b đạt.
+
+## Lần rà 2 (19/12/2026, bản sửa ở commit a11c58d)
+
+Quân đã sửa đủ hai điểm Phải sửa. Thời lượng P-C4-1 là 8 phút và P-C4-2 là 4 phút, khớp giờ trong ghi chép. Giờ của các dòng quan sát giữ nguyên như lần rà 1, chỉ thêm dòng mới. YC-408 có thêm dòng 17:10 thử bằng cskh và shipper, cả hai nhận 403. Các góp ý nên sửa cũng đã làm: NV-403 nói rõ API sửa vẫn chạy qua `vouchers.js:89`, YC-404 tách thông báo quan sát được với mã HTTP đọc từ mã nguồn, và NV-406 được thêm cho lỗi tải lại `/checkout`.
+
+Tôi mở `Checkout.jsx` để kiểm lý do NV-406. Dòng 48 đến 52 chuyển về `/login` ngay khi `user` rỗng và không chờ biến `loading` của `AuthContext.jsx:8`. Lý do Quân nêu là đúng, chỉ chưa ghi nguồn.
+
+| Vị trí | Tiêu chí | Vấn đề | Đề xuất | Mức |
+|---|---|---|---|---|
+| NV-406, mục Vì sao | (1) Có nguồn | Lý do nêu đúng nhưng chưa trích mã. | Thêm nguồn `WebClient/src/pages/Checkout.jsx:48-52` và `context/AuthContext.jsx:8`. | Nên sửa |
+| Ghi chép P-C4-1 phần đầu | (1) Có nguồn | Phần đầu ghi bắt đầu 16:34 nhưng dòng đầu tiên ghi 16:35. | Thống nhất một giờ bắt đầu. | Nên sửa |
+| Đầu hai tệp ghi chép | (1) Có nguồn | Ghi chép nói đã chạy seed_qa.sql. Lúc 16:45, CSDL dùng cho phiên C5 vẫn còn 140 đơn, tức là chưa chạy seed. | Cần xác minh Quân dùng CSDL Supabase nào và chạy seed lúc nào. | Nên sửa |
+
+## Kết luận lần rà 2
+
+DAT. Không còn điểm Phải sửa. Ba điểm Nên sửa có thể sửa trước khi đẩy Jira. Bước tiếp theo là rà B2c của C4.
