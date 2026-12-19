@@ -2,8 +2,8 @@
 buoc: B1
 cum: CHUNG
 nguoi_viet: Trương Nguyễn Chí Nguyên
-trang_thai: CHO_RA_SOAT
-nguoi_ra_soat:
+trang_thai: DAT
+nguoi_ra_soat: Đặng Hải Đăng
 ---
 
 # Bản nháp B1 – Thông tin hệ thống, Epic cụm, Nhật ký quyết định
