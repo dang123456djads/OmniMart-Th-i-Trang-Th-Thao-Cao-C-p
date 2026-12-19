@@ -72,6 +72,7 @@ def test_TC_209_customer_xem_tab_yeu_thich_rong(logged_in_customer, profile_page
 def test_TC_211_admin_tao_san_pham_hop_le_TEST_SP_01(logged_in_admin, admin_products_page):
     msg = admin_products_page.open_products().create_product("TEST_SP_01", "250000")
     assert "thành công" in msg.lower()
+    admin_products_page.open_products().delete_product_two_step("TEST_SP_01")
 
 
 @pytest.mark.extended
