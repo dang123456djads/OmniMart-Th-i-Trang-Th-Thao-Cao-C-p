@@ -38,6 +38,35 @@ STATUS_MAP = {
     "Bỏ qua": "Not Run",
 }
 
+FIVE_MEMBER_ACCOUNTS = {
+    "Trường Lê Quang": "712020:ba63e6ba-cf74-47ea-a1e7-ab16f3607e72",
+    "Hà Doãn Quân": "712020:dcb8e3e1-c408-4917-882c-6b96931de97f",
+    "Chí Nguyên": "712020:fa251b1c-c51d-4104-a03c-beeddeeffffc",
+    "Phan Anh Nguyễn": "712020:baa94501-6da2-4ec1-ab11-20e6481a5056",
+    "Hải Đăng Đặng": "712020:c14afa79-fdbb-492d-9289-a72be2595030",
+}
+
+
+def resolve_five_member_owner(tc_code: str) -> Tuple[str, str]:
+    """Phân công gốc đủ 5 thành viên (40 + 36 + 31 + 30 + 27 = 164 ca)."""
+    m = re.match(r"TC-(\d+)$", tc_code)
+    if not m:
+        return "", ""
+    n = int(m.group(1))
+    if n == 0 or (101 <= n <= 139):
+        name = "Trường Lê Quang"
+    elif (311 <= n <= 325) or (401 <= n <= 420) or n == 530:
+        name = "Hà Doãn Quân"
+    elif (201 <= n <= 218) or (301 <= n <= 310) or n in (518, 529, 531):
+        name = "Chí Nguyên"
+    elif (601 <= n <= 615) or (701 <= n <= 715):
+        name = "Phan Anh Nguyễn"
+    elif (501 <= n <= 517) or (519 <= n <= 528):
+        name = "Hải Đăng Đặng"
+    else:
+        return "", ""
+    return name, FIVE_MEMBER_ACCOUNTS[name]
+
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 JIRA_DIR = os.path.dirname(SCRIPT_DIR)
 SNAPSHOT_DIR = os.path.join(JIRA_DIR, "snapshot", "latest")
@@ -161,10 +190,12 @@ def build_sync_plan(
             desc_txt = desc_txt[:497] + "..."
 
         assignee = (r.get("assignee") or {}).get("displayName", "")
+        assignee_id = (r.get("assignee") or {}).get("accountId", "")
         plan[tc] = {
             "tc_code": tc,
             "run_jira_key": r.get("key"),
             "assignee": assignee,
+            "assignee_id": assignee_id,
             "jira_status": jira_res or "(trống)",
             "aio_status": aio_status,
             "comment": f"[{r.get('key')}] {desc_txt}" if desc_txt else f"Synced from Jira {r.get('key')}",
@@ -258,12 +289,22 @@ def fetch_cycle_runs(project: str, cycle: str, token: str) -> Dict[str, Dict[str
                     if dk:
                         cur_defects.append(dk)
 
+            cur_assigned = (
+                item.get("assignedToID")
+                or item.get("assignedTo")
+                or (item.get("assignedToUser") or {}).get("accountId")
+                or ""
+            )
+            if isinstance(cur_assigned, dict):
+                cur_assigned = cur_assigned.get("accountId") or cur_assigned.get("ID") or ""
+
             tc_map[tc_code] = {
                 "testCaseKey": tc_key,
                 "testRunId": run_id,
                 "title": title,
                 "currentStatus": cur_status,
                 "currentDefects": sorted(set(cur_defects)),
+                "currentAssignedTo": str(cur_assigned or ""),
             }
 
         is_last = isinstance(data, dict) and data.get("isLast") is True
@@ -281,6 +322,7 @@ def main() -> int:
     parser.add_argument("--cycle", default=DEFAULT_CYCLE, help="Khoá Cycle AIO Tests (mặc định: OMNI-CY-4)")
     parser.add_argument("--refresh-jira", action="store_true", help="Kéo dữ liệu mới nhất từ Jira bằng twg trước khi đồng bộ")
     parser.add_argument("--assignee", default="", help="Chỉ lọc đồng bộ theo tên hiển thị Assignee (tuỳ chọn)")
+    parser.add_argument("--assign-5-members", action="store_true", help="(THỬ NGHIỆM) Gửi kèm assignedToID theo phân công cụm gốc 40/36/31/30/27. Lưu ý: đã kiểm 20/12/2026, endpoint POST .../testrun BỎ QUA trường này -> gán người phải làm trên UI AIO (Cycle -> Execution -> cột Assignee).")
     parser.add_argument("--force", action="store_true", help="Ghi đè kể cả ca đã khớp trạng thái và defect trên AIO Tests")
     parser.add_argument("--delay", type=float, default=1.1, help="Số giây nghỉ giữa mỗi lần gọi API ghi (mặc định: 1.1s để tránh 429)")
     parser.add_argument("--dry-run", action="store_true", help="Chỉ in kế hoạch đồng bộ, không gọi API ghi lên AIO Tests")
@@ -292,6 +334,13 @@ def main() -> int:
 
     runs, bugs = load_jira_data(args.refresh_jira)
     plan = build_sync_plan(runs, bugs)
+
+    if args.assign_5_members:
+        for tc, item in plan.items():
+            owner_name, owner_id = resolve_five_member_owner(tc)
+            if owner_id:
+                item["assignee"] = owner_name
+                item["assignee_id"] = owner_id
 
     if args.assignee:
         needle = args.assignee.lower()
@@ -342,11 +391,13 @@ def main() -> int:
             skipped += 1
             continue
 
-        # Bỏ qua nếu đã khớp hoàn toàn trạng thái và đủ defect
+        # Bỏ qua nếu đã khớp hoàn toàn trạng thái, defect (và assignedTo nếu bật --assign-5-members)
+        assignee_ok = (not args.assign_5_members) or (target.get("currentAssignedTo") == it.get("assignee_id"))
         if (
             not args.force
             and target["currentStatus"] == it["aio_status"]
             and set(it["defects"]).issubset(set(target["currentDefects"]))
+            and assignee_ok
         ):
             unchanged += 1
             continue
@@ -364,6 +415,8 @@ def main() -> int:
                 else it["aio_status"]
             )
             b: Dict[str, Any] = {"testRunStatus": st_val}
+            if args.assign_5_members and it.get("assignee_id"):
+                b["assignedToID"] = it["assignee_id"]
             if it["aio_status"] in ("Failed", "Blocked") and it["comment"]:
                 b["comments"] = [it["comment"]]
             if it["defects"]:
