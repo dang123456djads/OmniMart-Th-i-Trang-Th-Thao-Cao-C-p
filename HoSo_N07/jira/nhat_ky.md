@@ -242,3 +242,5 @@
 - 2026-12-20 09:49:21 | Đặng Hải Đăng | sửa (Tài liệu) cập nhật D9 13/13 Đã đủ (Selenium -m core 14/14 từ .venv sạch) | DOC-08 | OMNI-821 | OK
 | 2026-12-20 09:56:43 | Trương Nguyễn Chí Nguyên | Bulk transition -> Done (15 work types != Bug) | 736 items | OMNI | Thành công (giữ nguyên 26 Bug ở CONFIRMED) |
 | 2026-12-20 11:06:00 | Trương Nguyễn Chí Nguyên | Sửa (làm sạch mô tả DOC-08, bỏ mục tự kiểm bản nháp, cập nhật 762 items / Workflow / AIO Tests) | DOC-08 | OMNI-821 | Thành công |
+
+- **2026-12-20 17:24 – Hà Doãn Quân – B12 (Đồng bộ KBA mở rộng & AIO Tests OMNI-CY-5):** Import `ket_qua_full_103.xml` sạch (94 Passed / 9 Failed) vào `OMNI-CY-5` và cập nhật `OMNI-814`..`OMNI-820` (`OMNI-816`, `OMNI-818`, `OMNI-820` → `Số lần đạt = 1`, đồng bộ thời gian chạy và đính kèm `ket_qua_full_103.xml`).
