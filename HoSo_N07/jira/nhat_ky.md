@@ -207,3 +207,26 @@
 | 2026-12-20 08:28:00 | Trương Nguyễn Chí Nguyên | Cập nhật Assignee (-> Chí Nguyên) | — | OMNI-810 | Thành công |
 | 2026-12-20 08:28:02 | Trương Nguyễn Chí Nguyên | Cập nhật Assignee (-> Chí Nguyên) | — | OMNI-811 | Thành công |
 | 2026-12-20 08:29:55 | Trương Nguyễn Chí Nguyên | Tạo (Tài liệu) | DOC-07 | OMNI-813 | Thành công |
+| 2026-12-20 08:59:39 | Trương Nguyễn Chí Nguyên | Tạo (Kịch bản tự động) | KBA-06 | OMNI-814 | Thành công (18/19 pass) |
+| 2026-12-20 08:59:39 | Trương Nguyễn Chí Nguyên | Đính kèm XML | KBA-06 | OMNI-814 | Thành công (ket_qua_full_103.xml) |
+| 2026-12-20 08:59:39 | Trương Nguyễn Chí Nguyên | Liên kết 19 TC (relates to) | KBA-06 | OMNI-814 | Thành công |
+| 2026-12-20 08:59:47 | Trương Nguyễn Chí Nguyên | Tạo (Kịch bản tự động) | KBA-07 | OMNI-815 | Thành công (11/13 pass) |
+| 2026-12-20 08:59:47 | Trương Nguyễn Chí Nguyên | Đính kèm XML | KBA-07 | OMNI-815 | Thành công (ket_qua_full_103.xml) |
+| 2026-12-20 08:59:47 | Trương Nguyễn Chí Nguyên | Liên kết 13 TC (relates to) | KBA-07 | OMNI-815 | Thành công |
+| 2026-12-20 08:59:55 | Trương Nguyễn Chí Nguyên | Tạo (Kịch bản tự động) | KBA-08 | OMNI-816 | Thành công (10/11 pass) |
+| 2026-12-20 08:59:55 | Trương Nguyễn Chí Nguyên | Đính kèm XML | KBA-08 | OMNI-816 | Thành công (ket_qua_full_103.xml) |
+| 2026-12-20 08:59:55 | Trương Nguyễn Chí Nguyên | Liên kết 11 TC (relates to) | KBA-08 | OMNI-816 | Thành công |
+| 2026-12-20 09:00:02 | Trương Nguyễn Chí Nguyên | Tạo (Kịch bản tự động) | KBA-09 | OMNI-817 | Thành công (6/11 pass) |
+| 2026-12-20 09:00:02 | Trương Nguyễn Chí Nguyên | Đính kèm XML | KBA-09 | OMNI-817 | Thành công (ket_qua_full_103.xml) |
+| 2026-12-20 09:00:02 | Trương Nguyễn Chí Nguyên | Liên kết 11 TC (relates to) | KBA-09 | OMNI-817 | Thành công |
+| 2026-12-20 09:00:09 | Trương Nguyễn Chí Nguyên | Tạo (Kịch bản tự động) | KBA-10 | OMNI-818 | Thành công (15/16 pass) |
+| 2026-12-20 09:00:09 | Trương Nguyễn Chí Nguyên | Đính kèm XML | KBA-10 | OMNI-818 | Thành công (ket_qua_full_103.xml) |
+| 2026-12-20 09:00:09 | Trương Nguyễn Chí Nguyên | Liên kết 16 TC (relates to) | KBA-10 | OMNI-818 | Thành công |
+| 2026-12-20 09:00:16 | Trương Nguyễn Chí Nguyên | Tạo (Kịch bản tự động) | KBA-11 | OMNI-819 | Thành công (9/12 pass) |
+| 2026-12-20 09:00:16 | Trương Nguyễn Chí Nguyên | Đính kèm XML | KBA-11 | OMNI-819 | Thành công (ket_qua_full_103.xml) |
+| 2026-12-20 09:00:16 | Trương Nguyễn Chí Nguyên | Liên kết 12 TC (relates to) | KBA-11 | OMNI-819 | Thành công |
+| 2026-12-20 09:00:24 | Trương Nguyễn Chí Nguyên | Tạo (Kịch bản tự động) | KBA-12 | OMNI-820 | Thành công (5/7 pass) |
+| 2026-12-20 09:00:24 | Trương Nguyễn Chí Nguyên | Đính kèm XML | KBA-12 | OMNI-820 | Thành công (ket_qua_full_103.xml) |
+| 2026-12-20 09:00:24 | Trương Nguyễn Chí Nguyên | Liên kết 7 TC (relates to) | KBA-12 | OMNI-820 | Thành công |
+| 2026-12-20 09:00:30 | Trương Nguyễn Chí Nguyên | Sửa (DOC-05 tự động hoá 62,80%) | DOC-05 | OMNI-811 | Thành công |
+| 2026-12-20 09:00:30 | Trương Nguyễn Chí Nguyên | Sửa (DOC-07 tự động hoá 62,80%) | DOC-07 | OMNI-813 | Thành công |

@@ -77,7 +77,7 @@ Nhóm 07 đã hoàn thành trọn vẹn đợt kiểm thử hệ thống **OmniM
 | Mật độ lỗi (`Bug / YC`) | `0,277` Bug/YC | — | Cao nhất ở C3 (`0,500`) & C6 (`0,444`) |
 | Chỉ số nghiêm trọng (`DSI`) | `2,69 / 4,00` | — | Mức rủi ro cao |
 | Phủ nhánh trung bình hộp trắng (`WB-F01`–`05`) | `99,69%` | `≥ 80%` | **Vượt mục tiêu** |
-| Tự động hoá Selenium (`B12`) | `14 / 164` (`8,54%`, 5 KBA) | Ổn định 5/5 lần | **Đạt** (`OMNI-CY-5`: `14/14`) |
+| Tự động hoá Selenium (`B12`) | `103 / 164` (`62,80%`, 12 KBA) | Ổn định 5/5 lần | **Đạt** (`OMNI-CY-5`: `14/14`) |
 
 ---
 
@@ -188,5 +188,5 @@ Tất cả **26/26 Bug hợp lệ** hiện đều ở trạng thái **`CONFIRMED
 | Thực thi L1 | `164/164` (`127 Đạt`, `37 Không đạt`, `0 Bị chặn` · `77,44%`) | `Lần chạy` (`OMNI-615`–`800`), `[DOC-05]` (`OMNI-811`) |
 | Bug hợp lệ | `26/26 CONFIRMED` (`5 Nghiêm trọng`, `11 Cao`, `7 Trung bình`, `3 Thấp`, `DSI = 2,69`) | `Bug` (`OMNI-710`–`810`) |
 | Hộp trắng (B7) | `5` hàm `WB-F01`–`05`, phủ nhánh TB `99,69%` | `OMNI-605`–`609` |
-| Selenium (B12) | `5` KBA (`14` ca core), ổn định `5/5` lần đạt (`100%`) | `OMNI-758`–`762`, AIO `OMNI-CY-5` |
+| Selenium (B12) | `12` KBA (`103/164` = `62,80%`: 5 KBA core 5/5 ổn định + 7 KBA mở rộng `83/103` Passed) | `OMNI-758`–`762`, AIO `OMNI-CY-5` |
 | Rủi ro | `8` RR (`RR-01`–`08`) đã giảm điểm sau L1 (`3–5` điểm) | `OMNI-242`–`249` |

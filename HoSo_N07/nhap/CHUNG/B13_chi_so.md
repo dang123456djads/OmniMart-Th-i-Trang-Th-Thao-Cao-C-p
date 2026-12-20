@@ -36,7 +36,7 @@ nguoi_ra_soat:
 | Mật độ lỗi (`Defect Density`) | `Bug hợp lệ ÷ tổng YC` (`26 ÷ 94`) | **`0,277` Bug/YC** | — | Cao nhất ở cụm C3 (`0,500`) và C6 (`0,444`) — 2 khu vực xử lý tính tiền/VIP phức tạp nhất. |
 | Tốc độ phát hiện lỗi (`Bug/giờ`) | `Bug hợp lệ ÷ tổng giờ` (`26 ÷ 5,51`) | **`4,72` Bug/giờ** | — | Tính trên `5,51` giờ ghi nhận trên Jira (`159,34` phút chạy L1 + `171` phút khám phá; mục 8 `cau_hinh_nhom.md` chưa chốt giờ làm ngoài nên tính = `0`). |
 | Chỉ số mức nghiêm trọng (`DSI`) | `(4×5 + 3×11 + 2×7 + 1×3) ÷ 26` (`70 ÷ 26`) | **`2,69` / 4,00** | — | Mức rủi ro chất lượng cao (trên trung bình `2,0`), hệ thống chưa đủ điều kiện phát hành nếu chưa khắc phục 5 Bug Nghiêm trọng. |
-| Tỷ lệ tự động hoá (Selenium B12) | `TC có KBA ÷ tổng TC` (`14 ÷ 164`) | **`8,54%`** (`14/164`) | Đạt phạm vi B12 | 5 KBA cốt lõi (`OMNI-758`–`762`, 14 ca) chạy lặp 5/5 lần ổn định 100%, đã đồng bộ Cycle `OMNI-CY-5` trên AIO Tests. |
+| Tỷ lệ tự động hoá (Selenium B12) | `TC có KBA ÷ tổng TC` (`103 ÷ 164`) | **`62,80%`** (`103/164`) | Đạt phạm vi B12 | 12 KBA (`KBA-01`–`05` cốt lõi 14 ca chạy lặp 5/5 ổn định 100% + `KBA-06`–`12` mở rộng 89 ca; lượt quét full 103 ca đạt `83/103` Passed, bắt đúng 9 lỗi sản phẩm thật). |
 | Phủ nhánh trung bình hộp trắng | Trung bình `Phủ nhánh %` của `WB-F01`–`WB-F05` | **`99,69%`** | **Đạt** (ngưỡng `≥ 80%`) | 4/5 hàm đạt 100% nhánh, `WB-F02` đạt `98,46%` (Jest + Supertest). |
 | Thời gian sửa / DRE / Tỷ lệ mở lại | — | `Không áp dụng` | — | Nhóm chỉ thực hiện kiểm thử, không sửa mã nguồn sản phẩm. |
 
