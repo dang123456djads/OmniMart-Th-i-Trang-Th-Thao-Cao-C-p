@@ -52,7 +52,7 @@
 - Báo cáo: --junitxml (không thêm plugin)
 
 ## 8. Giờ làm ngoài thời gian chạy (tính chỉ số lỗi/giờ)
-- Tổng giờ ước lượng ngoài sổ Jira: CHƯA CHỐT (điền ở B13)
+- Tổng giờ ước lượng ngoài sổ Jira: 8 (điền ở B13)
 
 ## 9. User Story (bắt buộc theo yêu cầu giảng viên)
 
