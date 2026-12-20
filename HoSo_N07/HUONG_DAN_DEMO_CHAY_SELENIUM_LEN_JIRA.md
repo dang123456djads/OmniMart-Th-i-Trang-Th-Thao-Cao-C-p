@@ -99,9 +99,9 @@ $env:HEADLESS = "0"   # Đổi thành "1" nếu muốn chạy ẩn cho nhanh
 $env:HEADLESS = "1"
 .\.venv\Scripts\python -m pytest -v --junitxml=bao_cao/ket_qua_full_103.xml
 ```
-- **Kết quả mong đợi:** **`83 passed, 20 failed`** trong khoảng `13 – 14` phút.
-- **Giải thích ngay cho cô nếu thấy 20 ca `FAILED`:**  
-  > *"20 ca Failed không phải lỗi script, mà là **các ca đang bắt đúng các Bug thật trên hệ thống OmniMart chưa được Dev sửa** (như `BUG-401`, `BUG-303`, `BUG-603`, `BUG-604`, `BUG-203`...). Mỗi ca Failed đều được fixture `conftest.py` tự động chụp ảnh màn hình lưu tại `bao_cao/anh_loi/` theo đúng quy tắc P10."*
+- **Kết quả mong đợi:** **`94 passed, 9 failed`** trong khoảng `13 – 14` phút (trên CSDL đã nạp `seed_qa.sql` sạch trong ngày).
+- **Giải thích ngay cho cô nếu thấy 9 ca `FAILED`:**  
+  > *"9 ca Failed không phải lỗi script, mà là **các ca đang bắt đúng 9 lỗi sản phẩm thật trên hệ thống OmniMart chưa được Dev sửa** (`TC-107`, `TC-207`, `TC-208`, `TC-416..418`, `TC-607`, `TC-608`, `TC-613`, gắn với `BUG-401`, `BUG-303`, `BUG-603`, `BUG-604`, `BUG-203`...). Mỗi ca Failed đều được fixture `conftest.py` tự động chụp ảnh màn hình lưu tại `bao_cao/anh_loi/` theo đúng quy tắc P10."*
 
 ### Kịch bản 3 (Khi cô chỉ định chạy thử 1 cụm bất kỳ — ~20 đến 40 giây)
 ```powershell
