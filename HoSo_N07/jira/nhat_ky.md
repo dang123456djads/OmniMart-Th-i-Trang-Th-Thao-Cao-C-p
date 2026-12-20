@@ -240,3 +240,5 @@
 - 2026-12-20 09:27:08 | Đặng Hải Đăng | đính kèm | coverage_lcov.zip | OMNI-609 | HTTP 200
 - 2026-12-20 09:27:28 | Đặng Hải Đăng | tạo (Tài liệu) | DOC-08 | OMNI-821 | OK (Loại tài liệu = Danh mục kiểm tra)
 - 2026-12-20 09:49:21 | Đặng Hải Đăng | sửa (Tài liệu) cập nhật D9 13/13 Đã đủ (Selenium -m core 14/14 từ .venv sạch) | DOC-08 | OMNI-821 | OK
+| 2026-12-20 09:56:43 | Trương Nguyễn Chí Nguyên | Bulk transition -> Done (15 work types != Bug) | 736 items | OMNI | Thành công (giữ nguyên 26 Bug ở CONFIRMED) |
+| 2026-12-20 11:06:00 | Trương Nguyễn Chí Nguyên | Sửa (làm sạch mô tả DOC-08, bỏ mục tự kiểm bản nháp, cập nhật 762 items / Workflow / AIO Tests) | DOC-08 | OMNI-821 | Thành công |
