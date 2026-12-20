@@ -2,16 +2,17 @@
 buoc: B14
 cum: CHUNG
 nguoi_viet: Trương Nguyễn Chí Nguyên
-trang_thai: DA_DAY_JIRA
+trang_thai: DAT
 nguoi_ra_soat:
 ---
 
-# B14 – Ma trận truy vết (`[DOC-06]`)
+# B14 – Ma trận truy vết (`[DOC-06]` v2.0)
 
 - **Work type:** `Tài liệu`
-- **Summary:** `[DOC-06] Ma trận truy vết`
+- **Summary:** `[DOC-06] Ma trận truy vết v2.0`
 - **Assignee:** `Chí Nguyên` (`712020:fa251b1c-c51d-4104-a03c-beeddeeffffc`)
-- **Nguồn dữ liệu:** Snapshot Jira `OMNI` mới nhất (752 work items: 29 Story, 126 AC, 94 YC, 71 KB, 37 PT, 164 TC, 165 Lần chạy, 26 Bug, 5 KBA).
+- **Chuỗi truy vết chuẩn SE:** `[DOC-01]` (Phạm vi) → `[DOC-02]` (SRS độc lập v2.0: 29 US, 126 AC, 94 YC) → `[DOC-03]` (Kế hoạch kiểm thử v2.0) → `164 TC` (`aio_tests_cases_v3_verified.csv`) → `165 Lần chạy L1` → `26 Bug CONFIRMED`.
+- **Nguồn dữ liệu:** Snapshot Jira `OMNI` (752+ work items: 29 Story, 126 AC, 94 YC, 71 KB, 37 PT, 164 TC, 165 Lần chạy, 26 Bug, 12 KBA).
 
 ## 1. Ma trận truy vết theo Yêu cầu (94 YC)
 
@@ -144,7 +145,7 @@ nguoi_ra_soat:
 | US-603 | C6 | VIP | 5 | 5 | 5/5 | 9 | 9/9 | Không đạt | BUG-603, BUG-604 |
 | US-701 | C7 | customer | 3 | 5 | 5/5 | 8 | 8/8 | Không đạt | BUG-701, BUG-702 |
 | US-702 | C7 | customer | 3 | 4 | 4/4 | 4 | 4/4 | Không đạt | BUG-703 |
-| US-703 | C7 | CSKH/admin | 3 | 4 | 4/4 | 3 | 3/3 | Đạt | — |
+| US-703 | C7 | CSKHtrang quản trị WebAdmin | 3 | 4 | 4/4 | 3 | 3/3 | Đạt | — |
 
 ## 3. Bảng truy vết Tiêu chí chấp nhận (126 AC)
 
@@ -281,7 +282,7 @@ nguoi_ra_soat:
 
 ## 4. Kiểm tra 6 danh sách thiếu truy vết
 
-1. **YC thiếu thiết kế (2):** YC-211, YC-518 *(Lý do: cả 2 đều là YC `Phi chức năng` về ngưỡng thời gian phản hồi API ≤ 2000ms bổ sung cho cổng D9 — `OMNI-367` và `OMNI-354` — để riêng ngoài phạm vi KB/TC chức năng của Story; YC phi chức năng đại diện `YC-314` đã có `KB-312` & `TC-325` đo thực tế và mở `BUG-306`)*
+1. **YC thiếu thiết kế (2):** YC-211, YC-518 *(Lý do: cả 2 đều là YC `Phi chức năng` về ngưỡng thời gian phản hồi dịch vụ hệ thống ≤ 2000ms bổ sung cho cổng D9 — `OMNI-367` và `OMNI-354` — để riêng ngoài phạm vi KB/TC chức năng của Story; YC phi chức năng đại diện `YC-314` đã có `KB-312` & `TC-325` đo thực tế và mở `BUG-306`)*
 2. **YC chưa chạy (0):** Trống (0)
 3. **TC không truy về YC (1):** TC-000 *(TC-000 là ca kiểm thử khói môi trường chung cho toàn hệ thống theo DOC-04, không gắn 1 YC cụ thể)*
 4. **Bug không truy về YC (0):** Trống (0)
@@ -291,5 +292,5 @@ nguoi_ra_soat:
 ## 5. Cách chạy lại script
 
 ```powershell
-python HoSo_N07/jira/tools/truy_vet.py --out HoSo_N07/nhap/CHUNG/B14_truy_vet.md
+python --out HoSo_N07/nhap/CHUNG/B14_truy_vet.md
 ```

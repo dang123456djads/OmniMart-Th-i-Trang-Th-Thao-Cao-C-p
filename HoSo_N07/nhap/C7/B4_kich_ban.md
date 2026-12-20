@@ -17,17 +17,17 @@ nguoi_ra_soat: Tự duyệt (bỏ qua rà soát theo yêu cầu)
 
 ### KB-701
 - **Work type:** Kịch bản
-- **Summary:** `[KB-701] Gửi đánh giá sản phẩm từ đơn đã hoàn thành và hiển thị công khai trên /product/:id`
+- **Summary:** `[KB-701] Gửi đánh giá sản phẩm từ đơn đã hoàn thành và hiển thị công khai trên trang chi tiết sản phẩm
 - **Trường = giá trị:** `Kỹ thuật = [Lớp tương đương]`; `Số ca dự kiến = 2`; `Ưu tiên kiểm thử = Cao`; `Assignee = Phan Anh Nguyễn`
 - **Parent:** `[C7] Đánh giá & chat hỗ trợ` (`OMNI-66`)
 - **Labels:** `c7`
 - **Description:**
-  - **Tình huống:** Kiểm tra luồng chính khách hàng đánh giá sản phẩm từ đơn hàng `completed` (`/orders/:id`), chuyển nhãn `"Đã đánh giá"`, cập nhật điểm trung bình và hiển thị công khai trên `/product/:id`.
-  - **Vai:** `customer`, `khách chưa đăng nhập`
-  - **US và tiêu chí chấp nhận:** `US-701` (`US-701-AC1`)
-  - **YC liên quan:** `YC-701`
-  - **Lý do chọn kỹ thuật:** Chọn giá trị đại diện lớp hợp lệ (4 sao + nhận xét hợp lệ) cho luồng chính và kiểm tra truy cập công khai.
-  - **Cách tính số ca dự kiến:** `1` ca gửi đánh giá hợp lệ trên đơn `#3` completed + `1` ca xem hiển thị công khai khi chưa đăng nhập = `2` ca.
+ - **Tình huống:** Kiểm tra luồng chính khách hàng đánh giá sản phẩm từ đơn hàng `completed` (trang chi tiết đơn hàng), chuyển nhãn `"Đã đánh giá"`, cập nhật điểm trung bình và hiển thị công khai trên trang chi tiết sản phẩm.
+ - **Vai:** `customer`, `khách chưa đăng nhập`
+ - **US và tiêu chí chấp nhận:** `US-701` (`US-701-AC1`)
+ - **YC liên quan:** `YC-701`
+ - **Lý do chọn kỹ thuật:** Chọn giá trị đại diện lớp hợp lệ (4 sao + nhận xét hợp lệ) cho luồng chính và kiểm tra truy cập công khai.
+ - **Cách tính số ca dự kiến:** `1` ca gửi đánh giá hợp lệ trên đơn `#3` completed + `1` ca xem hiển thị công khai khi chưa đăng nhập = `2` ca.
 
 ### KB-702
 - **Work type:** Kịch bản
@@ -36,40 +36,40 @@ nguoi_ra_soat: Tự duyệt (bỏ qua rà soát theo yêu cầu)
 - **Parent:** `[C7] Đánh giá & chat hỗ trợ` (`OMNI-66`)
 - **Labels:** `c7`
 - **Description:**
-  - **Tình huống:** Kiểm tra ràng buộc dữ liệu đầu vào khi gửi đánh giá qua giao diện và API `POST /reviews`: nhận xét rỗng/toàn khoảng trắng (`NV-701`), thiếu trường, biên `rating` (`0`, `1`, `5`, `6`), `order_id` không tồn tại và gửi trùng `(user, product, order)`.
-  - **Vai:** `customer`
-  - **US và tiêu chí chấp nhận:** `US-701` (`US-701-AC2`, `US-701-AC3`)
-  - **YC liên quan:** `YC-702`
-  - **Lý do chọn kỹ thuật:** Số sao có miền rời rạc `[1, 5]` (biên dưới `0/1`, biên trên `5/6`); các trường bắt buộc và trùng lặp dùng phân hoạch lớp tương đương không hợp lệ.
-  - **Cách tính số ca dự kiến:** `1` UI rỗng/`"   "` + `1` API thiếu trường + `1` API `comment: "   "` + `2` biên ngoài `rating = 0` và `rating = 6` + `1` đánh giá trùng & `order_id` không tồn tại = `6` ca.
+ - **Tình huống:** Kiểm tra ràng buộc dữ liệu đầu vào khi gửi đánh giá qua giao diện và chức năng đánh giá sản phẩm: nhận xét rỗng/toàn khoảng trắng (`NV-701`), thiếu trường, biên `rating` (`0`, `1`, `5`, `6`), `order_id` không tồn tại và gửi trùng `(user, product, order)`.
+ - **Vai:** `customer`
+ - **US và tiêu chí chấp nhận:** `US-701` (`US-701-AC2`, `US-701-AC3`)
+ - **YC liên quan:** `YC-702`
+ - **Lý do chọn kỹ thuật:** Số sao có miền rời rạc `[1, 5]` (biên dưới `0/1`, biên trên `5/6`); các trường bắt buộc và trùng lặp dùng phân hoạch lớp tương đương không hợp lệ.
+ - **Cách tính số ca dự kiến:** `1` UI rỗng/`" "` + `1` dịch vụ hệ thống thiếu trường + `1` dịch vụ hệ thống `comment: " "` + `2` biên ngoài `rating = 0` và `rating = 6` + `1` đánh giá trùng & `order_id` không tồn tại = `6` ca.
 
 ### KB-703
 - **Work type:** Kịch bản
-- **Summary:** `[KB-703] Kiểm tra điều kiện trạng thái đơn hàng và phân quyền API POST /reviews (H-14, IDOR)`
+- **Summary:** `[KB-703] Kiểm tra điều kiện trạng thái đơn hàng và phân quyền chức năng đánh giá sản phẩm (IDOR)`
 - **Trường = giá trị:** `Kỹ thuật = [Chuyển trạng thái, Bảng quyết định, Đoán lỗi]`; `Số ca dự kiến = 4`; `Ưu tiên kiểm thử = Cao`; `Assignee = Phan Anh Nguyễn`
 - **Parent:** `[C7] Đánh giá & chat hỗ trợ` (`OMNI-66`)
 - **Labels:** `c7`
 - **Description:**
-  - **Tình huống:** Kiểm tra quy tắc chỉ đơn `completed` thuộc chính `customer` mới được đánh giá trên cả UI và API `POST /reviews`, bao gồm giả thuyết `H-14` (đơn `pending`), IDOR (đơn của người khác `#5`), vai `shipper` và chưa đăng nhập (`401`).
-  - **Vai:** `customer`, `shipper`, `khách chưa đăng nhập`
-  - **US và tiêu chí chấp nhận:** `US-701` (`US-701-AC4`, `US-701-AC5`)
-  - **YC liên quan:** `YC-701`, `YC-703`
-  - **Lý do chọn kỹ thuật:** Phụ thuộc trạng thái đơn (`pending/shipped/cancelled` vs `completed`) dùng chuyển trạng thái; tổ hợp `token × vai × chủ đơn` dùng bảng quyết định; `H-14` và IDOR dùng đoán lỗi.
-  - **Cách tính số ca dự kiến:** `1` UI ẩn nút đánh giá ở đơn chưa hoàn thành + `1` đoán lỗi `H-14` (API đơn `pending`) + `1` IDOR đơn người khác & vai `shipper` + `1` không token (`401`) = `4` ca.
+ - **Tình huống:** Kiểm tra quy tắc chỉ đơn `completed` thuộc chính `customer` mới được đánh giá trên cả UI và chức năng đánh giá sản phẩm, bao gồm giả thuyết `` (đơn `pending`), IDOR (đơn của người khác `#5`), vai `shipper` và chưa đăng nhập (`từ chối do chưa đăng nhập`).
+ - **Vai:** `customer`, `shipper`, `khách chưa đăng nhập`
+ - **US và tiêu chí chấp nhận:** `US-701` (`US-701-AC4`, `US-701-AC5`)
+ - **YC liên quan:** `YC-701`, `YC-703`
+ - **Lý do chọn kỹ thuật:** Phụ thuộc trạng thái đơn (`pending/shipped/cancelled` vs `completed`) dùng chuyển trạng thái; tổ hợp `phiên đăng nhập × vai × chủ đơn` dùng bảng quyết định; `` và IDOR dùng đoán lỗi.
+ - **Cách tính số ca dự kiến:** `1` UI ẩn nút đánh giá ở đơn chưa hoàn thành + `1` đoán lỗi `` (dịch vụ hệ thống đơn `pending`) + `1` IDOR đơn người khác & vai `shipper` + `1` không phiên đăng nhập (`từ chối do chưa đăng nhập`) = `4` ca.
 
 ### KB-704
 - **Work type:** Kịch bản
-- **Summary:** `[KB-704] Khách gửi tin nhắn hỗ trợ, lưu lịch sử, polling và badge chưa đọc trên FloatingChat`
+- **Summary:** `[KB-704] Khách gửi tin nhắn hỗ trợ, lưu lịch sử, tự động làm mới định kỳ và badge chưa đọc trên hộp chat hỗ trợ nổi
 - **Trường = giá trị:** `Kỹ thuật = [Lớp tương đương, Đoán lỗi]`; `Số ca dự kiến = 4`; `Ưu tiên kiểm thử = Cao`; `Assignee = Phan Anh Nguyễn`
 - **Parent:** `[C7] Đánh giá & chat hỗ trợ` (`OMNI-66`)
 - **Labels:** `c7`
 - **Description:**
-  - **Tình huống:** Kiểm tra luồng gửi tin nhắn từ `FloatingChat`, xử lý chuỗi đặc biệt/XSS (`<script>alert(1)</script>`), chặn tin rỗng/khoảng trắng (UI & API `400`), polling tự nhận phản hồi CSKH và hiển thị badge số tin chưa đọc khi đóng khung chat (`NV-704`).
-  - **Vai:** `customer`, `VIP`
-  - **US và tiêu chí chấp nhận:** `US-702` (`US-702-AC1`, `US-702-AC2`, `US-702-AC3`)
-  - **YC liên quan:** `YC-704`, `YC-705`
-  - **Lý do chọn kỹ thuật:** Phân hoạch nội dung tin nhắn (hợp lệ, đặc biệt/HTML, rỗng/khoảng trắng) dùng lớp tương đương; lỗi badge chưa đọc khi đóng khung chat (`NV-704`) dùng đoán lỗi.
-  - **Cách tính số ca dự kiến:** `1` gửi hợp lệ + ký tự đặc biệt + F5 + `1` chặn rỗng/khoảng trắng (UI & API) + `1` polling khi mở chat + `1` badge chưa đọc khi đóng chat = `4` ca.
+ - **Tình huống:** Kiểm tra luồng gửi tin nhắn từ hộp chat hỗ trợ nổi, xử lý chuỗi đặc biệt/XSS (`<script>alert(1)< chức năng tương ứng>`), chặn tin rỗng/khoảng trắng (UI & dịch vụ hệ thống `400`), tự động làm mới định kỳ tự nhận phản hồi CSKH và hiển thị badge số tin chưa đọc khi đóng khung chat (`NV-704`).
+ - **Vai:** `customer`, `VIP`
+ - **US và tiêu chí chấp nhận:** `US-702` (`US-702-AC1`, `US-702-AC2`, `US-702-AC3`)
+ - **YC liên quan:** `YC-704`, `YC-705`
+ - **Lý do chọn kỹ thuật:** Phân hoạch nội dung tin nhắn (hợp lệ, đặc biệt/HTML, rỗng/khoảng trắng) dùng lớp tương đương; lỗi badge chưa đọc khi đóng khung chat (`NV-704`) dùng đoán lỗi.
+ - **Cách tính số ca dự kiến:** `1` gửi hợp lệ + ký tự đặc biệt + F5 + `1` chặn rỗng/khoảng trắng (UI & dịch vụ hệ thống) + `1` tự động làm mới định kỳ khi mở chat + `1` badge chưa đọc khi đóng chat = `4` ca.
 
 ### KB-705
 - **Work type:** Kịch bản
@@ -78,26 +78,26 @@ nguoi_ra_soat: Tự duyệt (bỏ qua rà soát theo yêu cầu)
 - **Parent:** `[C7] Đánh giá & chat hỗ trợ` (`OMNI-66`)
 - **Labels:** `c7`
 - **Description:**
-  - **Tình huống:** Kiểm tra chặn khách chưa đăng nhập trên `FloatingChat` và API (`401`), chặn customer đọc hội thoại người khác (`GET /chat/support/messages/:userId` → `403`) và chặn customer gửi phản hồi kèm `receiver_id` (`403`).
-  - **Vai:** `khách chưa đăng nhập`, `customer`
-  - **US và tiêu chí chấp nhận:** `US-702` (`US-702-AC4`)
-  - **YC liên quan:** `YC-706`
-  - **Lý do chọn kỹ thuật:** Tổ hợp `trạng thái đăng nhập × chủ hội thoại × có/không receiver_id` dùng bảng quyết định.
-  - **Cách tính số ca dự kiến:** `1` chưa đăng nhập (UI + `401`) + `1` customer đọc hội thoại của VIP (`403`) + `1` customer gửi kèm `receiver_id` (`403`) = `3` ca.
+ - **Tình huống:** Kiểm tra chặn khách chưa đăng nhập trên hộp chat hỗ trợ nổi và dịch vụ hệ thống (`từ chối do chưa đăng nhập`), chặn customer đọc hội thoại người khác (chức năng chat hỗ trợ trực tuyến → `từ chối do không đủ quyền`) và chặn customer gửi phản hồi kèm `receiver_id` (`từ chối do không đủ quyền`).
+ - **Vai:** `khách chưa đăng nhập`, `customer`
+ - **US và tiêu chí chấp nhận:** `US-702` (`US-702-AC4`)
+ - **YC liên quan:** `YC-706`
+ - **Lý do chọn kỹ thuật:** Tổ hợp `trạng thái đăng nhập × chủ hội thoại × có/không receiver_id` dùng bảng quyết định.
+ - **Cách tính số ca dự kiến:** `1` chưa đăng nhập (UI + `từ chối do chưa đăng nhập`) + `1` customer đọc hội thoại của VIP (`từ chối do không đủ quyền`) + `1` customer gửi kèm `receiver_id` (`từ chối do không đủ quyền`) = `3` ca.
 
 ### KB-706
 - **Work type:** Kịch bản
-- **Summary:** `[KB-706] CSKH/Admin quản lý phiên chat, tìm kiếm, trả lời và phân quyền /admin/chat`
+- **Summary:** `[KB-706] CSKH/Admin quản lý phiên chat, tìm kiếm, trả lời và phân quyền trang hỗ trợ chat CSKH
 - **Trường = giá trị:** `Kỹ thuật = [Bảng quyết định, Lớp tương đương]`; `Số ca dự kiến = 4`; `Ưu tiên kiểm thử = Cao`; `Assignee = Phan Anh Nguyễn`
 - **Parent:** `[C7] Đánh giá & chat hỗ trợ` (`OMNI-66`)
 - **Labels:** `c7`
 - **Description:**
-  - **Tình huống:** Kiểm tra trang `/admin/chat` cho `cskh` và `admin` (sắp xếp phiên mới nhất lên trên, tìm kiếm tên khách hoa/thường/không khớp, chọn phiên mất badge, gửi phản hồi và chặn rỗng) và phân quyền chặn `shipper`/`thukho` (`403`) và chưa đăng nhập (`401`).
-  - **Vai:** `cskh`, `admin`, `shipper`, `thukho`, `khách chưa đăng nhập`
-  - **US và tiêu chí chấp nhận:** `US-703` (`US-703-AC1`, `US-703-AC2`, `US-703-AC3`, `US-703-AC4`)
-  - **YC liên quan:** `YC-707`, `YC-708`, `YC-709`
-  - **Lý do chọn kỹ thuật:** Ma trận phân quyền 5 vai dùng bảng quyết định; tìm kiếm (khớp hoa/thường/không khớp) và nội dung phản hồi (hợp lệ/rỗng) dùng lớp tương đương.
-  - **Cách tính số ca dự kiến:** `1` xem phiên + tìm kiếm + đọc mất badge + `1` gửi phản hồi & chặn rỗng + `1` phân quyền `shipper`/`thukho` (`403` + ẩn Sidebar) + `1` chưa đăng nhập (`401`) = `4` ca.
+ - **Tình huống:** Kiểm tra trang hỗ trợ chat CSKH cho `cskh` và `admin` (sắp xếp phiên mới nhất lên trên, tìm kiếm tên khách hoa/thường/không khớp, chọn phiên mất badge, gửi phản hồi và chặn rỗng) và phân quyền chặn `shippertrang chủthukho` (`từ chối do không đủ quyền`) và chưa đăng nhập (`từ chối do chưa đăng nhập`).
+ - **Vai:** `cskh`, `admin`, `shipper`, `thukho`, `khách chưa đăng nhập`
+ - **US và tiêu chí chấp nhận:** `US-703` (`US-703-AC1`, `US-703-AC2`, `US-703-AC3`, `US-703-AC4`)
+ - **YC liên quan:** `YC-707`, `YC-708`, `YC-709`
+ - **Lý do chọn kỹ thuật:** Ma trận phân quyền 5 vai dùng bảng quyết định; tìm kiếm (khớp hoa/thường/không khớp) và nội dung phản hồi (hợp lệ/rỗng) dùng lớp tương đương.
+ - **Cách tính số ca dự kiến:** `1` xem phiên + tìm kiếm + đọc mất badge + `1` gửi phản hồi & chặn rỗng + `1` phân quyền `shippertrang chủthukho` (`từ chối do không đủ quyền` + ẩn Sidebar) + `1` chưa đăng nhập (`từ chối do chưa đăng nhập`) = `4` ca.
 
 ---
 

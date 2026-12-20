@@ -14,7 +14,7 @@ Mọi Story dưới đây có work type Story, Parent là Epic `[C5] Vòng đờ
 
 | Mã backlog | Quyết định | Lý do |
 |---|---|---|
-| US-501 | Sửa | Giữ mục tiêu, đổi "khách" thành "customer" cho đúng vai được xem đơn (orders.js:13-15). Căn cứ YC-501, YC-502, YC-503. |
+| US-501 | Sửa | Giữ mục tiêu, đổi "khách" thành "customer" cho đúng vai được xem đơn. Căn cứ YC-501, YC-502, YC-503. |
 | US-502 | Giữ | Căn cứ YC-503, YC-504, YC-505 và LN-501. Hủy đơn paid chưa thử được vì seed không có đơn paid, xem câu hỏi số 2. |
 | US-503 | Giữ | Căn cứ YC-506 đến YC-509 và LN-502. |
 | US-504 | Giữ | Căn cứ YC-510, YC-511, YC-512, YC-515 và LN-503. |
@@ -32,18 +32,18 @@ Không thêm, tách, gộp hay bỏ Story nào: mỗi Story có 4 hoặc 5 AC, n
 
 **Tiêu chí chấp nhận.**
 
-- US-501-AC1 (luồng chính). Cho trước đã chạy seed_qa.sql và customer@gmail.com đã đăng nhập WebClient – Khi mở `/orders` – Thì thấy đủ bốn đơn của mình, mỗi đơn có mã, ngày đặt, trạng thái và tổng tiền, đơn mới nhất đứng trước (YC-501).
-- US-501-AC2 (luồng chính). Cho trước customer đã đăng nhập – Khi mở `/orders/1` rồi `/orders/3` – Thì thấy trạng thái, từng sản phẩm với size, màu, đơn giá, số lượng, phần tạm tính và tổng cộng; đơn 3 đã hoàn thành có nút "Viết đánh giá" và không có nút hủy (YC-502).
-- US-501-AC3 (biên/lỗi). Cho trước customer đã đăng nhập – Khi gõ thẳng `/orders/5` (đơn của vip) – Thì trang không hiện chi tiết đơn 5 (YC-503).
-- US-501-AC4 (phân quyền). Cho trước chưa đăng nhập – Khi mở `/orders` hoặc `/orders/1` – Thì bị chuyển về `/login` (YC-503).
+- US-501-AC1 (luồng chính). Cho trước đã chạy và customer@gmail.com đã đăng nhập WebClient – Khi mở trang danh sách đơn hàng – Thì thấy đủ bốn đơn của mình, mỗi đơn có mã, ngày đặt, trạng thái và tổng tiền, đơn mới nhất đứng trước (YC-501).
+- US-501-AC2 (luồng chính). Cho trước customer đã đăng nhập – Khi mở chi tiết đơn hàng rồi chi tiết đơn hàng – Thì thấy trạng thái, từng sản phẩm với size, màu, đơn giá, số lượng, phần tạm tính và tổng cộng; đơn 3 đã hoàn thành có nút "Viết đánh giá" và không có nút hủy (YC-502).
+- US-501-AC3 (biên/lỗi). Cho trước customer đã đăng nhập – Khi gõ thẳng chi tiết đơn hàng (đơn của vip) – Thì trang không hiện chi tiết đơn 5 (YC-503).
+- US-501-AC4 (phân quyền). Cho trước chưa đăng nhập – Khi mở trang danh sách đơn hàng hoặc chi tiết đơn hàng – Thì bị chuyển về trang đăng nhập (YC-503).
 
-**Trang và endpoint.** `/orders`, `/orders/:id`. `GET /orders`, `GET /orders/:id`.
+**Trang và chức năng dịch vụ.** trang danh sách đơn hàng, trang chi tiết đơn hàng. chức năng quản lý đơn hàng, chức năng quản lý đơn hàng.
 
-**Ngoài phạm vi.** Khách tự xác nhận nhận hàng (`POST /orders/:id/complete`, mục 9.3). Mobile App.
+**Ngoài phạm vi.** Khách tự xác nhận nhận hàng (chức năng quản lý đơn hàng, mục 9.3). Mobile App.
 
-**Nghi vấn liên quan.** NV-501 (thứ tự và nhãn danh sách không ổn định), NV-502 (phí ship ghi "Miễn phí"), NV-503 (thông tin nhận hàng ghi cứng), NV-504 (API trả 200 với đơn của người khác).
+**Nghi vấn liên quan.** NV-501 (thứ tự và nhãn danh sách không ổn định), NV-502 (phí ship ghi "Miễn phí"), NV-503 (thông tin nhận hàng ghi cứng), NV-504 (dịch vụ hệ thống trả 200 với đơn của người khác).
 
-**Nguồn.** CNPM phần Quản lý đơn hàng của khách. `orders.js:8-145`. Quan sát P-C5-1 dòng 1, 2, 4, 5, 6.
+**Nguồn.** CNPM phần Quản lý đơn hàng của khách.. Quan sát P-C5-1 dòng 1, 2, 4, 5, 6.
 
 ### [US-502] Là customer, tôi muốn hủy đơn đang chờ xử lý hoặc đã thanh toán
 Ưu tiên kiểm thử: Cao.
@@ -52,18 +52,18 @@ Không thêm, tách, gộp hay bỏ Story nào: mỗi Story có 4 hoặc 5 AC, n
 
 **Tiêu chí chấp nhận.**
 
-- US-502-AC1 (luồng chính). Cho trước customer đã đăng nhập và đơn 1 đang chờ xử lý – Khi bấm "Hủy đơn hàng" ở `/orders` và xác nhận – Thì thấy hộp hỏi "Bạn có chắc chắn muốn hủy đơn hàng #1? Thao tác này không thể hoàn tác.", sau đó báo "Đơn hàng đã được hủy" và đơn 1 hiện "Đã hủy" ở cả `/orders` lẫn `/profile` (YC-504 / LN-501).
-- US-502-AC2 (biên/lỗi). Cho trước customer có đơn 2 đang giao, đơn 3 đã hoàn thành, đơn 4 đã hủy – Khi xem ba đơn này ở `/orders` và trang chi tiết – Thì không đơn nào có nút hủy (YC-504 / LN-501).
-- US-502-AC3 (phân quyền). Cho trước customer đã đăng nhập – Khi gọi API hủy đơn 5 của vip – Thì bị từ chối với mã 403 và thông báo "Không phải đơn hàng của bạn" (YC-505 / LN-501) (Phỏng đoán – chưa có quan sát, xem câu hỏi số 1).
-- US-502-AC4 (phân quyền). Cho trước chưa đăng nhập – Khi mở `/orders` để tìm nút hủy – Thì bị chuyển về `/login` (YC-503).
+- US-502-AC1 (luồng chính). Cho trước customer đã đăng nhập và đơn 1 đang chờ xử lý – Khi bấm "Hủy đơn hàng" ở trang danh sách đơn hàng và xác nhận – Thì thấy hộp hỏi "Bạn có chắc chắn muốn hủy đơn hàng #1? Thao tác này không thể hoàn tác.", sau đó báo "Đơn hàng đã được hủy" và đơn 1 hiện "Đã hủy" ở cả trang danh sách đơn hàng lẫn trang hồ sơ cá nhân (YC-504 / LN-501).
+- US-502-AC2 (biên/lỗi). Cho trước customer có đơn 2 đang giao, đơn 3 đã hoàn thành, đơn 4 đã hủy – Khi xem ba đơn này ở trang danh sách đơn hàng và trang chi tiết – Thì không đơn nào có nút hủy (YC-504 / LN-501).
+- US-502-AC3 (phân quyền). Cho trước customer đã đăng nhập – Khi gọi dịch vụ hệ thống hủy đơn 5 của vip – Thì bị từ chối với từ chối do không đủ quyền và thông báo "Không phải đơn hàng của bạn" (YC-505 / LN-501) (Phỏng đoán – chưa có quan sát, xem câu hỏi số 1).
+- US-502-AC4 (phân quyền). Cho trước chưa đăng nhập – Khi mở trang danh sách đơn hàng để tìm nút hủy – Thì bị chuyển về trang đăng nhập (YC-503).
 
-**Trang và endpoint.** `/orders`, `/orders/:id`, `/profile` (tab Đơn hàng của tôi). `PUT /orders/:id/status`.
+**Trang và chức năng dịch vụ.** trang danh sách đơn hàng, trang chi tiết đơn hàng, trang hồ sơ cá nhân (tab Đơn hàng của tôi). chức năng quản lý đơn hàng.
 
 **Ngoài phạm vi.** Mobile App.
 
-**Nghi vấn liên quan.** NV-501 (thứ tự và nhãn ở `/orders` và `/profile` khác nhau), NV-506 (đơn bị admin đưa về pending lại có nút hủy dù đã thanh toán).
+**Nghi vấn liên quan.** NV-501 (thứ tự và nhãn ở trang danh sách đơn hàng và trang hồ sơ cá nhân khác nhau), NV-506 (đơn bị admin đưa về pending lại có nút hủy dù đã thanh toán).
 
-**Nguồn.** `orders.js:243-286`, `OrderHistory.jsx:110`, `Profile.jsx:323`. Quan sát P-C5-1 dòng 1, 3, 5, 7, 8.
+**Nguồn.**. Quan sát P-C5-1 dòng 1, 3, 5, 7, 8.
 
 ### [US-503] Là admin, CSKH hoặc thủ kho, tôi muốn xem và đổi trạng thái đơn
 Ưu tiên kiểm thử: Cao.
@@ -72,19 +72,19 @@ Không thêm, tách, gộp hay bỏ Story nào: mỗi Story có 4 hoặc 5 AC, n
 
 **Tiêu chí chấp nhận.**
 
-- US-503-AC1 (luồng chính). Cho trước dang@gmail.com, cskh@gmail.com hoặc thukho@gmail.com đã đăng nhập WebAdmin – Khi mở `/admin/orders`, tìm "3" rồi tìm "customer" và "Customer" – Thì thấy đơn của mọi khách; tìm "3" ra đơn #3, tìm "customer" hay "Customer" đều ra bốn đơn của customer (YC-506).
+- US-503-AC1 (luồng chính). Cho trước dang@gmail.com, cskh@gmail.com hoặc thukho@gmail.com đã đăng nhập WebAdmin – Khi mở trang quản lý đơn hàng, tìm "3" rồi tìm "customer" và "Customer" – Thì thấy đơn của mọi khách; tìm "3" ra đơn #3, tìm "customer" hay "Customer" đều ra bốn đơn của customer (YC-506).
 - US-503-AC2 (luồng chính). Cho trước admin mở chi tiết một đơn đang chờ xử lý và một đơn đang giao – Khi xem nút rồi bấm "Hủy đơn" ở đơn đang giao – Thì đơn chờ xử lý có "Xác nhận & Giao hàng" và "Hủy đơn", đơn đang giao có "Giao hàng thành công" và "Hủy đơn"; bấm xong hệ thống báo "Cập nhật trạng thái thành công!" và trạng thái mới hiện ngay (YC-507 / LN-502).
 - US-503-AC3 (biên/lỗi). Cho trước đơn 3 đã hoàn thành – Khi admin mở chi tiết đơn 3 – Thì chỉ còn tiêu đề "Cập nhật trạng thái", không có nút đổi trạng thái nào (YC-507 / LN-502).
-- US-503-AC4 (biên/lỗi). Cho trước đơn 3 đã hoàn thành – Khi admin gọi API đổi đơn 3 về pending – Thì bị từ chối và đơn vẫn completed (YC-508 / LN-502) (Phỏng đoán – NV-506).
-- US-503-AC5 (phân quyền). Cho trước shipper@gmail.com và customer@gmail.com – Khi shipper xem menu WebAdmin và customer đăng nhập WebAdmin – Thì shipper không thấy mục "Đơn hàng" và API quản lý đơn từ chối shipper; customer không vào được trang nào và vẫn ở `/login` (YC-509).
+- US-503-AC4 (biên/lỗi). Cho trước đơn 3 đã hoàn thành – Khi admin gọi dịch vụ hệ thống đổi đơn 3 về pending – Thì bị từ chối và đơn vẫn completed (YC-508 / LN-502) (Phỏng đoán – NV-506).
+- US-503-AC5 (phân quyền). Cho trước shipper@gmail.com và customer@gmail.com – Khi shipper xem menu WebAdmin và customer đăng nhập WebAdmin – Thì shipper không thấy mục "Đơn hàng" và dịch vụ hệ thống quản lý đơn từ chối shipper; customer không vào được trang nào và vẫn ở trang đăng nhập (YC-509).
 
-**Trang và endpoint.** `/admin/orders`. `GET /admin/orders`, `PUT /admin/orders/:id/status`.
+**Trang và chức năng dịch vụ.** trang quản lý đơn hàng. chức năng quản lý đơn hàng, chức năng quản lý đơn hàng.
 
 **Ngoài phạm vi.** Mobile App.
 
-**Nghi vấn liên quan.** NV-505 (customer bị chặn mà không có thông báo), NV-506 (backend cho lùi trạng thái, H-09), NV-507 (shipper gõ thẳng `/admin/orders` vẫn mở được khung trang).
+**Nghi vấn liên quan.** NV-505 (customer bị chặn mà không có thông báo), NV-506 (backend cho lùi trạng thái, ), NV-507 (shipper gõ thẳng trang quản lý đơn hàng vẫn mở được khung trang).
 
-**Nguồn.** CNPM phần Quản lý đơn hàng của WebAdmin. `admin.js:512`, `admin.js:645-658`, `Orders.jsx:206-213`, `WebAdmin/src/App.jsx:23-26`. Quan sát P-C5-1 dòng 9, 11 đến 14; P-C5-2 dòng 10, 12, 27.
+**Nguồn.** CNPM phần Quản lý đơn hàng của WebAdmin.. Quan sát P-C5-1 dòng 9, 11 đến 14; P-C5-2 dòng 10, 12, 27.
 
 ### [US-504] Là shipper, tôi muốn nhận đơn đang chờ giao
 Ưu tiên kiểm thử: Cao.
@@ -93,19 +93,19 @@ Không thêm, tách, gộp hay bỏ Story nào: mỗi Story có 4 hoặc 5 AC, n
 
 **Tiêu chí chấp nhận.**
 
-- US-504-AC1 (luồng chính). Cho trước đã chạy seed_qa.sql và shipper@gmail.com đã đăng nhập WebAdmin – Khi mở `/admin/shipper`, tab "Đơn hàng chờ nhận" – Thì thấy đơn 1 và đơn 5, mỗi đơn có tên, số điện thoại, địa chỉ người nhận, tổng tiền và hình thức thanh toán; đơn 4 đã hủy không hiện (YC-510).
+- US-504-AC1 (luồng chính). Cho trước đã chạy và shipper@gmail.com đã đăng nhập WebAdmin – Khi mở Cổng Shipper, tab "Đơn hàng chờ nhận" – Thì thấy đơn 1 và đơn 5, mỗi đơn có tên, số điện thoại, địa chỉ người nhận, tổng tiền và hình thức thanh toán; đơn 4 đã hủy không hiện (YC-510).
 - US-504-AC2 (luồng chính). Cho trước shipper đang xem đơn 1 trong tab chờ nhận – Khi bấm "Nhận giao đơn này" – Thì hệ thống báo "Bạn đã nhận giao đơn hàng thành công! Hãy chuẩn bị đi giao.", đơn 1 sang tab đang giao của shipper, admin thấy đơn 1 "Đang giao" và shipper2 không còn thấy đơn 1 trong danh sách chờ (YC-511 / LN-503).
 - US-504-AC3 (biên/lỗi). Cho trước một đơn đã có shipper nhận – Khi shipper khác hoặc admin gọi nhận đơn đó – Thì bị từ chối với mã 400 và thông báo "Đơn hàng này đã có shipper khác nhận giao từ trước" (YC-511 / LN-503).
-- US-504-AC4 (biên/lỗi). Cho trước đơn 4 đã hủy và đơn 9999 không tồn tại – Khi shipper gọi nhận hai đơn này – Thì đơn 4 bị từ chối và vẫn cancelled, đơn 9999 trả mã 404 (YC-512 / LN-503) (Phỏng đoán – NV-510, NV-511).
-- US-504-AC5 (phân quyền). Cho trước cskh@gmail.com đã đăng nhập WebAdmin – Khi xem menu và gọi API lấy danh sách đơn chờ nhận – Thì không thấy mục "Shipper Portal" (chỉ shipper và admin thấy) và API trả 403 (YC-515).
+- US-504-AC4 (biên/lỗi). Cho trước đơn 4 đã hủy và đơn 9999 không tồn tại – Khi shipper gọi nhận hai đơn này – Thì đơn 4 bị từ chối và vẫn cancelled, đơn 9999 trả không tìm thấy dữ liệu (YC-512 / LN-503) (Phỏng đoán – NV-510, NV-511).
+- US-504-AC5 (phân quyền). Cho trước cskh@gmail.com đã đăng nhập WebAdmin – Khi xem menu và gọi dịch vụ hệ thống lấy danh sách đơn chờ nhận – Thì không thấy mục "Shipper Portal" (chỉ shipper và admin thấy) và dịch vụ hệ thống trả từ chối do không đủ quyền (YC-515).
 
-**Trang và endpoint.** `/admin/shipper`. `GET /shipper/orders/pending`, `PUT /shipper/orders/:id/claim`.
+**Trang và chức năng dịch vụ.** Cổng Shipper. chức năng giao hàng của shipper, chức năng giao hàng của shipper.
 
 **Ngoài phạm vi.** Mobile App.
 
-**Nghi vấn liên quan.** NV-507 (CSKH gõ thẳng `/admin/shipper` vẫn mở khung trang với hai thông báo trái nhau), NV-508 (đơn chuyển khoản ghi "Thu hộ COD"), NV-509 (hai shipper nhận cùng lúc, H-07), NV-510 (nhận được đơn đã hủy, H-05), NV-511 (mã 442, H-08).
+**Nghi vấn liên quan.** NV-507 (CSKH gõ thẳng Cổng Shipper vẫn mở khung trang với hai thông báo trái nhau), NV-508 (đơn chuyển khoản ghi "Thu hộ COD"), NV-509 (hai shipper nhận cùng lúc, ), NV-510 (nhận được đơn đã hủy, ), NV-511 (mã 442, ).
 
-**Nguồn.** CNPM phần Cổng Giao vận. `shipper.js:7`, `shipper.js:13`, `shipper.js:77-117`. Quan sát P-C5-2 dòng 1 đến 6, 15, 16, 18, 21.
+**Nguồn.** CNPM phần Cổng Giao vận.. Quan sát P-C5-2 dòng 1 đến 6, 15, 16, 18, 21.
 
 ### [US-505] Là shipper, tôi muốn hoàn tất đơn mình đang giao
 Ưu tiên kiểm thử: Cao.
@@ -116,16 +116,16 @@ Không thêm, tách, gộp hay bỏ Story nào: mỗi Story có 4 hoặc 5 AC, n
 
 - US-505-AC1 (luồng chính). Cho trước shipper đã nhận đơn 1 và đơn 1 nằm trong tab "Đang đi giao" – Khi bấm "Đã giao thành công" – Thì hệ thống báo "Tuyệt vời! Đã cập nhật giao hàng thành công.", đơn và thanh toán chuyển sang completed, đơn rời tab đang giao, admin và customer đều thấy "Hoàn thành" (YC-513 / LN-504).
 - US-505-AC2 (biên/lỗi). Cho trước admin đã hủy một đơn đang giao mà trang shipper chưa tải lại – Khi shipper bấm "Đã giao thành công" ở đơn đó trên trang cũ – Thì bị từ chối và đơn vẫn cancelled (YC-514 / LN-504) (Phỏng đoán – NV-512).
-- US-505-AC3 (biên/lỗi). Cho trước một đơn đang chờ xử lý đã gắn shipper – Khi shipper gọi API hoàn tất đơn đó – Thì bị từ chối và đơn không chuyển sang completed (YC-514 / LN-504) (Phỏng đoán – NV-513).
-- US-505-AC4 (phân quyền). Cho trước đơn 2 do shipper@gmail.com nhận – Khi shipper2@gmail.com gọi API hoàn tất đơn 2, và CSKH gọi API của cổng shipper – Thì shipper2 bị từ chối 403 với thông báo "Bạn không có quyền xử lý đơn hàng này", CSKH bị từ chối 403 (YC-515 / LN-504).
+- US-505-AC3 (biên/lỗi). Cho trước một đơn đang chờ xử lý đã gắn shipper – Khi shipper gọi dịch vụ hệ thống hoàn tất đơn đó – Thì bị từ chối và đơn không chuyển sang completed (YC-514 / LN-504) (Phỏng đoán – NV-513).
+- US-505-AC4 (phân quyền). Cho trước đơn 2 do shipper@gmail.com nhận – Khi shipper2@gmail.com gọi dịch vụ hệ thống hoàn tất đơn 2, và CSKH gọi dịch vụ hệ thống của cổng shipper – Thì shipper2 bị từ chối từ chối do không đủ quyền với thông báo "Bạn không có quyền xử lý đơn hàng này", CSKH bị từ chối từ chối do không đủ quyền (YC-515 / LN-504).
 
-**Trang và endpoint.** `/admin/shipper` (tab Đang đi giao). `GET /shipper/orders/my-deliveries`, `PUT /shipper/orders/:id/complete`.
+**Trang và chức năng dịch vụ.** Cổng Shipper (tab Đang đi giao). chức năng giao hàng của shipper, chức năng giao hàng của shipper.
 
 **Ngoài phạm vi.** Khách tự xác nhận nhận hàng (mục 9.3). Mobile App.
 
-**Nghi vấn liên quan.** NV-512 (hoàn tất được đơn admin đã hủy), NV-513 (hoàn tất được đơn đang chờ, H-06), NV-514 (admin hoàn tất hộ đơn của shipper khác).
+**Nghi vấn liên quan.** NV-512 (hoàn tất được đơn admin đã hủy), NV-513 (hoàn tất được đơn đang chờ, ), NV-514 (admin hoàn tất hộ đơn của shipper khác).
 
-**Nguồn.** CNPM phần Cổng Giao vận. `shipper.js:45`, `shipper.js:123-169`. Quan sát P-C5-2 dòng 7, 8, 9, 12 đến 14, 18, 22, 32.
+**Nguồn.** CNPM phần Cổng Giao vận.. Quan sát P-C5-2 dòng 7, 8, 9, 12 đến 14, 18, 22, 32.
 
 ### [US-506] Là nhân viên WebAdmin, tôi muốn xem dashboard tổng quan
 Ưu tiên kiểm thử: Trung bình.
@@ -134,18 +134,18 @@ Không thêm, tách, gộp hay bỏ Story nào: mỗi Story có 4 hoặc 5 AC, n
 
 **Tiêu chí chấp nhận.**
 
-- US-506-AC1 (luồng chính). Cho trước dang@gmail.com đã đăng nhập WebAdmin – Khi mở `/admin` – Thì thấy các ô doanh thu, tổng số đơn, số đơn chờ xử lý, số đơn thành công và biểu đồ doanh thu 7 ngày (YC-516).
-- US-506-AC2 (biên/lỗi). Cho trước đã chạy seed_qa.sql, có đơn 1 và đơn 5 đang chờ xử lý – Khi admin mở `/admin` – Thì ô "Đơn hàng chờ xử lý" ghi 2, bằng số đơn pending hiện có (YC-516).
-- US-506-AC3 (biên/lỗi). Cho trước khách vừa hủy đơn 1 và chỉ đơn 3 đã hoàn thành – Khi admin mở `/admin` – Thì ô "Doanh thu" bằng tổng tiền các đơn completed, tức 330,000₫, không cộng đơn đã hủy (YC-516).
-- US-506-AC4 (phân quyền). Cho trước cskh@gmail.com, thukho@gmail.com, shipper@gmail.com và customer@gmail.com – Khi lần lượt đăng nhập WebAdmin – Thì ba vai nhân viên vào được `/admin` và thấy cùng bộ số liệu; customer không vào được WebAdmin (YC-517).
+- US-506-AC1 (luồng chính). Cho trước dang@gmail.com đã đăng nhập WebAdmin – Khi mở trang quản trị WebAdmin – Thì thấy các ô doanh thu, tổng số đơn, số đơn chờ xử lý, số đơn thành công và biểu đồ doanh thu 7 ngày (YC-516).
+- US-506-AC2 (biên/lỗi). Cho trước đã chạy có đơn 1 và đơn 5 đang chờ xử lý – Khi admin mở trang quản trị WebAdmin – Thì ô "Đơn hàng chờ xử lý" ghi 2, bằng số đơn pending hiện có (YC-516).
+- US-506-AC3 (biên/lỗi). Cho trước khách vừa hủy đơn 1 và chỉ đơn 3 đã hoàn thành – Khi admin mở trang quản trị WebAdmin – Thì ô "Doanh thu" bằng tổng tiền các đơn completed, tức 330,000₫, không cộng đơn đã hủy (YC-516).
+- US-506-AC4 (phân quyền). Cho trước cskh@gmail.com, thukho@gmail.com, shipper@gmail.com và customer@gmail.com – Khi lần lượt đăng nhập WebAdmin – Thì ba vai nhân viên vào được trang quản trị WebAdmin và thấy cùng bộ số liệu; customer không vào được WebAdmin (YC-517).
 
-**Trang và endpoint.** `/admin`. `GET /admin/dashboard`.
+**Trang và chức năng dịch vụ.** trang quản trị WebAdmin. chức năng tổng quan quản trị.
 
 **Ngoài phạm vi.** Mobile App.
 
 **Nghi vấn liên quan.** NV-515 (ô chờ xử lý luôn ghi 0), NV-516 (ô doanh thu là tổng mọi ngày, trang tải lâu), NV-517 (vai không phải admin xem được doanh thu).
 
-**Nguồn.** CNPM phần Dashboard tổng quan. `admin.js:9-73`, `Dashboard.jsx:71-72`. Quan sát P-C5-1 dòng 9, 10, 16; P-C5-2 dòng 17, 26, 31.
+**Nguồn.** CNPM phần Dashboard tổng quan.. Quan sát P-C5-1 dòng 9, 10, 16; P-C5-2 dòng 17, 26, 31.
 
 ## 3. Kiểm INVEST
 
@@ -219,7 +219,7 @@ Có 6 Story (US-501 đến US-506) với 26 AC: US-503 và US-504 mỗi Story 5 
 
 ### Câu hỏi cần chốt
 
-1. US-502-AC3 dựa trên YC-505 mức Phỏng đoán, không có NV đi kèm vì chưa có quan sát nào trái với mã. Có cần gọi thử API hủy đơn của người khác trước B6 để nâng mức YC-505 không?
+1. US-502-AC3 dựa trên YC-505 mức Phỏng đoán, không có NV đi kèm vì chưa có quan sát nào trái với mã. Có cần gọi thử dịch vụ hệ thống hủy đơn của người khác trước B6 để nâng mức YC-505 không?
 2. YC-504 nói khách hủy được cả đơn paid, nhưng seed không có đơn paid nên không có AC nào cho trường hợp này. Có thêm đơn paid vào dữ liệu thử (B8) để viết thêm AC không?
 3. Bốn AC biên/lỗi về luật trạng thái đơn (US-503-AC4, US-504-AC4, US-505-AC2, US-505-AC3) và US-502-AC3 dựa trên YC Phỏng đoán. Ca kiểm thử từ các AC này chỉ kết luận được lỗi sau khi nhóm chốt kỳ vọng (câu hỏi số 3 của B2b).
 4. US-506-AC2 và AC3 lấy kỳ vọng từ YC-516 (Có tài liệu), trong khi quan sát cho thấy ô chờ xử lý luôn ghi 0 (NV-515). Ca kiểm thử từ US-506-AC2 dự kiến sẽ Không đạt.

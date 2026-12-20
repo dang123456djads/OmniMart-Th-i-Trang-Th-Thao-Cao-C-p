@@ -11,15 +11,15 @@ nguoi_ra_soat: Tự duyệt (bỏ qua rà soát theo yêu cầu)
 ## Căn cứ
 
 - Đọc Jira (chỉ đọc) ngày 19/12/2026 trên space OMNI:
-  - 163 Ca kiểm thử của 7 cụm: C1 39, C2 18, C3 25, C4 20, C5 31, C6 15, C7 15.
-  - 22 Bộ dữ liệu. Mọi TC đã liên kết ít nhất một DL.
-  - Chưa có DOC-04, chưa có TC-000.
+ - 163 Ca kiểm thử của 7 cụm: C1 39, C2 18, C3 25, C4 20, C5 31, C6 15, C7 15.
+ - 22 Bộ dữ liệu. Mọi TC đã liên kết ít nhất một DL.
+ - Chưa có DOC-04, chưa có TC-000.
 - Liên kết TC – DL lấy thẳng từ `issuelinks` của 22 Bộ dữ liệu trên Jira. Ưu tiên, Tự động hoá được, Loại ca, số bước, User Story và hậu điều kiện lấy từ bản nháp B6 của từng cụm (đều đã `DA_DAY_JIRA`).
 - Đối chiếu: số ca Cao / Trung bình của C1 trong B6 (29 / 10) khớp với Jira.
 - DOC-03 (OMNI-250):
-  - Mục 10: chỉ chạy L1 khi TC-000 đạt trên máy người chạy và DOC-03 đã được duyệt.
-  - Mục 11: tạm dừng khi TC-000 không đạt, hoặc hơn 30% số ca đã chạy là Bị chặn.
-  - Mục 13: B10 từ 10:30 đến 16:00 ngày 20/12.
+ - Mục 10: chỉ chạy L1 khi TC-000 đạt trên máy người chạy và DOC-03 đã được duyệt.
+ - Mục 11: tạm dừng khi TC-000 không đạt, hoặc hơn 30% số ca đã chạy là Bị chặn.
+ - Mục 13: B10 từ 10:30 đến 16:00 ngày 20/12.
 - RR-03: ca của US-303, US-304, US-506 phải chạy chéo.
 
 ## 1. Tài liệu [DOC-04] Thủ tục kiểm thử lượt L1 → `OMNI-614`
@@ -37,9 +37,9 @@ Thứ tự chạy 163 ca kiểm thử của lượt L1, người chạy từng c
 
 ### 2. Cách dùng
 
-- Mỗi người chạy trên máy và CSDL Supabase của chính mình. Không ai chạy trên CSDL của người khác.
+- Mỗi người chạy trên máy và CSDL cơ sở dữ liệu của chính mình. Không ai chạy trên CSDL của người khác.
 - Mỗi người làm Bước 1 và Bước 2. Sau đó chỉ chạy các bước có tên mình, theo đúng thứ tự số bước (cột "Các bước" ở mục 4).
-- Thứ tự nhóm: khởi động, reset dữ liệu, smoke, chi tiết theo cụm, phân quyền, gọi API. Trong phần chi tiết, ca làm đổi dữ liệu xếp cuối, sau một lần chạy lại seed.
+- Thứ tự nhóm: khởi động, reset dữ liệu, smoke, chi tiết theo cụm, phân quyền, gọi dịch vụ hệ thống. Trong phần chi tiết, ca làm đổi dữ liệu xếp cuối, sau một lần chạy lại seed.
 - Ghi mỗi lần chạy vào Jira (Lần chạy, B10) với Environment dạng `commit <7 ký tự> · <Chrome xxx> · <Windows 11>`.
 
 ### 3. Điểm dừng
@@ -69,14 +69,14 @@ Thứ tự chạy 163 ca kiểm thử của lượt L1, người chạy từng c
 | Bước | Nhóm ca | Mã ca | Việc làm trước | Bộ DL | Ước lượng phút | Tay/Tự động | Người chạy | Việc dọn | Ghi chú |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | Khởi động | TC-000 | Chạy backend, WebAdmin, WebClient theo G0.4 | – | 5 | Tay | Mỗi người, trên máy mình | Không | **Không đạt thì dừng cả lượt.** Báo Test Lead, ghi nguyên nhân vào DOC-00 |
-| 2 | Reset dữ liệu | – | Mở SQL Editor của dự án Supabase của mình | Nền chung của mọi DL | 3 | Tay | Mỗi người, trên CSDL của mình | – | Chạy `seed_qa.sql` (G0.3 Bước 2). Không chạy trên CSDL dự án gốc (RR-02) |
+| 2 | Reset dữ liệu | – | Mở SQL Editor của dự án cơ sở dữ liệu của mình | Nền chung của mọi DL | 3 | Tay | Mỗi người, trên CSDL của mình | – | Chạy (G0.3 Bước 2). Không chạy trên CSDL dự án gốc (RR-02) |
 | 3 | Smoke C1 | TC-101 | Đã qua Bước 1–2 | DL-102 | 6 | Tay; 1/1 ca có thể tự động ở B12 | Lê Quang Trường | Không | – |
 | 4 | Smoke C2 | TC-201 | Đã qua Bước 1–2 | DL-201 | 5 | Tay; 1/1 ca có thể tự động ở B12 | Trương Nguyễn Chí Nguyên | Không | Cả cụm C2 giao Nguyên để cân tải sau khi chuyển 15 ca C3 đi (mã C2 không do Nguyên viết) |
 | 5 | Smoke C3 | TC-301 | Đã qua Bước 1–2 | DL-301, DL-303 | 6 | Tay; 1/1 ca có thể tự động ở B12 | Trương Nguyễn Chí Nguyên | Không | – |
-| 6 | Smoke C4 | TC-403 | Đã qua Bước 1–2 | DL-301, DL-303, DL-304 | 4 | Tay; 1/1 ca có thể tự động ở B12 | Hà Doãn Quân | Chạy lại `seed_qa.sql` sau: TC-403 | – |
-| 7 | Smoke C5 | TC-520 | Đã qua Bước 1–2 | DL-501, DL-502 | 7 | Tay; 1/1 ca có thể tự động ở B12 | Đặng Hải Đăng | Chạy lại `seed_qa.sql` sau: TC-520 | – |
-| 8 | Smoke C6 | TC-601 | Đã qua Bước 1–2 | DL-301, DL-601 | 6 | Tay; 1/1 ca có thể tự động ở B12 | Nguyễn Phan Anh | Chạy lại `seed_qa.sql` sau: TC-601 | – |
-| 9 | Smoke C7 | TC-701 | Đã qua Bước 1–2 | DL-301, DL-303, DL-502, DL-701 | 6 | Tay; 1/1 ca có thể tự động ở B12 | Nguyễn Phan Anh | Chạy lại `seed_qa.sql` sau: TC-701 | – |
+| 6 | Smoke C4 | TC-403 | Đã qua Bước 1–2 | DL-301, DL-303, DL-304 | 4 | Tay; 1/1 ca có thể tự động ở B12 | Hà Doãn Quân | Chạy lại sau: TC-403 | – |
+| 7 | Smoke C5 | TC-520 | Đã qua Bước 1–2 | DL-501, DL-502 | 7 | Tay; 1/1 ca có thể tự động ở B12 | Đặng Hải Đăng | Chạy lại sau: TC-520 | – |
+| 8 | Smoke C6 | TC-601 | Đã qua Bước 1–2 | DL-301, DL-601 | 6 | Tay; 1/1 ca có thể tự động ở B12 | Nguyễn Phan Anh | Chạy lại sau: TC-601 | – |
+| 9 | Smoke C7 | TC-701 | Đã qua Bước 1–2 | DL-301, DL-303, DL-502, DL-701 | 6 | Tay; 1/1 ca có thể tự động ở B12 | Nguyễn Phan Anh | Chạy lại sau: TC-701 | – |
 | 10 | Chi tiết C1 | TC-102, TC-103, TC-104, TC-106, TC-107, TC-109, TC-111, TC-112, TC-113, TC-114, TC-115, TC-116, TC-122, TC-125, TC-126, TC-127, TC-130, TC-131, TC-139 | Seed vừa chạy ở Bước 2 | DL-101, DL-102, DL-301, DL-501, DL-502 | 76 | Tay; 14/19 ca có thể tự động ở B12 | Lê Quang Trường | Không | TC-115, TC-127, TC-130, TC-131 tạo tài khoản `test_c1_` bằng Lệnh 0 trước ca (DL-102) |
 | 11 | Chi tiết C2 | TC-202, TC-203, TC-204, TC-205, TC-206, TC-209, TC-212, TC-213, TC-215 | Seed vừa chạy ở Bước 2 | DL-201, DL-202, DL-203, DL-301, DL-303, DL-501 | 39 | Tay; 9/9 ca có thể tự động ở B12 | Trương Nguyễn Chí Nguyên | Không | – |
 | 12 | Chi tiết C3 | TC-302, TC-305 | Seed vừa chạy ở Bước 2 | DL-301, DL-303 | 8 | Tay; 2/2 ca có thể tự động ở B12 | Trương Nguyễn Chí Nguyên | Không | – |
@@ -85,41 +85,41 @@ Thứ tự chạy 163 ca kiểm thử của lượt L1, người chạy từng c
 | 15 | Chi tiết C5 | TC-529, TC-531 | Seed vừa chạy ở Bước 2 | DL-501, DL-502 | 8 | Tay; 2/2 ca có thể tự động ở B12 | Trương Nguyễn Chí Nguyên | Không | Chạy chéo theo RR-03: trang Tổng quan do Đăng viết |
 | 16 | Chi tiết C6 | TC-604, TC-605, TC-606, TC-607 | Seed vừa chạy ở Bước 2 | DL-301, DL-302, DL-401 | 18 | Tay; 4/4 ca có thể tự động ở B12 | Nguyễn Phan Anh | Không | – |
 | 17 | Chi tiết C7 | TC-702, TC-706 | Seed vừa chạy ở Bước 2 | DL-301, DL-502, DL-701 | 7 | Tay; 2/2 ca có thể tự động ở B12 | Nguyễn Phan Anh | Không | – |
-| 18 | Chi tiết, làm đổi dữ liệu C1 | TC-110, TC-117, TC-118, TC-120, TC-121 | Chạy lại `seed_qa.sql` trước nhóm này | DL-103, DL-301, DL-303 | 24 | Tay; 3/5 ca có thể tự động ở B12 | Lê Quang Trường | Chạy lại `seed_qa.sql` sau mỗi ca có hậu điều kiện dọn, trước ca kế tiếp cần dữ liệu gốc | TC-120, TC-121: seed không dọn ảnh đại diện, xoá tay tệp trong kho `avatars` (DL-103) |
-| 19 | Chi tiết, làm đổi dữ liệu C2 | TC-207, TC-208, TC-211, TC-214 | Chạy lại `seed_qa.sql` trước nhóm này | DL-202, DL-203, DL-301, DL-303, DL-501 | 16 | Tay; 4/4 ca có thể tự động ở B12 | Trương Nguyễn Chí Nguyên | Chạy lại `seed_qa.sql` sau mỗi ca có hậu điều kiện dọn, trước ca kế tiếp cần dữ liệu gốc | – |
-| 20 | Chi tiết, làm đổi dữ liệu C3 | TC-303, TC-304, TC-306, TC-307, TC-309 | Chạy lại `seed_qa.sql` trước nhóm này | DL-301, DL-303, DL-305 | 23 | Tay; 3/5 ca có thể tự động ở B12 | Trương Nguyễn Chí Nguyên | Chạy lại `seed_qa.sql` sau mỗi ca có hậu điều kiện dọn, trước ca kế tiếp cần dữ liệu gốc | – |
-| 21 | Chi tiết, làm đổi dữ liệu C3 | TC-311, TC-312, TC-313, TC-314, TC-315, TC-316, TC-317, TC-320, TC-321, TC-323 | Chạy lại `seed_qa.sql` trước nhóm này | DL-301, DL-302, DL-303, DL-304 | 45 | Tay; 8/10 ca có thể tự động ở B12 | Hà Doãn Quân | Chạy lại `seed_qa.sql` sau mỗi ca có hậu điều kiện dọn, trước ca kế tiếp cần dữ liệu gốc | Chạy chéo theo RR-03: `checkout.js` do Nguyên viết, `Checkout.jsx` do Đăng viết |
-| 22 | Chi tiết, làm đổi dữ liệu C4 | TC-404, TC-405, TC-406, TC-407, TC-408, TC-409, TC-410 | Chạy lại `seed_qa.sql` trước nhóm này | DL-301, DL-302, DL-303, DL-304, DL-401 | 28 | Tay; 7/7 ca có thể tự động ở B12 | Hà Doãn Quân | Chạy lại `seed_qa.sql` sau mỗi ca có hậu điều kiện dọn, trước ca kế tiếp cần dữ liệu gốc | – |
-| 23 | Chi tiết, làm đổi dữ liệu C5 | TC-506, TC-512, TC-513, TC-514, TC-522, TC-524, TC-525 | Chạy lại `seed_qa.sql` trước nhóm này | DL-301, DL-501, DL-502, DL-503 | 41 | Tay; 5/7 ca có thể tự động ở B12 | Đặng Hải Đăng | Chạy lại `seed_qa.sql` sau mỗi ca có hậu điều kiện dọn, trước ca kế tiếp cần dữ liệu gốc | – |
-| 24 | Chi tiết, làm đổi dữ liệu C5 | TC-530 | Chạy lại `seed_qa.sql` trước nhóm này | DL-301, DL-501, DL-502, DL-503 | 5 | Tay | Hà Doãn Quân | Chạy lại `seed_qa.sql` sau mỗi ca có hậu điều kiện dọn, trước ca kế tiếp cần dữ liệu gốc | Chạy chéo theo RR-03; không giao Nguyên vì ca đụng `orders.js` của Nguyên |
-| 25 | Chi tiết, làm đổi dữ liệu C6 | TC-608, TC-609, TC-610, TC-611, TC-612, TC-613, TC-614, TC-615 | Chạy lại `seed_qa.sql` trước nhóm này | DL-301, DL-302, DL-303, DL-304, DL-401, DL-601 | 37 | Tay; 7/8 ca có thể tự động ở B12 | Nguyễn Phan Anh | Chạy lại `seed_qa.sql` sau mỗi ca có hậu điều kiện dọn, trước ca kế tiếp cần dữ liệu gốc | – |
-| 26 | Chi tiết, làm đổi dữ liệu C7 | TC-709, TC-711, TC-713, TC-714 | Chạy lại `seed_qa.sql` trước nhóm này | DL-301, DL-501, DL-702 | 21 | Tay; 3/4 ca có thể tự động ở B12 | Nguyễn Phan Anh | Chạy lại `seed_qa.sql` sau mỗi ca có hậu điều kiện dọn, trước ca kế tiếp cần dữ liệu gốc | – |
+| 18 | Chi tiết, làm đổi dữ liệu C1 | TC-110, TC-117, TC-118, TC-120, TC-121 | Chạy lại trước nhóm này | DL-103, DL-301, DL-303 | 24 | Tay; 3/5 ca có thể tự động ở B12 | Lê Quang Trường | Chạy lại sau mỗi ca có hậu điều kiện dọn, trước ca kế tiếp cần dữ liệu gốc | TC-120, TC-121: seed không dọn ảnh đại diện, xoá tay tệp trong kho `avatars` (DL-103) |
+| 19 | Chi tiết, làm đổi dữ liệu C2 | TC-207, TC-208, TC-211, TC-214 | Chạy lại trước nhóm này | DL-202, DL-203, DL-301, DL-303, DL-501 | 16 | Tay; 4/4 ca có thể tự động ở B12 | Trương Nguyễn Chí Nguyên | Chạy lại sau mỗi ca có hậu điều kiện dọn, trước ca kế tiếp cần dữ liệu gốc | – |
+| 20 | Chi tiết, làm đổi dữ liệu C3 | TC-303, TC-304, TC-306, TC-307, TC-309 | Chạy lại trước nhóm này | DL-301, DL-303, DL-305 | 23 | Tay; 3/5 ca có thể tự động ở B12 | Trương Nguyễn Chí Nguyên | Chạy lại sau mỗi ca có hậu điều kiện dọn, trước ca kế tiếp cần dữ liệu gốc | – |
+| 21 | Chi tiết, làm đổi dữ liệu C3 | TC-311, TC-312, TC-313, TC-314, TC-315, TC-316, TC-317, TC-320, TC-321, TC-323 | Chạy lại trước nhóm này | DL-301, DL-302, DL-303, DL-304 | 45 | Tay; 8/10 ca có thể tự động ở B12 | Hà Doãn Quân | Chạy lại sau mỗi ca có hậu điều kiện dọn, trước ca kế tiếp cần dữ liệu gốc | Chạy chéo theo RR-03: do Nguyên viết, do Đăng viết |
+| 22 | Chi tiết, làm đổi dữ liệu C4 | TC-404, TC-405, TC-406, TC-407, TC-408, TC-409, TC-410 | Chạy lại trước nhóm này | DL-301, DL-302, DL-303, DL-304, DL-401 | 28 | Tay; 7/7 ca có thể tự động ở B12 | Hà Doãn Quân | Chạy lại sau mỗi ca có hậu điều kiện dọn, trước ca kế tiếp cần dữ liệu gốc | – |
+| 23 | Chi tiết, làm đổi dữ liệu C5 | TC-506, TC-512, TC-513, TC-514, TC-522, TC-524, TC-525 | Chạy lại trước nhóm này | DL-301, DL-501, DL-502, DL-503 | 41 | Tay; 5/7 ca có thể tự động ở B12 | Đặng Hải Đăng | Chạy lại sau mỗi ca có hậu điều kiện dọn, trước ca kế tiếp cần dữ liệu gốc | – |
+| 24 | Chi tiết, làm đổi dữ liệu C5 | TC-530 | Chạy lại trước nhóm này | DL-301, DL-501, DL-502, DL-503 | 5 | Tay | Hà Doãn Quân | Chạy lại sau mỗi ca có hậu điều kiện dọn, trước ca kế tiếp cần dữ liệu gốc | Chạy chéo theo RR-03; không giao Nguyên vì ca đụng của Nguyên |
+| 25 | Chi tiết, làm đổi dữ liệu C6 | TC-608, TC-609, TC-610, TC-611, TC-612, TC-613, TC-614, TC-615 | Chạy lại trước nhóm này | DL-301, DL-302, DL-303, DL-304, DL-401, DL-601 | 37 | Tay; 7/8 ca có thể tự động ở B12 | Nguyễn Phan Anh | Chạy lại sau mỗi ca có hậu điều kiện dọn, trước ca kế tiếp cần dữ liệu gốc | – |
+| 26 | Chi tiết, làm đổi dữ liệu C7 | TC-709, TC-711, TC-713, TC-714 | Chạy lại trước nhóm này | DL-301, DL-501, DL-702 | 21 | Tay; 3/4 ca có thể tự động ở B12 | Nguyễn Phan Anh | Chạy lại sau mỗi ca có hậu điều kiện dọn, trước ca kế tiếp cần dữ liệu gốc | – |
 | 27 | Phân quyền C1 | TC-132, TC-133, TC-134, TC-135, TC-136, TC-137, TC-138 | Mở DevTools tab Network; đăng nhập lần lượt các vai theo ca | DL-301, DL-501 | 25 | Tay; 5/7 ca có thể tự động ở B12 | Lê Quang Trường | Không | – |
 | 28 | Phân quyền C2 | TC-216, TC-217, TC-218 | Mở DevTools tab Network; đăng nhập lần lượt các vai theo ca | DL-301, DL-501 | 12 | Tay; 1/3 ca có thể tự động ở B12 | Trương Nguyễn Chí Nguyên | Không | – |
 | 29 | Phân quyền C4 | TC-419, TC-420 | Mở DevTools tab Network; đăng nhập lần lượt các vai theo ca | DL-301, DL-501 | 7 | Tay; 1/2 ca có thể tự động ở B12 | Hà Doãn Quân | Không | – |
-| 30 | Phân quyền C5 | TC-504, TC-505, TC-508, TC-517, TC-527, TC-528 | Mở DevTools tab Network; đăng nhập lần lượt các vai theo ca | DL-301, DL-501, DL-502, DL-503 | 30 | Tay; 2/6 ca có thể tự động ở B12 | Đặng Hải Đăng | Chạy lại `seed_qa.sql` sau: TC-508 | – |
+| 30 | Phân quyền C5 | TC-504, TC-505, TC-508, TC-517, TC-527, TC-528 | Mở DevTools tab Network; đăng nhập lần lượt các vai theo ca | DL-301, DL-501, DL-502, DL-503 | 30 | Tay; 2/6 ca có thể tự động ở B12 | Đặng Hải Đăng | Chạy lại sau: TC-508 | – |
 | 31 | Phân quyền C5 | TC-518 | Mở DevTools tab Network; đăng nhập lần lượt các vai theo ca | DL-301, DL-503 | 6 | Tay | Trương Nguyễn Chí Nguyên | Không | Chạy chéo theo RR-03: trang Tổng quan do Đăng viết |
-| 32 | Phân quyền C7 | TC-708, TC-712, TC-715 | Mở DevTools tab Network; đăng nhập lần lượt các vai theo ca | DL-301, DL-303, DL-501, DL-502, DL-701, DL-702 | 14 | Tay | Nguyễn Phan Anh | Chạy lại `seed_qa.sql` sau: TC-708 | – |
-| 33 | Gọi API C1 | TC-105, TC-108, TC-119, TC-123, TC-124, TC-128, TC-129 | Mở PowerShell 5.1; lấy token bằng `POST /auth/login` theo ca | DL-102, DL-103, DL-104, DL-301, DL-501 | 27 | Tay | Lê Quang Trường | Không | – |
-| 34 | Gọi API C2 | TC-210 | Mở PowerShell 5.1; lấy token bằng `POST /auth/login` theo ca | DL-301 | 3 | Tay | Trương Nguyễn Chí Nguyên | Không | – |
-| 35 | Gọi API C3 | TC-308, TC-310 | Mở PowerShell 5.1; lấy token bằng `POST /auth/login` theo ca | DL-301, DL-305, DL-306 | 7 | Tay | Trương Nguyễn Chí Nguyên | Không | – |
-| 36 | Gọi API C3 | TC-318, TC-319, TC-322, TC-324, TC-325 | Mở PowerShell 5.1; lấy token bằng `POST /auth/login` theo ca | DL-301, DL-302, DL-304, DL-306 | 19 | Tay | Hà Doãn Quân | Chạy lại `seed_qa.sql` sau: TC-318, TC-319, TC-325 | Chạy chéo theo RR-03: `checkout.js` do Nguyên viết, `Checkout.jsx` do Đăng viết |
-| 37 | Gọi API C4 | TC-411, TC-412, TC-413, TC-414 | Mở PowerShell 5.1; lấy token bằng `POST /auth/login` theo ca | DL-301, DL-304, DL-402 | 12 | Tay | Hà Doãn Quân | Không | – |
-| 38 | Gọi API C5 | TC-509, TC-515, TC-516, TC-526 | Mở PowerShell 5.1; lấy token bằng `POST /auth/login` theo ca | DL-301, DL-501, DL-502, DL-503 | 20 | Tay | Đặng Hải Đăng | Chạy lại `seed_qa.sql` sau: TC-509, TC-515, TC-516, TC-526 | – |
-| 39 | Gọi API C6 | TC-602, TC-603 | Mở PowerShell 5.1; lấy token bằng `POST /auth/login` theo ca | DL-301, DL-501, DL-601 | 10 | Tay | Nguyễn Phan Anh | Chạy lại `seed_qa.sql` sau: TC-602, TC-603 | – |
-| 40 | Gọi API C7 | TC-703, TC-704, TC-705, TC-707, TC-710 | Mở PowerShell 5.1; lấy token bằng `POST /auth/login` theo ca | DL-301, DL-303, DL-502, DL-701, DL-702 | 19 | Tay; 1/5 ca có thể tự động ở B12 | Nguyễn Phan Anh | Chạy lại `seed_qa.sql` sau: TC-703, TC-705, TC-707 | – |
+| 32 | Phân quyền C7 | TC-708, TC-712, TC-715 | Mở DevTools tab Network; đăng nhập lần lượt các vai theo ca | DL-301, DL-303, DL-501, DL-502, DL-701, DL-702 | 14 | Tay | Nguyễn Phan Anh | Chạy lại sau: TC-708 | – |
+| 33 | Gọi dịch vụ hệ thống C1 | TC-105, TC-108, TC-119, TC-123, TC-124, TC-128, TC-129 | Mở PowerShell 5.1; lấy phiên đăng nhập bằng chức năng đăng nhập theo ca | DL-102, DL-103, DL-104, DL-301, DL-501 | 27 | Tay | Lê Quang Trường | Không | – |
+| 34 | Gọi dịch vụ hệ thống C2 | TC-210 | Mở PowerShell 5.1; lấy phiên đăng nhập bằng chức năng đăng nhập theo ca | DL-301 | 3 | Tay | Trương Nguyễn Chí Nguyên | Không | – |
+| 35 | Gọi dịch vụ hệ thống C3 | TC-308, TC-310 | Mở PowerShell 5.1; lấy phiên đăng nhập bằng chức năng đăng nhập theo ca | DL-301, DL-305, DL-306 | 7 | Tay | Trương Nguyễn Chí Nguyên | Không | – |
+| 36 | Gọi dịch vụ hệ thống C3 | TC-318, TC-319, TC-322, TC-324, TC-325 | Mở PowerShell 5.1; lấy phiên đăng nhập bằng chức năng đăng nhập theo ca | DL-301, DL-302, DL-304, DL-306 | 19 | Tay | Hà Doãn Quân | Chạy lại sau: TC-318, TC-319, TC-325 | Chạy chéo theo RR-03: do Nguyên viết, do Đăng viết |
+| 37 | Gọi dịch vụ hệ thống C4 | TC-411, TC-412, TC-413, TC-414 | Mở PowerShell 5.1; lấy phiên đăng nhập bằng chức năng đăng nhập theo ca | DL-301, DL-304, DL-402 | 12 | Tay | Hà Doãn Quân | Không | – |
+| 38 | Gọi dịch vụ hệ thống C5 | TC-509, TC-515, TC-516, TC-526 | Mở PowerShell 5.1; lấy phiên đăng nhập bằng chức năng đăng nhập theo ca | DL-301, DL-501, DL-502, DL-503 | 20 | Tay | Đặng Hải Đăng | Chạy lại sau: TC-509, TC-515, TC-516, TC-526 | – |
+| 39 | Gọi dịch vụ hệ thống C6 | TC-602, TC-603 | Mở PowerShell 5.1; lấy phiên đăng nhập bằng chức năng đăng nhập theo ca | DL-301, DL-501, DL-601 | 10 | Tay | Nguyễn Phan Anh | Chạy lại sau: TC-602, TC-603 | – |
+| 40 | Gọi dịch vụ hệ thống C7 | TC-703, TC-704, TC-705, TC-707, TC-710 | Mở PowerShell 5.1; lấy phiên đăng nhập bằng chức năng đăng nhập theo ca | DL-301, DL-303, DL-502, DL-701, DL-702 | 19 | Tay; 1/5 ca có thể tự động ở B12 | Nguyễn Phan Anh | Chạy lại sau: TC-703, TC-705, TC-707 | – |
 
 ### 6. Phân công khác mặc định
 
 Mặc định mỗi cụm do người đứng tên chạy. Có ba thay đổi, đều theo RR-03 (người viết mã không tự chạy phần mình viết) hoặc để cân tải sau đó.
 
-1. **15 ca C3 của US-303, US-304** (phí ship, giá VIP, voucher, đặt hàng). Mã `checkout.js` do Nguyên viết và `Checkout.jsx` do Đăng viết, nên không giao hai người này. Ca được chia cho người có ít phút nhất trong Trường, Quân, Phan Anh lúc chia. Kết quả: cả 15 ca về Quân.
+1. **15 ca C3 của US-303, US-304** (phí ship, giá VIP, voucher, đặt hàng). Mã do Nguyên viết và do Đăng viết, nên không giao hai người này. Ca được chia cho người có ít phút nhất trong Trường, Quân, Phan Anh lúc chia. Kết quả: cả 15 ca về Quân.
 2. **4 ca C5 của US-506** (Tổng quan). Dashboard do Đăng viết.
-   - TC-518, TC-529, TC-531 giao Nguyên, người ít phút nhất lúc chia.
-   - TC-530 có bước khách huỷ đơn, đụng `orders.js` do Nguyên viết, nên giao Quân.
+ - TC-518, TC-529, TC-531 giao Nguyên, người ít phút nhất lúc chia.
+ - TC-530 có bước khách huỷ đơn, đụng do Nguyên viết, nên giao Quân.
 3. **18 ca C2 giao Nguyên thay cho Quân.**
-   - Lý do: sau hai thay đổi trên, Nguyên còn 13 ca (58 phút), Quân 54 ca (217 phút). Lệch quá xa so với khung B10.
-   - Mã C2 (sản phẩm, danh mục, yêu thích) không có trong danh sách mã Nguyên viết theo báo cáo CNPM.
+ - Lý do: sau hai thay đổi trên, Nguyên còn 13 ca (58 phút), Quân 54 ca (217 phút). Lệch quá xa so với khung B10.
+ - Mã C2 (sản phẩm, danh mục, yêu thích) không có trong danh sách mã Nguyên viết theo báo cáo CNPM.
 
 ### 7. Danh sách gán
 
@@ -302,7 +302,7 @@ Mặc định mỗi cụm do người đứng tên chạy. Có ba thay đổi, �
 
 **Mục đích.** Ca khói chạy đầu mỗi buổi, trên máy của từng người. Không đạt thì dừng cả lượt (DOC-03 mục 10, 11).
 
-**Tiền điều kiện.** Đã cài Node.js và đã dựng Supabase riêng theo G0.3. Tệp `.env` của backend trỏ tới dự án Supabase của chính người chạy.
+**Tiền điều kiện.** Đã cài và đã dựng cơ sở dữ liệu riêng theo G0.3. Tệp `.env` của backend trỏ tới dự án cơ sở dữ liệu của chính người chạy.
 
 **Dữ liệu.** `customer@gmail.com` / `123456`, `dang@gmail.com` / `123456` (seed).
 
@@ -313,21 +313,21 @@ Mặc định mỗi cụm do người đứng tên chạy. Có ba thay đổi, �
 4. Cửa sổ 4, chạy:
 
 ```powershell
-Invoke-RestMethod http://localhost:3000/home | Out-Null; "Backend OK"
-$body = @{ email = "customer@gmail.com"; password = "123456" } | ConvertTo-Json
-$r = Invoke-RestMethod -Method Post -Uri http://localhost:3000/auth/login -ContentType "application/json" -Body $body
-"Dang nhap API OK, vai tro: " + $r.user.role
-Start-Process http://localhost:5174
-Start-Process http://localhost:5173
+Invoke-RestMethod dịch vụ trang chủ | Out-Null; "Backend OK"
+$body = @{ email = "customer@gmail.com"; password = "123456" } | ConvertTo-cơ chế hệ thống
+$r = Invoke-RestMethod -Method Post -Uri dịch vụ đăng nhập -ContentType "application/dữ liệu phản hồi" -Body $body
+"Dang nhap dịch vụ hệ thống OK, vai tro: " + $r.user.role
+Start-Process cổng WebClient
+Start-Process cổng WebAdmin
 ```
 
-5. Ở `http://localhost:5174/login`, đăng nhập `customer@gmail.com` / `123456`.
-6. Ở `http://localhost:5173/login`, đăng nhập `dang@gmail.com` / `123456`.
+5. Ở cổng WebClient, đăng nhập `customer@gmail.com` / `123456`.
+6. Ở trang đăng nhập WebAdmin, đăng nhập `dang@gmail.com` / `123456`.
 
 Lần đầu chạy thì thêm `npm install` trước `npm run dev` ở mỗi cửa sổ.
 
 **Kết quả mong đợi.**
-- Bước 4 in "Backend OK" và "Dang nhap API OK, vai tro: customer", trình duyệt mở hai trang.
+- Bước 4 in "Backend OK" và "Dang nhap dịch vụ hệ thống OK, vai tro: customer", trình duyệt mở hai trang.
 - Bước 5 vào được trang chủ WebClient.
 - Bước 6 vào được trang quản trị WebAdmin.
 - Cổng không đổi (cờ `--strictPort`).
@@ -341,8 +341,8 @@ Lần đầu chạy thì thêm `npm install` trước `npm run dev` ở mỗi c�
 | # | Tiêu chí | Kết quả |
 |---|---|---|
 | 1 | Bước 1 là TC-000 với câu "Không đạt thì dừng cả lượt" | Đạt |
-| 2 | Bước 2 reset dữ liệu bằng `seed_qa.sql` trên CSDL của người chạy | Đạt |
-| 3 | Thứ tự smoke, chi tiết theo cụm (ca làm đổi dữ liệu để cuối), phân quyền, gọi API | Đạt, Bước 3–9 smoke, 10–26 chi tiết, 27–32 phân quyền, 33–40 API |
+| 2 | Bước 2 reset dữ liệu bằng trên CSDL của người chạy | Đạt |
+| 3 | Thứ tự smoke, chi tiết theo cụm (ca làm đổi dữ liệu để cuối), phân quyền, gọi dịch vụ hệ thống | Đạt, Bước 3–9 smoke, 10–26 chi tiết, 27–32 phân quyền, 33–40 dịch vụ hệ thống |
 | 4 | Mỗi cụm có ít nhất một ca smoke ưu tiên Cao, luồng chính | Đạt, 7 ca: TC-101, TC-201, TC-301, TC-403, TC-520, TC-601, TC-701 |
 | 5 | Đủ 163 TC trong bảng thủ tục và danh sách gán, mỗi TC đúng một người chạy | Đạt, đã đếm bằng script |
 | 6 | Không ai vượt 40% số ca | Đạt, cao nhất 23,9% |
@@ -361,8 +361,8 @@ Lần đầu chạy thì thêm `npm install` trước `npm run dev` ở mỗi c�
 ## 5. Câu hỏi cần chốt
 
 1. **Đổi người chạy C2 và 15 ca C3** (mục 6 của DOC-04). Quân và Nguyên có đồng ý đổi chéo như vậy không? Nếu giữ C2 cho Quân thì Nguyên chỉ còn 58 phút, còn Quân lên 217 phút.
-2. **RR-03 chỉ nêu US-303, US-304, US-506.** Báo cáo CNPM còn ghi Nguyên viết `orders.js`, `vouchers.js`, `auth.js`, `reviews.js`. Bảng này không giao Nguyên ca nào của C1, C4, C5 (trừ phần Tổng quan) và C7. Báo cáo cũng ghi "Hải Đăngg" viết `admin.js`, `shipper.js`; nếu đó là Đăng thì phần lớn C5 nên chạy chéo. Cần nhóm xác nhận.
-3. **Số bước** đếm theo danh sách đánh số ở B6. Ca gọi API ghi các lệnh trong một khối, nên có thể bị đếm thiếu. Ước lượng thực tế có thể cao hơn khoảng 10–15%.
+2. **RR-03 chỉ nêu US-303, US-304, US-506.** Báo cáo CNPM còn ghi Nguyên viết. Bảng này không giao Nguyên ca nào của C1, C4, C5 (trừ phần Tổng quan) và C7. Báo cáo cũng ghi "Hải Đăngg" viết nếu đó là Đăng thì phần lớn C5 nên chạy chéo. Cần nhóm xác nhận.
+3. **Số bước** đếm theo danh sách đánh số ở B6. Ca gọi dịch vụ hệ thống ghi các lệnh trong một khối, nên có thể bị đếm thiếu. Ước lượng thực tế có thể cao hơn khoảng 10–15%.
 
 ## 6. Đã đẩy lên Jira
 
@@ -377,7 +377,7 @@ Ngày 19/12/2026, J-PUSH đã làm:
 
 - Kiểm trên Jira: hai work item đúng Work type, trường và Assignee Trường Lê Quang; DOC-04 có hai liên kết. Tìm theo nội dung xác nhận Description của DOC-04 có đủ đến dòng TC-715 và mục "Phân công khác mặc định".
 - Trước khi đẩy đã sửa một số liệu ở mục 6 của DOC-04: nếu giữ C2 cho Quân thì Quân có 54 ca (217 phút), bản nháp đầu ghi nhầm 56 ca.
-- Từng thao tác ghi ở `HoSo_N07/jira/nhat_ky.md`, ánh xạ ở `HoSo_N07/jira/id_map.json`.
+- Từng thao tác ghi ở `HoSo_N07/jira/nhat_ky.md`, ánh xạ ở.
 
 ## Lịch sử sửa
 

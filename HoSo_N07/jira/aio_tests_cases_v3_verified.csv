@@ -1,0 +1,999 @@
+﻿Existing case ID,Title,Description,Pre-condition,Folder,Priority,Status,Type,Automation Status,Tags,Requirements,Step,Data,Expected Result
+TC-000,"[TC-000] Khởi động backend, WebClient, WebAdmin và đăng nhập được customer, dang","Hậu điều kiện: Xem D8 của sổ tay. Ghi lỗi và nguyên nhân vào DOC-00, không chạy ca nào khác.
+Giữ ba tiến trình chạy suốt buổi. Không cần dọn.
+Jira Key: OMNI-613",Đã cài Node.js và đã dựng Supabase riêng theo G0.3. Tệp .env của backend trỏ tới dự án Supabase của chính người chạy.,Chung,High,Published,Functional,Manual,"Luồng chính, OMNI-613",,Khởi động dịch vụ Backend (cổng 3000) theo lệnh trong cột Data.,"Cửa sổ PowerShell 1, backend cổng 3000: Set-Location OmniMart_BTL-main\MobileApp\backend, rồi npm run dev.","Dịch vụ khởi động thành công, lắng nghe đúng cổng và không phát sinh lỗi."
+,,,,,,,,,,,Khởi động ứng dụng WebAdmin (cổng 5173) theo lệnh trong cột Data.,"Cửa sổ 2, WebAdmin cổng 5173: Set-Location OmniMart_BTL-main\WebAdmin, rồi npm run dev -- --port 5173 --strictPort.","Dịch vụ khởi động thành công, lắng nghe đúng cổng và không phát sinh lỗi."
+,,,,,,,,,,,Khởi động ứng dụng WebClient (cổng 5174) theo lệnh trong cột Data.,"Cửa sổ 3, WebClient cổng 5174: Set-Location OmniMart_BTL-main\WebClient, rồi npm run dev -- --port 5174 --strictPort.","Dịch vụ khởi động thành công, lắng nghe đúng cổng và không phát sinh lỗi."
+,,,,,,,,,,,"Gửi yêu cầu POST tới /home, /auth/login theo lệnh/payload trong cột Data.","Cửa sổ 4, chạy:
+Invoke-RestMethod http://localhost:3000/home | Out-Null; ""Backend OK""
+$body = @{ email = ""customer@gmail.com""; password = ""123456"" } | ConvertTo-Json
+$r = Invoke-RestMethod -Method Post -Uri http://localhost:3000/auth/login -ContentType ""application/json"" -Body $body
+""Dang nhap API OK, vai tro: "" + $r.user.role
+Start-Process http://localhost:5174
+Start-Process http://localhost:5173","in ""Backend OK"" và ""Dang nhap API OK, vai tro: customer"", trình duyệt mở hai trang."
+,,,,,,,,,,,"Ở http://localhost:5174/login, đăng nhập customer@gmail.com / 123456.","customer@gmail.com / 123456, dang@gmail.com / 123456 (seed).",vào được trang chủ WebClient.
+,,,,,,,,,,,Khởi động dịch vụ hệ thống theo lệnh trong cột Data.,"Ở http://localhost:5173/login, đăng nhập dang@gmail.com / 123456.
+Lần đầu chạy thì thêm npm install trước npm run dev ở mỗi cửa sổ.","vào được trang quản trị WebAdmin.
+- Cổng không đổi (cờ --strictPort)."
+TC-101,"[TC-101] Khách đăng ký bằng họ tên, email mới, mật khẩu khớp và đăng nhập được ngay","AC phủ: US-101-AC1.
+Hậu điều kiện: tài khoản thử còn lại; lần chạy sau đổi hậu tố email.
+Jira Key: OMNI-505","đã chạy seed_qa.sql; Backend http://localhost:3000, WebClient http://localhost:5174, WebAdmin http://localhost:5173; mật khẩu mọi tài khoản 123456; chưa đăng nhập; email test_c1_101@gmail.com chưa có tài khoản.",C1 - Tài khoản & phân quyền,High,Published,Functional,To Be Automated,"c1, Luồng chính, OMNI-505","OMNI-253, OMNI-319",Mở http://localhost:5174/signup.,,Trang http://localhost:5174/signup tải thành công và hiển thị đầy đủ giao diện sẵn sàng thao tác.
+,,,,,,,,,,,"Nhập ô ""Họ và tên"" (Nguyễn Văn A), ô ""Email"" (name@company.com), ô ""Mật khẩu"" và ô ""Xác nhận mật khẩu"" theo dữ liệu.","Họ và tên Test C1 Đăng Ký, Email test_c1_101@gmail.com, Mật khẩu và Xác nhận mật khẩu 123456.",Các trường dữ liệu tiếp nhận đúng giá trị vừa nhập trên biểu mẫu.
+,,,,,,,,,,,"Bấm ""Tạo tài khoản"".",,"toast ""Đăng ký thành công! Vui lòng đăng nhập."" hiện ra, URL chuyển sang http://localhost:5174/login (YC-101)."
+,,,,,,,,,,,"Ở trang đăng nhập, đăng nhập bằng test_c1_101@gmail.com / 123456.",Tài khoản: test_c1_101@gmail.com / 123456,"URL là http://localhost:5174/ và Navbar có nút ""Logout"" (YC-101, YC-106)."
+TC-102,[TC-102] Chặn đăng ký khi Xác nhận mật khẩu khác Mật khẩu,"AC phủ: US-101-AC2.
+Hậu điều kiện: không cần dọn.
+Jira Key: OMNI-506","đã chạy seed_qa.sql; Backend http://localhost:3000, WebClient http://localhost:5174, WebAdmin http://localhost:5173; mật khẩu mọi tài khoản 123456; chưa đăng nhập; mở DevTools tab Network.",C1 - Tài khoản & phân quyền,High,Published,Functional,To Be Automated,"c1, Lớp tương đương không hợp lệ, OMNI-506","OMNI-254, OMNI-319","Mở http://localhost:5174/signup, nhập bốn ô theo dữ liệu.","Họ và tên Test C1 Không Khớp, Email test_c1_102@gmail.com, Mật khẩu 123456, Xác nhận mật khẩu 1234567.",Trang http://localhost:5174/signup tải thành công và hiển thị đầy đủ giao diện sẵn sàng thao tác.
+,,,,,,,,,,,"Bấm ""Tạo tài khoản"".",,"- Toast đỏ ""Mật khẩu xác nhận không khớp"". URL vẫn là http://localhost:5174/signup.
+- Tab Network không có yêu cầu POST /auth/register (YC-102)."
+TC-103,[TC-103] Đăng ký với mật khẩu 1 ký tự ở biên dưới của luật không rỗng,"AC phủ: US-101-AC4.
+Hậu điều kiện: tài khoản thử còn lại.
+Đăng nhập WebClient: mở http://localhost:5174/login, nhập email vào ô name@company.com, mật khẩu vào ô ••••••••, bấm ""Đăng nhập"".
+Jira Key: OMNI-507","đã chạy seed_qa.sql; Backend http://localhost:3000, WebClient http://localhost:5174, WebAdmin http://localhost:5173; mật khẩu mọi tài khoản 123456; chưa đăng nhập.",C1 - Tài khoản & phân quyền,High,Published,Functional,Manual,"c1, Biên, OMNI-507","OMNI-256, OMNI-319","Mở http://localhost:5174/signup, nhập theo dữ liệu, bấm ""Tạo tài khoản"".",,Trang http://localhost:5174/signup tải thành công và hiển thị đầy đủ giao diện sẵn sàng thao tác.
+,,,,,,,,,,,Đăng nhập WebClient bằng test_c1_103@gmail.com / 1.,"Họ và tên Test C1 Một Ký Tự, Email test_c1_103@gmail.com, Mật khẩu và Xác nhận mật khẩu 1.","- Theo YC-104 và LN-102, đăng ký chỉ yêu cầu mật khẩu không rỗng. Vì vậy mật khẩu 1 nằm ngay trên biên và được chấp nhận: toast ""Đăng ký thành công! Vui lòng đăng nhập."", bước 2 đăng nhập được.
+- Độ dài tối thiểu của mật khẩu CHƯA CÓ CĂN CỨ. Ca chỉ ghi quan sát, không kết luận lỗi (NV-102)."
+TC-104,[TC-104] Đăng ký với họ tên chỉ gồm dấu cách,"AC phủ: US-101-AC4.
+Hậu điều kiện: tài khoản thử còn lại.
+Đăng nhập WebClient: mở http://localhost:5174/login, nhập email vào ô name@company.com, mật khẩu vào ô ••••••••, bấm ""Đăng nhập"".
+Jira Key: OMNI-508","đã chạy seed_qa.sql; Backend http://localhost:3000, WebClient http://localhost:5174, WebAdmin http://localhost:5173; mật khẩu mọi tài khoản 123456; chưa đăng nhập.",C1 - Tài khoản & phân quyền,High,Published,Functional,Manual,"c1, Biên, OMNI-508","OMNI-256, OMNI-319","Mở http://localhost:5174/signup, nhập theo dữ liệu, bấm ""Tạo tài khoản"".",,Trang http://localhost:5174/signup tải thành công và hiển thị đầy đủ giao diện sẵn sàng thao tác.
+,,,,,,,,,,,"Đăng nhập WebClient bằng test_c1_104@gmail.com, mở http://localhost:5174/profile, xem ô ""Họ và tên"".","Họ và tên   (ba dấu cách), Email test_c1_104@gmail.com, Mật khẩu và Xác nhận mật khẩu 123456.","- Theo LN-102, tên được cắt khoảng trắng hai đầu trước khi lưu. YC-104 hiện ghi tên toàn dấu cách được chấp nhận và lưu rỗng.
+- Quy tắc tên CHƯA CÓ CĂN CỨ. Ca ghi lại thông báo ở bước 1 và giá trị ô ""Họ và tên"" ở bước 2, không kết luận lỗi (NV-102)."
+TC-105,[TC-105] Từ chối 400 khi gọi API đăng ký thiếu họ tên,"AC phủ: US-101-AC4.
+Hậu điều kiện: không cần dọn.
+Lệnh PowerShell của ca:
+
+$t = (Invoke-RestMethod -Method Post -Uri http://localhost:3000/auth/login -ContentType 'application/json' -Body '{""email"":""test_c1_105@gmail.com"",""password"":""123456""}').token   # mong đợi lỗi 400 User not found
+Jira Key: OMNI-509","đã chạy seed_qa.sql; Backend http://localhost:3000, WebClient http://localhost:5174, WebAdmin http://localhost:5173; mật khẩu mọi tài khoản 123456.",C1 - Tài khoản & phân quyền,High,Published,Functional,Manual,"c1, Lớp tương đương không hợp lệ, OMNI-509","OMNI-256, OMNI-319",Gửi yêu cầu POST tới /auth/register theo lệnh/payload trong cột Data.,"Chạy:
+try { Invoke-RestMethod -Method Post -Uri http://localhost:3000/auth/register -ContentType 'application/json' -Body '{""email"":""test_c1_105@gmail.com"",""password"":""123456""}' } catch { $_.Exception.Response.StatusCode.value__; $_.ErrorDetails.Message }","in 400 và {""message"":""Thiếu email, password hoặc name""}. Căn cứ YC-104, LN-102: tên không được rỗng."
+,,,,,,,,,,,Thử đăng nhập bằng tài khoản đó (lệnh bên dưới).,"body {""email"":""test_c1_105@gmail.com"",""password"":""123456""}, không có name.","bị từ chối với 400 ""User not found"", chứng tỏ không có tài khoản nào được tạo."
+TC-106,[TC-106] Không tạo tài khoản khi đăng ký lại bằng customer@gmail.com,"AC phủ: US-101-AC3.
+Hậu điều kiện: không cần dọn.
+Đăng nhập WebClient: mở http://localhost:5174/login, nhập email vào ô name@company.com, mật khẩu vào ô ••••••••, bấm ""Đăng nhập"".
+Jira Key: OMNI-510","đã chạy seed_qa.sql; Backend http://localhost:3000, WebClient http://localhost:5174, WebAdmin http://localhost:5173; mật khẩu mọi tài khoản 123456; chưa đăng nhập.",C1 - Tài khoản & phân quyền,High,Published,Functional,To Be Automated,"c1, Lớp tương đương không hợp lệ, OMNI-510","OMNI-255, OMNI-319","Mở http://localhost:5174/signup, nhập theo dữ liệu, bấm ""Tạo tài khoản"".",,"toast đỏ ""Email đã tồn tại"", URL vẫn là /signup (YC-103)."
+,,,,,,,,,,,Đăng nhập WebClient bằng customer@gmail.com / 123456.,"Họ và tên Test C1 Trùng, Email customer@gmail.com, Mật khẩu và Xác nhận mật khẩu 654321.","vẫn đăng nhập được bằng mật khẩu cũ 123456, tức tài khoản cũ không bị thay."
+TC-107,[TC-107] Không tạo tài khoản khi đăng ký bằng CUSTOMER@gmail.com khác chữ hoa,"AC phủ: US-101-AC3.
+Hậu điều kiện: không cần dọn.
+Đăng nhập WebAdmin: mở http://localhost:5173/login, nhập vào ô admin@omnimart.com và ô ••••••••, bấm ""Vào hệ thống quản trị"".
+Jira Key: OMNI-511","đã chạy seed_qa.sql; Backend http://localhost:3000, WebClient http://localhost:5174, WebAdmin http://localhost:5173; mật khẩu mọi tài khoản 123456; chưa đăng nhập.",C1 - Tài khoản & phân quyền,High,Published,Functional,To Be Automated,"c1, Lớp tương đương không hợp lệ, OMNI-511","OMNI-255, OMNI-319","Mở http://localhost:5174/signup, nhập theo dữ liệu, bấm ""Tạo tài khoản"".",,"báo lỗi, URL vẫn là /signup, không có toast thành công (YC-103: email duy nhất, không phân biệt chữ hoa)."
+,,,,,,,,,,,"Đăng nhập WebAdmin bằng dang@gmail.com, mở http://localhost:5173/admin/users, gõ customer@gmail vào ô ""Tìm kiếm theo tên, email..."".","Họ và tên Test C1 Chữ Hoa, Email CUSTOMER@gmail.com, Mật khẩu và Xác nhận mật khẩu 654321.","chỉ có một dòng customer@gmail.com.
+- Ghi nguyên văn thông báo ở bước 1 để đối chiếu NV-101 (thông báo khác TC-106 và lộ chi tiết lỗi CSDL)."
+TC-108,[TC-108] Tài khoản đăng ký qua API kèm role admin vẫn là customer,"AC phủ: US-101-AC5.
+Hậu điều kiện: tài khoản thử còn lại.
+Đăng nhập WebAdmin: mở http://localhost:5173/login, nhập vào ô admin@omnimart.com và ô ••••••••, bấm ""Vào hệ thống quản trị"".
+Jira Key: OMNI-512","đã chạy seed_qa.sql; Backend http://localhost:3000, WebClient http://localhost:5174, WebAdmin http://localhost:5173; mật khẩu mọi tài khoản 123456; không có token.",C1 - Tài khoản & phân quyền,Medium,Published,Functional,Manual,"c1, Lớp tương đương không hợp lệ, OMNI-512","OMNI-257, OMNI-319",Gửi yêu cầu POST tới /auth/register theo lệnh/payload trong cột Data.,"Chạy:
+Invoke-RestMethod -Method Post -Uri http://localhost:3000/auth/register -ContentType 'application/json' -Body '{""name"":""Test C1 Vai"",""email"":""test_c1_108@gmail.com"",""password"":""123456"",""role"":""admin""}' | ConvertTo-Json","thành công không cần token; phản hồi có ""role"": ""customer"" (YC-105)."
+,,,,,,,,,,,Đăng nhập WebAdmin bằng test_c1_108@gmail.com / 123456.,"body {""name"":""Test C1 Vai"",""email"":""test_c1_108@gmail.com"",""password"":""123456"",""role"":""admin""}.","không vào được /admin, URL vẫn là http://localhost:5173/login (YC-105, YC-122)."
+TC-109,"[TC-109] Customer đăng nhập WebClient đúng mật khẩu, nhận token và về trang chủ","AC phủ: US-102-AC1.
+Hậu điều kiện: không cần dọn.
+Đăng nhập WebClient: mở http://localhost:5174/login, nhập email vào ô name@company.com, mật khẩu vào ô ••••••••, bấm ""Đăng nhập"".
+Jira Key: OMNI-513","đã chạy seed_qa.sql; Backend http://localhost:3000, WebClient http://localhost:5174, WebAdmin http://localhost:5173; mật khẩu mọi tài khoản 123456; chưa đăng nhập (trạng thái S0 của bảng 3.1 B5).",C1 - Tài khoản & phân quyền,High,Published,Functional,To Be Automated,"c1, Chuyển trạng thái, OMNI-513","OMNI-258, OMNI-320",Đăng nhập WebClient bằng dữ liệu.,customer@gmail.com / 123456.,"Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,"Mở DevTools, tab Application, mục Local Storage của http://localhost:5174.",,"- URL là http://localhost:5174/. Navbar có biểu tượng hồ sơ và nút ""Logout"", không còn ""Login / Signup"".
+- Local Storage có omnimart_token (chuỗi JWT) và omnimart_user với ""role"":""customer"".
+- Đây là chuyển S0 → S1. Căn cứ YC-106."
+TC-110,"[TC-110] Customer đăng xuất, phiên bị xoá, về trang đăng nhập và giỏ hàng được giữ","AC phủ: US-102-AC2.
+Hậu điều kiện: xoá omnimart_cart trong Local Storage.
+Đăng nhập WebClient: mở http://localhost:5174/login, nhập email vào ô name@company.com, mật khẩu vào ô ••••••••, bấm ""Đăng nhập"".
+Sửa 20/12/2026 (Test Lead Lê Quang Trường quyết định sau L1): bỏ câu ""Navbar hiện Login / Signup"" vì trang /login không có Navbar.
+Jira Key: OMNI-514","đã chạy seed_qa.sql; Backend http://localhost:3000, WebClient http://localhost:5174, WebAdmin http://localhost:5173; mật khẩu mọi tài khoản 123456; giỏ hàng trống.",C1 - Tài khoản & phân quyền,High,Published,Functional,To Be Automated,"c1, Chuyển trạng thái, OMNI-514","OMNI-262, OMNI-320",Đăng nhập WebClient bằng customer@gmail.com (trạng thái S1).,"customer@gmail.com; sản phẩm [QA] Tồn kho & biến thể, size L.","Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,"Ở http://localhost:5174/, mở sản phẩm [QA] Tồn kho & biến thể, chọn size L, bấm ""Thêm vào giỏ hàng"".",Biến thể: size L,Lựa chọn/thay đổi được cập nhật chính xác trên giao diện.
+,,,,,,,,,,,"Bấm ""Logout"" trên Navbar.",,Phiên đăng nhập hiện tại bị xoá và chuyển về màn hình đăng nhập.
+,,,,,,,,,,,"Mở DevTools, tab Application, mục Local Storage.",,"- URL là http://localhost:5174/login (trang đăng nhập), không còn nút ""Logout"".
+- Local Storage không còn omnimart_token và omnimart_user, nhưng vẫn còn omnimart_cart có sản phẩm vừa thêm.
+- Đây là chuyển S1 → S0. Căn cứ YC-110."
+TC-111,[TC-111] Từ chối đăng nhập WebClient khi sai mật khẩu,"AC phủ: US-102-AC3.
+Hậu điều kiện: không cần dọn.
+Đăng nhập WebClient: mở http://localhost:5174/login, nhập email vào ô name@company.com, mật khẩu vào ô ••••••••, bấm ""Đăng nhập"".
+Jira Key: OMNI-515","đã chạy seed_qa.sql; Backend http://localhost:3000, WebClient http://localhost:5174, WebAdmin http://localhost:5173; mật khẩu mọi tài khoản 123456; chưa đăng nhập.",C1 - Tài khoản & phân quyền,High,Published,Functional,To Be Automated,"c1, Lớp tương đương không hợp lệ, OMNI-515","OMNI-259, OMNI-320",đăng nhập WebClient bằng dữ liệu.,customer@gmail.com / 654321.,"- Không đăng nhập được, URL vẫn là http://localhost:5174/login.
+- Hộp lỗi đỏ phía trên form hiện ""Request failed with status code 400"" (YC-107).
+- Local Storage không có omnimart_token.
+- Ghi chú: thông báo là câu kỹ thuật (NV-103)."
+TC-112,[TC-112] Từ chối đăng nhập WebClient bằng email chưa đăng ký,"AC phủ: US-102-AC3.
+Hậu điều kiện: không cần dọn.
+Đăng nhập WebClient: mở http://localhost:5174/login, nhập email vào ô name@company.com, mật khẩu vào ô ••••••••, bấm ""Đăng nhập"".
+Jira Key: OMNI-516","đã chạy seed_qa.sql; Backend http://localhost:3000, WebClient http://localhost:5174, WebAdmin http://localhost:5173; mật khẩu mọi tài khoản 123456; chưa đăng nhập.",C1 - Tài khoản & phân quyền,High,Published,Functional,To Be Automated,"c1, Lớp tương đương không hợp lệ, OMNI-516","OMNI-259, OMNI-320",đăng nhập WebClient bằng dữ liệu.,khongtontai_c1@gmail.com / 123456.,"- Không đăng nhập được, URL vẫn là /login.
+- Hộp lỗi hiện ""Request failed with status code 400"", cùng câu với TC-111 (YC-107)."
+TC-113,[TC-113] Từ chối đăng nhập bằng email Customer@Gmail.com khác chữ hoa,"AC phủ: US-102-AC4.
+Hậu điều kiện: không cần dọn.
+Đăng nhập WebClient: mở http://localhost:5174/login, nhập email vào ô name@company.com, mật khẩu vào ô ••••••••, bấm ""Đăng nhập"".
+Jira Key: OMNI-517","đã chạy seed_qa.sql; Backend http://localhost:3000, WebClient http://localhost:5174, WebAdmin http://localhost:5173; mật khẩu mọi tài khoản 123456; chưa đăng nhập.",C1 - Tài khoản & phân quyền,High,Published,Functional,To Be Automated,"c1, Lớp tương đương không hợp lệ, OMNI-517","OMNI-261, OMNI-320",đăng nhập WebClient bằng dữ liệu.,Customer@Gmail.com / 123456.,"- Không đăng nhập được, URL vẫn là /login. Hộp lỗi hiện ""Request failed with status code 400"".
+- Căn cứ YC-109 và LN-101: email so khớp nguyên chuỗi.
+- Ghi chú NV-104: nếu nhóm đổi YC-109 thành ""không phân biệt chữ hoa"" thì kỳ vọng của ca này đổi theo."
+TC-114,[TC-114] Từ chối đăng nhập WebClient của locked@gmail.com đang bị khoá,"AC phủ: US-102-AC5.
+Hậu điều kiện: không cần dọn.
+Đăng nhập WebClient: mở http://localhost:5174/login, nhập email vào ô name@company.com, mật khẩu vào ô ••••••••, bấm ""Đăng nhập"".
+Jira Key: OMNI-518","đã chạy seed_qa.sql; Backend http://localhost:3000, WebClient http://localhost:5174, WebAdmin http://localhost:5173; mật khẩu mọi tài khoản 123456; locked@gmail.com có is_active = false theo seed (trạng thái K của bảng 3.2 B5).",C1 - Tài khoản & phân quyền,High,Published,Functional,To Be Automated,"c1, Chuyển trạng thái, OMNI-518","OMNI-260, OMNI-320",đăng nhập WebClient bằng dữ liệu.,locked@gmail.com / 123456.,"- Không đăng nhập được, URL vẫn là /login.
+- Hộp lỗi hiện ""Request failed with status code 403"" (YC-108, LN-103). Đây là chuyển K –E1→ K."
+TC-115,"[TC-115] Admin khoá rồi mở khoá tài khoản test_, lần đăng nhập mới bị chặn rồi thành công","AC phủ: US-104-AC2.
+Hậu điều kiện: tài khoản thử còn lại ở trạng thái hoạt động.
+Lệnh PowerShell của ca:
+
+# Lệnh 0 tạo tài khoản thử
+Invoke-RestMethod -Method Post -Uri http://localhost:3000/auth/register -ContentType 'application/json; charset=utf-8' -Body '{""name"":""Test C1 Khoá"",""email"":""test_c1_115@gmail.com"",""password"":""123456""}'
+Đăng nhập WebClient: mở http://localhost:5174/login, nhập email vào ô name@company.com, mật khẩu vào ô ••••••••, bấm ""Đăng nhập"".
+Đăng nhập WebAdmin: mở http://localhost:5173/login, nhập vào ô admin@omnimart.com và ô ••••••••, bấm ""Vào hệ thống quản trị"".
+Jira Key: OMNI-519","- Đã chạy seed_qa.sql; Backend http://localhost:3000, WebClient http://localhost:5174, WebAdmin http://localhost:5173; mật khẩu mọi tài khoản 123456.
+- Đã tạo tài khoản thử bằng lệnh đăng ký bên dưới: test_c1_115@gmail.com, họ tên Test C1 Khoá.
+- Dùng hai cửa sổ: cửa sổ A thường cho admin, cửa sổ B ẩn danh cho tài khoản thử.",C1 - Tài khoản & phân quyền,High,Published,Functional,Manual,"c1, Chuyển trạng thái, OMNI-519","OMNI-271, OMNI-260, OMNI-322","Cửa sổ A: đăng nhập WebAdmin bằng dang@gmail.com, mở http://localhost:5173/admin/users, gõ test_c1_115 vào ô tìm.","dang@gmail.com, test_c1_115@gmail.com.","Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,"Cửa sổ A: bấm nút có tooltip ""Khóa tài khoản"" ở dòng test_c1_115@gmail.com.",Tài khoản: test_c1_115@gmail.com,"cột ""Trạng thái"" đổi sang bị khoá ngay, không cần tải lại (A → K, YC-118)."
+,,,,,,,,,,,Cửa sổ B: đăng nhập WebClient bằng test_c1_115@gmail.com.,Tài khoản: test_c1_115@gmail.com,"hộp lỗi ""Request failed with status code 403"", ở lại /login (YC-108)."
+,,,,,,,,,,,"Cửa sổ A: bấm nút có tooltip ""Mở khóa"" ở cùng dòng.",,"cột ""Trạng thái"" về hoạt động (K → A)."
+,,,,,,,,,,,Cửa sổ B: đăng nhập lại.,,"đăng nhập được, về http://localhost:5174/ (YC-118).
+- Ghi chú NV-115: không có hộp xác nhận ở bước 2 và 4."
+TC-116,"[TC-116] Admin đăng nhập WebClient về trang chủ như khách, không có lối vào quản trị","AC phủ: US-102-AC6.
+Hậu điều kiện: không cần dọn.
+Đăng nhập WebClient: mở http://localhost:5174/login, nhập email vào ô name@company.com, mật khẩu vào ô ••••••••, bấm ""Đăng nhập"".
+Jira Key: OMNI-520","đã chạy seed_qa.sql; Backend http://localhost:3000, WebClient http://localhost:5174, WebAdmin http://localhost:5173; mật khẩu mọi tài khoản 123456; chưa đăng nhập.",C1 - Tài khoản & phân quyền,Medium,Published,Functional,To Be Automated,"c1, Luồng thay thế, OMNI-520","OMNI-263, OMNI-320",Đăng nhập WebClient bằng dữ liệu.,dang@gmail.com / 123456.,"Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,Xem Navbar và mọi liên kết trên trang chủ.,,"- URL cuối cùng là http://localhost:5174/. Navbar giống của customer (giỏ hàng, hồ sơ, ""Logout"").
+- Không có liên kết hay nút nào dẫn tới trang quản trị (YC-111).
+- Ghi chú NV-106: mã điều hướng tới /admin rồi bị đưa về /."
+TC-117,[TC-117] Customer sửa họ tên và số điện thoại 10 chữ số ở trang Hồ sơ,"AC phủ: US-103-AC1.
+Hậu điều kiện: chạy lại seed_qa.sql để trả tên về Customer Demo, số điện thoại về 0900000005.
+Đăng nhập WebClient: mở http://localhost:5174/login, nhập email vào ô name@company.com, mật khẩu vào ô ••••••••, bấm ""Đăng nhập"".
+Jira Key: OMNI-521","đã chạy seed_qa.sql; Backend http://localhost:3000, WebClient http://localhost:5174, WebAdmin http://localhost:5173; mật khẩu mọi tài khoản 123456.",C1 - Tài khoản & phân quyền,High,Published,Functional,To Be Automated,"c1, Luồng chính, OMNI-521","OMNI-265, OMNI-321","Đăng nhập WebClient bằng customer@gmail.com, mở http://localhost:5174/profile, tab ""Hồ sơ cá nhân"".",Tài khoản: customer@gmail.com,"Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,"Thử bấm vào ô ""Email (Không thể thay đổi)"".",,"ô Email bị khoá, không gõ được (YC-113)."
+,,,,,,,,,,,"Sửa ô ""Họ và tên"" và ô ""Số điện thoại"" theo dữ liệu, bấm ""Lưu thay đổi"".","customer@gmail.com; Họ và tên Customer Sửa C1, Số điện thoại 0912345678.","toast ""Cập nhật hồ sơ thành công!"" (YC-113, LN-105)."
+TC-118,[TC-118] Customer lưu số điện thoại abc không đúng định dạng,"AC phủ: US-103-AC3.
+Hậu điều kiện: chạy lại seed_qa.sql.
+Đăng nhập WebClient: mở http://localhost:5174/login, nhập email vào ô name@company.com, mật khẩu vào ô ••••••••, bấm ""Đăng nhập"".
+Jira Key: OMNI-522","đã chạy seed_qa.sql; Backend http://localhost:3000, WebClient http://localhost:5174, WebAdmin http://localhost:5173; mật khẩu mọi tài khoản 123456.",C1 - Tài khoản & phân quyền,High,Published,Functional,Manual,"c1, Lớp tương đương không hợp lệ, OMNI-522","OMNI-266, OMNI-321","Đăng nhập WebClient bằng customer@gmail.com, mở http://localhost:5174/profile.",Tài khoản: customer@gmail.com,"Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,"Nhập ô ""Số điện thoại"" là abc, bấm ""Lưu thay đổi"".","customer@gmail.com; Họ và tên Customer Demo, Số điện thoại abc.","- Theo YC-114, số điện thoại không kiểm định dạng, nên hệ thống lưu và hiện toast ""Cập nhật hồ sơ thành công!"".
+- Định dạng hợp lệ CHƯA CÓ CĂN CỨ. Ca ghi quan sát, không kết luận lỗi (NV-108)."
+TC-119,[TC-119] Từ chối 400 khi gọi API sửa hồ sơ với họ tên rỗng,"AC phủ: US-103-AC3.
+Hậu điều kiện: không cần dọn.
+Lệnh PowerShell của ca:
+
+$t = (Invoke-RestMethod -Method Post -Uri http://localhost:3000/auth/login -ContentType 'application/json' -Body '{""email"":""customer@gmail.com"",""password"":""123456""}').token
+try { Invoke-RestMethod -Method Put -Uri ""http://localhost:3000/user/profile"" -Headers @{Authorization=""Bearer $t""} -ContentType 'application/json' -Body '{""name"":"""",""phone"":""0900000005""}' } catch { $_.Exception.Response.StatusCode.value__; $_.ErrorDetails.Message }
+Jira Key: OMNI-523","đã chạy seed_qa.sql; Backend http://localhost:3000, WebClient http://localhost:5174, WebAdmin http://localhost:5173; mật khẩu mọi tài khoản 123456.",C1 - Tài khoản & phân quyền,High,Published,Functional,Manual,"c1, Lớp tương đương không hợp lệ, OMNI-523","OMNI-266, OMNI-321",Lấy token customer (lệnh 1 bên dưới).,,Hệ thống phản hồi ổn định và sẵn sàng cho bước thao tác kế tiếp.
+,,,,,,,,,,,Gọi sửa hồ sơ (lệnh 2).,"body {""name"":"""",""phone"":""0900000005""}.","in 400 và {""message"":""Name is required""}. Căn cứ YC-114, LN-105: họ tên bắt buộc. Lớp này giao diện chặn bằng required, nên chỉ kiểm được qua API."
+TC-120,[TC-120] Customer tải ảnh đại diện bằng tệp jpg,"AC phủ: US-103-AC2.
+Hậu điều kiện: tệp còn trong kho avatars của Supabase; ghi tên tệp vào lần chạy để dọn.
+Đăng nhập WebClient: mở http://localhost:5174/login, nhập email vào ô name@company.com, mật khẩu vào ô ••••••••, bấm ""Đăng nhập"".
+Jira Key: OMNI-524","đã chạy seed_qa.sql; Backend http://localhost:3000, WebClient http://localhost:5174, WebAdmin http://localhost:5173; mật khẩu mọi tài khoản 123456; có sẵn tệp avatar_c1.jpg dưới 1 MB trên máy chạy.",C1 - Tài khoản & phân quyền,High,Published,Functional,To Be Automated,"c1, Luồng chính, OMNI-524","OMNI-267, OMNI-321","Đăng nhập WebClient bằng customer@gmail.com, mở http://localhost:5174/profile.","customer@gmail.com, tệp avatar_c1.jpg.","Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,"Bấm biểu tượng máy ảnh cạnh ảnh đại diện, chọn avatar_c1.jpg.",,"toast ""Cập nhật ảnh đại diện thành công!"" và ảnh đại diện đổi sang ảnh vừa chọn (YC-115)."
+,,,,,,,,,,,"Tải lại trang (F5), xem ảnh đại diện.",,"ghi lại ảnh còn hay mất. YC-115 không nói ảnh phải còn sau khi tải lại trang, nên bước này chỉ để quan sát NV-119."
+TC-121,[TC-121] Customer chọn tệp txt làm ảnh đại diện,"AC phủ: US-103-AC2.
+Hậu điều kiện: tệp còn trong kho avatars nếu được nhận; ghi tên để dọn.
+Đăng nhập WebClient: mở http://localhost:5174/login, nhập email vào ô name@company.com, mật khẩu vào ô ••••••••, bấm ""Đăng nhập"".
+Jira Key: OMNI-525","đã chạy seed_qa.sql; Backend http://localhost:3000, WebClient http://localhost:5174, WebAdmin http://localhost:5173; mật khẩu mọi tài khoản 123456; có sẵn tệp note_c1.txt trên máy chạy.",C1 - Tài khoản & phân quyền,High,Published,Functional,Manual,"c1, Lớp tương đương không hợp lệ, OMNI-525","OMNI-267, OMNI-321","Đăng nhập WebClient bằng customer@gmail.com, mở http://localhost:5174/profile.","customer@gmail.com, tệp note_c1.txt.","Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,"Bấm biểu tượng máy ảnh. Trong hộp chọn tệp, đổi bộ lọc sang ""All files"", chọn note_c1.txt.",,"- YC-115 chỉ mô tả tệp ảnh; tệp không phải ảnh chưa có YC. Ca ghi lại toast và ảnh hiện ra, không kết luận lỗi (NV-109).
+- Ghi thêm: hộp chọn tệp mặc định chỉ hiện tệp ảnh (accept=""image/*"")."
+TC-122,[TC-122] Customer mở tab Bảo mật để đổi mật khẩu theo CNPM,"AC phủ: US-103-AC4.
+Hậu điều kiện: không cần dọn.
+Đăng nhập WebClient: mở http://localhost:5174/login, nhập email vào ô name@company.com, mật khẩu vào ô ••••••••, bấm ""Đăng nhập"".
+Jira Key: OMNI-526","đã chạy seed_qa.sql; Backend http://localhost:3000, WebClient http://localhost:5174, WebAdmin http://localhost:5173; mật khẩu mọi tài khoản 123456.",C1 - Tài khoản & phân quyền,Medium,Published,Functional,To Be Automated,"c1, Luồng chính, OMNI-526","OMNI-268, OMNI-321","Đăng nhập WebClient bằng customer@gmail.com, mở http://localhost:5174/profile.",customer@gmail.com.,"Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,"Bấm tab ""Bảo mật"" ở cột trái.",,"- Có form đổi mật khẩu (mật khẩu hiện tại, mật khẩu mới) theo CNPM mục 2.1 a (YC-116).
+- Ghi chú NV-110: hai phiên khám phá thấy khung trống. Phạm vi chờ chốt (câu hỏi 3 của B2c); nếu nhóm bỏ chức năng thì bỏ ca này."
+TC-123,"[TC-123] Từ chối 401 khi gọi API xem, sửa hồ sơ và tải ảnh không có token","AC phủ: US-103-AC5.
+Hậu điều kiện: không cần dọn.
+Jira Key: OMNI-527","đã chạy seed_qa.sql; Backend http://localhost:3000, WebClient http://localhost:5174, WebAdmin http://localhost:5173; mật khẩu mọi tài khoản 123456.",C1 - Tài khoản & phân quyền,High,Published,Functional,Manual,"c1, Lớp tương đương không hợp lệ, OMNI-527","OMNI-264, OMNI-321","Gửi yêu cầu PUT tới /user/profile, /user/upload-avatar theo lệnh/payload trong cột Data.","không có header Authorization.
+chạy lần lượt:
+try { Invoke-RestMethod -Uri http://localhost:3000/user/profile } catch { $_.Exception.Response.StatusCode.value__; $_.ErrorDetails.Message }
+try { Invoke-RestMethod -Method Put -Uri http://localhost:3000/user/profile -ContentType 'application/json' -Body '{""name"":""X""}' } catch { $_.Exception.Response.StatusCode.value__; $_.ErrorDetails.Message }
+try { Invoke-RestMethod -Method Post -Uri http://localhost:3000/user/upload-avatar } catch { $_.Exception.Response.StatusCode.value__; $_.ErrorDetails.Message }","cả ba lệnh in 401 và {""message"":""Unauthorized""} (YC-112)."
+TC-124,[TC-124] Từ chối 401 khi gọi API hồ sơ với token sai,"AC phủ: US-103-AC5.
+Hậu điều kiện: không cần dọn.
+Jira Key: OMNI-528","đã chạy seed_qa.sql; Backend http://localhost:3000, WebClient http://localhost:5174, WebAdmin http://localhost:5173; mật khẩu mọi tài khoản 123456.",C1 - Tài khoản & phân quyền,High,Published,Functional,Manual,"c1, Lớp tương đương không hợp lệ, OMNI-528","OMNI-264, OMNI-321",Gửi yêu cầu HTTP tới /user/profile theo lệnh/payload trong cột Data.,"header Authorization: Bearer abc.
+try { Invoke-RestMethod -Uri http://localhost:3000/user/profile -Headers @{Authorization=""Bearer abc""} } catch { $_.Exception.Response.StatusCode.value__; $_.ErrorDetails.Message }","in 401 và không có dữ liệu hồ sơ nào (YC-112: chỉ người đã đăng nhập mới dùng được API hồ sơ). Ghi nguyên văn thông báo; theo mã là ""Invalid token""."
+TC-125,[TC-125] Admin tìm Khách ở trang người dùng và thấy đúng 4 dòng,"AC phủ: US-104-AC1.
+Hậu điều kiện: không cần dọn.
+Đăng nhập WebAdmin: mở http://localhost:5173/login, nhập vào ô admin@omnimart.com và ô ••••••••, bấm ""Vào hệ thống quản trị"".
+Jira Key: OMNI-529","đã chạy seed_qa.sql; Backend http://localhost:3000, WebClient http://localhost:5174, WebAdmin http://localhost:5173; mật khẩu mọi tài khoản 123456; không có tài khoản nào khác có tên chứa ""Khách"".",C1 - Tài khoản & phân quyền,Medium,Published,Functional,To Be Automated,"c1, Luồng chính, OMNI-529","OMNI-269, OMNI-322","Đăng nhập WebAdmin bằng dang@gmail.com, bấm menu ""Khách hàng"" (http://localhost:5173/admin/users).",dang@gmail.com; chuỗi tìm Khách.,"Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,"Gõ Khách vào ô ""Tìm kiếm theo tên, email..."".",,"còn đúng 4 dòng: Khách VIP Demo, Khách VIP Hết Hạn, Khách Bị Khóa, Khách Chưa Có ĐC (YC-117).
+- Bảng có các cột ""Người dùng"", ""Vai trò (Thay đổi trực tiếp)"", ""Ngày gia nhập"", ""Trạng thái"", ""Thao tác""."
+TC-126,[TC-126] Admin tìm zzz và thấy Không tìm thấy người dùng,"AC phủ: US-104-AC1.
+Hậu điều kiện: không cần dọn.
+Đăng nhập WebAdmin: mở http://localhost:5173/login, nhập vào ô admin@omnimart.com và ô ••••••••, bấm ""Vào hệ thống quản trị"".
+Jira Key: OMNI-530","đã chạy seed_qa.sql; Backend http://localhost:3000, WebClient http://localhost:5174, WebAdmin http://localhost:5173; mật khẩu mọi tài khoản 123456.",C1 - Tài khoản & phân quyền,Medium,Published,Functional,To Be Automated,"c1, Lớp tương đương không hợp lệ, OMNI-530","OMNI-269, OMNI-322","Đăng nhập WebAdmin bằng dang@gmail.com, mở http://localhost:5173/admin/users.",dang@gmail.com; chuỗi tìm zzz.,"Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,Gõ zzz vào ô tìm.,,"bảng chỉ còn một dòng ""Không tìm thấy người dùng"" (YC-117)."
+TC-127,"[TC-127] Admin đổi vai tài khoản test_ từ Customer sang CSKH, lưu ngay","AC phủ: US-104-AC3.
+Hậu điều kiện: tài khoản thử còn lại với vai cskh.
+Lệnh PowerShell của ca:
+
+# Lệnh 0 tạo tài khoản thử
+Invoke-RestMethod -Method Post -Uri http://localhost:3000/auth/register -ContentType 'application/json; charset=utf-8' -Body '{""name"":""Test C1 Đổi Vai"",""email"":""test_c1_127@gmail.com"",""password"":""123456""}'
+Đăng nhập WebAdmin: mở http://localhost:5173/login, nhập vào ô admin@omnimart.com và ô ••••••••, bấm ""Vào hệ thống quản trị"".
+Jira Key: OMNI-531","đã chạy seed_qa.sql; Backend http://localhost:3000, WebClient http://localhost:5174, WebAdmin http://localhost:5173; mật khẩu mọi tài khoản 123456; đã tạo tài khoản thử bằng lệnh đăng ký bên dưới: test_c1_127@gmail.com, họ tên Test C1 Đổi Vai.",C1 - Tài khoản & phân quyền,High,Published,Functional,To Be Automated,"c1, Luồng chính, OMNI-531","OMNI-273, OMNI-322","Đăng nhập WebAdmin bằng dang@gmail.com, mở http://localhost:5173/admin/users, gõ test_c1_127.","dang@gmail.com; vai mới ""CSKH"".","Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,"Ở cột ""Vai trò (Thay đổi trực tiếp)"" của dòng đó, chọn ""CSKH"".",,"lưu ngay, không có hộp xác nhận (YC-120; ghi chú NV-115)."
+,,,,,,,,,,,"Tải lại trang, tìm lại test_c1_127.",,"ô vai vẫn là ""CSKH""."
+TC-128,[TC-128] Từ chối 400 khi API đổi vai nhận superadmin,"AC phủ: US-104-AC3.
+Hậu điều kiện: không cần dọn.
+Lệnh PowerShell của ca:
+
+$t = (Invoke-RestMethod -Method Post -Uri http://localhost:3000/auth/login -ContentType 'application/json' -Body '{""email"":""dang@gmail.com"",""password"":""123456""}').token
+$u = (Invoke-RestMethod -Uri ""http://localhost:3000/admin/users?search=test_c1_127"" -Headers @{Authorization=""Bearer $t""}).data[0]; $id = $u.id; $u.id; $u.role
+try { Invoke-RestMethod -Method Put -Uri ""http://localhost:3000/admin/users/$id/role"" -Headers @{Authorization=""Bearer $t""} -ContentType 'application/json' -Body '{""role"":""superadmin""}' } catch { $_.Exception.Response.StatusCode.value__; $_.ErrorDetails.Message }
+$u = (Invoke-RestMethod -Uri ""http://localhost:3000/admin/users?search=test_c1_127"" -Headers @{Authorization=""Bearer $t""}).data[0]; $id = $u.id; $u.id; $u.role
+Jira Key: OMNI-532","đã chạy seed_qa.sql; Backend http://localhost:3000, WebClient http://localhost:5174, WebAdmin http://localhost:5173; mật khẩu mọi tài khoản 123456; đã có test_c1_127@gmail.com (tạo bằng lệnh đăng ký ở TC-127 nếu chưa có).",C1 - Tài khoản & phân quyền,High,Published,Functional,Manual,"c1, Lớp tương đương không hợp lệ, OMNI-532","OMNI-273, OMNI-322",Lấy token admin (lệnh 1 bên dưới).,,Hệ thống phản hồi ổn định và sẵn sàng cho bước thao tác kế tiếp.
+,,,,,,,,,,,Lấy id tài khoản thử (lệnh 2).,,Hệ thống phản hồi ổn định và sẵn sàng cho bước thao tác kế tiếp.
+,,,,,,,,,,,Gọi đổi vai (lệnh 3).,"body {""role"":""superadmin""}.","in 400 và {""message"":""Invalid role""} (YC-120)."
+,,,,,,,,,,,"Chạy lại lệnh 2, xem vai.",,vai không đổi.
+TC-129,[TC-129] Từ chối 400 khi API đổi vai nhận Admin viết hoa,"AC phủ: US-104-AC3.
+Hậu điều kiện: không cần dọn.
+Lệnh PowerShell của ca:
+
+$t = (Invoke-RestMethod -Method Post -Uri http://localhost:3000/auth/login -ContentType 'application/json' -Body '{""email"":""dang@gmail.com"",""password"":""123456""}').token
+$u = (Invoke-RestMethod -Uri ""http://localhost:3000/admin/users?search=test_c1_127"" -Headers @{Authorization=""Bearer $t""}).data[0]; $id = $u.id; $u.id; $u.role
+try { Invoke-RestMethod -Method Put -Uri ""http://localhost:3000/admin/users/$id/role"" -Headers @{Authorization=""Bearer $t""} -ContentType 'application/json' -Body '{""role"":""Admin""}' } catch { $_.Exception.Response.StatusCode.value__; $_.ErrorDetails.Message }
+$u = (Invoke-RestMethod -Uri ""http://localhost:3000/admin/users?search=test_c1_127"" -Headers @{Authorization=""Bearer $t""}).data[0]; $id = $u.id; $u.id; $u.role
+Jira Key: OMNI-533",đã chạy seed_qa.sql; Backend http://localhost:3000; đã có test_c1_127@gmail.com (tạo bằng lệnh đăng ký nếu chưa có).,C1 - Tài khoản & phân quyền,High,Published,Functional,Manual,"c1, Biên, OMNI-533","OMNI-273, OMNI-322","chạy lần lượt bốn lệnh bên dưới: lấy token admin, lấy id và vai tài khoản thử, gọi đổi vai, xem lại vai.","body {""role"":""Admin""}.","- In 400 và {""message"":""Invalid role""}: Admin không nằm trong danh sách vai (YC-120). Đây là điểm sát biên của chuỗi admin.
+- Vai của tài khoản thử không đổi."
+TC-130,[TC-130] Phiên đang mở của tài khoản test_ bị từ chối sau khi admin khoá,"AC phủ: US-104-AC4.
+Hậu điều kiện: tài khoản thử còn lại ở trạng thái khoá.
+Lệnh PowerShell của ca:
+
+# Lệnh 0 tạo tài khoản thử
+Invoke-RestMethod -Method Post -Uri http://localhost:3000/auth/register -ContentType 'application/json; charset=utf-8' -Body '{""name"":""Test C1 Phiên Khoá"",""email"":""test_c1_130@gmail.com"",""password"":""123456""}'
+Đăng nhập WebClient: mở http://localhost:5174/login, nhập email vào ô name@company.com, mật khẩu vào ô ••••••••, bấm ""Đăng nhập"".
+Đăng nhập WebAdmin: mở http://localhost:5173/login, nhập vào ô admin@omnimart.com và ô ••••••••, bấm ""Vào hệ thống quản trị"".
+Jira Key: OMNI-534","- Đã chạy seed_qa.sql; Backend http://localhost:3000, WebClient http://localhost:5174, WebAdmin http://localhost:5173; mật khẩu mọi tài khoản 123456.
+- Đã tạo tài khoản thử bằng lệnh đăng ký bên dưới: test_c1_130@gmail.com, họ tên Test C1 Phiên Khoá.
+- Cửa sổ B ẩn danh đã đăng nhập WebClient bằng tài khoản này và mở http://localhost:5174/profile (trạng thái P1 của bảng 3.3 B5).",C1 - Tài khoản & phân quyền,High,Published,Functional,Manual,"c1, Chuyển trạng thái, OMNI-534","OMNI-272, OMNI-322","Cửa sổ A: đăng nhập WebAdmin bằng dang@gmail.com, mở /admin/users, tìm test_c1_130, bấm ""Khóa tài khoản"".","dang@gmail.com, test_c1_130@gmail.com; họ tên mới Test C1 Sau Khoá.","Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,"Cửa sổ B, không tải lại trang: sửa ô ""Họ và tên"" thành Test C1 Sau Khoá, bấm ""Lưu thay đổi"".",,"bị từ chối, không có toast ""Cập nhật hồ sơ thành công!"" (YC-119, căn cứ Phỏng đoán – NV-112).
+- Ghi lại toast và thông báo thực tế. Chỉ báo lỗi khi nhóm đã chốt kỳ vọng (câu hỏi 2 của B2c)."
+TC-131,[TC-131] Tài khoản test_ vừa bị hạ từ shipper về customer không dùng được Shipper Portal,"AC phủ: US-104-AC5.
+Hậu điều kiện: tài khoản thử còn lại với vai customer.
+Lệnh PowerShell của ca:
+
+# Lệnh 0 tạo tài khoản thử
+Invoke-RestMethod -Method Post -Uri http://localhost:3000/auth/register -ContentType 'application/json; charset=utf-8' -Body '{""name"":""Test C1 Hạ Vai"",""email"":""test_c1_131@gmail.com"",""password"":""123456""}'
+Đăng nhập WebAdmin: mở http://localhost:5173/login, nhập vào ô admin@omnimart.com và ô ••••••••, bấm ""Vào hệ thống quản trị"".
+Jira Key: OMNI-535","- Đã chạy seed_qa.sql; Backend http://localhost:3000, WebClient http://localhost:5174, WebAdmin http://localhost:5173; mật khẩu mọi tài khoản 123456.
+- Đã tạo tài khoản thử bằng lệnh đăng ký bên dưới: test_c1_131@gmail.com, họ tên Test C1 Hạ Vai. Admin đã đổi vai tài khoản này sang ""Shipper"" ở /admin/users, cột ""Vai trò (Thay đổi trực tiếp)"".
+- Cửa sổ B ẩn danh đã đăng nhập WebAdmin bằng tài khoản này và mở http://localhost:5173/admin/shipper (thấy ""Cổng thông tin Shipper"").",C1 - Tài khoản & phân quyền,High,Published,Functional,Manual,"c1, Chuyển trạng thái, OMNI-535","OMNI-274, OMNI-322","Cửa sổ A: ở /admin/users, tìm test_c1_131, chọn vai ""Customer"".","dang@gmail.com, test_c1_131@gmail.com; vai mới ""Customer"".",Hệ thống hiển thị danh sách kết quả khớp với từ khoá/điều kiện lọc.
+,,,,,,,,,,,Cửa sổ B: tải lại http://localhost:5173/admin/shipper.,,"không còn dùng được chức năng shipper: không thấy danh sách đơn và thông tin người nhận (YC-121, căn cứ Phỏng đoán – NV-113).
+- Ghi lại trang và dữ liệu thực tế. Chỉ báo lỗi khi nhóm đã chốt kỳ vọng."
+TC-132,[TC-132] Sidebar của admin hiện đủ 8 mục,"AC phủ: US-105-AC1.
+Hậu điều kiện: không cần dọn.
+Đăng nhập WebAdmin: mở http://localhost:5173/login, nhập vào ô admin@omnimart.com và ô ••••••••, bấm ""Vào hệ thống quản trị"".
+Jira Key: OMNI-536","đã chạy seed_qa.sql; Backend http://localhost:3000, WebClient http://localhost:5174, WebAdmin http://localhost:5173; mật khẩu mọi tài khoản 123456.",C1 - Tài khoản & phân quyền,Medium,Published,Functional,To Be Automated,"c1, Bảng quyết định, OMNI-536","OMNI-276, OMNI-323","đăng nhập WebAdmin bằng dang@gmail.com, xem Sidebar ở http://localhost:5173/admin.",dang@gmail.com.,"Sidebar có đúng 8 mục theo thứ tự: Tổng quan, Khách hàng, Danh mục, Sản phẩm, Đơn hàng, Mã giảm giá, CSKH Chat, Shipper Portal (luật R1, YC-123)."
+TC-133,"[TC-133] Sidebar của cskh chỉ hiện Tổng quan, Đơn hàng, CSKH Chat","AC phủ: US-105-AC1.
+Hậu điều kiện: không cần dọn.
+Đăng nhập WebAdmin: mở http://localhost:5173/login, nhập vào ô admin@omnimart.com và ô ••••••••, bấm ""Vào hệ thống quản trị"".
+Jira Key: OMNI-537","đã chạy seed_qa.sql; Backend http://localhost:3000, WebClient http://localhost:5174, WebAdmin http://localhost:5173; mật khẩu mọi tài khoản 123456.",C1 - Tài khoản & phân quyền,Medium,Published,Functional,To Be Automated,"c1, Bảng quyết định, OMNI-537","OMNI-276, OMNI-323","đăng nhập WebAdmin bằng cskh@gmail.com, xem Sidebar ở /admin.",cskh@gmail.com.,"Sidebar có đúng 3 mục: Tổng quan, Đơn hàng, CSKH Chat. Không có Khách hàng, Danh mục, Sản phẩm, Mã giảm giá, Shipper Portal (luật R2, YC-123)."
+TC-134,"[TC-134] Sidebar của shipper chỉ hiện Tổng quan, Shipper Portal","AC phủ: US-105-AC1.
+Hậu điều kiện: không cần dọn.
+Đăng nhập WebAdmin: mở http://localhost:5173/login, nhập vào ô admin@omnimart.com và ô ••••••••, bấm ""Vào hệ thống quản trị"".
+Jira Key: OMNI-538","đã chạy seed_qa.sql; Backend http://localhost:3000, WebClient http://localhost:5174, WebAdmin http://localhost:5173; mật khẩu mọi tài khoản 123456.",C1 - Tài khoản & phân quyền,Medium,Published,Functional,To Be Automated,"c1, Bảng quyết định, OMNI-538","OMNI-276, OMNI-323","đăng nhập WebAdmin bằng shipper@gmail.com, xem Sidebar ở /admin.",shipper@gmail.com.,"Sidebar có đúng 2 mục: Tổng quan, Shipper Portal (luật R3, YC-123)."
+TC-135,"[TC-135] Sidebar của thukho chỉ hiện Tổng quan, Danh mục, Sản phẩm, Đơn hàng","AC phủ: US-105-AC1.
+Hậu điều kiện: không cần dọn.
+Đăng nhập WebAdmin: mở http://localhost:5173/login, nhập vào ô admin@omnimart.com và ô ••••••••, bấm ""Vào hệ thống quản trị"".
+Jira Key: OMNI-539","đã chạy seed_qa.sql; Backend http://localhost:3000, WebClient http://localhost:5174, WebAdmin http://localhost:5173; mật khẩu mọi tài khoản 123456.",C1 - Tài khoản & phân quyền,Medium,Published,Functional,To Be Automated,"c1, Bảng quyết định, OMNI-539","OMNI-276, OMNI-323","đăng nhập WebAdmin bằng thukho@gmail.com, xem Sidebar ở /admin.",thukho@gmail.com.,"Sidebar có đúng 4 mục: Tổng quan, Danh mục, Sản phẩm, Đơn hàng (luật R4, YC-123)."
+TC-136,[TC-136] Customer đăng nhập WebAdmin đúng mật khẩu bị giữ ở trang đăng nhập,"AC phủ: US-105-AC2.
+Hậu điều kiện: không cần dọn.
+Đăng nhập WebAdmin: mở http://localhost:5173/login, nhập vào ô admin@omnimart.com và ô ••••••••, bấm ""Vào hệ thống quản trị"".
+Jira Key: OMNI-540","đã chạy seed_qa.sql; Backend http://localhost:3000, WebClient http://localhost:5174, WebAdmin http://localhost:5173; mật khẩu mọi tài khoản 123456; WebAdmin chưa đăng nhập.",C1 - Tài khoản & phân quyền,High,Published,Functional,To Be Automated,"c1, Bảng quyết định, OMNI-540","OMNI-275, OMNI-323",Đăng nhập WebAdmin bằng dữ liệu.,customer@gmail.com / 123456.,"Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,Gõ thẳng http://localhost:5173/admin.,,"- Sau cả hai bước, URL vẫn là http://localhost:5173/login; không thấy Sidebar hay dữ liệu quản trị (luật R2 bảng 2.2 B5, YC-122).
+- Ghi chú NV-116: không có thông báo nào."
+TC-137,[TC-137] Shipper gõ thẳng /admin/users không lấy được dữ liệu người dùng,"AC phủ: US-105-AC3, US-104-AC6.
+Hậu điều kiện: không cần dọn.
+Đăng nhập WebAdmin: mở http://localhost:5173/login, nhập vào ô admin@omnimart.com và ô ••••••••, bấm ""Vào hệ thống quản trị"".
+Jira Key: OMNI-541","đã chạy seed_qa.sql; Backend http://localhost:3000, WebClient http://localhost:5174, WebAdmin http://localhost:5173; mật khẩu mọi tài khoản 123456; mở DevTools tab Network.",C1 - Tài khoản & phân quyền,High,Published,Functional,Manual,"c1, Bảng quyết định, OMNI-541","OMNI-277, OMNI-323, OMNI-322",Đăng nhập WebAdmin bằng shipper@gmail.com.,shipper@gmail.com.,"Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,Gõ thẳng http://localhost:5173/admin/users.,,"- Yêu cầu GET /admin/users trong tab Network trả 403 ""Forbidden"" (luật R3, YC-124).
+- Bảng không có email hay tên người dùng nào.
+- Ghi chú NV-117: khung trang vẫn mở và báo ""Không tìm thấy người dùng""."
+TC-138,[TC-138] CSKH gõ thẳng /admin/products và /admin/vouchers không lấy được dữ liệu,"AC phủ: US-105-AC3.
+Hậu điều kiện: không cần dọn.
+Đăng nhập WebAdmin: mở http://localhost:5173/login, nhập vào ô admin@omnimart.com và ô ••••••••, bấm ""Vào hệ thống quản trị"".
+Jira Key: OMNI-542","đã chạy seed_qa.sql; Backend http://localhost:3000, WebClient http://localhost:5174, WebAdmin http://localhost:5173; mật khẩu mọi tài khoản 123456; mở DevTools tab Network.",C1 - Tài khoản & phân quyền,High,Published,Functional,Manual,"c1, Bảng quyết định, OMNI-542","OMNI-277, OMNI-323",Đăng nhập WebAdmin bằng cskh@gmail.com.,cskh@gmail.com.,"Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,Gõ thẳng http://localhost:5173/admin/products.,,"GET /admin/products trả 403 ""Forbidden"", không có sản phẩm nào hiện ra (luật R3, YC-124)."
+,,,,,,,,,,,Gõ thẳng http://localhost:5173/admin/vouchers.,,"GET /admin/vouchers trả 403 ""Forbidden"", không có mã giảm giá nào hiện ra.
+- Lỗi ở /admin/vouchers báo chung một Bug với C4 (NV-405), không báo hai lần."
+TC-139,[TC-139] Thủ kho xem trang Tổng quan cùng doanh thu và số đơn với admin,"AC phủ: US-105-AC4.
+Hậu điều kiện: không cần dọn.
+Đăng nhập WebAdmin: mở http://localhost:5173/login, nhập vào ô admin@omnimart.com và ô ••••••••, bấm ""Vào hệ thống quản trị"".
+Jira Key: OMNI-543","đã chạy seed_qa.sql; Backend http://localhost:3000, WebClient http://localhost:5174, WebAdmin http://localhost:5173; mật khẩu mọi tài khoản 123456; dữ liệu đơn không đổi giữa hai lần xem.",C1 - Tài khoản & phân quyền,Medium,Published,Functional,To Be Automated,"c1, Luồng chính, OMNI-543","OMNI-279, OMNI-323","Đăng nhập WebAdmin bằng dang@gmail.com, ghi lại ô ""Doanh thu"", ô ""Đơn hàng"" và biểu đồ ""Doanh thu 7 ngày qua"" ở /admin. Đăng xuất.",Tài khoản: dang@gmail.com,"Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,"Đăng nhập WebAdmin bằng thukho@gmail.com, mở /admin.","thukho@gmail.com, dang@gmail.com.","- Tiêu đề ""Tổng quan cửa hàng"".
+- Ô ""Doanh thu"", ô ""Đơn hàng"" và biểu đồ trùng số liệu toàn cửa hàng ghi ở bước 1 (YC-125).
+- Vai nào được xem doanh thu CHƯA CÓ CĂN CỨ (NV-118); ca chỉ kiểm hành vi mà YC-125 mô tả."
+TC-201,[TC-201] Tìm kiếm và lọc danh mục trên trang chủ khi chưa đăng nhập,"AC phủ: US-201-AC1, US-201-AC4
+Hậu điều kiện: Không.
+Jira Key: OMNI-412",Đã chạy seed_qa.sql; chưa đăng nhập trên WebClient.,"C2 - Sản phẩm, danh mục, yêu thích",High,Published,Functional,To Be Automated,"c2, Luồng chính, OMNI-412","OMNI-69, OMNI-71, OMNI-110",Mở http://localhost:5174/.,,Trang http://localhost:5174/ tải thành công và hiển thị đầy đủ giao diện sẵn sàng thao tác.
+,,,,,,,,,,,Quan sát thanh danh mục và số lượng sản phẩm hiển thị ban đầu.,,"Thông tin/trạng thái hiển thị rõ ràng, đủ dữ liệu để đối chiếu ở bước kết luận."
+,,,,,,,,,,,"Nhập [QA] vào ô tìm kiếm (placeholder=""Search..."").",Từ khoá [QA].,"Trang mở công khai không chuyển hướng /login (YC-203); hiển thị 4 danh mục (All, Giày, Quần áo, Phụ kiện), tối đa 20 sản phẩm ban đầu + nút Xem thêm sản phẩm; sau khi nhập [QA] lọc đúng 8 sản phẩm [QA] (YC-201, LN-201)."
+TC-202,[TC-202] Tìm kiếm từ khoá không tồn tại trên trang chủ,"AC phủ: US-201-AC1
+Hậu điều kiện: Không.
+Jira Key: OMNI-421",Đã chạy seed_qa.sql; đang ở http://localhost:5174/.,"C2 - Sản phẩm, danh mục, yêu thích",Low,Published,Functional,To Be Automated,"c2, Ngoại lệ, OMNI-421","OMNI-69, OMNI-110",Mở http://localhost:5174/.,,Trang http://localhost:5174/ tải thành công và hiển thị đầy đủ giao diện sẵn sàng thao tác.
+,,,,,,,,,,,Nhập khongtontai123 vào ô tìm kiếm Search....,Từ khoá khongtontai123.,Không hiển thị thẻ sản phẩm nào trong lưới; ghi nhận việc thiếu thông báo trạng thái rỗng theo NV-201 (YC-201).
+TC-203,[TC-203] Bật/tắt lọc danh mục con và kiểm tra danh mục rỗng trên `/categories`,"AC phủ: US-201-AC2, US-201-AC3, US-201-AC4
+Hậu điều kiện: Không.
+Jira Key: OMNI-426",Đã chạy seed_qa.sql; chưa đăng nhập.,"C2 - Sản phẩm, danh mục, yêu thích",Medium,Published,Functional,To Be Automated,"c2, Biên, OMNI-426","OMNI-70, OMNI-71, OMNI-110",Mở http://localhost:5174/categories.,,Trang http://localhost:5174/categories tải thành công và hiển thị đầy đủ giao diện sẵn sàng thao tác.
+,,,,,,,,,,,Bấm danh mục cha Phụ kiện ở sidebar.,"Danh mục cha Phụ kiện, danh mục con [QA] Danh mục rỗng.",Hệ thống ghi nhận thao tác và chuyển trạng thái/hiển thị thành phần tương ứng.
+,,,,,,,,,,,Bấm chip [QA] Danh mục rỗng lần 1.,,Hệ thống ghi nhận thao tác và chuyển trạng thái/hiển thị thành phần tương ứng.
+,,,,,,,,,,,Bấm chip [QA] Danh mục rỗng lần 2.,,"Lần 1 chip đổi sang Đang chọn ✓, hiện 0 sản phẩm và thông báo ""Hiện chưa có sản phẩm nào thuộc mục này""; lần 2 bỏ lọc, quay lại tất cả sản phẩm của Phụ kiện (5 sản phẩm) (YC-202, LN-201)."
+TC-204,[TC-204] Xem chi tiết sản phẩm và chuyển biến thể có giá khác (`XL`),"AC phủ: US-202-AC1
+Hậu điều kiện: Không.
+Jira Key: OMNI-427",Đã chạy seed_qa.sql.,"C2 - Sản phẩm, danh mục, yêu thích",High,Published,Functional,To Be Automated,"c2, Luồng chính, OMNI-427","OMNI-72, OMNI-111","Mở http://localhost:5174/, tìm [QA] Tồn kho & biến thể và bấm mở trang chi tiết (/product/:id).",,Trang http://localhost:5174/ tải thành công và hiển thị đầy đủ giao diện sẵn sàng thao tác.
+,,,,,,,,,,,"Chọn Size L, quan sát giá hiển thị.","Sản phẩm [QA] Tồn kho & biến thể (Size L giá 300,000₫, Size XL giá 350,000₫).",Lựa chọn/thay đổi được cập nhật chính xác trên giao diện.
+,,,,,,,,,,,"Chọn Size XL, quan sát giá hiển thị.",Biến thể: Size XL,"Size L hiển thị 300,000₫, khi chuyển sang Size XL giá cập nhật đúng thành 350,000₫; hiển thị đủ thông tin mô tả, ảnh và khu vực đánh giá (YC-204, LN-202)."
+TC-205,[TC-205] Truy cập chi tiết sản phẩm với ID không tồn tại (`/product/999999`),"AC phủ: US-202-AC2
+Hậu điều kiện: Không.
+Jira Key: OMNI-429",Hệ thống đang chạy.,"C2 - Sản phẩm, danh mục, yêu thích",Medium,Published,Functional,To Be Automated,"c2, Ngoại lệ, OMNI-429","OMNI-72, OMNI-111",Mở trực tiếp http://localhost:5174/product/999999.,,Trang http://localhost:5174/product/999999 tải thành công và hiển thị đầy đủ giao diện sẵn sàng thao tác.
+,,,,,,,,,,,"Quan sát màn hình và bấm nút ""Quay lại trang chủ"".",id = 999999.,"API GET /products/999999 trả HTTP 404; trang hiển thị ""Không thể tải thông tin sản phẩm. Vui lòng thử lại sau."" cùng nút ""Quay lại trang chủ""; bấm nút quay về http://localhost:5174/ (YC-204)."
+TC-206,[TC-206] Khách chưa đăng nhập bấm mua trên trang chi tiết sản phẩm bị chặn,"AC phủ: US-202-AC4
+Hậu điều kiện: Không.
+Jira Key: OMNI-430",Chưa đăng nhập (đã xoá omnimart_token trong localStorage).,"C2 - Sản phẩm, danh mục, yêu thích",High,Published,Functional,To Be Automated,"c2, Ngoại lệ, OMNI-430","OMNI-71, OMNI-111",Mở trang chi tiết [QA] Tồn kho & biến thể trên http://localhost:5174/.,,Trang http://localhost:5174/ tải thành công và hiển thị đầy đủ giao diện sẵn sàng thao tác.
+,,,,,,,,,,,"Bấm nút ""Đăng nhập để mua hàng"".",Sản phẩm [QA] Tồn kho & biến thể.,"Hiện alert ""Vui lòng đăng nhập để mua hàng và hưởng các đặc quyền ưu đãi!"" và trình duyệt chuyển hướng sang http://localhost:5174/login (YC-203)."
+TC-207,"[TC-207] Kiểm tra chặn thêm vào giỏ biến thể hết hàng (`stock = 0`, Size `S`) (H-15)","AC phủ: US-202-AC3
+Hậu điều kiện: Xoá giỏ hàng trong localStorage.
+Jira Key: OMNI-431",Đã chạy seed_qa.sql; đăng nhập customer@gmail.com / 123456 trên http://localhost:5174/login; giỏ hàng trống.,"C2 - Sản phẩm, danh mục, yêu thích",High,Published,Functional,To Be Automated,"c2, Biên, OMNI-431","OMNI-73, OMNI-111",Mở chi tiết [QA] Tồn kho & biến thể.,,Trang đích tải thành công và hiển thị đầy đủ giao diện sẵn sàng thao tác.
+,,,,,,,,,,,"Chọn Size S (stock = 0) và bấm ""Thêm vào giỏ hàng"".","[QA] Tồn kho & biến thể — Size S (stock = 0), số lượng 1.","Hệ thống hiển thị tồn kho bằng 0 và vô hiệu hoá hoặc chặn không cho thêm biến thể hết hàng vào giỏ (YC-205, LN-202) (căn cứ Phỏng đoán – NV-202)."
+TC-208,"[TC-208] Kiểm tra chặn tăng số lượng mua vượt tồn kho (`stock = 1`, Size `M`) (H-15)","AC phủ: US-202-AC3
+Hậu điều kiện: Xoá giỏ hàng trong localStorage.
+Jira Key: OMNI-433",Đã chạy seed_qa.sql; đăng nhập customer@gmail.com / 123456 trên http://localhost:5174/login; giỏ hàng trống.,"C2 - Sản phẩm, danh mục, yêu thích",High,Published,Functional,To Be Automated,"c2, Biên, OMNI-433","OMNI-73, OMNI-111",Mở chi tiết [QA] Tồn kho & biến thể.,,Trang đích tải thành công và hiển thị đầy đủ giao diện sẵn sàng thao tác.
+,,,,,,,,,,,"Chọn Size M (stock = 1), bấm + tăng số lượng lên 3 rồi bấm ""Thêm vào giỏ hàng"".","[QA] Tồn kho & biến thể — Size M (stock = 1), số lượng thử 3.","Hệ thống hiển thị tồn kho 1 và không cho tăng số lượng vượt quá 1 khi thêm vào giỏ (YC-205, LN-202) (căn cứ Phỏng đoán – NV-202)."
+TC-209,[TC-209] Customer xem tab Danh sách yêu thích khi rỗng tại `/profile`,"AC phủ: US-203-AC1, US-203-AC2
+Hậu điều kiện: Không.
+Jira Key: OMNI-435",Đã chạy seed_qa.sql (bảng favorites rỗng); đăng nhập customer@gmail.com / 123456.,"C2 - Sản phẩm, danh mục, yêu thích",Medium,Published,Functional,To Be Automated,"c2, Luồng chính, OMNI-435","OMNI-74, OMNI-112",Mở http://localhost:5174/profile.,,Trang http://localhost:5174/profile tải thành công và hiển thị đầy đủ giao diện sẵn sàng thao tác.
+,,,,,,,,,,,Bấm chuyển sang tab Danh sách yêu thích.,Tài khoản customer@gmail.com.,"Gọi GET /favorites thành công (200), hiển thị tiêu đề ""Danh sách yêu thích"" và thông báo ""Chưa có sản phẩm yêu thích"" (YC-206)."
+TC-210,[TC-210] Chặn gọi API `GET /favorites` khi chưa đăng nhập,"AC phủ: US-203-AC3
+Hậu điều kiện: Không.
+Jira Key: OMNI-437",Backend chạy tại http://localhost:3000.,"C2 - Sản phẩm, danh mục, yêu thích",Medium,Published,Functional,Manual,"c2, Ngoại lệ, OMNI-437","OMNI-75, OMNI-112",Chạy lệnh PowerShell (GET /favorites; chi tiết lệnh/payload trong cột Data).,"Không kèm header Authorization.
+Chạy lệnh PowerShell:
+try { Invoke-RestMethod -Uri ""http://localhost:3000/favorites"" -Method Get } catch { $_.Exception.Response.StatusCode.value__ }",Backend trả HTTP 401 (YC-207).
+TC-211,[TC-211] Admin tạo sản phẩm hợp lệ trên WebAdmin (`/admin/products`),"AC phủ: US-204-AC1
+Hậu điều kiện: Dùng làm đầu vào cho TC-213 hoặc chạy lại seed_qa.sql.
+Jira Key: OMNI-438",Đã chạy seed_qa.sql; đăng nhập dang@gmail.com / 123456 tại http://localhost:5173/login.,"C2 - Sản phẩm, danh mục, yêu thích",High,Published,Functional,To Be Automated,"c2, Luồng chính, OMNI-438","OMNI-76, OMNI-113",Mở http://localhost:5173/admin/products.,,Trang http://localhost:5173/admin/products tải thành công và hiển thị đầy đủ giao diện sẵn sàng thao tác.
+,,,,,,,,,,,"Bấm nút thêm sản phẩm, nhập tên TEST_SP_01, giá 250000, chọn danh mục Giày ➔ Giày Sneaker, bấm lưu.","Tên TEST_SP_01, giá 250000, danh mục Giày ➔ Giày Sneaker.","API POST /admin/products trả HTTP 201, hiện alert ""Thêm sản phẩm thành công!"", TEST_SP_01 (250,000₫) xuất hiện đầu danh sách (YC-208, LN-203)."
+TC-212,[TC-212] Từ chối tạo sản phẩm với giá âm (`-10000`) trên WebAdmin,"AC phủ: US-204-AC3
+Hậu điều kiện: Không.
+Jira Key: OMNI-439",Đăng nhập dang@gmail.com / 123456 tại http://localhost:5173/admin/products.,"C2 - Sản phẩm, danh mục, yêu thích",High,Published,Functional,To Be Automated,"c2, Lớp tương đương không hợp lệ, OMNI-439","OMNI-76, OMNI-113",Mở modal thêm sản phẩm trên http://localhost:5173/admin/products.,,Trang http://localhost:5173/admin/products tải thành công và hiển thị đầy đủ giao diện sẵn sàng thao tác.
+,,,,,,,,,,,"Nhập tên TEST_SP_NEG, giá -10000, bấm lưu.","Tên TEST_SP_NEG, giá -10000.","Hệ thống từ chối tạo sản phẩm, trả lỗi đầu vào không hợp lệ (HTTP 400 kèm thông báo rõ ràng) và không thêm TEST_SP_NEG vào danh sách (YC-208, LN-203, NV-203)."
+TC-213,[TC-213] Kiểm tra chuyển trạng thái xoá sản phẩm 2 bước trên WebAdmin,"AC phủ: US-204-AC2
+Hậu điều kiện: Không.
+Jira Key: OMNI-440",Đăng nhập dang@gmail.com / 123456; đã có sản phẩm TEST_SP_01 (từ TC-211).,"C2 - Sản phẩm, danh mục, yêu thích",High,Published,Functional,To Be Automated,"c2, Chuyển trạng thái, OMNI-440","OMNI-76, OMNI-113","Tại http://localhost:5173/admin/products, trên thẻ TEST_SP_01, bấm ""Gỡ bỏ"" lần 1 rồi chờ quá 3 giây không bấm.",,"nút tự quay về ""Gỡ bỏ"", TEST_SP_01 chưa bị xoá. Bước 2: DELETE /admin/products/:id trả 200, TEST_SP_01 biến mất khỏi danh sách (YC-208, LN-203)."
+,,,,,,,,,,,"Bấm ""Gỡ bỏ"" lần 1 (đổi thành ""Xác nhận xóa?""), sau đó bấm ""Xác nhận xóa?"" trong vòng 3 giây.",Sản phẩm TEST_SP_01.,Hệ thống ghi nhận thao tác và chuyển trạng thái/hiển thị thành phần tương ứng.
+TC-214,[TC-214] Admin lọc sản phẩm từ thẻ danh mục và thêm danh mục mới hợp lệ,"AC phủ: US-205-AC1, US-205-AC2
+Hậu điều kiện: Xoá bản ghi TEST_DM_01 trong bảng categories (nếu cần) sau buổi chạy.
+Jira Key: OMNI-441",Đăng nhập dang@gmail.com / 123456 trên WebAdmin.,"C2 - Sản phẩm, danh mục, yêu thích",Medium,Published,Functional,To Be Automated,"c2, Luồng chính, OMNI-441","OMNI-77, OMNI-114","Mở http://localhost:5173/admin/categories, bấm thẻ Giày Sneaker.",,"chuyển sang /admin/products?categoryId=6 và lọc đúng SP thuộc #6; Bước 2 hiện alert ""Thêm danh mục thành công!"" và thẻ TEST_DM_01 xuất hiện trong danh sách (YC-209)."
+,,,,,,,,,,,"Quay lại http://localhost:5173/admin/categories, bấm ""Thêm danh mục"", nhập tên TEST_DM_01, mô tả Danh mục kiểm thử, bấm ""Tạo danh mục"".","Thẻ danh mục Giày Sneaker (#6); danh mục mới tên TEST_DM_01, mô tả Danh mục kiểm thử.",Các trường dữ liệu tiếp nhận đúng giá trị vừa nhập trên biểu mẫu.
+TC-215,[TC-215] Chặn tạo danh mục khi bỏ trống tên danh mục,"AC phủ: US-205-AC3
+Hậu điều kiện: Không.
+Jira Key: OMNI-442",Đăng nhập dang@gmail.com / 123456 tại http://localhost:5173/admin/categories.,"C2 - Sản phẩm, danh mục, yêu thích",Medium,Published,Functional,To Be Automated,"c2, Lớp tương đương không hợp lệ, OMNI-442","OMNI-77, OMNI-114","Bấm ""Thêm danh mục"".",,Hệ thống ghi nhận thao tác và chuyển trạng thái/hiển thị thành phần tương ứng.
+,,,,,,,,,,,"Để trống ô Tên danh mục, bấm ""Tạo danh mục"".","Tên danh mục = """" (rỗng).","Trình duyệt chặn submit biểu mẫu (required), không gọi POST /admin/categories và modal vẫn mở (YC-209)."
+TC-216,[TC-216] Thủ kho được phép truy cập và quản lý `/admin/products` và `/admin/categories`,"AC phủ: US-204-AC1, US-205-AC1
+Hậu điều kiện: Đăng xuất WebAdmin.
+Jira Key: OMNI-443",Đã chạy seed_qa.sql.,"C2 - Sản phẩm, danh mục, yêu thích",High,Published,Functional,To Be Automated,"c2, Bảng quyết định, OMNI-443","OMNI-78, OMNI-113, OMNI-114",Đăng nhập thukho@gmail.com / 123456 tại http://localhost:5173/login.,Tài khoản thukho@gmail.com / 123456.,"Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,"Quan sát Sidebar, mở http://localhost:5173/admin/products và http://localhost:5173/admin/categories.",,Sidebar hiển thị Danh mục và Sản phẩm; cả hai trang tải dữ liệu bình thường (HTTP 200) (YC-210).
+TC-217,[TC-217] Chặn vai `cskh` và `shipper` truy cập quản trị sản phẩm và danh mục,"AC phủ: US-204-AC4, US-205-AC4
+Hậu điều kiện: Đăng xuất WebAdmin.
+Jira Key: OMNI-444",Đã chạy seed_qa.sql.,"C2 - Sản phẩm, danh mục, yêu thích",High,Published,Functional,Manual,"c2, Bảng quyết định, OMNI-444","OMNI-78, OMNI-113, OMNI-114","Đăng nhập cskh@gmail.com tại http://localhost:5173/login, kiểm tra Sidebar không có Sản phẩm, Danh mục; gõ thẳng URL http://localhost:5173/admin/products và /admin/categories.","Tài khoản cskh@gmail.com / 123456, shipper@gmail.com / 123456.","Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,"Dùng PowerShell gọi API bằng token shipper@gmail.com (POST /auth/login, /admin/products; chi tiết lệnh/payload trong cột Data).","Dùng PowerShell gọi API bằng token shipper@gmail.com:
+$t = (Invoke-RestMethod -Method Post -Uri ""http://localhost:3000/auth/login"" -ContentType ""application/json"" -Body '{""email"":""shipper@gmail.com"",""password"":""123456""}').token; try { Invoke-RestMethod -Uri ""http://localhost:3000/admin/products"" -Headers @{Authorization=""Bearer $t""} } catch { $_.Exception.Response.StatusCode.value__ }","Sidebar ẩn menu Sản phẩm/Danh mục; API /admin/products và /admin/categories trả HTTP 403 cho cả cskh và shipper; ghi nhận hành vi UI khi gõ thẳng URL (YC-210, NV-205)."
+TC-218,[TC-218] Chặn vai `customer` và khách chưa đăng nhập truy cập WebAdmin sản phẩm/danh mục,"AC phủ: US-204-AC4, US-205-AC4
+Hậu điều kiện: Không.
+Jira Key: OMNI-445",Đã chạy seed_qa.sql.,"C2 - Sản phẩm, danh mục, yêu thích",High,Published,Functional,Manual,"c2, Bảng quyết định, OMNI-445","OMNI-78, OMNI-113, OMNI-114",Thử đăng nhập customer@gmail.com / 123456 tại http://localhost:5173/login.,Tài khoản customer@gmail.com / 123456.,"Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,Dùng PowerShell gọi GET http://localhost:3000/admin/products bằng token customer@gmail.com và gọi không có token.,Tài khoản: customer@gmail.com,Trên WebAdmin customer bị chặn quay về /login (ghi nhận NV-207 nếu thiếu thông báo); API trả HTTP 403 với token customer và 401 khi không có token (YC-210).
+TC-301,"[TC-301] Thêm hai biến thể vào giỏ hàng, tăng số lượng và xoá sản phẩm trên /cart","AC phủ: US-301-AC1
+Hậu điều kiện: Không cần (giỏ đã trống).
+Jira Key: OMNI-474",Đã chạy seed_qa.sql; đăng nhập customer@gmail.com / 123456 trên WebClient; giỏ hàng omnimart_cart đang rỗng.,C3 - Giỏ hàng & đặt hàng,High,Published,Functional,To Be Automated,"c3, Luồng chính, OMNI-474","OMNI-186, OMNI-158","Mở http://localhost:5174, chọn sản phẩm [QA] Tồn kho & biến thể.",Sản phẩm: [QA] Tồn kho & biến thể (http://localhost:5174).,Trang chi tiết sản phẩm hiển thị đầy đủ các biến thể size L (300.000₫) và size XL (350.000₫).
+,,,,,,,,,,,"Chọn size L, bấm nút Thêm vào giỏ hàng; tiếp tục chọn size XL, bấm Thêm vào giỏ hàng.",Biến thể: size L (300.000₫) và size XL (350.000₫).,"Hiện toast ""Đã thêm sản phẩm vào giỏ hàng!"" sau mỗi lần thêm; badge giỏ hàng trên Navbar tăng lên 2."
+,,,,,,,,,,,"Mở http://localhost:5174/cart, bấm nút + trên dòng 300.000₫ để tăng số lượng lên 2.",Dòng 300.000₫: tăng số lượng từ 1 lên 2 (tạm tính 950.000₫).,"Hai biến thể tách thành 2 dòng riêng trên /cart; khi tăng SL dòng 300.000₫ lên 2, Tạm tính cập nhật thành 950.000₫ (badge giỏ = 3)."
+,,,,,,,,,,,Bấm nút thùng rác để xoá lần lượt cả hai dòng sản phẩm.,,"Cả hai dòng sản phẩm bị xoá khỏi giỏ; màn hình hiển thị ""Giỏ hàng của bạn trống"" và nút Tiếp tục mua sắm (YC-301)."
+TC-302,[TC-302] Giảm số lượng sản phẩm từ 1 xuống 0 trên /cart tự động xoá khỏi giỏ,"AC phủ: US-301-AC3
+Hậu điều kiện: Không cần.
+Jira Key: OMNI-475",Đã chạy seed_qa.sql; đăng nhập customer@gmail.com / 123456; giỏ hàng đang có 1 sản phẩm [QA] Tồn kho & biến thể size L (SL 1).,C3 - Giỏ hàng & đặt hàng,High,Published,Functional,To Be Automated,"c3, Biên, OMNI-475","OMNI-186, OMNI-158",Mở http://localhost:5174/cart.,,Trang http://localhost:5174/cart tải thành công và hiển thị đầy đủ giao diện sẵn sàng thao tác.
+,,,,,,,,,,,Bấm nút - ở dòng sản phẩm có số lượng 1.,quantity = 1 → 0.,"Sản phẩm bị xoá ngay khỏi giỏ hàng không có hộp thoại xác nhận, màn hình chuyển sang trạng thái ""Giỏ hàng của bạn trống"", badge giỏ hàng mất số đếm (YC-301, LN-303)."
+TC-303,[TC-303] Tải lại trang (F5) trên /cart giữ nguyên danh sách và số lượng giỏ hàng,"AC phủ: US-301-AC2
+Hậu điều kiện: Xoá sản phẩm khỏi giỏ (omnimart_cart).
+Jira Key: OMNI-476",Đã chạy seed_qa.sql; đăng nhập customer@gmail.com / 123456; đã thêm [QA] Tồn kho & biến thể size L với SL 3.,C3 - Giỏ hàng & đặt hàng,Medium,Published,Functional,To Be Automated,"c3, Chuyển trạng thái, OMNI-476","OMNI-186, OMNI-159","Mở http://localhost:5174/cart, kiểm tra SL = 3 và Tạm tính = 900.000₫.",Số lượng: 3,Trang http://localhost:5174/cart tải thành công và hiển thị đầy đủ giao diện sẵn sàng thao tác.
+,,,,,,,,,,,Nhấn phím F5 tải lại trang.,"[QA] Tồn kho & biến thể size L, SL 3, tạm tính 900.000₫.","Sau khi tải lại, dòng sản phẩm vẫn còn với SL = 3, Tạm tính = 900.000₫ và badge giỏ hàng trên thanh điều hướng = 3 (YC-302)."
+TC-304,[TC-304] Kiểm tra cô lập giỏ hàng localStorage khi đăng xuất và chuyển sang tài khoản khác,"AC phủ: US-301-AC2
+Hậu điều kiện: Xoá omnimart_cart trong localStorage.
+Jira Key: OMNI-477",Đã chạy seed_qa.sql; đang đăng nhập customer@gmail.com / 123456 và có 1 sản phẩm [QA] Tồn kho & biến thể size L trong giỏ.,C3 - Giỏ hàng & đặt hàng,Medium,Published,Functional,Manual,"c3, Ngoại lệ, OMNI-477","OMNI-186, OMNI-159",Bấm Logout trên thanh điều hướng WebClient (http://localhost:5174).,,Phiên đăng nhập hiện tại bị xoá và chuyển về màn hình đăng nhập.
+,,,,,,,,,,,Đăng nhập bằng noaddress@gmail.com / 123456 tại http://localhost:5174/login.,Tài khoản A customer@gmail.com / 123456; tài khoản B noaddress@gmail.com / 123456.,"Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,Mở http://localhost:5174/cart.,,"Giỏ hàng của noaddress@gmail.com phải trống, không hiển thị sản phẩm cũ của customer@gmail.com (YC-302, nghi vấn NV-301)."
+TC-305,[TC-305] Chặn khách chưa đăng nhập thêm sản phẩm vào giỏ và thanh toán từ /cart,"AC phủ: US-301-AC4
+Hậu điều kiện: Không cần.
+Jira Key: OMNI-478","Chưa đăng nhập trên http://localhost:5174 (đã xoá omnimart_token, omnimart_user).",C3 - Giỏ hàng & đặt hàng,High,Published,Functional,To Be Automated,"c3, Lớp tương đương không hợp lệ, OMNI-478","OMNI-160, OMNI-186","Mở chi tiết [QA] Tồn kho & biến thể trên http://localhost:5174, bấm nút Đăng nhập để mua hàng.",Sản phẩm [QA] Tồn kho & biến thể.,"Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,Xác nhận hộp thoại thông báo.,,"Hiện thông báo yêu cầu đăng nhập (""Vui lòng đăng nhập để mua hàng và hưởng các đặc quyền ưu đãi!""), không thêm sản phẩm vào giỏ và chuyển hướng về http://localhost:5174/login (YC-303)."
+TC-306,[TC-306] Tự chọn địa chỉ mặc định và đổi sang địa chỉ phụ trên /checkout,"AC phủ: US-302-AC1
+Hậu điều kiện: Xoá giỏ hàng.
+Jira Key: OMNI-479",Đã chạy seed_qa.sql; đăng nhập customer@gmail.com / 123456 (có 2 địa chỉ); giỏ có 1 sản phẩm.,C3 - Giỏ hàng & đặt hàng,High,Published,Functional,To Be Automated,"c3, Luồng chính, OMNI-479","OMNI-187, OMNI-161",Mở http://localhost:5174/cart → bấm Thanh toán ngay để vào http://localhost:5174/checkout.,,Trang http://localhost:5174/cart tải thành công và hiển thị đầy đủ giao diện sẵn sàng thao tác.
+,,,,,,,,,,,Quan sát địa chỉ được chọn sẵn.,,Lựa chọn/thay đổi được cập nhật chính xác trên giao diện.
+,,,,,,,,,,,"Bấm vào thẻ địa chỉ Customer Công Ty – 96A Trần Phú, Hà Đông, Hà Nội.","Địa chỉ mặc định 12 Nguyễn Trãi, Thanh Xuân, Hà Nội; địa chỉ phụ 96A Trần Phú, Hà Đông, Hà Nội.","Ban đầu địa chỉ có badge Mặc định (12 Nguyễn Trãi…) được tự chọn sẵn; sau khi bấm, viền cam và dấu tick chuyển sang 96A Trần Phú, Hà Đông, Hà Nội (YC-304, LN-304)."
+TC-307,[TC-307] Thêm địa chỉ giao hàng hợp lệ đầu tiên cho tài khoản 0 địa chỉ trên /checkout,"AC phủ: US-302-AC2
+Hậu điều kiện: Chạy lại seed_qa.sql sau buổi chạy.
+Jira Key: OMNI-480",Đã chạy seed_qa.sql; đăng nhập noaddress@gmail.com / 123456 (0 địa chỉ); giỏ có 1 sản phẩm.,C3 - Giỏ hàng & đặt hàng,High,Published,Functional,To Be Automated,"c3, Luồng chính, OMNI-480","OMNI-162, OMNI-187",Vào http://localhost:5174/cart → bấm Thanh toán ngay vào /checkout.,,Trang http://localhost:5174/cart tải thành công và hiển thị đầy đủ giao diện sẵn sàng thao tác.
+,,,,,,,,,,,"Bấm Thêm địa chỉ mới, nhập 3 ô dữ liệu trên rồi bấm Lưu địa chỉ.","Họ và tên: TEST_Nguyen Van A; Số điện thoại: 0912345678; Địa chỉ cụ thể: TEST_100 Cau Giay, Ha Noi.",Các trường dữ liệu tiếp nhận đúng giá trị vừa nhập trên biểu mẫu.
+,,,,,,,,,,,Quay về /cart → bấm Thanh toán ngay mở lại /checkout để kiểm tra lưu trên server.,,"Toast ""Thêm địa chỉ giao hàng thành công!""; địa chỉ mới hiển thị ngay với badge Mặc định, được tự chọn và vẫn còn khi mở lại /checkout (YC-305, LN-304)."
+TC-308,[TC-308] Từ chối thêm địa chỉ mới khi thiếu trường bắt buộc trên UI và API POST /addresses,"AC phủ: US-302-AC3
+Hậu điều kiện: Không cần.
+Jira Key: OMNI-481",Đã chạy seed_qa.sql; có tài khoản customer@gmail.com / 123456.,C3 - Giỏ hàng & đặt hàng,High,Published,Functional,Manual,"c3, Lớp tương đương không hợp lệ, OMNI-481","OMNI-187, OMNI-162","Trên /checkout, bấm Thêm địa chỉ mới, nhập Họ tên và Địa chỉ, để trống Số điện thoại, bấm Lưu địa chỉ.",,Các trường dữ liệu tiếp nhận đúng giá trị vừa nhập trên biểu mẫu.
+,,,,,,,,,,,"Chạy PowerShell gọi API thiếu phone (POST /auth/login, /addresses; chi tiết lệnh/payload trong cột Data).","Chạy PowerShell gọi API thiếu phone:
+$t = (Invoke-RestMethod -Method Post -Uri http://localhost:3000/auth/login -ContentType ""application/json"" -Body (@{email=""customer@gmail.com"";password=""123456""}|ConvertTo-Json)).token
+Invoke-RestMethod -Method Post -Uri http://localhost:3000/addresses -Headers @{Authorization=""Bearer $t""} -ContentType ""application/json"" -Body (@{full_name=""TEST_NoPhone"";address=""TEST_HN""}|ConvertTo-Json)
+Bỏ trống trường phone (full_name = ""TEST_NoPhone"", address = ""TEST_HN"").","UI chặn gửi form bằng validation required; API trả về HTTP 400 với thông báo {""message"":""Missing fields""} (YC-305)."
+TC-309,[TC-309] Kiểm tra từ chối thêm địa chỉ toàn khoảng trắng và số điện thoại không phải số,"AC phủ: US-302-AC3
+Hậu điều kiện: Chạy lại seed_qa.sql.
+Jira Key: OMNI-482",Đã chạy seed_qa.sql; đăng nhập noaddress@gmail.com / 123456; giỏ có 1 sản phẩm.,C3 - Giỏ hàng & đặt hàng,Medium,Published,Functional,Manual,"c3, Lớp tương đương không hợp lệ, OMNI-482","OMNI-162, OMNI-187","Mở /checkout, bấm Thêm địa chỉ mới, nhập ""   "" vào cả 3 ô, bấm Lưu địa chỉ.",,Trang /checkout tải thành công và hiển thị đầy đủ giao diện sẵn sàng thao tác.
+,,,,,,,,,,,"Bấm Thêm địa chỉ mới, nhập TEST_InvalidPhone, ""abc"", TEST_Addr, bấm Lưu địa chỉ.","(a) cả 3 ô = ""   ""; (b) TEST_InvalidPhone, SĐT = ""abc"", địa chỉ = TEST_Addr.","Hệ thống từ chối cả hai dữ liệu không hợp lệ, không lưu địa chỉ toàn khoảng trắng hoặc SĐT ""abc"" (YC-305, nghi vấn NV-303)."
+TC-310,[TC-310] Chặn truy cập API GET/POST /addresses khi không có JWT token (HTTP 401),"AC phủ: US-302-AC4
+Hậu điều kiện: Không cần.
+Jira Key: OMNI-483",Backend chạy tại http://localhost:3000.,C3 - Giỏ hàng & đặt hàng,High,Published,Functional,Manual,"c3, Ngoại lệ, OMNI-483","OMNI-163, OMNI-187",Chạy PowerShell (GET /addresses; chi tiết lệnh/payload trong cột Data).,"Request không có header Authorization.
+Chạy PowerShell:
+Invoke-RestMethod -Method Get -Uri http://localhost:3000/addresses
+Invoke-RestMethod -Method Post -Uri http://localhost:3000/addresses -ContentType ""application/json"" -Body (@{full_name=""A"";phone=""0900000000"";address=""HN""}|ConvertTo-Json)","Cả hai request đều bị từ chối với HTTP 401 {""message"":""Unauthorized""} (YC-306)."
+TC-311,[TC-311] Khách thường đặt đơn 499.999₫ (dưới biên) chịu phí ship 30.000₫ trên /checkout và đơn lưu,"AC phủ: US-303-AC2
+Hậu điều kiện: Chạy lại seed_qa.sql sau buổi chạy.
+Jira Key: OMNI-484",Đã chạy seed_qa.sql; đăng nhập customer@gmail.com / 123456; giỏ rỗng.,C3 - Giỏ hàng & đặt hàng,High,Published,Functional,To Be Automated,"c3, Biên, OMNI-484","OMNI-164, OMNI-188",Thêm [QA] Biên ship 499.999 (SL 1) vào giỏ tại http://localhost:5174.,"[QA] Biên ship 499.999 (giá 499.999₫, SL 1).",Hệ thống phản hồi ổn định và sẵn sàng cho bước thao tác kế tiếp.
+,,,,,,,,,,,Mở /cart rồi bấm Thanh toán ngay vào /checkout.,,Trang /cart tải thành công và hiển thị đầy đủ giao diện sẵn sàng thao tác.
+,,,,,,,,,,,Quan sát Phí vận chuyển và Tổng thanh toán; bấm Xác nhận Đặt hàng (COD) và đối chiếu tổng tiền trên /orders.,,"Trên /checkout: Phí vận chuyển = 30.000₫, Tổng thanh toán = 529.999₫; đơn lưu trên /orders khớp 529.999₫ (YC-307, LN-301; đồng thời ghi nhận nếu /cart hiện sai Miễn phí)."
+TC-312,[TC-312] Khách thường đặt đơn 500.000₫ (tại biên) được miễn phí ship 0₫,"AC phủ: US-303-AC2
+Hậu điều kiện: Xoá giỏ hàng.
+Jira Key: OMNI-485",Đã chạy seed_qa.sql; đăng nhập customer@gmail.com / 123456; giỏ rỗng.,C3 - Giỏ hàng & đặt hàng,High,Published,Functional,To Be Automated,"c3, Biên, OMNI-485","OMNI-188, OMNI-164","Thêm [QA] Biên ship 500.000 (SL 1) vào giỏ, mở /cart → bấm Thanh toán ngay vào /checkout.","[QA] Biên ship 500.000 (giá 500.000₫, SL 1).",Trang /cart tải thành công và hiển thị đầy đủ giao diện sẵn sàng thao tác.
+,,,,,,,,,,,Quan sát Phí vận chuyển và Tổng thanh toán.,,"Phí vận chuyển = Miễn phí (0₫), Tổng thanh toán = 500.000₫ (YC-307, LN-301)."
+TC-313,[TC-313] Khách thường đặt đơn 500.001₫ (trên biên) được miễn phí ship 0₫,"AC phủ: US-303-AC2
+Hậu điều kiện: Xoá giỏ hàng.
+Jira Key: OMNI-486",Đã chạy seed_qa.sql; đăng nhập customer@gmail.com / 123456; giỏ rỗng.,C3 - Giỏ hàng & đặt hàng,High,Published,Functional,To Be Automated,"c3, Biên, OMNI-486","OMNI-188, OMNI-164","Thêm [QA] Biên ship 500.001 (SL 1) vào giỏ, mở /cart → bấm Thanh toán ngay vào /checkout.","[QA] Biên ship 500.001 (giá 500.001₫, SL 1).",Trang /cart tải thành công và hiển thị đầy đủ giao diện sẵn sàng thao tác.
+,,,,,,,,,,,Quan sát Phí vận chuyển và Tổng thanh toán.,,"Phí vận chuyển = Miễn phí (0₫), Tổng thanh toán = 500.001₫ (YC-307, LN-301)."
+TC-314,[TC-314] Khách VIP đặt đơn có tạm tính sau VIP 499.999₫ (giá gốc 600.000₫) chịu phí ship 30.000₫,"AC phủ: US-303-AC2
+Hậu điều kiện: Xoá giỏ hàng.
+Jira Key: OMNI-487",Đã chạy seed_qa.sql; đăng nhập vip@gmail.com / 123456; giỏ rỗng.,C3 - Giỏ hàng & đặt hàng,High,Published,Functional,To Be Automated,"c3, Biên, OMNI-487","OMNI-188, OMNI-164","Thêm [QA] Biên VIP 499.999 (SL 1) vào giỏ, mở /cart → bấm Thanh toán ngay vào /checkout.","[QA] Biên VIP 499.999 (giá gốc 600.000₫, giá VIP 499.999₫, SL 1).",Trang /cart tải thành công và hiển thị đầy đủ giao diện sẵn sàng thao tác.
+,,,,,,,,,,,"Quan sát Tổng giá gốc, Đặc quyền VIP, Phí vận chuyển, Tổng thanh toán.",,"Tổng giá gốc = 600.000₫, Đặc quyền VIP = -100.001₫, Phí vận chuyển = 30.000₫, Tổng thanh toán = 529.999₫ (YC-307, LN-301)."
+TC-315,[TC-315] Khách VIP đặt đơn có tạm tính sau VIP 500.000₫ và 500.001₫ được miễn phí ship 0₫,"AC phủ: US-303-AC2
+Hậu điều kiện: Xoá giỏ hàng.
+Jira Key: OMNI-488",Đã chạy seed_qa.sql; đăng nhập vip@gmail.com / 123456; giỏ rỗng.,C3 - Giỏ hàng & đặt hàng,High,Published,Functional,To Be Automated,"c3, Biên, OMNI-488","OMNI-164, OMNI-188","Thêm riêng [QA] Biên VIP 500.000 → mở /checkout, kiểm tra Phí vận chuyển và Tổng thanh toán.",[QA] Biên VIP 500.000 (500.000₫ sau VIP) và [QA] Biên VIP 500.001 (500.001₫ sau VIP).,"Thông tin/trạng thái hiển thị rõ ràng, đủ dữ liệu để đối chiếu ở bước kết luận."
+,,,,,,,,,,,"Xoá giỏ, thêm riêng [QA] Biên VIP 500.001 → mở /checkout, kiểm tra Phí vận chuyển và Tổng thanh toán.",,"Cả hai trường hợp đều hiện Phí vận chuyển = Miễn phí (0₫), tổng lần lượt 500.000₫ và 500.001₫ (YC-307, LN-301)."
+TC-316,[TC-316] Áp voucher PCT100 (100%) cho đơn 500.000₫ (tổng 0₫) và đơn 499.999₫ (còn 30.000₫ ship),"AC phủ: US-303-AC1, US-303-AC3
+Hậu điều kiện: Xoá giỏ hàng.
+Jira Key: OMNI-489",Đã chạy seed_qa.sql; đăng nhập customer@gmail.com / 123456; giỏ rỗng.,C3 - Giỏ hàng & đặt hàng,High,Published,Functional,To Be Automated,"c3, Bảng quyết định, OMNI-489","OMNI-165, OMNI-188",Thêm [QA] Biên ship 500.000 → vào /checkout → nhập PCT100 → bấm Áp dụng.,Voucher PCT100; [QA] Biên ship 500.000 và [QA] Biên ship 499.999.,Trang /checkout tải thành công và hiển thị đầy đủ giao diện sẵn sàng thao tác.
+,,,,,,,,,,,"Xoá giỏ, thêm [QA] Biên ship 499.999 → vào /checkout → nhập PCT100 → bấm Áp dụng.",,"Trường hợp 1: giảm -500.000₫, Phí vận chuyển = Miễn phí, Tổng thanh toán = 0₫. Trường hợp 2: giảm -499.999₫, Phí vận chuyển = 30.000₫, Tổng thanh toán = 30.000₫ (YC-308, LN-302)."
+TC-317,[TC-317] Đối chiếu tổng thanh toán của tài khoản VIP hết hạn giữa /checkout và đơn lưu server,"AC phủ: US-303-AC1
+Hậu điều kiện: Chạy lại seed_qa.sql sau buổi chạy.
+Jira Key: OMNI-490",Đã chạy seed_qa.sql; đăng nhập vipexpired@gmail.com / 123456 (VIP hết hạn 1 ngày); giỏ rỗng.,C3 - Giỏ hàng & đặt hàng,High,Published,Functional,Manual,"c3, Bảng quyết định, OMNI-490","OMNI-165, OMNI-188","Thêm [QA] Biên VIP 500.000 (SL 1) vào giỏ, vào /checkout.","[QA] Biên VIP 500.000 (giá gốc 600.000₫, giá VIP 500.000₫).",Trang /checkout tải thành công và hiển thị đầy đủ giao diện sẵn sàng thao tác.
+,,,,,,,,,,,"Ghi nhận Tổng thanh toán hiển thị trên /checkout, sau đó bấm Xác nhận Đặt hàng (COD).",,Hệ thống ghi nhận thao tác và chuyển trạng thái/hiển thị thành phần tương ứng.
+,,,,,,,,,,,Kiểm tra tổng tiền đơn vừa tạo trên http://localhost:5174/orders.,,"Vì VIP đã hết hạn, cả /checkout và đơn lưu trên server đều phải tính giá gốc 600.000₫ (không hiển thị giảm VIP, không chênh lệch giữa FE và BE) (YC-308, nghi vấn NV-304)."
+TC-318,[TC-318] Từ chối giả mạo shipping_fee=0 và discount_amount=499999 khi gọi API POST /checkout,"AC phủ: US-303-AC4
+Hậu điều kiện: Chạy lại seed_qa.sql.
+Jira Key: OMNI-491",Đã chạy seed_qa.sql; Backend chạy tại http://localhost:3000.,C3 - Giỏ hàng & đặt hàng,High,Published,Functional,Manual,"c3, Ngoại lệ, OMNI-491","OMNI-188, OMNI-166","Chạy PowerShell gọi POST /checkout với tham số giả mạo và kiểm tra đơn tạo ra bằng GET /orders/:id (POST /auth/login, /addresses, /products; chi tiết lệnh/payload trong cột Data).","customer@gmail.com / 123456; [QA] Biên ship 499.999; shipping_fee = 0, discount_amount = 499999, voucher_code = null.
+Chạy PowerShell gọi POST /checkout với tham số giả mạo và kiểm tra đơn tạo ra bằng GET /orders/:id:
+$t = (Invoke-RestMethod -Method Post -Uri http://localhost:3000/auth/login -ContentType ""application/json"" -Body (@{email=""customer@gmail.com"";password=""123456""}|ConvertTo-Json)).token
+$h = @{Authorization=""Bearer $t""}
+$a = (Invoke-RestMethod -Uri http://localhost:3000/addresses -Headers $h | Where-Object {$_.is_default} | Select-Object -First 1).id
+$p = Invoke-RestMethod -Uri http://localhost:3000/products | Where-Object {$_.name -eq ""[QA] Biên ship 499.999""} | Select-Object -First 1
+$v = (Invoke-RestMethod -Uri ""http://localhost:3000/products/$($p.id)"").product_variants | Select-Object -First 1
+$b = @{address_id=$a;payment_method=""cod"";voucher_code=$null;discount_amount=499999;shipping_fee=0;items=@(@{original_id=$p.id;variantId=$v.id;price=499999;quantity=1})} | ConvertTo-Json -Depth 5
+$r = Invoke-RestMethod -Method Post -Uri http://localhost:3000/checkout -Headers $h -ContentType ""application/json"" -Body $b
+Invoke-RestMethod -Uri ""http://localhost:3000/orders/$($r.order_id)"" -Headers $h","Backend không chấp nhận số tiền giả mạo từ client: hoặc từ chối request (400), hoặc tự tính lại phía server thành shipping_fee = 30000, discount_amount = 0, total_price = 529999 (không được lưu total_price = 0) (YC-309, H-01, NV-306)."
+TC-319,[TC-319] Từ chối mã voucher hết hạn EXPIRED khi gọi API POST /checkout,"AC phủ: US-303-AC4
+Hậu điều kiện: Chạy lại seed_qa.sql.
+Jira Key: OMNI-492",Đã chạy seed_qa.sql; Backend chạy tại http://localhost:3000.,C3 - Giỏ hàng & đặt hàng,High,Published,Functional,Manual,"c3, Ngoại lệ, OMNI-492","OMNI-166, OMNI-188","Chạy PowerShell gọi POST /checkout (tương tự TC-318) nhưng thay body bằng voucher_code=""EXPIRED"", discount_amount=50000, shipping_fee=30000.","voucher_code = ""EXPIRED"", discount_amount = 50000, shipping_fee = 30000, [QA] Biên ship 499.999.",Máy chủ tiếp nhận yêu cầu và trả về phản hồi HTTP theo đúng kịch bản.
+,,,,,,,,,,,Kiểm tra mã HTTP trả về và chi tiết đơn hàng nếu tạo thành công.,,"Backend kiểm tra lại hiệu lực voucher và từ chối mã hết hạn EXPIRED bằng HTTP 400 (không tạo đơn được giảm 50.000₫) (YC-309, H-02, NV-306)."
+TC-320,[TC-320] Đặt hàng thành công phương thức COD tạo đơn pending và xoá rỗng giỏ hàng,"AC phủ: US-304-AC1
+Hậu điều kiện: Chạy lại seed_qa.sql sau buổi chạy.
+Jira Key: OMNI-493",Đã chạy seed_qa.sql; đăng nhập customer@gmail.com / 123456; giỏ có [QA] Biên ship 500.000 (SL 1).,C3 - Giỏ hàng & đặt hàng,High,Published,Functional,To Be Automated,"c3, Luồng chính, OMNI-493","OMNI-189, OMNI-167",Mở /cart → bấm Thanh toán ngay vào http://localhost:5174/checkout.,,Trang /cart tải thành công và hiển thị đầy đủ giao diện sẵn sàng thao tác.
+,,,,,,,,,,,"Chọn địa chỉ mặc định, chọn COD (Thanh toán khi nhận hàng), bấm Xác nhận Đặt hàng.",Địa chỉ mặc định 12 Nguyễn Trãi…; phương thức COD.,Lựa chọn/thay đổi được cập nhật chính xác trên giao diện.
+,,,,,,,,,,,"Kiểm tra toast, URL chuyển hướng, badge giỏ hàng và đơn mới nhất trên /orders.",,"Toast ""Đặt hàng thành công! Cảm ơn bạn đã ủng hộ OmniMart."", chuyển sang http://localhost:5174/orders, giỏ hàng bị xoá rỗng, đơn mới có trạng thái Đang xử lý (pending) và tổng tiền 500.000₫ (YC-310)."
+TC-321,[TC-321] Đặt hàng thành công phương thức Chuyển khoản Ngân hàng hiển thị Techcombank và lưu payment_method=bank,"AC phủ: US-304-AC2
+Hậu điều kiện: Chạy lại seed_qa.sql sau buổi chạy.
+Jira Key: OMNI-494",Đã chạy seed_qa.sql; đăng nhập customer@gmail.com / 123456; giỏ có [QA] Biên ship 500.000 (SL 1).,C3 - Giỏ hàng & đặt hàng,High,Published,Functional,To Be Automated,"c3, Luồng thay thế, OMNI-494","OMNI-189, OMNI-167","Vào http://localhost:5174/checkout, bấm chọn Chuyển khoản Ngân hàng.",Phương thức Chuyển khoản Ngân hàng (bank).,Lựa chọn/thay đổi được cập nhật chính xác trên giao diện.
+,,,,,,,,,,,"Kiểm tra khối thông tin ngân hàng hiển thị, sau đó bấm Xác nhận Đặt hàng.",,Hệ thống ghi nhận thao tác và chuyển trạng thái/hiển thị thành phần tương ứng.
+,,,,,,,,,,,Mở chi tiết đơn vừa tạo trên /orders/:id và đối chiếu API GET /orders/:id.,,"Hiện thông tin Techcombank (TCB), STK 1903567890102, chủ TK CÔNG TY TNHH OMNIMART VIỆT NAM, mã nội dung OM...; đơn lưu payment_method = ""bank"", status = ""pending""; trang /orders/:id hiển thị đúng phương thức chuyển khoản và địa chỉ nhận hàng thật (YC-310, nghi vấn NV-307)."
+TC-322,[TC-322] Từ chối đặt hàng khi chưa chọn địa chỉ hoặc giỏ hàng rỗng trên UI và API POST /checkout,"AC phủ: US-304-AC3
+Hậu điều kiện: Không cần.
+Jira Key: OMNI-495",Đã chạy seed_qa.sql.,C3 - Giỏ hàng & đặt hàng,High,Published,Functional,Manual,"c3, Bảng quyết định, OMNI-495","OMNI-168, OMNI-189","Đăng nhập noaddress@gmail.com, thêm 1 sản phẩm vào giỏ, vào /checkout và bấm Xác nhận Đặt hàng.",Tài khoản: noaddress@gmail.com,"Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,"Xoá giỏ hàng, truy cập trực tiếp http://localhost:5174/checkout (khi đã đăng nhập).",,"Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,"Chạy PowerShell gọi POST /checkout (a) thiếu address_id và (b) items: [] (POST /auth/login, /checkout, /addresses; chi tiết lệnh/payload trong cột Data).","Chạy PowerShell gọi POST /checkout (a) thiếu address_id và (b) items: []:
+$t = (Invoke-RestMethod -Method Post -Uri http://localhost:3000/auth/login -ContentType ""application/json"" -Body (@{email=""customer@gmail.com"";password=""123456""}|ConvertTo-Json)).token
+$h = @{Authorization=""Bearer $t""}
+Invoke-RestMethod -Method Post -Uri http://localhost:3000/checkout -Headers $h -ContentType ""application/json"" -Body (@{payment_method=""cod"";items=@()}|ConvertTo-Json)
+$a = (Invoke-RestMethod -Uri http://localhost:3000/addresses -Headers $h | Select-Object -First 1).id
+Invoke-RestMethod -Method Post -Uri http://localhost:3000/checkout -Headers $h -ContentType ""application/json"" -Body (@{address_id=$a;payment_method=""cod"";items=@()}|ConvertTo-Json)
+Tài khoản noaddress@gmail.com / 123456 (0 địa chỉ); API POST /checkout thiếu address_id và items: [].","UI thiếu địa chỉ hiện toast ""Vui lòng chọn hoặc thêm địa chỉ nhận hàng""; giỏ rỗng vào /checkout chuyển về /cart; API trả HTTP 400 {""message"":""Missing address""} và {""message"":""Cart is empty""} (YC-311)."
+TC-323,[TC-323] Kiểm tra đặt hàng khi tồn kho biến thể bằng 0 hoặc vượt tồn kho và trừ tồn kho,"AC phủ: US-304-AC4
+Hậu điều kiện: Chạy lại seed_qa.sql.
+Jira Key: OMNI-496",Đã chạy seed_qa.sql; đăng nhập customer@gmail.com / 123456.,C3 - Giỏ hàng & đặt hàng,High,Published,Functional,Manual,"c3, Biên, OMNI-496","OMNI-169, OMNI-189","Mở [QA] Tồn kho & biến thể, chọn size S (stock = 0), thử thêm vào giỏ và đặt hàng COD trên /checkout.","[QA] Tồn kho & biến thể – size S (stock = 0, SL 1) và size M (stock = 1, SL 2).",Trang /checkout tải thành công và hiển thị đầy đủ giao diện sẵn sàng thao tác.
+,,,,,,,,,,,"Chọn size M (stock = 1), đặt SL = 2, thêm vào giỏ và đặt hàng COD trên /checkout.",Biến thể: size M; Số lượng: 2,Lựa chọn/thay đổi được cập nhật chính xác trên giao diện.
+,,,,,,,,,,,"Đăng nhập WebAdmin (http://localhost:5173, dang@gmail.com / 123456) → Sản phẩm → [QA] Tồn kho & biến thể → tab Biến thể kiểm tra stock.",Tài khoản: dang@gmail.com / 123456),"Hệ thống từ chối đặt mua biến thể có stock = 0 và từ chối đặt số lượng 2 > stock (1); nếu đặt hợp lệ thì stock giảm tương ứng (YC-312, căn cứ Phỏng đoán – NV-308)."
+TC-324,[TC-324] Chặn khách chưa đăng nhập truy cập /checkout và gọi POST /checkout (HTTP 401),"AC phủ: US-304-AC5
+Hậu điều kiện: Không cần.
+Jira Key: OMNI-497",Chưa đăng nhập trên http://localhost:5174; Backend chạy tại http://localhost:3000.,C3 - Giỏ hàng & đặt hàng,High,Published,Functional,Manual,"c3, Ngoại lệ, OMNI-497","OMNI-189, OMNI-170",Truy cập trực tiếp http://localhost:5174/checkout khi chưa đăng nhập.,,"Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,Chạy PowerShell (POST /checkout; chi tiết lệnh/payload trong cột Data).,"Chạy PowerShell:
+Invoke-RestMethod -Method Post -Uri http://localhost:3000/checkout -ContentType ""application/json"" -Body (@{address_id=1;payment_method=""cod""}|ConvertTo-Json)
+Request POST /checkout không kèm header Authorization.","UI chuyển hướng ngay về http://localhost:5174/login kèm thông báo ""Vui lòng đăng nhập để thanh toán""; API trả về HTTP 401 {""message"":""Unauthorized""} (YC-313)."
+TC-325,[TC-325] Đo thời gian phản hồi đặt hàng POST /checkout đạt ngưỡng ≤ 2.000 ms trên local,"AC phủ: — (YC Phi chức năng độc lập gắn luồng US-304)
+Hậu điều kiện: Chạy lại seed_qa.sql sau buổi chạy.
+Jira Key: OMNI-498",Đã chạy seed_qa.sql; hệ thống chạy ổn định tại http://localhost:3000.,C3 - Giỏ hàng & đặt hàng,Medium,Published,Performance,Manual,"c3, Phi chức năng, OMNI-498","OMNI-353, OMNI-189","Chạy PowerShell đo 3 lần POST /checkout bằng Measure-Command (POST /auth/login, /addresses, /products; chi tiết lệnh/payload trong cột Data).","customer@gmail.com / 123456; đơn hợp lệ 1 sản phẩm [QA] Biên ship 500.000 (COD), đo 3 lần độc lập.
+Chạy PowerShell đo 3 lần POST /checkout bằng Measure-Command:
+$t = (Invoke-RestMethod -Method Post -Uri http://localhost:3000/auth/login -ContentType ""application/json"" -Body (@{email=""customer@gmail.com"";password=""123456""}|ConvertTo-Json)).token
+$h = @{Authorization=""Bearer $t""}
+$a = (Invoke-RestMethod -Uri http://localhost:3000/addresses -Headers $h | Where-Object {$_.is_default} | Select-Object -First 1).id
+$p = Invoke-RestMethod -Uri http://localhost:3000/products | Where-Object {$_.name -eq ""[QA] Biên ship 500.000""} | Select-Object -First 1
+$v = (Invoke-RestMethod -Uri ""http://localhost:3000/products/$($p.id)"").product_variants | Select-Object -First 1
+$b = @{address_id=$a;payment_method=""cod"";discount_amount=0;shipping_fee=0;items=@(@{original_id=$p.id;variantId=$v.id;price=500000;quantity=1})} | ConvertTo-Json -Depth 5
+1..3 | ForEach-Object { (Measure-Command { Invoke-RestMethod -Method Post -Uri http://localhost:3000/checkout -Headers $h -ContentType ""application/json"" -Body $b | Out-Null }).TotalMilliseconds }",Cả 3 lần đều trả HTTP 200 và thời gian phản hồi trung bình ≤ 2.000 ms (YC-314).
+TC-401,[TC-401] Khách chưa đăng nhập xem danh sách voucher còn hạn và ẩn mã hết hạn trên `/vouchers`,"AC phủ: US-401-AC1, US-401-AC3, US-401-AC4
+Hậu điều kiện: Không.
+Jira Key: OMNI-454",Đã chạy seed_qa.sql; chưa đăng nhập trên WebClient.,C4 - Voucher,Medium,Published,Functional,To Be Automated,"c4, Chuyển trạng thái, OMNI-454","OMNI-91, OMNI-92, OMNI-115",Mở http://localhost:5174/vouchers.,,Trang http://localhost:5174/vouchers tải thành công và hiển thị đầy đủ giao diện sẵn sàng thao tác.
+,,,,,,,,,,,Kiểm tra danh sách mã hiển thị.,"Các voucher QA (VALID10, MIN300, CAP50, TODAY, PCT100, EXPIRED).","Trang mở công khai không yêu cầu đăng nhập (YC-402); hiển thị các mã còn hạn gồm VALID10, MIN300, CAP50, TODAY, PCT100 kèm % giảm, min_order, max_discount, ngày hết hạn; không hiển thị mã EXPIRED (YC-401, LN-401)."
+TC-402,[TC-402] Sao chép mã voucher trên `/vouchers`,"AC phủ: US-401-AC2
+Hậu điều kiện: Không.
+Jira Key: OMNI-455",Đang mở http://localhost:5174/vouchers.,C4 - Voucher,Medium,Published,Functional,To Be Automated,"c4, Luồng chính, OMNI-455","OMNI-91, OMNI-115","Trên thẻ VALID10, bấm nút ""Sao chép"".",Mã VALID10.,"Hiện toast ""Đã sao chép mã: VALID10"" và nút đổi thành ""Đã lưu"" màu xanh trong 2 giây (YC-401)."
+TC-403,[TC-403] Áp mã voucher hợp lệ không phân biệt hoa thường (`valid10`) tại `/checkout`,"AC phủ: US-402-AC1
+Hậu điều kiện: Xoá giỏ hàng.
+Jira Key: OMNI-456","Đã chạy seed_qa.sql; đăng nhập customer@gmail.com / 123456; giỏ có 1× [QA] Tồn kho & biến thể Size L (300,000₫).",C4 - Voucher,High,Published,Functional,To Be Automated,"c4, Luồng chính, OMNI-456","OMNI-93, OMNI-116","Vào http://localhost:5174/cart → bấm ""Thanh toán ngay"" để mở /checkout.",,Hệ thống ghi nhận thao tác và chuyển trạng thái/hiển thị thành phần tương ứng.
+,,,,,,,,,,,Nhập valid10 vào ô mã giảm giá và bấm Áp dụng.,Mã valid10 (chữ thường).,"Hiện toast ""Áp dụng mã giảm giá thành công!"", hiển thị ""Đã áp dụng mã VALID10 (Giảm 10%)"", giảm -30,000₫, phí ship 30,000₫, tổng thanh toán 300,000₫ (YC-403, LN-402)."
+TC-404,"[TC-404] Từ chối áp `MIN300` khi tạm tính dưới `min_order` (`200,000₫ < 300,000₫`)","AC phủ: US-402-AC3
+Hậu điều kiện: Xoá giỏ hàng.
+Jira Key: OMNI-457","Đã chạy seed_qa.sql; đăng nhập customer@gmail.com / 123456; giỏ có 1× [QA] Không có giá VIP (200,000₫).",C4 - Voucher,High,Published,Functional,To Be Automated,"c4, Biên, OMNI-457","OMNI-94, OMNI-116","Vào /cart → ""Thanh toán ngay"" mở /checkout.",,Trang /cart tải thành công và hiển thị đầy đủ giao diện sẵn sàng thao tác.
+,,,,,,,,,,,Nhập MIN300 và bấm Áp dụng.,"Mã MIN300 (min_order = 300,000₫), subtotal = 200,000₫.","API trả HTTP 400, hiện toast ""Đơn hàng cần tối thiểu 300,000₫ để dùng voucher này"", tổng thanh toán giữ nguyên 230,000₫ (YC-404, LN-402)."
+TC-405,"[TC-405] Chấp nhận áp `MIN300` khi tạm tính bằng đúng biên `min_order` (`300,000₫`)","AC phủ: US-402-AC1
+Hậu điều kiện: Xoá giỏ hàng.
+Jira Key: OMNI-458","Đăng nhập customer@gmail.com / 123456; giỏ có 1× [QA] Tồn kho & biến thể Size L (300,000₫).",C4 - Voucher,High,Published,Functional,To Be Automated,"c4, Biên, OMNI-458","OMNI-93, OMNI-94, OMNI-116","Vào /cart → ""Thanh toán ngay"" mở /checkout.",,Trang /cart tải thành công và hiển thị đầy đủ giao diện sẵn sàng thao tác.
+,,,,,,,,,,,Nhập MIN300 và bấm Áp dụng.,"Mã MIN300, subtotal = 300,000₫.","Áp dụng thành công, giảm -30,000₫, phí ship 30,000₫, tổng thanh toán 300,000₫ (YC-403, YC-404, LN-402)."
+TC-406,"[TC-406] Kiểm tra trần giảm tối đa `max_discount` (`CAP50` trên giỏ `500,000₫`)","AC phủ: US-402-AC2
+Hậu điều kiện: Xoá giỏ hàng.
+Jira Key: OMNI-459","Đăng nhập customer@gmail.com / 123456; giỏ có 1× [QA] Biên ship 500.000 (500,000₫).",C4 - Voucher,High,Published,Functional,To Be Automated,"c4, Bảng quyết định, OMNI-459","OMNI-93, OMNI-116","Vào /cart → ""Thanh toán ngay"" mở /checkout.",,Trang /cart tải thành công và hiển thị đầy đủ giao diện sẵn sàng thao tác.
+,,,,,,,,,,,Nhập CAP50 và bấm Áp dụng.,"Mã CAP50 (20%, max_discount = 50,000₫), subtotal = 500,000₫.","Giảm giá bị chặn đúng trần -50,000₫ (thay vì 20% = 100,000₫), phí ship Miễn phí, tổng thanh toán 450,000₫ (YC-403, LN-402)."
+TC-407,"[TC-407] Áp mã giảm 100% (`PCT100`) chỉ giảm tiền hàng, không trừ phí vận chuyển","AC phủ: US-402-AC2
+Hậu điều kiện: Xoá giỏ hàng.
+Jira Key: OMNI-460","Đăng nhập customer@gmail.com / 123456; giỏ có 1× [QA] Tồn kho & biến thể Size L (300,000₫).",C4 - Voucher,High,Published,Functional,To Be Automated,"c4, Biên, OMNI-460","OMNI-93, OMNI-116","Vào /cart → ""Thanh toán ngay"" mở /checkout.",,Trang /cart tải thành công và hiển thị đầy đủ giao diện sẵn sàng thao tác.
+,,,,,,,,,,,Nhập PCT100 và bấm Áp dụng.,Mã PCT100 (100%).,"Giảm -300,000₫ tiền hàng, phí ship giữ 30,000₫, tổng thanh toán 30,000₫ (YC-403, LN-402)."
+TC-408,[TC-408] Khách VIP áp `VALID10` tính giảm giá trên tạm tính sau giảm VIP,"AC phủ: US-402-AC1
+Hậu điều kiện: Xoá giỏ hàng.
+Jira Key: OMNI-461","Đăng nhập vip@gmail.com / 123456; giỏ có 1× [QA] Biên VIP 500.000 (giá gốc 600,000₫, giá VIP 500,000₫).",C4 - Voucher,High,Published,Functional,To Be Automated,"c4, Luồng thay thế, OMNI-461","OMNI-93, OMNI-116","Vào /cart → ""Thanh toán ngay"" mở /checkout.",,Trang /cart tải thành công và hiển thị đầy đủ giao diện sẵn sàng thao tác.
+,,,,,,,,,,,Nhập VALID10 và bấm Áp dụng.,Mã VALID10 (10%).,"Đặc quyền VIP -100,000₫; mã VALID10 giảm -50,000₫ (10% của 500,000₫, không phải 60,000₫); phí ship Miễn phí; tổng thanh toán 450,000₫ (YC-403, LN-402)."
+TC-409,[TC-409] Từ chối mã voucher đã hết hạn (`EXPIRED`) tại `/checkout`,"AC phủ: US-402-AC3
+Hậu điều kiện: Xoá giỏ hàng.
+Jira Key: OMNI-462","Đăng nhập customer@gmail.com / 123456; giỏ có 1× [QA] Không có giá VIP (200,000₫).",C4 - Voucher,High,Published,Functional,To Be Automated,"c4, Bảng quyết định, OMNI-462","OMNI-94, OMNI-116",Mở /checkout từ /cart.,,Trang /checkout tải thành công và hiển thị đầy đủ giao diện sẵn sàng thao tác.
+,,,,,,,,,,,Nhập EXPIRED vào ô mã giảm giá và bấm Áp dụng.,Mã EXPIRED.,"API trả HTTP 400, hiện toast ""Voucher đã hết hạn"", tổng thanh toán giữ nguyên 230,000₫ (YC-404, LN-402)."
+TC-410,[TC-410] Từ chối mã voucher không tồn tại (`KHONGTONTAI`) tại `/checkout`,"AC phủ: US-402-AC3
+Hậu điều kiện: Xoá giỏ hàng.
+Jira Key: OMNI-463","Đăng nhập customer@gmail.com / 123456; giỏ có 1× [QA] Không có giá VIP (200,000₫).",C4 - Voucher,High,Published,Functional,To Be Automated,"c4, Bảng quyết định, OMNI-463","OMNI-94, OMNI-116",Mở /checkout từ /cart.,,Trang /checkout tải thành công và hiển thị đầy đủ giao diện sẵn sàng thao tác.
+,,,,,,,,,,,Nhập KHONGTONTAI vào ô mã giảm giá và bấm Áp dụng.,Mã KHONGTONTAI.,"API trả HTTP 404, hiện toast ""Voucher không tồn tại"", tổng thanh toán giữ nguyên 230,000₫ (YC-404, LN-402)."
+TC-411,[TC-411] Chặn gọi API `POST /vouchers/apply` khi chưa đăng nhập,"AC phủ: US-402-AC5
+Hậu điều kiện: Không.
+Jira Key: OMNI-464",Backend chạy tại http://localhost:3000.,C4 - Voucher,High,Published,Functional,Manual,"c4, Ngoại lệ, OMNI-464","OMNI-92, OMNI-116",Chạy lệnh PowerShell (POST /vouchers/apply; chi tiết lệnh/payload trong cột Data).,"{""code"":""VALID10"",""subtotal"":300000}, không có token.
+Chạy lệnh PowerShell:
+try { Invoke-RestMethod -Method Post -Uri ""http://localhost:3000/vouchers/apply"" -ContentType ""application/json"" -Body '{""code"":""VALID10"",""subtotal"":300000}' } catch { $_.Exception.Response.StatusCode.value__ }",Backend trả HTTP 401 (YC-402).
+TC-412,[TC-412] Kiểm tra `POST /vouchers/apply` với `subtotal` âm (`-100000`) (H-16),"AC phủ: US-402-AC4
+Hậu điều kiện: Không.
+Jira Key: OMNI-465",Đã chạy seed_qa.sql; có token customer@gmail.com.,C4 - Voucher,High,Published,Functional,Manual,"c4, Lớp tương đương không hợp lệ, OMNI-465","OMNI-95, OMNI-116",Gửi yêu cầu POST tới /vouchers/apply theo lệnh/payload trong cột Data.,"{""code"":""VALID10"",""subtotal"":-100000}.
+Dùng token customer@gmail.com chạy Invoke-RestMethod -Method Post -Uri ""http://localhost:3000/vouchers/apply"" với body '{""code"":""VALID10"",""subtotal"":-100000}'.","Request bị từ chối với HTTP 400, không trả discount_amount âm (YC-405, LN-402) (căn cứ Phỏng đoán – NV-402)."
+TC-413,"[TC-413] Kiểm tra `POST /vouchers/apply` với `subtotal` dạng chuỗi (`""abc""`) (H-16)","AC phủ: US-402-AC4
+Hậu điều kiện: Không.
+Jira Key: OMNI-466",Đã chạy seed_qa.sql; có token customer@gmail.com.,C4 - Voucher,High,Published,Functional,Manual,"c4, Lớp tương đương không hợp lệ, OMNI-466","OMNI-95, OMNI-116",Gửi yêu cầu POST tới /vouchers/apply theo lệnh/payload trong cột Data.,"{""code"":""VALID10"",""subtotal"":""abc""}.
+Dùng token customer@gmail.com chạy Invoke-RestMethod -Method Post -Uri ""http://localhost:3000/vouchers/apply"" với body '{""code"":""VALID10"",""subtotal"":""abc""}'.","Request bị từ chối với HTTP 400, không trả discount_amount: null (YC-405, LN-402) (căn cứ Phỏng đoán – NV-402)."
+TC-414,[TC-414] Kiểm tra `POST /vouchers/apply` với `code` kiểu số (`12345`) (H-16),"AC phủ: US-402-AC4
+Hậu điều kiện: Không.
+Jira Key: OMNI-467",Đã chạy seed_qa.sql; có token customer@gmail.com.,C4 - Voucher,High,Published,Functional,Manual,"c4, Lớp tương đương không hợp lệ, OMNI-467","OMNI-95, OMNI-116",Gửi yêu cầu POST tới /vouchers/apply theo lệnh/payload trong cột Data.,"{""code"":12345,""subtotal"":300000}.
+Dùng token customer@gmail.com chạy Invoke-RestMethod -Method Post -Uri ""http://localhost:3000/vouchers/apply"" với body '{""code"":12345,""subtotal"":300000}'.","Hệ thống từ chối đầu vào sai kiểu bằng HTTP 400 thay vì lỗi sập handler HTTP 500 (YC-405, LN-402) (căn cứ Phỏng đoán – NV-402)."
+TC-415,"[TC-415] Admin xem cả mã hết hạn, tạo voucher hợp lệ (`TEST_V15`) và xoá voucher","AC phủ: US-403-AC1, US-403-AC2
+Hậu điều kiện: Không (đã xoá ở bước 4).
+Jira Key: OMNI-468",Đã chạy seed_qa.sql; đăng nhập dang@gmail.com / 123456 tại http://localhost:5173/login.,C4 - Voucher,High,Published,Functional,To Be Automated,"c4, Luồng chính, OMNI-468","OMNI-96, OMNI-117","Mở http://localhost:5173/admin/vouchers, kiểm tra có hiển thị mã EXPIRED kèm nhãn Hết hạn.",,Trang http://localhost:5173/admin/vouchers tải thành công và hiển thị đầy đủ giao diện sẵn sàng thao tác.
+,,,,,,,,,,,"Bấm ""Thêm mã mới"", nhập thông tin TEST_V15, lưu.","TEST_V15 (15%, max_discount = 40000, min_order = 200000, expired_at = 2027-12-31).",Các trường dữ liệu tiếp nhận đúng giá trị vừa nhập trên biểu mẫu.
+,,,,,,,,,,,Mở http://localhost:5174/vouchers kiểm tra TEST_V15 xuất hiện.,,Trang http://localhost:5174/vouchers tải thành công và hiển thị đầy đủ giao diện sẵn sàng thao tác.
+,,,,,,,,,,,"Quay lại /admin/vouchers, bấm nút xoá trên TEST_V15 và xác nhận window.confirm.",,"Tạo thành công hiện alert ""Tạo mã giảm giá thành công!"", TEST_V15 hiển thị trên cả WebAdmin và WebClient; sau khi xoá và xác nhận, TEST_V15 biến mất khỏi cả 2 trang (YC-406, LN-401, LN-403)."
+TC-416,[TC-416] Từ chối tạo voucher có phần trăm giảm dưới biên (`0%`) (H-10),"AC phủ: US-403-AC3
+Hậu điều kiện: Không.
+Jira Key: OMNI-469",Đăng nhập dang@gmail.com / 123456 tại http://localhost:5173/admin/vouchers.,C4 - Voucher,High,Published,Functional,To Be Automated,"c4, Biên, OMNI-469","OMNI-97, OMNI-117","Bấm ""Thêm mã mới"", nhập TEST_V0 với % giảm = 0, hạn 2027-12-31, bấm lưu.","TEST_V0 (discount_percent = 0), expired_at = 2027-12-31.","Hệ thống chặn ở giao diện hoặc backend trả HTTP 400 kèm thông báo nghiệp vụ rõ ràng (""Phần trăm giảm phải từ 1 đến 100""), không trả HTTP 500 ""Server error"" và không tạo voucher (YC-407, LN-403, NV-404)."
+TC-417,[TC-417] Từ chối tạo voucher có phần trăm giảm vượt biên (`150%`) (H-10),"AC phủ: US-403-AC3
+Hậu điều kiện: Không.
+Jira Key: OMNI-470",Đăng nhập dang@gmail.com / 123456 tại http://localhost:5173/admin/vouchers.,C4 - Voucher,High,Published,Functional,To Be Automated,"c4, Biên, OMNI-470","OMNI-97, OMNI-117","Bấm ""Thêm mã mới"", nhập TEST_V150 với % giảm = 150, hạn 2027-12-31, bấm lưu.","TEST_V150 (discount_percent = 150), expired_at = 2027-12-31.","Hệ thống chặn ở giao diện hoặc backend trả HTTP 400 kèm thông báo nghiệp vụ rõ ràng (""Phần trăm giảm phải từ 1 đến 100""), không trả HTTP 500 ""Server error"" và không tạo voucher (YC-407, LN-403, NV-404)."
+TC-418,[TC-418] Từ chối tạo voucher có mã trùng lặp (`VALID10`) (H-10),"AC phủ: US-403-AC3
+Hậu điều kiện: Không.
+Jira Key: OMNI-471",Đăng nhập dang@gmail.com / 123456 tại http://localhost:5173/admin/vouchers.,C4 - Voucher,High,Published,Functional,To Be Automated,"c4, Lớp tương đương không hợp lệ, OMNI-471","OMNI-97, OMNI-117","Bấm ""Thêm mã mới"", nhập mã VALID10, % giảm = 10, hạn 2027-12-31, bấm lưu.","code = VALID10, discount_percent = 10, expired_at = 2027-12-31.","Hệ thống từ chối với HTTP 400 kèm thông báo nghiệp vụ (""Mã voucher đã tồn tại""), không trả HTTP 500 ""Server error"" (YC-407, LN-403, NV-404)."
+TC-419,[TC-419] Chặn vai `thukho` truy cập quản trị voucher trên WebAdmin và API,"AC phủ: US-403-AC4
+Hậu điều kiện: Đăng xuất WebAdmin.
+Jira Key: OMNI-472",Đã chạy seed_qa.sql.,C4 - Voucher,High,Published,Functional,To Be Automated,"c4, Bảng quyết định, OMNI-472","OMNI-98, OMNI-117","Đăng nhập thukho@gmail.com tại http://localhost:5173/login, kiểm tra Sidebar không có ""Mã giảm giá"".",Tài khoản thukho@gmail.com / 123456.,"Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,Gõ thẳng URL http://localhost:5173/admin/vouchers và quan sát console/network.,,"Sidebar ẩn ""Mã giảm giá""; API GET /admin/vouchers trả HTTP 403; ghi nhận hành vi UI khi gõ thẳng URL (YC-408, NV-405)."
+TC-420,"[TC-420] Chặn các vai `cskh`, `shipper`, `customer` gọi API `/admin/vouchers`","AC phủ: US-403-AC4
+Hậu điều kiện: Không.
+Jira Key: OMNI-473",Đã chạy seed_qa.sql.,C4 - Voucher,High,Published,Functional,Manual,"c4, Bảng quyết định, OMNI-473","OMNI-98, OMNI-117","Dùng PowerShell lần lượt đăng nhập lấy token của cskh@gmail.com, shipper@gmail.com, customer@gmail.com và gọi GET http://localhost:3000/admin/vouchers.","Tài khoản cskh@gmail.com, shipper@gmail.com, customer@gmail.com (mật khẩu 123456).",Cả 3 tài khoản đều bị backend từ chối với HTTP 403 (YC-408).
+TC-501,[TC-501] Customer xem đủ bốn đơn của mình ở trang Đơn hàng,"AC phủ: US-501-AC1.
+Hậu điều kiện: Không cần dọn.
+Nguồn: bản nháp HoSo_N07/nhap/C5/B6_ca_kiem_thu.md. Chưa có lần chạy.
+Jira Key: OMNI-368","Backend chạy ở http://localhost:3000, WebClient ở http://localhost:5174, WebAdmin ở http://localhost:5173. Vừa chạy lại seed_qa.sql. Mọi tài khoản dùng mật khẩu 123456. Sau seed có năm đơn: đơn 1 của customer pending, đơn 2 của customer shipped do shipper giao, đơn 3 của customer completed do shipper giao, đơn 4 của customer cancelled, đơn 5 của vip pending. Đơn 1 đến 4 có tổng 330,000₫, đơn 5 có tổng 300,000₫.",C5 - Vòng đời đơn hàng,Medium,Published,Functional,To Be Automated,"c5, Luồng chính, OMNI-368","OMNI-118, OMNI-190",Đăng nhập WebClient bằng customer@gmail.com.,customer@gmail.com.,"Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,Mở http://localhost:5174/orders.,,"- Có đúng bốn đơn #1, #2, #3, #4. Không có đơn #5 của vip.
+- Mỗi đơn có mã, ngày đặt, trạng thái và tổng tiền 330,000₫.
+- Nhãn trạng thái lần lượt: #1 ""Đang xử lý"", #2 ""Đang giao"", #3 ""Hoàn thành"", #4 ""Đã hủy"" (OrderHistory.jsx:58-62).
+- Căn cứ YC-501. Không xét thứ tự giữa bốn đơn vì cùng ngày tạo (NV-501)."
+TC-502,"[TC-502] Customer xem chi tiết đơn 1 đang chờ xử lý có nút hủy, không có nút đánh giá","AC phủ: US-501-AC2.
+Hậu điều kiện: Không cần dọn.
+Nguồn: bản nháp HoSo_N07/nhap/C5/B6_ca_kiem_thu.md. Chưa có lần chạy.
+Jira Key: OMNI-369","Backend chạy ở http://localhost:3000, WebClient ở http://localhost:5174, WebAdmin ở http://localhost:5173. Vừa chạy lại seed_qa.sql. Mọi tài khoản dùng mật khẩu 123456. Sau seed có năm đơn: đơn 1 của customer pending, đơn 2 của customer shipped do shipper giao, đơn 3 của customer completed do shipper giao, đơn 4 của customer cancelled, đơn 5 của vip pending. Đơn 1 đến 4 có tổng 330,000₫, đơn 5 có tổng 300,000₫.",C5 - Vòng đời đơn hàng,Medium,Published,Functional,To Be Automated,"c5, Luồng chính, OMNI-369","OMNI-119, OMNI-190",Đăng nhập WebClient bằng customer@gmail.com.,"customer@gmail.com, đơn 1.","Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,"Mở http://localhost:5174/orders, bấm ""Xem chi tiết"" ở đơn #1.",,"- URL là http://localhost:5174/orders/1.
+- Trang hiện trạng thái đơn và dòng sản phẩm [QA] Tồn kho & biến thể với size L, màu, đơn giá 300,000₫, số lượng 1.
+- Có ""Tạm tính"" và ""Tổng cộng: 330,000₫"".
+- Có nút ""Hủy đơn hàng"" (LN-501). Không có nút ""Viết đánh giá"".
+- Căn cứ YC-502."
+TC-503,"[TC-503] Customer xem chi tiết đơn 3 đã hoàn thành có nút đánh giá, không có nút hủy","AC phủ: US-501-AC2.
+Hậu điều kiện: Không cần dọn.
+Nguồn: bản nháp HoSo_N07/nhap/C5/B6_ca_kiem_thu.md. Chưa có lần chạy.
+Jira Key: OMNI-370","Backend chạy ở http://localhost:3000, WebClient ở http://localhost:5174, WebAdmin ở http://localhost:5173. Vừa chạy lại seed_qa.sql. Mọi tài khoản dùng mật khẩu 123456. Sau seed có năm đơn: đơn 1 của customer pending, đơn 2 của customer shipped do shipper giao, đơn 3 của customer completed do shipper giao, đơn 4 của customer cancelled, đơn 5 của vip pending. Đơn 1 đến 4 có tổng 330,000₫, đơn 5 có tổng 300,000₫.",C5 - Vòng đời đơn hàng,Medium,Published,Functional,To Be Automated,"c5, Luồng thay thế, OMNI-370","OMNI-119, OMNI-190",Đăng nhập WebClient bằng customer@gmail.com.,"customer@gmail.com, đơn 3.","Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,Mở http://localhost:5174/orders/3.,,Trang http://localhost:5174/orders/3 tải thành công và hiển thị đầy đủ giao diện sẵn sàng thao tác.
+,,,,,,,,,,,"Đọc ba dòng ""Tạm tính"", ""Phí vận chuyển"", ""Tổng cộng"".",,"- Có nút ""Viết đánh giá"" cạnh sản phẩm. Không có nút ""Hủy đơn hàng"" (YC-502, LN-501).
+- Dòng sản phẩm có size L, đơn giá 300,000₫, số lượng 1. ""Tổng cộng: 330,000₫"".
+- Ghi lại nguyên văn ba dòng tiền. Seed có giá sản phẩm 300,000₫ và phí ship 30,000₫. Phần tạm tính và phí ship chỉ ghi quan sát, chưa có YC (NV-502)."
+TC-504,[TC-504] Chuyển về trang đăng nhập khi chưa đăng nhập mà mở danh sách hoặc chi tiết đơn,"AC phủ: US-501-AC4, US-502-AC4.
+Hậu điều kiện: Không cần dọn.
+Nguồn: bản nháp HoSo_N07/nhap/C5/B6_ca_kiem_thu.md. Chưa có lần chạy.
+Jira Key: OMNI-371","Backend chạy ở http://localhost:3000, WebClient ở http://localhost:5174, WebAdmin ở http://localhost:5173. Vừa chạy lại seed_qa.sql. Mọi tài khoản dùng mật khẩu 123456. Sau seed có năm đơn: đơn 1 của customer pending, đơn 2 của customer shipped do shipper giao, đơn 3 của customer completed do shipper giao, đơn 4 của customer cancelled, đơn 5 của vip pending. Đơn 1 đến 4 có tổng 330,000₫, đơn 5 có tổng 300,000₫. Trình duyệt chưa đăng nhập WebClient (đã đăng xuất hoặc dùng cửa sổ ẩn danh).",C5 - Vòng đời đơn hàng,High,Published,Functional,To Be Automated,"c5, Bảng quyết định, OMNI-371","OMNI-120, OMNI-190, OMNI-191",Mở http://localhost:5174/orders.,"Đường dẫn /orders, /orders/1.",Trang http://localhost:5174/orders tải thành công và hiển thị đầy đủ giao diện sẵn sàng thao tác.
+,,,,,,,,,,,Mở http://localhost:5174/orders/1.,,"- Cả hai lần đều bị chuyển về http://localhost:5174/login, không thấy đơn nào và không thấy nút hủy.
+- Căn cứ YC-503, luật R1 của bảng quyết định KB-503."
+TC-505,[TC-505] Không hiện chi tiết khi customer mở đơn 5 của vip,"AC phủ: US-501-AC3.
+Hậu điều kiện: Không cần dọn.
+Nguồn: bản nháp HoSo_N07/nhap/C5/B6_ca_kiem_thu.md. Chưa có lần chạy.
+Jira Key: OMNI-372","Backend chạy ở http://localhost:3000, WebClient ở http://localhost:5174, WebAdmin ở http://localhost:5173. Vừa chạy lại seed_qa.sql. Mọi tài khoản dùng mật khẩu 123456. Sau seed có năm đơn: đơn 1 của customer pending, đơn 2 của customer shipped do shipper giao, đơn 3 của customer completed do shipper giao, đơn 4 của customer cancelled, đơn 5 của vip pending. Đơn 1 đến 4 có tổng 330,000₫, đơn 5 có tổng 300,000₫.",C5 - Vòng đời đơn hàng,High,Published,Functional,To Be Automated,"c5, Bảng quyết định, OMNI-372","OMNI-120, OMNI-190",Đăng nhập WebClient bằng customer@gmail.com.,"customer@gmail.com, đơn 5 (chủ đơn là vip).","Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,Gõ thẳng http://localhost:5174/orders/5 vào thanh địa chỉ.,,"- Trang không hiện trạng thái, sản phẩm hay tổng tiền của đơn 5.
+- Căn cứ YC-503, luật R2 của KB-503. Phản hồi của API GET /orders/5 không xét ở ca này (NV-504)."
+TC-506,[TC-506] Customer hủy đơn 1 đang chờ xử lý và thấy Đã hủy ở hai trang,"AC phủ: US-502-AC1.
+Hậu điều kiện: Chạy lại seed_qa.sql.
+Nguồn: bản nháp HoSo_N07/nhap/C5/B6_ca_kiem_thu.md. Chưa có lần chạy.
+Jira Key: OMNI-373","Backend chạy ở http://localhost:3000, WebClient ở http://localhost:5174, WebAdmin ở http://localhost:5173. Vừa chạy lại seed_qa.sql. Mọi tài khoản dùng mật khẩu 123456. Sau seed có năm đơn: đơn 1 của customer pending, đơn 2 của customer shipped do shipper giao, đơn 3 của customer completed do shipper giao, đơn 4 của customer cancelled, đơn 5 của vip pending. Đơn 1 đến 4 có tổng 330,000₫, đơn 5 có tổng 300,000₫. Đơn 1 đang pending.",C5 - Vòng đời đơn hàng,High,Published,Functional,To Be Automated,"c5, Chuyển trạng thái, OMNI-373","OMNI-121, OMNI-191",Đăng nhập WebClient bằng customer@gmail.com.,"customer@gmail.com, đơn 1.","Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,"Mở http://localhost:5174/orders, bấm ""Hủy đơn hàng"" ở đơn #1.",,Trang http://localhost:5174/orders tải thành công và hiển thị đầy đủ giao diện sẵn sàng thao tác.
+,,,,,,,,,,,"Đọc hộp ""Xác nhận hủy đơn hàng"", bấm ""Xác nhận hủy"".",,"hộp ghi ""Bạn có chắc chắn muốn hủy đơn hàng #1? Thao tác này không thể hoàn tác."". Bấm xong, hệ thống báo ""Đơn hàng đã được hủy""."
+,,,,,,,,,,,"Mở http://localhost:5174/profile, chọn ""Đơn hàng của tôi"".",,"đơn #1 cũng hiện là đã hủy.
+- Đơn #1 hiện ""Đã hủy"" và không còn nút hủy.
+- Căn cứ YC-504, LN-501, chuyển pending –E1→ cancelled ở KB-504."
+TC-507,"[TC-507] Không có nút hủy ở đơn đang giao, đã hoàn thành, đã hủy","AC phủ: US-502-AC2.
+Hậu điều kiện: Không cần dọn.
+Nguồn: bản nháp HoSo_N07/nhap/C5/B6_ca_kiem_thu.md. Chưa có lần chạy.
+Jira Key: OMNI-376","Backend chạy ở http://localhost:3000, WebClient ở http://localhost:5174, WebAdmin ở http://localhost:5173. Vừa chạy lại seed_qa.sql. Mọi tài khoản dùng mật khẩu 123456. Sau seed có năm đơn: đơn 1 của customer pending, đơn 2 của customer shipped do shipper giao, đơn 3 của customer completed do shipper giao, đơn 4 của customer cancelled, đơn 5 của vip pending. Đơn 1 đến 4 có tổng 330,000₫, đơn 5 có tổng 300,000₫.",C5 - Vòng đời đơn hàng,High,Published,Functional,To Be Automated,"c5, Chuyển trạng thái, OMNI-376","OMNI-121, OMNI-191",Đăng nhập WebClient bằng customer@gmail.com.,"customer@gmail.com, đơn 2 (shipped), đơn 3 (completed), đơn 4 (cancelled).","Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,"Mở http://localhost:5174/orders, xem hàng của đơn #2, #3, #4.",,Trang http://localhost:5174/orders tải thành công và hiển thị đầy đủ giao diện sẵn sàng thao tác.
+,,,,,,,,,,,"Lần lượt mở http://localhost:5174/orders/2, /orders/3, /orders/4.",,"- Ở cả danh sách và ba trang chi tiết, không đơn nào có nút ""Hủy đơn hàng"".
+- Căn cứ YC-504, LN-501, ba ô không hợp lệ shipped, completed, cancelled × E1 ở KB-504."
+TC-508,[TC-508] Từ chối 403 khi customer gọi API hủy đơn 5 của vip,"AC phủ: US-502-AC3.
+Hậu điều kiện: Nếu đơn 5 bị đổi, chạy lại seed_qa.sql.
+Nguồn: bản nháp HoSo_N07/nhap/C5/B6_ca_kiem_thu.md. Chưa có lần chạy.
+Jira Key: OMNI-378","Backend chạy ở http://localhost:3000, WebClient ở http://localhost:5174, WebAdmin ở http://localhost:5173. Vừa chạy lại seed_qa.sql. Mọi tài khoản dùng mật khẩu 123456. Sau seed có năm đơn: đơn 1 của customer pending, đơn 2 của customer shipped do shipper giao, đơn 3 của customer completed do shipper giao, đơn 4 của customer cancelled, đơn 5 của vip pending. Đơn 1 đến 4 có tổng 330,000₫, đơn 5 có tổng 300,000₫. Đơn 5 đang pending.",C5 - Vòng đời đơn hàng,Medium,Published,Functional,Manual,"c5, Bảng quyết định, OMNI-378","OMNI-122, OMNI-191",Lấy token bằng tài khoản customer@gmail.com (POST /auth/login; chi tiết lệnh/payload trong cột Data).,"Lấy token bằng tài khoản customer@gmail.com:
+$t = (Invoke-RestMethod -Method Post -Uri http://localhost:3000/auth/login -ContentType 'application/json' -Body '{""email"":""customer@gmail.com"",""password"":""123456""}').token","Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,"Gọi PUT /orders/5/status với body {""status"":""cancelled""} (PUT /orders/5/status; chi tiết lệnh/payload trong cột Data).","Gọi PUT /orders/5/status với body {""status"":""cancelled""}:
+try { Invoke-RestMethod -Method Put -Uri http://localhost:3000/orders/5/status -Headers @{Authorization=""Bearer $t""} -ContentType 'application/json' -Body '{""status"":""cancelled""}' } catch { $_.Exception.Response.StatusCode.value__; $_.ErrorDetails.Message }
+Token của customer@gmail.com, đơn 5, body {""status"":""cancelled""}.","in 403 và {""message"":""Không phải đơn hàng của bạn""}."
+,,,,,,,,,,,"Đăng nhập WebClient bằng vip@gmail.com, mở http://localhost:5174/orders/5.",Tài khoản: vip@gmail.com,"đơn 5 vẫn đang chờ xử lý.
+- Căn cứ YC-505, luật R4 của KB-505 (căn cứ Phỏng đoán – YC-505 chưa có quan sát)."
+TC-509,[TC-509] Từ chối 400 khi customer gọi API hủy đơn 2 đang giao,"AC phủ: US-502-AC2 (phía API).
+Hậu điều kiện: Nếu đơn 2 bị đổi, chạy lại seed_qa.sql.
+Nguồn: bản nháp HoSo_N07/nhap/C5/B6_ca_kiem_thu.md. Chưa có lần chạy.
+Jira Key: OMNI-382","Backend chạy ở http://localhost:3000, WebClient ở http://localhost:5174, WebAdmin ở http://localhost:5173. Vừa chạy lại seed_qa.sql. Mọi tài khoản dùng mật khẩu 123456. Sau seed có năm đơn: đơn 1 của customer pending, đơn 2 của customer shipped do shipper giao, đơn 3 của customer completed do shipper giao, đơn 4 của customer cancelled, đơn 5 của vip pending. Đơn 1 đến 4 có tổng 330,000₫, đơn 5 có tổng 300,000₫. Đơn 2 đang shipped.",C5 - Vòng đời đơn hàng,Medium,Published,Functional,Manual,"c5, Bảng quyết định, OMNI-382","OMNI-122, OMNI-121, OMNI-191",Lấy token bằng tài khoản customer@gmail.com (POST /auth/login; chi tiết lệnh/payload trong cột Data).,"Lấy token bằng tài khoản customer@gmail.com:
+$t = (Invoke-RestMethod -Method Post -Uri http://localhost:3000/auth/login -ContentType 'application/json' -Body '{""email"":""customer@gmail.com"",""password"":""123456""}').token","Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,"Gọi PUT /orders/2/status với body {""status"":""cancelled""} (PUT /orders/2/status; chi tiết lệnh/payload trong cột Data).","Gọi PUT /orders/2/status với body {""status"":""cancelled""}:
+try { Invoke-RestMethod -Method Put -Uri http://localhost:3000/orders/2/status -Headers @{Authorization=""Bearer $t""} -ContentType 'application/json' -Body '{""status"":""cancelled""}' } catch { $_.Exception.Response.StatusCode.value__; $_.ErrorDetails.Message }
+Token của customer@gmail.com, đơn 2, body {""status"":""cancelled""}.","in 400 và {""message"":""Chỉ hủy được đơn đang chờ xử lý hoặc đã thanh toán""}."
+,,,,,,,,,,,Mở http://localhost:5174/orders/2 bằng customer@gmail.com.,Tài khoản: customer@gmail.com,"đơn 2 vẫn ""Đang giao"".
+- Căn cứ LN-501, luật R5 của KB-505."
+TC-510,[TC-510] Admin xem đơn của mọi khách và tìm theo mã đơn 3,"AC phủ: US-503-AC1.
+Hậu điều kiện: Không cần dọn.
+Nguồn: bản nháp HoSo_N07/nhap/C5/B6_ca_kiem_thu.md. Chưa có lần chạy.
+Jira Key: OMNI-383","Backend chạy ở http://localhost:3000, WebClient ở http://localhost:5174, WebAdmin ở http://localhost:5173. Vừa chạy lại seed_qa.sql. Mọi tài khoản dùng mật khẩu 123456. Sau seed có năm đơn: đơn 1 của customer pending, đơn 2 của customer shipped do shipper giao, đơn 3 của customer completed do shipper giao, đơn 4 của customer cancelled, đơn 5 của vip pending. Đơn 1 đến 4 có tổng 330,000₫, đơn 5 có tổng 300,000₫.",C5 - Vòng đời đơn hàng,Medium,Published,Functional,To Be Automated,"c5, Luồng chính, OMNI-383","OMNI-123, OMNI-192",Đăng nhập WebAdmin bằng dang@gmail.com.,"dang@gmail.com, chuỗi tìm 3.","Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,Mở http://localhost:5173/admin/orders.,,"trang ""Quản lý đơn hàng"" có đủ năm đơn #1 đến #5, gồm đơn của Customer Demo và Khách VIP Demo."
+,,,,,,,,,,,"Gõ 3 vào ô ""Tìm theo Mã đơn hoặc Tên khách hàng..."".",,"chỉ còn đơn #3.
+- Căn cứ YC-506, PT-504 lớp V1 và V2."
+TC-511,[TC-511] Admin tìm đơn theo tên khách chữ thường và chữ hoa,"AC phủ: US-503-AC1.
+Hậu điều kiện: Không cần dọn.
+Nguồn: bản nháp HoSo_N07/nhap/C5/B6_ca_kiem_thu.md. Chưa có lần chạy.
+Jira Key: OMNI-384","Backend chạy ở http://localhost:3000, WebClient ở http://localhost:5174, WebAdmin ở http://localhost:5173. Vừa chạy lại seed_qa.sql. Mọi tài khoản dùng mật khẩu 123456. Sau seed có năm đơn: đơn 1 của customer pending, đơn 2 của customer shipped do shipper giao, đơn 3 của customer completed do shipper giao, đơn 4 của customer cancelled, đơn 5 của vip pending. Đơn 1 đến 4 có tổng 330,000₫, đơn 5 có tổng 300,000₫.",C5 - Vòng đời đơn hàng,Medium,Published,Functional,To Be Automated,"c5, Luồng thay thế, OMNI-384","OMNI-123, OMNI-192","Đăng nhập WebAdmin bằng dang@gmail.com, mở http://localhost:5173/admin/orders.","dang@gmail.com, chuỗi tìm customer và Customer.","Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,Gõ customer vào ô tìm kiếm.,,Hệ thống hiển thị danh sách kết quả khớp với từ khoá/điều kiện lọc.
+,,,,,,,,,,,"Xoá ô, gõ Customer.",,"- Cả hai lần đều ra đúng bốn đơn #1 đến #4 của Customer Demo, không có đơn #5.
+- Căn cứ YC-506 (không phân biệt hoa thường), PT-504 lớp V3 và V4."
+TC-512,[TC-512] Admin chuyển đơn 1 từ chờ xử lý sang đang giao rồi hoàn thành,"AC phủ: US-503-AC2, US-503-AC3.
+Hậu điều kiện: Chạy lại seed_qa.sql.
+Nguồn: bản nháp HoSo_N07/nhap/C5/B6_ca_kiem_thu.md. Chưa có lần chạy.
+Jira Key: OMNI-385","Backend chạy ở http://localhost:3000, WebClient ở http://localhost:5174, WebAdmin ở http://localhost:5173. Vừa chạy lại seed_qa.sql. Mọi tài khoản dùng mật khẩu 123456. Sau seed có năm đơn: đơn 1 của customer pending, đơn 2 của customer shipped do shipper giao, đơn 3 của customer completed do shipper giao, đơn 4 của customer cancelled, đơn 5 của vip pending. Đơn 1 đến 4 có tổng 330,000₫, đơn 5 có tổng 300,000₫. Đơn 1 đang pending.",C5 - Vòng đời đơn hàng,High,Published,Functional,To Be Automated,"c5, Chuyển trạng thái, OMNI-385","OMNI-124, OMNI-192","Đăng nhập WebAdmin bằng dang@gmail.com, mở http://localhost:5173/admin/orders.","dang@gmail.com, đơn 1.","Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,"Bấm ""Chi tiết"" ở đơn #1. Xem các nút dưới ""Cập nhật trạng thái:"".",,"có ""Xác nhận & Giao hàng"" và ""Hủy đơn""."
+,,,,,,,,,,,"Bấm ""Xác nhận & Giao hàng"".",,"hệ thống báo ""Cập nhật trạng thái thành công!"", đơn #1 hiện ""Đang giao""."
+,,,,,,,,,,,"Mở lại ""Chi tiết"" đơn #1, xem các nút, bấm ""Giao hàng thành công"".",,"chỉ có ""Giao hàng thành công"" và ""Hủy đơn"". Bấm xong báo ""Cập nhật trạng thái thành công!"", đơn #1 hiện ""Hoàn thành""."
+,,,,,,,,,,,"Mở lại ""Chi tiết"" đơn #1.",,"chỉ còn tiêu đề ""Cập nhật trạng thái:"", không có nút nào.
+- Căn cứ YC-507, LN-502, chuyển pending –E2→ shipped và shipped –E3→ completed ở KB-507.
+- Ghi thêm hai quan sát, không dùng để kết luận lỗi. Sau bước 3, đơn #1 có hiện ở cổng shipper không (NV-518). Sau bước 4, thanh toán của đơn #1 ở trạng thái nào (NV-519)."
+TC-513,[TC-513] Admin hủy đơn 5 đang chờ xử lý,"AC phủ: US-503-AC2.
+Hậu điều kiện: Chạy lại seed_qa.sql.
+Nguồn: bản nháp HoSo_N07/nhap/C5/B6_ca_kiem_thu.md. Chưa có lần chạy.
+Jira Key: OMNI-386","Backend chạy ở http://localhost:3000, WebClient ở http://localhost:5174, WebAdmin ở http://localhost:5173. Vừa chạy lại seed_qa.sql. Mọi tài khoản dùng mật khẩu 123456. Sau seed có năm đơn: đơn 1 của customer pending, đơn 2 của customer shipped do shipper giao, đơn 3 của customer completed do shipper giao, đơn 4 của customer cancelled, đơn 5 của vip pending. Đơn 1 đến 4 có tổng 330,000₫, đơn 5 có tổng 300,000₫. Đơn 5 đang pending.",C5 - Vòng đời đơn hàng,High,Published,Functional,To Be Automated,"c5, Chuyển trạng thái, OMNI-386","OMNI-124, OMNI-192","Đăng nhập WebAdmin bằng dang@gmail.com, mở http://localhost:5173/admin/orders.","dang@gmail.com, đơn 5.","Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,"Bấm ""Chi tiết"" ở đơn #5, bấm ""Hủy đơn"".",,"hệ thống báo ""Cập nhật trạng thái thành công!"", đơn #5 hiện ""Đã hủy""."
+,,,,,,,,,,,"Mở lại ""Chi tiết"" đơn #5.",,không còn nút đổi trạng thái nào.
+,,,,,,,,,,,"Đăng nhập WebClient bằng vip@gmail.com, mở http://localhost:5174/orders/5.",Tài khoản: vip@gmail.com,"vip thấy đơn 5 đã hủy.
+- Thanh toán cũng sang cancelled (LN-502).
+- Căn cứ YC-507, LN-502, chuyển pending –E4→ cancelled."
+TC-514,[TC-514] Admin hủy đơn 2 đang giao,"AC phủ: US-503-AC2.
+Hậu điều kiện: Chạy lại seed_qa.sql.
+Nguồn: bản nháp HoSo_N07/nhap/C5/B6_ca_kiem_thu.md. Chưa có lần chạy.
+Jira Key: OMNI-387","Backend chạy ở http://localhost:3000, WebClient ở http://localhost:5174, WebAdmin ở http://localhost:5173. Vừa chạy lại seed_qa.sql. Mọi tài khoản dùng mật khẩu 123456. Sau seed có năm đơn: đơn 1 của customer pending, đơn 2 của customer shipped do shipper giao, đơn 3 của customer completed do shipper giao, đơn 4 của customer cancelled, đơn 5 của vip pending. Đơn 1 đến 4 có tổng 330,000₫, đơn 5 có tổng 300,000₫. Đơn 2 đang shipped.",C5 - Vòng đời đơn hàng,High,Published,Functional,To Be Automated,"c5, Chuyển trạng thái, OMNI-387","OMNI-124, OMNI-192","Đăng nhập WebAdmin bằng dang@gmail.com, mở http://localhost:5173/admin/orders.","dang@gmail.com, đơn 2.","Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,"Bấm ""Chi tiết"" ở đơn #2, xem các nút, bấm ""Hủy đơn"".",,"chỉ có ""Giao hàng thành công"" và ""Hủy đơn"". Bấm xong báo ""Cập nhật trạng thái thành công!"", đơn #2 hiện ""Đã hủy""."
+,,,,,,,,,,,"Mở lại ""Chi tiết"" đơn #2.",,"không còn nút nào.
+- Căn cứ YC-507, LN-502, chuyển shipped –E4→ cancelled."
+TC-515,[TC-515] Từ chối khi API quản trị đưa đơn 3 đã hoàn thành về chờ xử lý,"AC phủ: US-503-AC4.
+Hậu điều kiện: Chạy lại seed_qa.sql.
+Nguồn: bản nháp HoSo_N07/nhap/C5/B6_ca_kiem_thu.md. Chưa có lần chạy.
+Jira Key: OMNI-388","Backend chạy ở http://localhost:3000, WebClient ở http://localhost:5174, WebAdmin ở http://localhost:5173. Vừa chạy lại seed_qa.sql. Mọi tài khoản dùng mật khẩu 123456. Sau seed có năm đơn: đơn 1 của customer pending, đơn 2 của customer shipped do shipper giao, đơn 3 của customer completed do shipper giao, đơn 4 của customer cancelled, đơn 5 của vip pending. Đơn 1 đến 4 có tổng 330,000₫, đơn 5 có tổng 300,000₫. Đơn 3 đang completed.",C5 - Vòng đời đơn hàng,High,Published,Functional,Manual,"c5, Chuyển trạng thái, OMNI-388","OMNI-125, OMNI-192",Lấy token bằng tài khoản dang@gmail.com (POST /auth/login; chi tiết lệnh/payload trong cột Data).,"Lấy token bằng tài khoản dang@gmail.com:
+$t = (Invoke-RestMethod -Method Post -Uri http://localhost:3000/auth/login -ContentType 'application/json' -Body '{""email"":""dang@gmail.com"",""password"":""123456""}').token","Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,"Gọi PUT /admin/orders/3/status với body {""status"":""pending""} (PUT /admin/orders/3/status; chi tiết lệnh/payload trong cột Data).","Gọi PUT /admin/orders/3/status với body {""status"":""pending""}:
+try { Invoke-RestMethod -Method Put -Uri http://localhost:3000/admin/orders/3/status -Headers @{Authorization=""Bearer $t""} -ContentType 'application/json' -Body '{""status"":""pending""}' } catch { $_.Exception.Response.StatusCode.value__; $_.ErrorDetails.Message }",bị từ chối. YC chưa nêu mã lỗi.
+,,,,,,,,,,,"Đăng nhập WebAdmin bằng dang@gmail.com, mở http://localhost:5173/admin/orders, xem trạng thái đơn #3.","Token của dang@gmail.com, đơn 3, body {""status"":""pending""}.","đơn #3 vẫn ""Hoàn thành"".
+- Căn cứ YC-508, ô completed × E7 ở KB-508 (căn cứ Phỏng đoán – NV-506)."
+TC-516,[TC-516] Từ chối khi API quản trị chuyển đơn 1 chờ xử lý thẳng sang hoàn thành,"AC phủ: US-503-AC4.
+Hậu điều kiện: Chạy lại seed_qa.sql.
+Nguồn: bản nháp HoSo_N07/nhap/C5/B6_ca_kiem_thu.md. Chưa có lần chạy.
+Jira Key: OMNI-389","Backend chạy ở http://localhost:3000, WebClient ở http://localhost:5174, WebAdmin ở http://localhost:5173. Vừa chạy lại seed_qa.sql. Mọi tài khoản dùng mật khẩu 123456. Sau seed có năm đơn: đơn 1 của customer pending, đơn 2 của customer shipped do shipper giao, đơn 3 của customer completed do shipper giao, đơn 4 của customer cancelled, đơn 5 của vip pending. Đơn 1 đến 4 có tổng 330,000₫, đơn 5 có tổng 300,000₫. Đơn 1 đang pending.",C5 - Vòng đời đơn hàng,High,Published,Functional,Manual,"c5, Chuyển trạng thái, OMNI-389","OMNI-125, OMNI-192",Lấy token bằng tài khoản dang@gmail.com (POST /auth/login; chi tiết lệnh/payload trong cột Data).,"Lấy token bằng tài khoản dang@gmail.com:
+$t = (Invoke-RestMethod -Method Post -Uri http://localhost:3000/auth/login -ContentType 'application/json' -Body '{""email"":""dang@gmail.com"",""password"":""123456""}').token","Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,"Gọi PUT /admin/orders/1/status với body {""status"":""completed""} (PUT /admin/orders/1/status; chi tiết lệnh/payload trong cột Data).","Gọi PUT /admin/orders/1/status với body {""status"":""completed""}:
+try { Invoke-RestMethod -Method Put -Uri http://localhost:3000/admin/orders/1/status -Headers @{Authorization=""Bearer $t""} -ContentType 'application/json' -Body '{""status"":""completed""}' } catch { $_.Exception.Response.StatusCode.value__; $_.ErrorDetails.Message }
+Token của dang@gmail.com, đơn 1, body {""status"":""completed""}.",bị từ chối.
+,,,,,,,,,,,"Mở http://localhost:5173/admin/orders, xem trạng thái đơn #1.",,"đơn #1 vẫn ""Chờ xử lý"".
+- Căn cứ YC-508, ô pending × E3 ở KB-508 (căn cứ Phỏng đoán – NV-506)."
+TC-517,[TC-517] Chặn shipper khỏi quản lý đơn ở menu và API,"AC phủ: US-503-AC5.
+Hậu điều kiện: Không cần dọn.
+Nguồn: bản nháp HoSo_N07/nhap/C5/B6_ca_kiem_thu.md. Chưa có lần chạy.
+Jira Key: OMNI-397","Backend chạy ở http://localhost:3000, WebClient ở http://localhost:5174, WebAdmin ở http://localhost:5173. Vừa chạy lại seed_qa.sql. Mọi tài khoản dùng mật khẩu 123456. Sau seed có năm đơn: đơn 1 của customer pending, đơn 2 của customer shipped do shipper giao, đơn 3 của customer completed do shipper giao, đơn 4 của customer cancelled, đơn 5 của vip pending. Đơn 1 đến 4 có tổng 330,000₫, đơn 5 có tổng 300,000₫.",C5 - Vòng đời đơn hàng,High,Published,Functional,Manual,"c5, Bảng quyết định, OMNI-397","OMNI-126, OMNI-192","Đăng nhập WebAdmin bằng shipper@gmail.com, xem menu bên trái.",shipper@gmail.com.,"menu không có mục ""Đơn hàng""."
+,,,,,,,,,,,Lấy token bằng tài khoản shipper@gmail.com (POST /auth/login; chi tiết lệnh/payload trong cột Data).,"Lấy token bằng tài khoản shipper@gmail.com:
+$t = (Invoke-RestMethod -Method Post -Uri http://localhost:3000/auth/login -ContentType 'application/json' -Body '{""email"":""shipper@gmail.com"",""password"":""123456""}').token","Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,Gọi GET /admin/orders (GET /admin/orders; chi tiết lệnh/payload trong cột Data).,"Gọi GET /admin/orders:
+try { Invoke-RestMethod -Method Get -Uri http://localhost:3000/admin/orders -Headers @{Authorization=""Bearer $t""} } catch { $_.Exception.Response.StatusCode.value__; $_.ErrorDetails.Message }","đều in 403 và {""message"":""Forbidden""}. Đơn 1 vẫn pending."
+,,,,,,,,,,,"Gọi PUT /admin/orders/1/status với body {""status"":""shipped""} (PUT /admin/orders/1/status; chi tiết lệnh/payload trong cột Data).","Gọi PUT /admin/orders/1/status với body {""status"":""shipped""}:
+try { Invoke-RestMethod -Method Put -Uri http://localhost:3000/admin/orders/1/status -Headers @{Authorization=""Bearer $t""} -ContentType 'application/json' -Body '{""status"":""shipped""}' } catch { $_.Exception.Response.StatusCode.value__; $_.ErrorDetails.Message }","đều in 403 và {""message"":""Forbidden""}. Đơn 1 vẫn pending.
+- Căn cứ YC-509, luật R2 của KB-509, PT-505 lớp X3.
+- Phần gõ thẳng http://localhost:5173/admin/orders chỉ ghi quan sát (NV-507)."
+TC-518,[TC-518] Chặn customer khỏi WebAdmin và API quản lý đơn,"AC phủ: US-503-AC5, US-506-AC4 (phần customer).
+Hậu điều kiện: Không cần dọn.
+Nguồn: bản nháp HoSo_N07/nhap/C5/B6_ca_kiem_thu.md. Chưa có lần chạy.
+Jira Key: OMNI-398","Backend chạy ở http://localhost:3000, WebClient ở http://localhost:5174, WebAdmin ở http://localhost:5173. Vừa chạy lại seed_qa.sql. Mọi tài khoản dùng mật khẩu 123456. Sau seed có năm đơn: đơn 1 của customer pending, đơn 2 của customer shipped do shipper giao, đơn 3 của customer completed do shipper giao, đơn 4 của customer cancelled, đơn 5 của vip pending. Đơn 1 đến 4 có tổng 330,000₫, đơn 5 có tổng 300,000₫.",C5 - Vòng đời đơn hàng,High,Published,Functional,Manual,"c5, Bảng quyết định, OMNI-398","OMNI-126, OMNI-134, OMNI-192, OMNI-195","Mở http://localhost:5173/login, đăng nhập bằng customer@gmail.com.",customer@gmail.com.,"vẫn ở http://localhost:5173/login, không vào được trang nào của WebAdmin."
+,,,,,,,,,,,Gõ http://localhost:5173/admin rồi http://localhost:5173/admin/orders.,,"vẫn ở http://localhost:5173/login, không vào được trang nào của WebAdmin."
+,,,,,,,,,,,Lấy token bằng tài khoản customer@gmail.com (POST /auth/login; chi tiết lệnh/payload trong cột Data).,"Lấy token bằng tài khoản customer@gmail.com:
+$t = (Invoke-RestMethod -Method Post -Uri http://localhost:3000/auth/login -ContentType 'application/json' -Body '{""email"":""customer@gmail.com"",""password"":""123456""}').token","Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,Gọi GET /admin/orders (GET /admin/orders; chi tiết lệnh/payload trong cột Data).,"Gọi GET /admin/orders:
+try { Invoke-RestMethod -Method Get -Uri http://localhost:3000/admin/orders -Headers @{Authorization=""Bearer $t""} } catch { $_.Exception.Response.StatusCode.value__; $_.ErrorDetails.Message }","in 403 và {""message"":""Forbidden""}.
+- Căn cứ YC-509, YC-517, luật R3 của KB-509."
+TC-519,[TC-519] Shipper thấy đúng đơn ở tab chờ nhận và tab đang đi giao,"AC phủ: US-504-AC1.
+Hậu điều kiện: Không cần dọn.
+Nguồn: bản nháp HoSo_N07/nhap/C5/B6_ca_kiem_thu.md. Chưa có lần chạy.
+Jira Key: OMNI-399","Backend chạy ở http://localhost:3000, WebClient ở http://localhost:5174, WebAdmin ở http://localhost:5173. Vừa chạy lại seed_qa.sql. Mọi tài khoản dùng mật khẩu 123456. Sau seed có năm đơn: đơn 1 của customer pending, đơn 2 của customer shipped do shipper giao, đơn 3 của customer completed do shipper giao, đơn 4 của customer cancelled, đơn 5 của vip pending. Đơn 1 đến 4 có tổng 330,000₫, đơn 5 có tổng 300,000₫.",C5 - Vòng đời đơn hàng,Medium,Published,Functional,To Be Automated,"c5, Luồng chính, OMNI-399","OMNI-127, OMNI-193",Đăng nhập WebAdmin bằng shipper@gmail.com.,shipper@gmail.com.,"Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,"Mở http://localhost:5173/admin/shipper, tab ""Đơn hàng chờ nhận"".",,"có đơn 1 và đơn 5, mỗi đơn có tên, số điện thoại, địa chỉ người nhận, tổng tiền và hình thức thanh toán. Không có đơn 2, 3, 4."
+,,,,,,,,,,,"Chọn tab ""Đang đi giao"".",,"chỉ có đơn 2.
+- Căn cứ YC-510, PT-508 lớp L1, L3, L6."
+TC-520,[TC-520] Shipper nhận đơn 1 và đơn rời danh sách chờ của shipper khác,"AC phủ: US-504-AC2.
+Hậu điều kiện: Chạy lại seed_qa.sql.
+Nguồn: bản nháp HoSo_N07/nhap/C5/B6_ca_kiem_thu.md. Chưa có lần chạy.
+Jira Key: OMNI-400","Backend chạy ở http://localhost:3000, WebClient ở http://localhost:5174, WebAdmin ở http://localhost:5173. Vừa chạy lại seed_qa.sql. Mọi tài khoản dùng mật khẩu 123456. Sau seed có năm đơn: đơn 1 của customer pending, đơn 2 của customer shipped do shipper giao, đơn 3 của customer completed do shipper giao, đơn 4 của customer cancelled, đơn 5 của vip pending. Đơn 1 đến 4 có tổng 330,000₫, đơn 5 có tổng 300,000₫. Đơn 1 pending, chưa có shipper.",C5 - Vòng đời đơn hàng,High,Published,Functional,To Be Automated,"c5, Luồng chính, OMNI-400","OMNI-128, OMNI-193","Đăng nhập WebAdmin bằng shipper@gmail.com, mở http://localhost:5173/admin/shipper.","shipper@gmail.com, shipper2@gmail.com, dang@gmail.com, đơn 1.","Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,"Ở tab ""Đơn hàng chờ nhận"", bấm ""Nhận giao đơn này"" ở đơn 1.",,"hệ thống báo ""Bạn đã nhận giao đơn hàng thành công! Hãy chuẩn bị đi giao.""."
+,,,,,,,,,,,"Chọn tab ""Đang đi giao"".",,có đơn 1.
+,,,,,,,,,,,"Đăng xuất, đăng nhập bằng shipper2@gmail.com, mở http://localhost:5173/admin/shipper.",Tài khoản: shipper2@gmail.com,tab chờ nhận của shipper2 không còn đơn 1.
+,,,,,,,,,,,"Đăng xuất, đăng nhập bằng dang@gmail.com, mở http://localhost:5173/admin/orders.",Tài khoản: dang@gmail.com,"đơn #1 hiện ""Đang giao"".
+- Căn cứ YC-511, LN-503, ô pending × E5 có điều kiện ""chưa có shipper""."
+TC-521,[TC-521] Từ chối 400 khi shipper2 nhận đơn 2 đã có shipper,"AC phủ: US-504-AC3.
+Hậu điều kiện: Không cần dọn.
+Nguồn: bản nháp HoSo_N07/nhap/C5/B6_ca_kiem_thu.md. Chưa có lần chạy.
+Jira Key: OMNI-401","Backend chạy ở http://localhost:3000, WebClient ở http://localhost:5174, WebAdmin ở http://localhost:5173. Vừa chạy lại seed_qa.sql. Mọi tài khoản dùng mật khẩu 123456. Sau seed có năm đơn: đơn 1 của customer pending, đơn 2 của customer shipped do shipper giao, đơn 3 của customer completed do shipper giao, đơn 4 của customer cancelled, đơn 5 của vip pending. Đơn 1 đến 4 có tổng 330,000₫, đơn 5 có tổng 300,000₫. Đơn 2 đã do shipper@gmail.com nhận.",C5 - Vòng đời đơn hàng,High,Published,Functional,Manual,"c5, Ngoại lệ, OMNI-401","OMNI-128, OMNI-193",Lấy token bằng tài khoản shipper2@gmail.com (POST /auth/login; chi tiết lệnh/payload trong cột Data).,"Lấy token bằng tài khoản shipper2@gmail.com:
+$t = (Invoke-RestMethod -Method Post -Uri http://localhost:3000/auth/login -ContentType 'application/json' -Body '{""email"":""shipper2@gmail.com"",""password"":""123456""}').token","Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,Gọi PUT /shipper/orders/2/claim với body {} (PUT /shipper/orders/2/claim; chi tiết lệnh/payload trong cột Data).,"Gọi PUT /shipper/orders/2/claim với body {}:
+try { Invoke-RestMethod -Method Put -Uri http://localhost:3000/shipper/orders/2/claim -Headers @{Authorization=""Bearer $t""} -ContentType 'application/json' -Body '{}' } catch { $_.Exception.Response.StatusCode.value__; $_.ErrorDetails.Message }","in 400 và {""message"":""Đơn hàng này đã có shipper khác nhận giao từ trước""}."
+,,,,,,,,,,,"Đăng nhập WebAdmin bằng shipper@gmail.com, mở tab ""Đang đi giao"" ở http://localhost:5173/admin/shipper.","Token của shipper2@gmail.com, đơn 2.","đơn 2 vẫn thuộc shipper.
+- Căn cứ YC-511, LN-503."
+TC-522,[TC-522] Từ chối khi shipper nhận đơn 4 đã hủy,"AC phủ: US-504-AC4.
+Hậu điều kiện: Chạy lại seed_qa.sql.
+Nguồn: bản nháp HoSo_N07/nhap/C5/B6_ca_kiem_thu.md. Chưa có lần chạy.
+Jira Key: OMNI-402","Backend chạy ở http://localhost:3000, WebClient ở http://localhost:5174, WebAdmin ở http://localhost:5173. Vừa chạy lại seed_qa.sql. Mọi tài khoản dùng mật khẩu 123456. Sau seed có năm đơn: đơn 1 của customer pending, đơn 2 của customer shipped do shipper giao, đơn 3 của customer completed do shipper giao, đơn 4 của customer cancelled, đơn 5 của vip pending. Đơn 1 đến 4 có tổng 330,000₫, đơn 5 có tổng 300,000₫. Đơn 4 cancelled, chưa có shipper.",C5 - Vòng đời đơn hàng,High,Published,Functional,Manual,"c5, Chuyển trạng thái, OMNI-402","OMNI-129, OMNI-193",Lấy token bằng tài khoản shipper@gmail.com (POST /auth/login; chi tiết lệnh/payload trong cột Data).,"Lấy token bằng tài khoản shipper@gmail.com:
+$t = (Invoke-RestMethod -Method Post -Uri http://localhost:3000/auth/login -ContentType 'application/json' -Body '{""email"":""shipper@gmail.com"",""password"":""123456""}').token","Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,Gọi PUT /shipper/orders/4/claim với body {} (PUT /shipper/orders/4/claim; chi tiết lệnh/payload trong cột Data).,"Gọi PUT /shipper/orders/4/claim với body {}:
+try { Invoke-RestMethod -Method Put -Uri http://localhost:3000/shipper/orders/4/claim -Headers @{Authorization=""Bearer $t""} -ContentType 'application/json' -Body '{}' } catch { $_.Exception.Response.StatusCode.value__; $_.ErrorDetails.Message }",bị từ chối. YC chưa nêu mã lỗi.
+,,,,,,,,,,,"Đăng nhập WebClient bằng customer@gmail.com, mở http://localhost:5174/orders/4.","Token của shipper@gmail.com, đơn 4.","đơn 4 vẫn ""Đã hủy"".
+- Căn cứ YC-512, ô cancelled × E5 ở KB-512 (căn cứ Phỏng đoán – NV-510)."
+TC-523,[TC-523] Trả 404 khi shipper nhận đơn 9999 không tồn tại,"AC phủ: US-504-AC4.
+Hậu điều kiện: Không cần dọn.
+Nguồn: bản nháp HoSo_N07/nhap/C5/B6_ca_kiem_thu.md. Chưa có lần chạy.
+Jira Key: OMNI-403","Backend chạy ở http://localhost:3000, WebClient ở http://localhost:5174, WebAdmin ở http://localhost:5173. Vừa chạy lại seed_qa.sql. Mọi tài khoản dùng mật khẩu 123456. Sau seed có năm đơn: đơn 1 của customer pending, đơn 2 của customer shipped do shipper giao, đơn 3 của customer completed do shipper giao, đơn 4 của customer cancelled, đơn 5 của vip pending. Đơn 1 đến 4 có tổng 330,000₫, đơn 5 có tổng 300,000₫. Không có đơn 9999.",C5 - Vòng đời đơn hàng,High,Published,Functional,Manual,"c5, Lớp tương đương không hợp lệ, OMNI-403","OMNI-129, OMNI-193",Lấy token bằng tài khoản shipper@gmail.com (POST /auth/login; chi tiết lệnh/payload trong cột Data).,"Lấy token bằng tài khoản shipper@gmail.com:
+$t = (Invoke-RestMethod -Method Post -Uri http://localhost:3000/auth/login -ContentType 'application/json' -Body '{""email"":""shipper@gmail.com"",""password"":""123456""}').token
+Token của shipper@gmail.com, đơn 9999.","Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,Gọi PUT /shipper/orders/9999/claim với body {} (PUT /shipper/orders/9999/claim; chi tiết lệnh/payload trong cột Data).,"Gọi PUT /shipper/orders/9999/claim với body {}:
+try { Invoke-RestMethod -Method Put -Uri http://localhost:3000/shipper/orders/9999/claim -Headers @{Authorization=""Bearer $t""} -ContentType 'application/json' -Body '{}' } catch { $_.Exception.Response.StatusCode.value__; $_.ErrorDetails.Message }","in 404 và thông báo ""Đơn hàng không tồn tại"".
+- Căn cứ YC-512, PT-501 lớp X2 (căn cứ Phỏng đoán – NV-511)."
+TC-524,[TC-524] Shipper hoàn tất đơn 2 đang giao và các bên thấy Hoàn thành,"AC phủ: US-505-AC1.
+Hậu điều kiện: Chạy lại seed_qa.sql.
+Nguồn: bản nháp HoSo_N07/nhap/C5/B6_ca_kiem_thu.md. Chưa có lần chạy.
+Jira Key: OMNI-422","Backend chạy ở http://localhost:3000, WebClient ở http://localhost:5174, WebAdmin ở http://localhost:5173. Vừa chạy lại seed_qa.sql. Mọi tài khoản dùng mật khẩu 123456. Sau seed có năm đơn: đơn 1 của customer pending, đơn 2 của customer shipped do shipper giao, đơn 3 của customer completed do shipper giao, đơn 4 của customer cancelled, đơn 5 của vip pending. Đơn 1 đến 4 có tổng 330,000₫, đơn 5 có tổng 300,000₫. Đơn 2 shipped, do shipper@gmail.com nhận.",C5 - Vòng đời đơn hàng,High,Published,Functional,To Be Automated,"c5, Chuyển trạng thái, OMNI-422","OMNI-130, OMNI-194","Đăng nhập WebAdmin bằng shipper@gmail.com, mở http://localhost:5173/admin/shipper, chọn tab ""Đang đi giao"".","shipper@gmail.com, dang@gmail.com, customer@gmail.com, đơn 2.","Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,"Bấm ""Đã giao thành công"" ở đơn 2.",,"hệ thống báo ""Tuyệt vời! Đã cập nhật giao hàng thành công."" và đơn 2 rời tab ""Đang đi giao""."
+,,,,,,,,,,,"Đăng nhập WebAdmin bằng dang@gmail.com, mở http://localhost:5173/admin/orders.",Tài khoản: dang@gmail.com,"đơn #2 hiện ""Hoàn thành""."
+,,,,,,,,,,,"Đăng nhập WebClient bằng customer@gmail.com, mở http://localhost:5174/orders.",Tài khoản: customer@gmail.com,"đơn #2 hiện ""Hoàn thành"".
+- Thanh toán của đơn 2 sang completed (LN-504).
+- Căn cứ YC-513, LN-504, ô shipped × E6 ở KB-513, PT-508 lớp L3."
+TC-525,[TC-525] Từ chối khi shipper hoàn tất đơn 2 đã bị admin hủy từ trang chưa tải lại,"AC phủ: US-505-AC2.
+Hậu điều kiện: Chạy lại seed_qa.sql.
+Nguồn: bản nháp HoSo_N07/nhap/C5/B6_ca_kiem_thu.md. Chưa có lần chạy.
+Jira Key: OMNI-423","Backend chạy ở http://localhost:3000, WebClient ở http://localhost:5174, WebAdmin ở http://localhost:5173. Vừa chạy lại seed_qa.sql. Mọi tài khoản dùng mật khẩu 123456. Sau seed có năm đơn: đơn 1 của customer pending, đơn 2 của customer shipped do shipper giao, đơn 3 của customer completed do shipper giao, đơn 4 của customer cancelled, đơn 5 của vip pending. Đơn 1 đến 4 có tổng 330,000₫, đơn 5 có tổng 300,000₫. Đơn 2 shipped, do shipper@gmail.com nhận. Dùng hai trình duyệt hoặc một cửa sổ thường và một cửa sổ ẩn danh.",C5 - Vòng đời đơn hàng,High,Published,Functional,Manual,"c5, Chuyển trạng thái, OMNI-423","OMNI-131, OMNI-194","Trình duyệt A: đăng nhập WebAdmin bằng shipper@gmail.com, mở tab ""Đang đi giao"" ở http://localhost:5173/admin/shipper. Không tải lại trang này.","shipper@gmail.com, dang@gmail.com, đơn 2.","Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,"Trình duyệt B: đăng nhập WebAdmin bằng dang@gmail.com, mở ""Chi tiết"" đơn #2 ở http://localhost:5173/admin/orders, bấm ""Hủy đơn"".",Tài khoản: dang@gmail.com,"Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,"Trình duyệt A: bấm ""Đã giao thành công"" ở đơn 2.",,bị từ chối.
+,,,,,,,,,,,"Trình duyệt B: tải lại http://localhost:5173/admin/orders, xem đơn #2.",,"đơn #2 vẫn ""Đã hủy"".
+- Căn cứ YC-514, ô cancelled × E6 ở KB-514 (căn cứ Phỏng đoán – NV-512)."
+TC-526,[TC-526] Từ chối khi shipper gọi API hoàn tất đơn đang chờ xử lý,"AC phủ: US-505-AC3.
+Hậu điều kiện: Chạy lại seed_qa.sql.
+Nguồn: bản nháp HoSo_N07/nhap/C5/B6_ca_kiem_thu.md. Chưa có lần chạy.
+Jira Key: OMNI-424","Backend chạy ở http://localhost:3000, WebClient ở http://localhost:5174, WebAdmin ở http://localhost:5173. Vừa chạy lại seed_qa.sql. Mọi tài khoản dùng mật khẩu 123456. Sau seed có năm đơn: đơn 1 của customer pending, đơn 2 của customer shipped do shipper giao, đơn 3 của customer completed do shipper giao, đơn 4 của customer cancelled, đơn 5 của vip pending. Đơn 1 đến 4 có tổng 330,000₫, đơn 5 có tổng 300,000₫.
+Sau đó dựng một đơn pending đã gắn shipper, vì seed không có sẵn đơn như vậy. Đưa đơn 3 (đã gắn shipper) về pending bằng API quản trị. Lấy token admin:
+
+$t = (Invoke-RestMethod -Method Post -Uri http://localhost:3000/auth/login -ContentType 'application/json' -Body '{""email"":""dang@gmail.com"",""password"":""123456""}').token
+Rồi gọi PUT /admin/orders/3/status với body {""status"":""pending""}:
+
+try { Invoke-RestMethod -Method Put -Uri http://localhost:3000/admin/orders/3/status -Headers @{Authorization=""Bearer $t""} -ContentType 'application/json' -Body '{""status"":""pending""}' } catch { $_.Exception.Response.StatusCode.value__; $_.ErrorDetails.Message }
+Bước dựng này dựa trên hành vi hiện tại của mã (P-C5-2 dòng 10). Nếu TC-515 cho thấy API đã chặn bước này, ca chuyển sang ""Bị chặn"".",C5 - Vòng đời đơn hàng,High,Published,Functional,Manual,"c5, Chuyển trạng thái, OMNI-424","OMNI-131, OMNI-194",Lấy token bằng tài khoản shipper@gmail.com (POST /auth/login; chi tiết lệnh/payload trong cột Data).,"Lấy token bằng tài khoản shipper@gmail.com:
+$t = (Invoke-RestMethod -Method Post -Uri http://localhost:3000/auth/login -ContentType 'application/json' -Body '{""email"":""shipper@gmail.com"",""password"":""123456""}').token","Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,Gọi PUT /shipper/orders/3/complete với body {} (PUT /shipper/orders/3/complete; chi tiết lệnh/payload trong cột Data).,"Gọi PUT /shipper/orders/3/complete với body {}:
+try { Invoke-RestMethod -Method Put -Uri http://localhost:3000/shipper/orders/3/complete -Headers @{Authorization=""Bearer $t""} -ContentType 'application/json' -Body '{}' } catch { $_.Exception.Response.StatusCode.value__; $_.ErrorDetails.Message }",bị từ chối.
+,,,,,,,,,,,"Đăng nhập WebAdmin bằng dang@gmail.com, mở http://localhost:5173/admin/orders, xem đơn #3.","Token của shipper@gmail.com, đơn 3 ở trạng thái pending và vẫn gắn shipper.","đơn #3 vẫn ""Chờ xử lý"", không sang ""Hoàn thành"".
+- Căn cứ YC-514, ô pending × E6 ở KB-514, PT-508 lớp L2 (căn cứ Phỏng đoán – NV-513)."
+TC-527,[TC-527] Chặn CSKH khỏi cổng shipper ở menu và API,"AC phủ: US-504-AC5, US-505-AC4 (phần CSKH).
+Hậu điều kiện: Không cần dọn.
+Nguồn: bản nháp HoSo_N07/nhap/C5/B6_ca_kiem_thu.md. Chưa có lần chạy.
+Jira Key: OMNI-425","Backend chạy ở http://localhost:3000, WebClient ở http://localhost:5174, WebAdmin ở http://localhost:5173. Vừa chạy lại seed_qa.sql. Mọi tài khoản dùng mật khẩu 123456. Sau seed có năm đơn: đơn 1 của customer pending, đơn 2 của customer shipped do shipper giao, đơn 3 của customer completed do shipper giao, đơn 4 của customer cancelled, đơn 5 của vip pending. Đơn 1 đến 4 có tổng 330,000₫, đơn 5 có tổng 300,000₫.",C5 - Vòng đời đơn hàng,High,Published,Functional,Manual,"c5, Bảng quyết định, OMNI-425","OMNI-132, OMNI-193, OMNI-194","Đăng nhập WebAdmin bằng cskh@gmail.com, xem menu bên trái.",cskh@gmail.com.,"menu không có ""Shipper Portal""."
+,,,,,,,,,,,Lấy token bằng tài khoản cskh@gmail.com (POST /auth/login; chi tiết lệnh/payload trong cột Data).,"Lấy token bằng tài khoản cskh@gmail.com:
+$t = (Invoke-RestMethod -Method Post -Uri http://localhost:3000/auth/login -ContentType 'application/json' -Body '{""email"":""cskh@gmail.com"",""password"":""123456""}').token","Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,Gọi GET /shipper/orders/pending (GET /shipper/orders/pending; chi tiết lệnh/payload trong cột Data).,"Gọi GET /shipper/orders/pending:
+try { Invoke-RestMethod -Method Get -Uri http://localhost:3000/shipper/orders/pending -Headers @{Authorization=""Bearer $t""} } catch { $_.Exception.Response.StatusCode.value__; $_.ErrorDetails.Message }","đều in 403 và {""message"":""Forbidden""}. Đơn 1 vẫn pending."
+,,,,,,,,,,,Gọi PUT /shipper/orders/1/claim với body {} (PUT /shipper/orders/1/claim; chi tiết lệnh/payload trong cột Data).,"Gọi PUT /shipper/orders/1/claim với body {}:
+try { Invoke-RestMethod -Method Put -Uri http://localhost:3000/shipper/orders/1/claim -Headers @{Authorization=""Bearer $t""} -ContentType 'application/json' -Body '{}' } catch { $_.Exception.Response.StatusCode.value__; $_.ErrorDetails.Message }","đều in 403 và {""message"":""Forbidden""}. Đơn 1 vẫn pending.
+- Căn cứ YC-515, luật R1 của KB-515, PT-505 lớp X3.
+- Phần gõ thẳng /admin/shipper chỉ ghi quan sát (NV-507)."
+TC-528,[TC-528] Từ chối 403 khi shipper2 hoàn tất đơn 2 của shipper,"AC phủ: US-505-AC4.
+Hậu điều kiện: Không cần dọn.
+Nguồn: bản nháp HoSo_N07/nhap/C5/B6_ca_kiem_thu.md. Chưa có lần chạy.
+Jira Key: OMNI-428","Backend chạy ở http://localhost:3000, WebClient ở http://localhost:5174, WebAdmin ở http://localhost:5173. Vừa chạy lại seed_qa.sql. Mọi tài khoản dùng mật khẩu 123456. Sau seed có năm đơn: đơn 1 của customer pending, đơn 2 của customer shipped do shipper giao, đơn 3 của customer completed do shipper giao, đơn 4 của customer cancelled, đơn 5 của vip pending. Đơn 1 đến 4 có tổng 330,000₫, đơn 5 có tổng 300,000₫. Đơn 2 shipped, do shipper@gmail.com nhận.",C5 - Vòng đời đơn hàng,High,Published,Functional,Manual,"c5, Bảng quyết định, OMNI-428","OMNI-132, OMNI-194",Lấy token bằng tài khoản shipper2@gmail.com (POST /auth/login; chi tiết lệnh/payload trong cột Data).,"Lấy token bằng tài khoản shipper2@gmail.com:
+$t = (Invoke-RestMethod -Method Post -Uri http://localhost:3000/auth/login -ContentType 'application/json' -Body '{""email"":""shipper2@gmail.com"",""password"":""123456""}').token","Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,Gọi PUT /shipper/orders/2/complete với body {} (PUT /shipper/orders/2/complete; chi tiết lệnh/payload trong cột Data).,"Gọi PUT /shipper/orders/2/complete với body {}:
+try { Invoke-RestMethod -Method Put -Uri http://localhost:3000/shipper/orders/2/complete -Headers @{Authorization=""Bearer $t""} -ContentType 'application/json' -Body '{}' } catch { $_.Exception.Response.StatusCode.value__; $_.ErrorDetails.Message }","in 403 và {""message"":""Bạn không có quyền xử lý đơn hàng này""}."
+,,,,,,,,,,,"Đăng nhập WebAdmin bằng dang@gmail.com, xem đơn #2 ở http://localhost:5173/admin/orders.","Token của shipper2@gmail.com, đơn 2.","đơn #2 vẫn ""Đang giao"".
+- Căn cứ YC-515, LN-504, luật R3 của KB-515."
+TC-529,[TC-529] Dashboard hiện đủ ô và ô chờ xử lý bằng 2 sau seed,"AC phủ: US-506-AC1, US-506-AC2.
+Hậu điều kiện: Không cần dọn.
+Nguồn: bản nháp HoSo_N07/nhap/C5/B6_ca_kiem_thu.md. Chưa có lần chạy.
+Jira Key: OMNI-432","Backend chạy ở http://localhost:3000, WebClient ở http://localhost:5174, WebAdmin ở http://localhost:5173. Vừa chạy lại seed_qa.sql. Mọi tài khoản dùng mật khẩu 123456. Sau seed có năm đơn: đơn 1 của customer pending, đơn 2 của customer shipped do shipper giao, đơn 3 của customer completed do shipper giao, đơn 4 của customer cancelled, đơn 5 của vip pending. Đơn 1 đến 4 có tổng 330,000₫, đơn 5 có tổng 300,000₫. Có đúng hai đơn pending là đơn 1 và đơn 5.",C5 - Vòng đời đơn hàng,Medium,Published,Functional,To Be Automated,"c5, Luồng chính, OMNI-432","OMNI-133, OMNI-195",Đăng nhập WebAdmin bằng dang@gmail.com.,dang@gmail.com.,"Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,"Mở http://localhost:5173/admin, chờ hết ""Đang tải dữ liệu..."".",,"- Có các ô ""Doanh thu"", ""Đơn hàng"", ""Đơn hàng chờ xử lý"", ""Đơn hàng thành công"" và biểu đồ doanh thu 7 ngày.
+- ""Đơn hàng chờ xử lý"" ghi 2.
+- ""Doanh thu"" ghi 330,000₫, là tổng của đơn 3 completed.
+- ""Đơn hàng thành công"" ghi 1.
+- Căn cứ YC-516, PT-506 giá trị đại diện 2, PT-507 biên 1 đơn completed."
+TC-530,"[TC-530] Dashboard giữ doanh thu 330,000₫ và chờ xử lý 1 sau khi khách hủy đơn 1","AC phủ: US-506-AC3.
+Hậu điều kiện: Chạy lại seed_qa.sql.
+Ghi chú: ca này gọi API để hủy đơn nên Tự động hoá được là Không, khác KB-516 dự kiến. Bước hủy có thể làm trên giao diện như TC-506. Chọn API để ca ngắn và không lặp TC-506.
+Nguồn: bản nháp HoSo_N07/nhap/C5/B6_ca_kiem_thu.md. Chưa có lần chạy.
+Jira Key: OMNI-434","Backend chạy ở http://localhost:3000, WebClient ở http://localhost:5174, WebAdmin ở http://localhost:5173. Vừa chạy lại seed_qa.sql. Mọi tài khoản dùng mật khẩu 123456. Sau seed có năm đơn: đơn 1 của customer pending, đơn 2 của customer shipped do shipper giao, đơn 3 của customer completed do shipper giao, đơn 4 của customer cancelled, đơn 5 của vip pending. Đơn 1 đến 4 có tổng 330,000₫, đơn 5 có tổng 300,000₫.",C5 - Vòng đời đơn hàng,Medium,Published,Functional,Manual,"c5, Biên, OMNI-434","OMNI-133, OMNI-195",Lấy token bằng tài khoản customer@gmail.com (POST /auth/login; chi tiết lệnh/payload trong cột Data).,"Lấy token bằng tài khoản customer@gmail.com:
+$t = (Invoke-RestMethod -Method Post -Uri http://localhost:3000/auth/login -ContentType 'application/json' -Body '{""email"":""customer@gmail.com"",""password"":""123456""}').token","Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,"Gọi PUT /orders/1/status với body {""status"":""cancelled""} (PUT /orders/1/status; chi tiết lệnh/payload trong cột Data).","Gọi PUT /orders/1/status với body {""status"":""cancelled""}:
+try { Invoke-RestMethod -Method Put -Uri http://localhost:3000/orders/1/status -Headers @{Authorization=""Bearer $t""} -ContentType 'application/json' -Body '{""status"":""cancelled""}' } catch { $_.Exception.Response.StatusCode.value__; $_.ErrorDetails.Message }","trả ""Đơn hàng đã được hủy""."
+,,,,,,,,,,,"Đăng nhập WebAdmin bằng dang@gmail.com, mở http://localhost:5173/admin.","customer@gmail.com, dang@gmail.com, đơn 1.","""Doanh thu"" vẫn 330,000₫, không cộng đơn 1 đã hủy.
+- ""Đơn hàng chờ xử lý"" ghi 1, là điểm trên biên 0 của PT-506.
+- Căn cứ YC-516."
+TC-531,"[TC-531] CSKH, thủ kho, shipper xem dashboard cùng số liệu với admin","AC phủ: US-506-AC4.
+Hậu điều kiện: Không cần dọn.
+Nguồn: bản nháp HoSo_N07/nhap/C5/B6_ca_kiem_thu.md. Chưa có lần chạy.
+Jira Key: OMNI-436","Backend chạy ở http://localhost:3000, WebClient ở http://localhost:5174, WebAdmin ở http://localhost:5173. Vừa chạy lại seed_qa.sql. Mọi tài khoản dùng mật khẩu 123456. Sau seed có năm đơn: đơn 1 của customer pending, đơn 2 của customer shipped do shipper giao, đơn 3 của customer completed do shipper giao, đơn 4 của customer cancelled, đơn 5 của vip pending. Đơn 1 đến 4 có tổng 330,000₫, đơn 5 có tổng 300,000₫.",C5 - Vòng đời đơn hàng,Medium,Published,Functional,To Be Automated,"c5, Luồng thay thế, OMNI-436","OMNI-134, OMNI-195","Đăng nhập WebAdmin bằng dang@gmail.com, mở http://localhost:5173/admin, ghi bốn ô số liệu.",Tài khoản: dang@gmail.com,"Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,"Lần lượt đăng xuất và đăng nhập bằng cskh@gmail.com, thukho@gmail.com, shipper@gmail.com, mỗi lần mở http://localhost:5173/admin.","dang@gmail.com, cskh@gmail.com, thukho@gmail.com, shipper@gmail.com.","- Cả ba vai vào được /admin và thấy cùng giá trị ở ""Doanh thu"", ""Đơn hàng"", ""Đơn hàng chờ xử lý"", ""Đơn hàng thành công"" như admin ở bước 1.
+- Căn cứ YC-517. Việc vai không phải admin có nên thấy doanh thu hay không chờ nhóm chốt (NV-517)."
+TC-601,[TC-601] Nâng cấp customer thường lên VIP 30 ngày trên /profile và giữ trạng thái sau F5,"AC phủ: US-601-AC1
+Hậu điều kiện: Chạy lại seed_qa.sql để đưa customer@gmail.com về normal.
+Jira Key: OMNI-565",Đã chạy seed_qa.sql; tài khoản customer@gmail.com / 123456 (membership_type = 'normal').,C6 - VIP,High,Published,Functional,To Be Automated,"c6, Luồng chính, OMNI-565","OMNI-198, OMNI-236",Đăng nhập customer@gmail.com tại http://localhost:5174/login.,Tài khoản: customer@gmail.com,"Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,"Mở http://localhost:5174/profile → chọn tab ""Thành viên VIP"".",Gói 1 tháng (POST /user/upgrade-vip).,Trang http://localhost:5174/profile tải thành công và hiển thị đầy đủ giao diện sẵn sàng thao tác.
+,,,,,,,,,,,"Bấm nút ""Nâng cấp ngay"".",,Hệ thống ghi nhận thao tác và chuyển trạng thái/hiển thị thành phần tương ứng.
+,,,,,,,,,,,"Nhấn F5 tải lại trang và mở lại tab ""Thành viên VIP"".",,"Hiện toast ""Chúc mừng! Bạn đã trở thành thành viên VIP.""; trạng thái đổi thành ""Thành viên VIP"", hạn sử dụng bằng ngày hiện tại + 30 ngày; sau F5 vẫn giữ nguyên trạng thái VIP (YC-601, LN-601)."
+TC-602,[TC-602] Gọi POST /user/upgrade-vip khi đang là VIP kiểm tra cộng dồn thời hạn (H-11),"AC phủ: US-601-AC2
+Hậu điều kiện: Chạy lại seed_qa.sql.
+Jira Key: OMNI-566",Đã chạy seed_qa.sql; tài khoản vip@gmail.com / 123456 (còn 30 ngày VIP).,C6 - VIP,High,Published,Functional,Manual,"c6, Ngoại lệ, OMNI-566","OMNI-198, OMNI-236",Gửi yêu cầu POST tới /auth/login theo lệnh/payload trong cột Data.,"Chạy PowerShell lấy token vip@gmail.com: $t = (Invoke-RestMethod -Method Post -Uri http://localhost:3000/auth/login -ContentType ""application/json"" -Body '{""email"":""vip@gmail.com"",""password"":""123456""}').token.","Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,Gọi GET http://localhost:3000/user/profile ghi lại vip_expire_at cũ.,,Máy chủ tiếp nhận yêu cầu và trả về phản hồi HTTP theo đúng kịch bản.
+,,,,,,,,,,,Gửi yêu cầu POST tới /user/upgrade-vip theo lệnh/payload trong cột Data.,"Gọi Invoke-RestMethod -Method Post -Uri http://localhost:3000/user/upgrade-vip -Headers @{Authorization=""Bearer $t""} -ContentType ""application/json"" -Body '{""plan"":""Gói 1 tháng""}'.
+Body {""plan"":""Gói 1 tháng""}.","HTTP 200, thời hạn VIP được cộng thêm 30 ngày từ hạn cũ (không làm mất số ngày còn lại) và không gây lỗi server (YC-601, LN-601; ghi nhận nghi vấn NV-601)."
+TC-603,[TC-603] Kiểm tra phân quyền và ẩn trường password của API POST /user/upgrade-vip,"AC phủ: US-601-AC3
+Hậu điều kiện: Chạy lại seed_qa.sql.
+Jira Key: OMNI-567","Đã chạy seed_qa.sql; tài khoản shipper@gmail.com / 123456, customer@gmail.com / 123456.",C6 - VIP,High,Published,Functional,Manual,"c6, Ngoại lệ, OMNI-567","OMNI-199, OMNI-236",Gửi yêu cầu POST tới /user/upgrade-vip theo lệnh/payload trong cột Data.,"Gọi không token: Invoke-RestMethod -Method Post -Uri http://localhost:3000/user/upgrade-vip -ContentType ""application/json"" -Body '{}'.",Không token trả HTTP 401
+,,,,,,,,,,,"Lấy token shipper@gmail.com, gọi POST http://localhost:3000/user/upgrade-vip.",Không token; token shipper; token customer.,Vai shipper bị từ chối HTTP 403
+,,,,,,,,,,,"Lấy token customer@gmail.com, gọi POST http://localhost:3000/user/upgrade-vip và kiểm tra các khoá trong response.user.",Tài khoản: customer@gmail.com,Phản hồi của customer trả 200 và không chứa trường password (YC-602).
+TC-604,[TC-604] VIP còn hạn mở khoá /special-offers và thấy nổi bật Giá VIP của bạn trên /product/26,"AC phủ: US-602-AC1, US-602-AC2
+Hậu điều kiện: Không có.
+Jira Key: OMNI-568",Đã chạy seed_qa.sql; tài khoản vip@gmail.com / 123456.,C6 - VIP,High,Published,Functional,To Be Automated,"c6, Luồng chính, OMNI-568","OMNI-200, OMNI-201, OMNI-237",Đăng nhập vip@gmail.com tại http://localhost:5174/login.,"Sản phẩm [QA] Biên VIP 500.000 (/product/26, gốc 600.000₫, VIP 500.000₫).","Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,Mở http://localhost:5174/special-offers.,,Trang http://localhost:5174/special-offers tải thành công và hiển thị đầy đủ giao diện sẵn sàng thao tác.
+,,,,,,,,,,,Mở http://localhost:5174/product/26.,,"/special-offers mở khoá tiêu đề ""Thế Giới Ưu Đãi VIP"" kèm 3 sản phẩm ưu đãi; /product/26 gạch ngang 600,000₫ và hiển thị nổi bật 500,000₫ kèm nhãn ""Giá VIP của bạn"" (YC-603, YC-604, LN-602)."
+TC-605,[TC-605] VIP còn hạn xem sản phẩm không có vip_price (/product/29) ẩn badge VIP,"AC phủ: US-602-AC2
+Hậu điều kiện: Không có.
+Jira Key: OMNI-569",Đã chạy seed_qa.sql; đăng nhập vip@gmail.com / 123456.,C6 - VIP,Medium,Published,Functional,To Be Automated,"c6, Biên, OMNI-569","OMNI-201, OMNI-237",Mở http://localhost:5174/product/29.,"Sản phẩm [QA] Không có giá VIP (/product/29, price = 200.000₫, vip_price = null).","Chỉ hiển thị giá gốc 200,000₫ không gạch ngang; không hiển thị nhãn ""Giá VIP của bạn"" hay ""Giá VIP"" (YC-604)."
+TC-606,[TC-606] Khách chưa đăng nhập và customer thường bị khoá /special-offers và chuyển đúng trang CTA,"AC phủ: US-602-AC4
+Hậu điều kiện: Không có.
+Jira Key: OMNI-570",Đã chạy seed_qa.sql; xoá localStorage trước bước 1.,C6 - VIP,High,Published,Functional,To Be Automated,"c6, Bảng quyết định, OMNI-570","OMNI-200, OMNI-237","Khi chưa đăng nhập, mở http://localhost:5174/special-offers, bấm ""Đăng Nhập Để Trở Thành VIP"".",,"Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,"Đăng nhập customer@gmail.com, mở lại http://localhost:5174/special-offers, bấm ""Nâng Cấp VIP Ngay (99K/Tháng)"".",Chưa đăng nhập; customer@gmail.com / 123456.,"Cả 2 trường hợp đều hiển thị màn hình khoá ""Khu Vực Ưu Đãi Độc Quyền VIP""; bước 1 chuyển về /login, bước 2 chuyển về /profile (YC-603)."
+TC-607,"[TC-607] Tài khoản VIP hết hạn mất đặc quyền trên /profile, /special-offers và /product/26","AC phủ: US-602-AC3
+Hậu điều kiện: Không có.
+Jira Key: OMNI-571",Đã chạy seed_qa.sql; tài khoản vipexpired@gmail.com / 123456 (vip_expire_at = hôm qua).,C6 - VIP,High,Published,Functional,To Be Automated,"c6, Chuyển trạng thái, OMNI-571","OMNI-202, OMNI-237",Đăng nhập vipexpired@gmail.com tại http://localhost:5174/login.,"/profile, /special-offers, /product/26.","Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,Mở http://localhost:5174/profile tab VIP.,,Trang http://localhost:5174/profile tải thành công và hiển thị đầy đủ giao diện sẵn sàng thao tác.
+,,,,,,,,,,,Mở http://localhost:5174/special-offers.,,Trang http://localhost:5174/special-offers tải thành công và hiển thị đầy đủ giao diện sẵn sàng thao tác.
+,,,,,,,,,,,Mở http://localhost:5174/product/26.,,"/profile báo hết hạn và hiện nút gia hạn; /special-offers bị khoá; /product/26 không hiện nhãn ""Giá VIP của bạn"" (YC-605, LN-602)."
+TC-608,[TC-608] Tài khoản VIP hết hạn đặt hàng trên /checkout tính giá gốc nhất quán FE và server,"AC phủ: US-603-AC4
+Hậu điều kiện: Chạy lại seed_qa.sql.
+Jira Key: OMNI-572",Đã chạy seed_qa.sql; đăng nhập vipexpired@gmail.com / 123456.,C6 - VIP,High,Published,Functional,To Be Automated,"c6, Chuyển trạng thái, OMNI-572","OMNI-202, OMNI-204, OMNI-238","Thêm /product/26 vào giỏ hàng → mở /cart → bấm ""Thanh toán ngay"".","[QA] Biên VIP 500.000 (/product/26, giá gốc 600.000₫).",Hệ thống ghi nhận thao tác và chuyển trạng thái/hiển thị thành phần tương ứng.
+,,,,,,,,,,,Ghi nhận Tổng thanh toán trên /checkout.,,Hệ thống phản hồi ổn định và sẵn sàng cho bước thao tác kế tiếp.
+,,,,,,,,,,,"Bấm ""Xác nhận Đặt hàng"" (COD) và xem tổng tiền đơn mới tạo trên http://localhost:5174/orders.",,"Cả /checkout và đơn lưu trên /orders đều không áp giảm VIP và cùng hiển thị 600,000₫ (YC-605, YC-607, LN-602)."
+TC-609,[TC-609] VIP đặt sản phẩm biên dưới 499.999₫ trên /checkout tính phí ship 30.000₫ khớp server,"AC phủ: US-603-AC2
+Hậu điều kiện: Chạy lại seed_qa.sql.
+Jira Key: OMNI-573",Đã chạy seed_qa.sql; đăng nhập vip@gmail.com / 123456.,C6 - VIP,High,Published,Functional,To Be Automated,"c6, Biên, OMNI-573","OMNI-206, OMNI-238","Thêm [QA] Biên VIP 499.999 vào giỏ → mở /cart → bấm ""Thanh toán ngay"".","[QA] Biên VIP 499.999 (giá gốc 600.000₫, VIP 499.999₫).",Hệ thống ghi nhận thao tác và chuyển trạng thái/hiển thị thành phần tương ứng.
+,,,,,,,,,,,"Kiểm tra các dòng tiền trên /checkout và bấm ""Xác nhận Đặt hàng"" (COD).",,Hệ thống ghi nhận thao tác và chuyển trạng thái/hiển thị thành phần tương ứng.
+,,,,,,,,,,,Kiểm tra tổng đơn trên /orders.,,"/checkout hiển thị Đặc quyền VIP: -100,001₫, Phí vận chuyển: 30,000₫, Tổng thanh toán: 529,999₫; đơn lưu trên /orders khớp 529,999₫ (YC-609, LN-603)."
+TC-610,[TC-610] VIP đặt sản phẩm tại biên 500.000₫ trên /checkout miễn phí ship khớp server,"AC phủ: US-603-AC1, US-603-AC2
+Hậu điều kiện: Chạy lại seed_qa.sql.
+Jira Key: OMNI-574",Đã chạy seed_qa.sql; đăng nhập vip@gmail.com / 123456.,C6 - VIP,High,Published,Functional,To Be Automated,"c6, Biên, OMNI-574","OMNI-203, OMNI-206, OMNI-238","Thêm [QA] Biên VIP 500.000 vào giỏ → mở /cart → bấm ""Thanh toán ngay"".","[QA] Biên VIP 500.000 (giá gốc 600.000₫, VIP 500.000₫).",Hệ thống ghi nhận thao tác và chuyển trạng thái/hiển thị thành phần tương ứng.
+,,,,,,,,,,,"Kiểm tra /checkout và bấm ""Xác nhận Đặt hàng"" (COD).",,Hệ thống ghi nhận thao tác và chuyển trạng thái/hiển thị thành phần tương ứng.
+,,,,,,,,,,,Kiểm tra tổng đơn trên /orders.,,"/checkout hiển thị Đặc quyền VIP: -100,000₫, Phí vận chuyển: Miễn phí, Tổng thanh toán: 500,000₫; đơn lưu trên /orders khớp 500,000₫ (YC-606, YC-609, LN-603)."
+TC-611,[TC-611] VIP đặt sản phẩm trên biên 500.001₫ trên /checkout miễn phí ship khớp server,"AC phủ: US-603-AC2
+Hậu điều kiện: Chạy lại seed_qa.sql.
+Jira Key: OMNI-575",Đã chạy seed_qa.sql; đăng nhập vip@gmail.com / 123456.,C6 - VIP,High,Published,Functional,To Be Automated,"c6, Biên, OMNI-575","OMNI-206, OMNI-238","Thêm [QA] Biên VIP 500.001 vào giỏ → mở /cart → bấm ""Thanh toán ngay"".","[QA] Biên VIP 500.001 (giá gốc 600.000₫, VIP 500.001₫).",Hệ thống ghi nhận thao tác và chuyển trạng thái/hiển thị thành phần tương ứng.
+,,,,,,,,,,,"Kiểm tra /checkout và bấm ""Xác nhận Đặt hàng"" (COD).",,Hệ thống ghi nhận thao tác và chuyển trạng thái/hiển thị thành phần tương ứng.
+,,,,,,,,,,,Kiểm tra tổng đơn trên /orders.,,"/checkout hiển thị Đặc quyền VIP: -99,999₫, Phí vận chuyển: Miễn phí, Tổng thanh toán: 500,001₫; đơn lưu trên /orders khớp 500,001₫ (YC-609, LN-603)."
+TC-612,[TC-612] VIP áp voucher VALID10 trên [QA] Biên VIP 500.000 tính giảm trên sau VIP khớp server,"AC phủ: US-603-AC1
+Hậu điều kiện: Chạy lại seed_qa.sql.
+Jira Key: OMNI-576",Đã chạy seed_qa.sql; đăng nhập vip@gmail.com / 123456.,C6 - VIP,High,Published,Functional,To Be Automated,"c6, Luồng thay thế, OMNI-576","OMNI-203, OMNI-238",Thêm [QA] Biên VIP 500.000 vào giỏ → vào /checkout.,,Trang /checkout tải thành công và hiển thị đầy đủ giao diện sẵn sàng thao tác.
+,,,,,,,,,,,"Nhập mã VALID10 vào ô voucher → bấm ""Áp dụng"".",[QA] Biên VIP 500.000 + voucher VALID10 (giảm 10%).,Các trường dữ liệu tiếp nhận đúng giá trị vừa nhập trên biểu mẫu.
+,,,,,,,,,,,"Bấm ""Xác nhận Đặt hàng"" (COD) và kiểm tra /orders.",,"Giảm VIP -100,000₫, giảm voucher -50,000₫ (10% của 500.000₫), phí ship Miễn phí, tổng 450,000₫; đơn lưu trên /orders khớp 450,000₫ (YC-606, LN-603)."
+TC-613,[TC-613] VIP mua sản phẩm không có vip_price đối chiếu tổng /checkout với đơn lưu server,"AC phủ: US-603-AC3
+Hậu điều kiện: Chạy lại seed_qa.sql.
+Jira Key: OMNI-577",Đã chạy seed_qa.sql; đăng nhập vip@gmail.com / 123456.,C6 - VIP,High,Published,Functional,To Be Automated,"c6, Biên, OMNI-577","OMNI-204, OMNI-238","Thêm /product/29 vào giỏ → mở /checkout, ghi nhận Tổng thanh toán.","[QA] Không có giá VIP (/product/29, price = 200.000₫, vip_price = null).",Hệ thống phản hồi ổn định và sẵn sàng cho bước thao tác kế tiếp.
+,,,,,,,,,,,"Bấm ""Xác nhận Đặt hàng"" (COD) → mở /orders đối chiếu tổng tiền đơn mới tạo.",,"Tổng tiền hiển thị trên /checkout phải khớp chính xác với total_price lưu trên server (YC-607, LN-603)."
+TC-614,[TC-614] VIP mua biến thể XL giá 350.000₫ đối chiếu tổng /checkout với đơn lưu server,"AC phủ: US-603-AC3
+Hậu điều kiện: Chạy lại seed_qa.sql.
+Jira Key: OMNI-578",Đã chạy seed_qa.sql; đăng nhập vip@gmail.com / 123456.,C6 - VIP,High,Published,Functional,To Be Automated,"c6, Biên, OMNI-578","OMNI-204, OMNI-238","Mở /product/28, chọn size XL, thêm vào giỏ → mở /checkout, ghi nhận Tổng thanh toán.","[QA] Tồn kho & biến thể (/product/28), chọn size XL (variant.price = 350.000₫, product.price = 300.000₫, vip_price = 270.000₫).",Trang /product/28 tải thành công và hiển thị đầy đủ giao diện sẵn sàng thao tác.
+,,,,,,,,,,,"Bấm ""Xác nhận Đặt hàng"" (COD) → mở /orders đối chiếu tổng tiền đơn mới tạo.",,"Tổng tiền hiển thị trên /checkout phải khớp chính xác với total_price lưu trên server (345,000₫ = 350,000 × 0.9 + 30,000, YC-607, LN-603)."
+TC-615,"[TC-615] Kiểm tra bảo toàn giá server (giả mạo item.price), customer thường không giảm VIP và chặn chưa đăng nhập","AC phủ: US-603-AC5
+Hậu điều kiện: Chạy lại seed_qa.sql.
+Jira Key: OMNI-579",Đã chạy seed_qa.sql; customer@gmail.com / 123456.,C6 - VIP,High,Published,Functional,Manual,"c6, Bảng quyết định, OMNI-579","OMNI-205, OMNI-238",Gửi yêu cầu POST tới /checkout theo lệnh/payload trong cột Data.,"Chưa đăng nhập gọi Invoke-RestMethod -Method Post -Uri http://localhost:3000/checkout -ContentType ""application/json"" -Body '{""address_id"":1,""items"":[]}'.",Không token trả 401
+,,,,,,,,,,,"Đăng nhập customer@gmail.com, gọi POST http://localhost:3000/checkout với items: [{""original_id"":26,""price"":100000,""quantity"":1}], sau đó gọi GET http://localhost:3000/orders/<order_id>.",Không token; payload giả mạo price: 100000 cho sản phẩm id=26 (600.000₫).,"Server bỏ qua giá client 100.000₫, không áp giảm VIP cho customer thường và lưu total_price = 600000 (YC-608)."
+TC-701,[TC-701] Customer gửi đánh giá 4 sao từ đơn completed (#3) và xem hiển thị công khai trên /product/28,"AC phủ: US-701-AC1
+Hậu điều kiện: Chạy lại seed_qa.sql.
+Jira Key: OMNI-580","Đã chạy seed_qa.sql; đơn #3 của customer@gmail.com ở trạng thái completed ([QA] Tồn kho & biến thể, /product/28).",C7 - Đánh giá & chat hỗ trợ,High,Published,Functional,To Be Automated,"c7, Luồng chính, OMNI-580","OMNI-219, OMNI-239",Đăng nhập customer@gmail.com / 123456 tại http://localhost:5174/login.,Tài khoản: customer@gmail.com / 123456,"Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,"Mở http://localhost:5174/orders/3, bấm ""Viết đánh giá"".",,Trang http://localhost:5174/orders/3 tải thành công và hiển thị đầy đủ giao diện sẵn sàng thao tác.
+,,,,,,,,,,,"Chọn 4 sao, nhập nhận xét, bấm ""Gửi đánh giá"".","rating = 4, comment = ""TEST_Chất lượng vải tốt, đúng mô tả"".",Các trường dữ liệu tiếp nhận đúng giá trị vừa nhập trên biểu mẫu.
+,,,,,,,,,,,Đăng xuất và mở http://localhost:5174/product/28.,,"Toast ""Cảm ơn bạn đã đánh giá sản phẩm!"", nút đổi sang ""Đã đánh giá""; trên /product/28 (kể cả chưa đăng nhập) hiện 4.0, (1 đánh giá), tên Customer Demo và nhận xét vừa gửi (YC-701, LN-701)."
+TC-702,[TC-702] Giao diện modal đánh giá chặn nhận xét rỗng và toàn khoảng trắng,"AC phủ: US-701-AC2
+Hậu điều kiện: Không có.
+Jira Key: OMNI-581","Đã chạy seed_qa.sql; đăng nhập customer@gmail.com, mở modal ""Viết đánh giá"" trên http://localhost:5174/orders/3.",C7 - Đánh giá & chat hỗ trợ,High,Published,Functional,To Be Automated,"c7, Lớp tương đương không hợp lệ, OMNI-581","OMNI-220, OMNI-239","Để trống ô nhận xét, bấm ""Gửi đánh giá"".","comment = """" và comment = ""   "".",Hệ thống ghi nhận thao tác và chuyển trạng thái/hiển thị thành phần tương ứng.
+,,,,,,,,,,,"Nhập ""   "", bấm ""Gửi đánh giá"".",,"Cả 2 lần đều bị chặn, hiện toast ""Vui lòng nhập nội dung đánh giá"", modal giữ nguyên mở (YC-702, LN-701)."
+TC-703,[TC-703] API POST /reviews từ chối thiếu trường và nhận xét toàn khoảng trắng (NV-701),"AC phủ: US-701-AC2
+Hậu điều kiện: Chạy lại seed_qa.sql.
+Jira Key: OMNI-582",Đã chạy seed_qa.sql; token customer@gmail.com.,C7 - Đánh giá & chat hỗ trợ,High,Published,Functional,Manual,"c7, Lớp tương đương không hợp lệ, OMNI-582","OMNI-220, OMNI-239","Gọi PowerShell POST http://localhost:3000/reviews với {""product_id"":28,""order_id"":3,""rating"":5}.",,Máy chủ tiếp nhận yêu cầu và trả về phản hồi HTTP theo đúng kịch bản.
+,,,,,,,,,,,"Gọi POST http://localhost:3000/reviews với {""product_id"":28,""order_id"":3,""rating"":5,""comment"":""   ""}.","Thiếu comment; comment = ""   "".","Cả 2 request đều bị từ chối với HTTP 400 (YC-702, LN-701)."
+TC-704,[TC-704] API POST /reviews từ chối số sao ngoài biên rating = 0 và rating = 6,"AC phủ: US-701-AC2
+Hậu điều kiện: Không có.
+Jira Key: OMNI-583",Đã chạy seed_qa.sql; token customer@gmail.com.,C7 - Đánh giá & chat hỗ trợ,High,Published,Functional,Manual,"c7, Biên, OMNI-583","OMNI-220, OMNI-239",Gọi POST http://localhost:3000/reviews với rating: 0.,"rating = 0 và rating = 6 (đơn #3, sản phẩm 28).",Máy chủ tiếp nhận yêu cầu và trả về phản hồi HTTP theo đúng kịch bản.
+,,,,,,,,,,,Gọi POST http://localhost:3000/reviews với rating: 6.,,"Cả 2 request đều bị từ chối với HTTP 400 (YC-702, LN-701)."
+TC-705,"[TC-705] API POST /reviews từ chối đánh giá trùng (user, product, order) và order_id không tồn tại","AC phủ: US-701-AC2, US-701-AC3
+Hậu điều kiện: Chạy lại seed_qa.sql.
+Jira Key: OMNI-584",Đã chạy seed_qa.sql và hoàn tất TC-701 (đơn #3 đã đánh giá).,C7 - Đánh giá & chat hỗ trợ,High,Published,Functional,Manual,"c7, Lớp tương đương không hợp lệ, OMNI-584","OMNI-220, OMNI-239","Gọi POST http://localhost:3000/reviews lần 2 cho order_id: 3, product_id: 28.","Trùng order_id = 3, product_id = 28; không tồn tại order_id = 9999.",Máy chủ tiếp nhận yêu cầu và trả về phản hồi HTTP theo đúng kịch bản.
+,,,,,,,,,,,Gọi POST http://localhost:3000/reviews cho order_id: 9999.,,"Cả 2 request đều bị từ chối HTTP 400 (YC-702, LN-701)."
+TC-706,"[TC-706] Giao diện /orders/:id ẩn nút Viết đánh giá ở đơn pending, shipped và cancelled","AC phủ: US-701-AC4
+Hậu điều kiện: Không có.
+Jira Key: OMNI-585",Đã chạy seed_qa.sql; đăng nhập customer@gmail.com.,C7 - Đánh giá & chat hỗ trợ,High,Published,Functional,To Be Automated,"c7, Chuyển trạng thái, OMNI-585","OMNI-219, OMNI-239","Lần lượt mở http://localhost:5174/orders/1, /orders/2, /orders/4.","Đơn #1 (pending), #2 (shipped), #4 (cancelled).","Không có trang nào hiển thị nút ""Viết đánh giá"" (YC-701, LN-701)."
+TC-707,[TC-707] API POST /reviews từ chối đánh giá sản phẩm thuộc đơn pending (H-14 / NV-702),"AC phủ: US-701-AC4
+Hậu điều kiện: Chạy lại seed_qa.sql.
+Jira Key: OMNI-586",Đã chạy seed_qa.sql; token customer@gmail.com; đơn #1 ở trạng thái pending.,C7 - Đánh giá & chat hỗ trợ,High,Published,Functional,Manual,"c7, Ngoại lệ, OMNI-586","OMNI-221, OMNI-239",Gọi PowerShell POST http://localhost:3000/reviews bằng token customer@gmail.com với dữ liệu trên.,"{""product_id"":28,""order_id"":1,""rating"":5,""comment"":""TEST_H14""}.","Backend từ chối với HTTP 400 vì đơn #1 chưa hoàn thành (YC-703, LN-701)."
+TC-708,"[TC-708] Phân quyền API POST /reviews: chặn chưa đăng nhập (401), IDOR đơn #5 và vai shipper (NV-703)","AC phủ: US-701-AC5
+Hậu điều kiện: Chạy lại seed_qa.sql.
+Jira Key: OMNI-587",Đã chạy seed_qa.sql; đơn #5 thuộc vip@gmail.com; đơn #3 thuộc customer@gmail.com.,C7 - Đánh giá & chat hỗ trợ,High,Published,Functional,Manual,"c7, Bảng quyết định, OMNI-587","OMNI-221, OMNI-239",Gọi POST /reviews không token.,Không token; token customer@gmail.com đánh giá đơn #5; token shipper@gmail.com đánh giá đơn #3.,HTTP 401
+,,,,,,,,,,,Gọi POST /reviews bằng token customer cho order_id: 5.,,HTTP 403
+,,,,,,,,,,,Gọi POST /reviews bằng token shipper cho order_id: 3.,,HTTP 403 (YC-703).
+TC-709,"[TC-709] Customer gửi tin nhắn hỗ trợ gồm thẻ script qua FloatingChat, hiển thị an toàn và giữ sau F5","AC phủ: US-702-AC1
+Hậu điều kiện: Chạy lại seed_qa.sql.
+Jira Key: OMNI-588",Đã chạy seed_qa.sql; đăng nhập customer@gmail.com tại http://localhost:5174/.,C7 - Đánh giá & chat hỗ trợ,High,Published,Functional,To Be Automated,"c7, Luồng chính, OMNI-588","OMNI-222, OMNI-240",Bấm nút chat nổi góc dưới phải.,,Hệ thống ghi nhận thao tác và chuyển trạng thái/hiển thị thành phần tương ứng.
+,,,,,,,,,,,Nhập tin nhắn và bấm gửi.,"""TEST_Xin chào CSKH <script>alert(1)</script>"".",Các trường dữ liệu tiếp nhận đúng giá trị vừa nhập trên biểu mẫu.
+,,,,,,,,,,,Nhấn F5 tải lại trang và mở lại FloatingChat.,,"Không thực thi alert XSS; tin nhắn hiển thị nguyên văn dạng text kèm giờ gửi; sau F5 lịch sử vẫn giữ nguyên (YC-704, LN-702)."
+TC-710,[TC-710] Chặn gửi tin nhắn rỗng và toàn khoảng trắng trên FloatingChat và API POST /chat/support/send,"AC phủ: US-702-AC3
+Hậu điều kiện: Không có.
+Jira Key: OMNI-589",Đã chạy seed_qa.sql; đăng nhập customer@gmail.com.,C7 - Đánh giá & chat hỗ trợ,High,Published,Functional,To Be Automated,"c7, Lớp tương đương không hợp lệ, OMNI-589","OMNI-222, OMNI-240","Mở FloatingChat, để trống và nhập ""   "" kiểm tra nút gửi.",""""" và ""   "".",Trang đích tải thành công và hiển thị đầy đủ giao diện sẵn sàng thao tác.
+,,,,,,,,,,,"Gọi API POST http://localhost:3000/chat/support/send với {""receiver_id"":null,""message"":""   ""}.",,"Nút gửi trên UI bị vô hiệu hoá (disabled); API trả HTTP 400 ""Tin nhắn không được để trống"" (YC-704, LN-702)."
+TC-711,[TC-711] FloatingChat tự nhận phản hồi qua polling khi mở và hiển thị badge số tin chưa đọc khi đóng (NV-704),"AC phủ: US-702-AC2
+Hậu điều kiện: Chạy lại seed_qa.sql.
+Jira Key: OMNI-590",Đã chạy seed_qa.sql; 2 trình duyệt: customer@gmail.com (5174) và cskh@gmail.com (5173/admin/chat); khách đã gửi 1 tin mở phiên.,C7 - Đánh giá & chat hỗ trợ,Medium,Published,Functional,Manual,"c7, Luồng chính, OMNI-590","OMNI-223, OMNI-240","Mở FloatingChat, từ /admin/chat CSKH gửi ""TEST_Tin 1"" → đợi 3 giây.","""TEST_Tin 1"", ""TEST_Tin 2"", ""TEST_Tin 3"".",tin tự hiện không cần F5; Bước 2 nút nổi hiện badge số 2; Bước 3 mở khung chat thì badge biến mất và thấy đủ 2 tin (YC-705).
+,,,,,,,,,,,"Đóng FloatingChat, CSKH gửi tiếp ""TEST_Tin 2"" và ""TEST_Tin 3"" → đợi 5 giây quan sát nút nổi.",,"Thông tin/trạng thái hiển thị rõ ràng, đủ dữ liệu để đối chiếu ở bước kết luận."
+,,,,,,,,,,,Bấm mở FloatingChat.,,Hệ thống ghi nhận thao tác và chuyển trạng thái/hiển thị thành phần tương ứng.
+TC-712,"[TC-712] Phân quyền chat phía khách: chưa đăng nhập (401), customer đọc tin người khác (403) và gửi kèm receiver_id (403)","AC phủ: US-702-AC4
+Hậu điều kiện: Không có.
+Jira Key: OMNI-591",Đã chạy seed_qa.sql; xoá localStorage cho bước 1; token customer@gmail.com và id của vip@gmail.com.,C7 - Đánh giá & chat hỗ trợ,High,Published,Functional,Manual,"c7, Bảng quyết định, OMNI-591","OMNI-224, OMNI-240",Chưa đăng nhập mở FloatingChat trên http://localhost:5174/ và gọi 2 API không token.,,"UI hiện yêu cầu đăng nhập + link /login, API trả 401"
+,,,,,,,,,,,Dùng token customer gọi GET /chat/support/messages/<vip_id>.,,HTTP 403
+,,,,,,,,,,,Dùng token customer gọi POST /chat/support/send với receiver_id = <vip_id>.,Không token; GET /chat/support/messages/<vip_id>; POST /chat/support/send kèm receiver_id: <vip_id>.,"HTTP 403 (YC-706, LN-703)."
+TC-713,"[TC-713] CSKH/Admin xem phiên chat trên /admin/chat, tìm kiếm không phân biệt hoa thường và chọn phiên xoá badge","AC phủ: US-703-AC1, US-703-AC3
+Hậu điều kiện: Chạy lại seed_qa.sql.
+Jira Key: OMNI-592","Đã chạy seed_qa.sql; customer@gmail.com gửi 1 tin trước, vip@gmail.com gửi 1 tin sau.",C7 - Đánh giá & chat hỗ trợ,High,Published,Functional,To Be Automated,"c7, Luồng chính, OMNI-592","OMNI-225, OMNI-241","Đăng nhập cskh@gmail.com tại http://localhost:5173/login, mở /admin/chat.",Tài khoản: cskh@gmail.com,"Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,Kiểm tra thứ tự phiên và badge unread_count.,,"Thông tin/trạng thái hiển thị rõ ràng, đủ dữ liệu để đối chiếu ở bước kết luận."
+,,,,,,,,,,,"Nhập lần lượt ""Customer"", ""customer"", ""KhongTonTai"" vào ô ""Tìm khách hàng..."".","Từ khoá ""Customer"", ""customer"", ""KhongTonTai"".",Hệ thống hiển thị danh sách kết quả khớp với từ khoá/điều kiện lọc.
+,,,,,,,,,,,"Xoá tìm kiếm, bấm chọn phiên Customer Demo.",,"Khách VIP Demo đứng trên Customer Demo, mỗi phiên có badge 1; tìm ""Customer""/""customer"" ra Customer Demo, ""KhongTonTai"" báo ""Không tìm thấy cuộc trò chuyện nào""; chọn phiên thì tải lịch sử và mất badge (YC-707, LN-702)."
+TC-714,"[TC-714] CSKH/Admin gửi phản hồi cho khách trên /admin/chat, chặn gửi rỗng và đồng bộ sang FloatingChat","AC phủ: US-703-AC2, US-703-AC3
+Hậu điều kiện: Chạy lại seed_qa.sql.
+Jira Key: OMNI-593","Tiếp nối TC-713, đang mở phiên Customer Demo trên /admin/chat (bằng cskh@gmail.com hoặc dang@gmail.com).",C7 - Đánh giá & chat hỗ trợ,High,Published,Functional,To Be Automated,"c7, Luồng chính, OMNI-593","OMNI-226, OMNI-241","Nhập ""   "" vào ô chat, kiểm tra nút gửi.",,Các trường dữ liệu tiếp nhận đúng giá trị vừa nhập trên biểu mẫu.
+,,,,,,,,,,,"Nhập ""TEST_Chào bạn, đơn #1 đang chờ xử lý"" và bấm gửi.","""   "" (không hợp lệ); ""TEST_Chào bạn, đơn #1 đang chờ xử lý"" (hợp lệ).",Các trường dữ liệu tiếp nhận đúng giá trị vừa nhập trên biểu mẫu.
+,,,,,,,,,,,Kiểm tra FloatingChat của customer@gmail.com.,Tài khoản: customer@gmail.com,"Tin khoảng trắng không gửi được; tin hợp lệ hiện ngay trong khung chat, cập nhật preview phiên bên trái và xuất hiện bên FloatingChat của khách (YC-708, LN-702)."
+TC-715,"[TC-715] Phân quyền /admin/chat: ẩn Sidebar và chặn 403 cho shipper/thukho, 401 khi chưa đăng nhập","AC phủ: US-703-AC4
+Hậu điều kiện: Không có.
+Jira Key: OMNI-594","Đã chạy seed_qa.sql; tài khoản shipper@gmail.com, thukho@gmail.com.",C7 - Đánh giá & chat hỗ trợ,High,Published,Functional,Manual,"c7, Bảng quyết định, OMNI-594","OMNI-227, OMNI-241","Đăng nhập shipper@gmail.com tại http://localhost:5173/login, kiểm tra Sidebar.",Tài khoản: shipper@gmail.com,"Đăng nhập thành công, phiên làm việc được thiết lập đúng tài khoản kiểm thử."
+,,,,,,,,,,,"Gọi GET http://localhost:3000/chat/support/sessions lần lượt không token, bằng token shipper và bằng token thukho.",Không token; token shipper; token thukho.,"Sidebar của shipper không có mục CSKH Chat; API trả 401 khi không token và 403 cho cả shipper và thukho (YC-709, LN-703)."

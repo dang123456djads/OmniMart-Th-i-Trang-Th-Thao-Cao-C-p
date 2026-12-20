@@ -12,7 +12,7 @@ Bản nháp này viết ngày 19/12/2026 từ dữ liệu cụm C1 đã có trê
 - 5 Story US-101 đến US-105 (OMNI-319 đến OMNI-323), 26 tiêu chí chấp nhận.
 - 25 YC từ YC-101 đến YC-125 (OMNI-253..269, OMNI-271..277, OMNI-279).
 - 6 LN từ LN-101 đến LN-106 và 18 NV từ NV-101 đến NV-118.
-- Giả thuyết H-12, H-13, H-17 ở mục D7 của sổ tay.
+- Giả thuyết ở mục D7 của sổ tay.
 
 Nội dung trên Jira khớp với `B2b_yeu_cau.md` và `B2c_user_story.md` (cả hai `DA_DAY_JIRA`), nên bản này đọc lại hai tệp đó thay cho snapshot. Cách chọn kỹ thuật theo DOC-03 mục 5 (`HoSo_N07/nhap/CHUNG/B3_ke_hoach.md`) và slide Bài 3.
 
@@ -30,12 +30,12 @@ Bản này chỉ nêu tình huống và số ca dự kiến. Bảng phân tích 
 - **Kỹ thuật:** Lớp tương đương
 - **Số ca dự kiến:** 1
 - **Ưu tiên kiểm thử:** Cao
-- **Tình huống.** Khách chưa đăng nhập mở `/signup`, nhập Họ tên, một email chưa có tài khoản, Mật khẩu và Nhập lại mật khẩu khớp nhau, rồi bấm đăng ký. Sau đó khách đăng nhập bằng tài khoản vừa tạo.
+- **Tình huống.** Khách chưa đăng nhập mở trang đăng ký tài khoản, nhập Họ tên, một email chưa có tài khoản, Mật khẩu và Nhập lại mật khẩu khớp nhau, rồi bấm đăng ký. Sau đó khách đăng nhập bằng tài khoản vừa tạo.
 - **Vai.** Khách chưa đăng nhập.
 - **US và AC.** US-101-AC1.
 - **YC liên quan.** YC-101 (LN-102).
 - **Lý do chọn kỹ thuật.** Đây là lớp hợp lệ duy nhất của form đăng ký: mọi trường có giá trị, hai mật khẩu khớp, email chưa tồn tại. Các lớp không hợp lệ tách sang KB-102 và KB-103.
-- **Cách tính.** 1 ca lớp hợp lệ, kiểm cả toast "Đăng ký thành công! Vui lòng đăng nhập.", chuyển sang `/login` và đăng nhập được = 1.
+- **Cách tính.** 1 ca lớp hợp lệ, kiểm cả toast "Đăng ký thành công! Vui lòng đăng nhập.", chuyển sang trang đăng nhập và đăng nhập được = 1.
 - **Liên kết:** US-101, YC-101.
 
 ### KB-102 – Dữ liệu đăng ký không hợp lệ hoặc nằm ở biên → `OMNI-336`
@@ -44,15 +44,15 @@ Bản này chỉ nêu tình huống và số ca dự kiến. Bảng phân tích 
 - **Kỹ thuật:** Lớp tương đương và giá trị biên; Đoán lỗi
 - **Số ca dự kiến:** 3
 - **Ưu tiên kiểm thử:** Cao
-- **Tình huống.** Khách ở `/signup` nhập dữ liệu thuộc các lớp không hợp lệ hoặc sát biên của luật "tên, email, mật khẩu không rỗng; tên được cắt khoảng trắng" (LN-102).
+- **Tình huống.** Khách ở trang đăng ký tài khoản nhập dữ liệu thuộc các lớp không hợp lệ hoặc sát biên của luật "tên, email, mật khẩu không rỗng; tên được cắt khoảng trắng" (LN-102).
 - **Vai.** Khách chưa đăng nhập.
 - **US và AC.** US-101-AC2, US-101-AC4.
 - **YC liên quan.** YC-102, YC-104 (LN-102).
 - **Lý do chọn kỹ thuật.**
-  - Mật khẩu nhập lại khác mật khẩu là một lớp không hợp lệ riêng, chặn ở giao diện (`SignUp.jsx:20-33`).
-  - Độ dài mật khẩu là miền số. Luật hiện tại chỉ là "không rỗng", nên biên là 0 và 1 ký tự. Điểm 1 ký tự cũng là giả thuyết H-13 (không kiểm độ dài).
-  - Họ tên toàn dấu cách là lớp "không rỗng trước khi cắt, rỗng sau khi cắt", ứng với NV-102.
-  - Ngưỡng độ dài mật khẩu và quy tắc tên CHƯA CÓ CĂN CỨ (YC-104). Hai ca biên ghi lại hành vi hiện tại, chưa dùng để kết luận lỗi.
+ - Mật khẩu nhập lại khác mật khẩu là một lớp không hợp lệ riêng, chặn ở giao diện.
+ - Độ dài mật khẩu là miền số. Luật hiện tại chỉ là "không rỗng", nên biên là 0 và 1 ký tự. Điểm 1 ký tự cũng là giả thuyết (không kiểm độ dài).
+ - Họ tên toàn dấu cách là lớp "không rỗng trước khi cắt, rỗng sau khi cắt", ứng với NV-102.
+ - Ngưỡng độ dài mật khẩu và quy tắc tên CHƯA CÓ CĂN CỨ (YC-104). Hai ca biên ghi lại hành vi hiện tại, chưa dùng để kết luận lỗi.
 - **Cách tính.** 1 ca mật khẩu không khớp + 1 ca mật khẩu 1 ký tự (biên dưới của "không rỗng") + 1 ca họ tên toàn dấu cách = 3. Bỏ ca để trống từng trường, xem mục 9.
 - **Liên kết:** US-101, YC-102, YC-104.
 
@@ -67,26 +67,26 @@ Bản này chỉ nêu tình huống và số ca dự kiến. Bảng phân tích 
 - **US và AC.** US-101-AC3.
 - **YC liên quan.** YC-103 (LN-101).
 - **Lý do chọn kỹ thuật.**
-  - Email trùng chia hai lớp: trùng nguyên chuỗi, và chỉ khác chữ hoa.
-  - Lớp thứ hai là giả thuyết H-12 (`auth.js:76-94`): email lưu chữ thường nhưng kiểm trùng bằng chuỗi gốc (LN-101).
-  - Kỳ vọng của YC-103 là không tạo tài khoản mới ở cả hai lớp. Thông báo lỗi khác nhau ("Email đã tồn tại" và "Tạo tài khoản thất bại") được ghi lại để đối chiếu NV-101.
+ - Email trùng chia hai lớp: trùng nguyên chuỗi, và chỉ khác chữ hoa.
+ - Lớp thứ hai là giả thuyết : email lưu chữ thường nhưng kiểm trùng bằng chuỗi gốc (LN-101).
+ - Kỳ vọng của YC-103 là không tạo tài khoản mới ở cả hai lớp. Thông báo lỗi khác nhau ("Email đã tồn tại" và "Tạo tài khoản thất bại") được ghi lại để đối chiếu NV-101.
 - **Cách tính.** 1 ca trùng nguyên chuỗi + 1 ca khác chữ hoa = 2.
 - **Liên kết:** US-101, YC-103.
 
 ### KB-104 – Đăng ký công khai và vai luôn là customer → `OMNI-338`
 
-- **Summary:** `[KB-104] Gửi yêu cầu đăng ký không có token kèm vai admin, tài khoản tạo ra vẫn là customer`
+- **Summary:** `[KB-104] Gửi yêu cầu đăng ký không có phiên đăng nhập kèm vai admin, tài khoản tạo ra vẫn là customer`
 - **Kỹ thuật:** Lớp tương đương; Đoán lỗi
 - **Số ca dự kiến:** 1
 - **Ưu tiên kiểm thử:** Trung bình
-- **Tình huống.** Người chưa đăng nhập gọi `POST /auth/register` không có token, thân yêu cầu có thêm trường `role: "admin"`. Sau đó đăng nhập WebAdmin bằng tài khoản vừa tạo.
+- **Tình huống.** Người chưa đăng nhập thực hiện chức năng đăng ký tài khoản không có phiên đăng nhập, thân yêu cầu có thêm trường `role: "admin"`. Sau đó đăng nhập WebAdmin bằng tài khoản vừa tạo.
 - **Vai.** Khách chưa đăng nhập.
 - **US và AC.** US-101-AC5.
 - **YC liên quan.** YC-105.
 - **Lý do chọn kỹ thuật.**
-  - Lớp hợp lệ "đăng ký không cần token" đã được thực hiện qua giao diện ở KB-101.
-  - Ca này đoán lỗi "người đăng ký tự chọn vai": nếu server nhận trường `role` thì khách tự nâng quyền được.
-  - Kỳ vọng: tài khoản tạo ra có vai `customer` và bị giữ ở `/login` khi đăng nhập WebAdmin.
+ - Lớp hợp lệ "đăng ký không cần phiên đăng nhập" đã được thực hiện qua giao diện ở KB-101.
+ - Ca này đoán lỗi "người đăng ký tự chọn vai": nếu server nhận trường `role` thì khách tự nâng quyền được.
+ - Kỳ vọng: tài khoản tạo ra có vai `customer` và bị giữ ở trang đăng nhập khi đăng nhập WebAdmin.
 - **Cách tính.** 1 ca gửi kèm `role: "admin"` = 1.
 - **Liên kết:** US-101, YC-105.
 
@@ -96,15 +96,15 @@ Bản này chỉ nêu tình huống và số ca dự kiến. Bảng phân tích 
 - **Kỹ thuật:** Chuyển trạng thái
 - **Số ca dự kiến:** 2
 - **Ưu tiên kiểm thử:** Cao
-- **Tình huống.** `customer@gmail.com` đăng nhập ở `/login`, thêm một sản phẩm vào giỏ, rồi bấm "Logout".
+- **Tình huống.** `customer@gmail.com` đăng nhập ở trang đăng nhập, thêm một sản phẩm vào giỏ, rồi bấm "Logout".
 - **Vai.** Customer.
 - **US và AC.** US-102-AC1, US-102-AC2.
 - **YC liên quan.** YC-106, YC-110 (LN-104).
 - **Lý do chọn kỹ thuật.**
-  - Phiên có hai trạng thái là "chưa đăng nhập" và "đã đăng nhập", với hai sự kiện là đăng nhập đúng và đăng xuất.
-  - Mỗi chuyển hợp lệ một ca, đủ phủ 0-switch theo slide Bài 3.
-  - Sau đăng xuất, kiểm `localStorage` không còn token và thông tin người dùng nhưng còn `omnimart_cart`.
-- **Cách tính.** 1 ca chưa đăng nhập sang đã đăng nhập (JWT, về `/`, Navbar có "Logout") + 1 ca đã đăng nhập sang chưa đăng nhập = 2. Bỏ ca bấm Back sau đăng xuất (NV-105), xem mục 9.
+ - Phiên có hai trạng thái là "chưa đăng nhập" và "đã đăng nhập", với hai sự kiện là đăng nhập đúng và đăng xuất.
+ - Mỗi chuyển hợp lệ một ca, đủ phủ 0-switch theo slide Bài 3.
+ - Sau đăng xuất, kiểm bộ nhớ trình duyệt không còn phiên đăng nhập và thông tin người dùng nhưng còn giỏ hàng lưu trên trình duyệt.
+- **Cách tính.** 1 ca chưa đăng nhập sang đã đăng nhập (phiên đăng nhập, về trang chủ, Navbar có "Logout") + 1 ca đã đăng nhập sang chưa đăng nhập = 2. Bỏ ca bấm Back sau đăng xuất (NV-105), xem mục 9.
 - **Liên kết:** US-102, YC-106, YC-110.
 
 ### KB-106 – Đăng nhập với thông tin sai → `OMNI-340`
@@ -113,35 +113,18 @@ Bản này chỉ nêu tình huống và số ca dự kiến. Bảng phân tích 
 - **Kỹ thuật:** Lớp tương đương; Đoán lỗi
 - **Số ca dự kiến:** 2
 - **Ưu tiên kiểm thử:** Cao
-- **Tình huống.** Người dùng ở `/login` WebClient nhập `customer@gmail.com` với mật khẩu sai, rồi nhập `Customer@Gmail.com` với mật khẩu đúng.
+- **Tình huống.** Người dùng ở trang đăng nhập WebClient nhập `customer@gmail.com` với mật khẩu sai, rồi nhập `Customer@Gmail.com` với mật khẩu đúng.
 - **Vai.** Người dùng đã có tài khoản.
 - **US và AC.** US-102-AC3, US-102-AC4.
 - **YC liên quan.** YC-107, YC-109 (LN-101).
 - **Lý do chọn kỹ thuật.**
-  - Thông tin đăng nhập chia ba lớp không hợp lệ: sai mật khẩu, email chưa đăng ký, email đúng nhưng khác chữ hoa.
-  - Lớp khác chữ hoa là đoán lỗi theo NV-104: email lưu chữ thường, đăng nhập so khớp nguyên chuỗi (LN-101).
-  - Thông báo hiện ra ("Request failed with status code 400") được ghi lại để đối chiếu NV-103.
-- **Cách tính.** 1 ca sai mật khẩu + 1 ca email khác chữ hoa = 2. Bỏ ca email chưa đăng ký, xem mục 9.
-- **Liên kết:** US-102, YC-107, YC-109.
-
-### KB-107 – Vòng đời tài khoản bị khoá và mở khoá với đăng nhập mới → `OMNI-341`
-
-- **Summary:** `[KB-107] Tài khoản bị khoá không đăng nhập được; admin khoá rồi mở khoá tài khoản test_ có hiệu lực ngay`
-- **Kỹ thuật:** Chuyển trạng thái
-- **Số ca dự kiến:** 2
-- **Ưu tiên kiểm thử:** Cao
-- **Tình huống.**
-  - `locked@gmail.com` (`is_active = false`) đăng nhập WebClient bằng đúng mật khẩu.
-  - Admin `dang@gmail.com` khoá một tài khoản `test_` ở `/admin/users`. Tài khoản đó thử đăng nhập. Admin mở khoá, tài khoản đăng nhập lại.
-- **Vai.** Customer, admin.
-- **US và AC.** US-102-AC5, US-104-AC2.
-- **YC liên quan.** YC-108, YC-118 (LN-103).
-- **Lý do chọn kỹ thuật.**
-  - Tài khoản có hai trạng thái là "hoạt động" và "bị khoá", với hai sự kiện là "khoá" và "mở khoá" do admin bấm.
-  - Sự kiện "đăng nhập" cho kết quả khác nhau tùy trạng thái: được cấp JWT, hoặc 403 "Account locked".
-  - Ca thứ hai đi hết vòng hoạt động sang khoá sang hoạt động, phủ đủ hai chuyển hợp lệ.
-  - Phần phiên đang mở khi bị khoá thuộc YC-119 Phỏng đoán, tách sang KB-115.
-- **Cách tính.** 1 ca `locked@gmail.com` bị 403 ở WebClient + 1 ca vòng khoá rồi mở với tài khoản `test_` = 2. Bỏ ca `locked@gmail.com` đăng nhập WebAdmin, xem mục 9.
+ - Thông tin đăng nhập chia ba lớp không hợp lệ: sai mật khẩu, email chưa đăng ký, email đúng nhưng khác chữ hoa.
+ - Lớp khác chữ hoa là đoán lỗi theo NV-104: email lưu chữ thường, đăng nhập so khớp nguyên chuỗi (LN-101).
+ - Thông báo hiện ra ("Request failed with status code từ chối do dữ liệu không hợp lệhoạt động" và "bị khoá", với hai sự kiện là "khoá" và "mở khoá" do admin bấm.
+ - Sự kiện "đăng nhập" cho kết quả khác nhau tùy trạng thái: được cấp phiên đăng nhập, hoặc từ chối đăng nhập do tài khoản bị khoá.
+ - Ca thứ hai đi hết vòng hoạt động sang khoá sang hoạt động, phủ đủ hai chuyển hợp lệ.
+ - Phần phiên đang mở khi bị khoá thuộc YC-119 Phỏng đoán, tách sang KB-115.
+- **Cách tính.** 1 ca `locked@gmail.com` bị từ chối do không đủ quyền ở WebClient + 1 ca vòng khoá rồi mở với tài khoản `test_` = 2. Bỏ ca `locked@gmail.com` đăng nhập WebAdmin, xem mục 9.
 - **Liên kết:** US-102, US-104, YC-108, YC-118.
 
 ### KB-108 – Tài khoản nội bộ đăng nhập WebClient → `OMNI-342`
@@ -150,7 +133,7 @@ Bản này chỉ nêu tình huống và số ca dự kiến. Bảng phân tích 
 - **Kỹ thuật:** Lớp tương đương
 - **Số ca dự kiến:** 1
 - **Ưu tiên kiểm thử:** Trung bình
-- **Tình huống.** `dang@gmail.com` (admin) đăng nhập `/login` của WebClient.
+- **Tình huống.** `dang@gmail.com` (admin) đăng nhập trang đăng nhập của WebClient.
 - **Vai.** Admin.
 - **US và AC.** US-102-AC6.
 - **YC liên quan.** YC-111.
@@ -164,13 +147,13 @@ Bản này chỉ nêu tình huống và số ca dự kiến. Bảng phân tích 
 - **Kỹ thuật:** Lớp tương đương; Đoán lỗi
 - **Số ca dự kiến:** 2
 - **Ưu tiên kiểm thử:** Cao
-- **Tình huống.** `customer@gmail.com` mở tab "Hồ sơ cá nhân" ở `/profile`, sửa Họ và tên, Số điện thoại, bấm "Lưu thay đổi".
+- **Tình huống.** `customer@gmail.com` mở tab "Hồ sơ cá nhân" ở trang hồ sơ cá nhân, sửa Họ và tên, Số điện thoại, bấm "Lưu thay đổi".
 - **Vai.** Customer.
 - **US và AC.** US-103-AC1, US-103-AC3.
 - **YC liên quan.** YC-113, YC-114 (LN-105).
 - **Lý do chọn kỹ thuật.**
-  - Lớp hợp lệ gồm họ tên khác rỗng và số điện thoại 10 chữ số. Ca này kiểm luôn ô Email bị khoá.
-  - Lớp số điện thoại không phải số (`abc`) là đoán lỗi theo NV-108. Định dạng số điện thoại CHƯA CÓ CĂN CỨ, nên ca ghi lại hành vi hiện tại, chưa kết luận lỗi.
+ - Lớp hợp lệ gồm họ tên khác rỗng và số điện thoại 10 chữ số. Ca này kiểm luôn ô Email bị khoá.
+ - Lớp số điện thoại không phải số (`abc`) là đoán lỗi theo NV-108. Định dạng số điện thoại CHƯA CÓ CĂN CỨ, nên ca ghi lại hành vi hiện tại, chưa kết luận lỗi.
 - **Cách tính.** 1 ca hợp lệ + 1 ca số điện thoại `abc` = 2. Bỏ ca để trống họ tên (trình duyệt chặn bằng `required`), xem mục 9.
 - **Liên kết:** US-103, YC-113, YC-114.
 
@@ -180,16 +163,16 @@ Bản này chỉ nêu tình huống và số ca dự kiến. Bảng phân tích 
 - **Kỹ thuật:** Lớp tương đương; Đoán lỗi
 - **Số ca dự kiến:** 2
 - **Ưu tiên kiểm thử:** Cao
-- **Tình huống.** Customer ở `/profile` bấm biểu tượng máy ảnh và chọn tệp.
+- **Tình huống.** Customer ở trang hồ sơ cá nhân bấm biểu tượng máy ảnh và chọn tệp.
 - **Vai.** Customer.
 - **US và AC.** US-103-AC2.
 - **YC liên quan.** YC-115.
 - **Lý do chọn kỹ thuật.**
-  - Tệp tải lên chia hai lớp: tệp ảnh (`.jpg`) và tệp không phải ảnh (`.txt`).
-  - Lớp thứ hai là đoán lỗi theo NV-109: `upload.js:3` không lọc loại tệp.
+ - Tệp tải lên chia hai lớp: tệp ảnh (`.jpg`) và tệp không phải ảnh (`.txt`).
+ - Lớp thứ hai là đoán lỗi theo NV-109: không lọc loại tệp.
 - **Cách tính.** 1 ca tệp `.jpg` (toast "Cập nhật ảnh đại diện thành công!", ảnh được thay) + 1 ca tệp `.txt` = 2.
 - **Liên kết:** US-103, YC-115.
-- **Lưu ý dữ liệu.** Tệp tải lên còn lại trong kho `avatars` của Supabase, seed không xoá. Người chạy ghi tên tệp vào lần chạy để dọn sau.
+- **Lưu ý dữ liệu.** Tệp tải lên còn lại trong kho `avatars` của cơ sở dữ liệu, seed không xoá. Người chạy ghi tên tệp vào lần chạy để dọn sau.
 
 ### KB-111 – Đổi mật khẩu ở tab Bảo mật → `OMNI-345`
 
@@ -197,29 +180,29 @@ Bản này chỉ nêu tình huống và số ca dự kiến. Bảng phân tích 
 - **Kỹ thuật:** Đoán lỗi
 - **Số ca dự kiến:** 1
 - **Ưu tiên kiểm thử:** Trung bình
-- **Tình huống.** Customer ở `/profile` mở tab "Bảo mật" để đổi mật khẩu.
+- **Tình huống.** Customer ở trang hồ sơ cá nhân mở tab "Bảo mật" để đổi mật khẩu.
 - **Vai.** Customer.
 - **US và AC.** US-103-AC4.
 - **YC liên quan.** YC-116.
 - **Lý do chọn kỹ thuật.**
-  - CNPM mô tả chức năng đổi mật khẩu (YC-116, mức Có tài liệu), nhưng hai phiên khám phá thấy khung nội dung trống (NV-110).
-  - Không có đầu vào nào để chia lớp, nên dùng đoán lỗi: một ca đối chiếu giao diện với CNPM.
-  - Đổi mật khẩu có thuộc phạm vi kiểm hay không vẫn chờ chốt (câu hỏi 3 của B2c). Nếu nhóm bỏ, KB này bỏ theo.
+ - CNPM mô tả chức năng đổi mật khẩu (YC-116, mức Có tài liệu), nhưng hai phiên khám phá thấy khung nội dung trống (NV-110).
+ - Không có đầu vào nào để chia lớp, nên dùng đoán lỗi: một ca đối chiếu giao diện với CNPM.
+ - Đổi mật khẩu có thuộc phạm vi kiểm hay không vẫn chờ chốt (câu hỏi 3 của B2c). Nếu nhóm bỏ, KB này bỏ theo.
 - **Cách tính.** 1 ca = 1.
 - **Liên kết:** US-103, YC-116.
 
-### KB-112 – API hồ sơ khi chưa đăng nhập → `OMNI-346`
+### KB-112 – dịch vụ hệ thống hồ sơ khi chưa đăng nhập → `OMNI-346`
 
-- **Summary:** `[KB-112] Gọi API xem, sửa hồ sơ và tải ảnh không có token bị trả 401`
+- **Summary:** `[KB-112] Gọi dịch vụ hệ thống xem, sửa hồ sơ và tải ảnh không có phiên đăng nhập bị trả từ chối do chưa đăng nhập`
 - **Kỹ thuật:** Lớp tương đương
 - **Số ca dự kiến:** 1
 - **Ưu tiên kiểm thử:** Cao
-- **Tình huống.** Người chưa đăng nhập gọi lần lượt `GET /user/profile`, `PUT /user/profile`, `POST /user/upload-avatar` không có token.
+- **Tình huống.** Người chưa đăng nhập gọi lần lượt chức năng hồ sơ cá nhân, chức năng hồ sơ cá nhân, chức năng tải ảnh đại diện không có phiên đăng nhập.
 - **Vai.** Khách chưa đăng nhập.
 - **US và AC.** US-103-AC5.
 - **YC liên quan.** YC-112.
-- **Lý do chọn kỹ thuật.** Ba endpoint cùng một lớp "cần JWT" (`authMiddleware`), kỳ vọng chung là 401 "Unauthorized". Lớp "có token" đã có ở KB-109 và KB-110.
-- **Cách tính.** 1 ca gồm ba yêu cầu cùng lớp = 1. Bỏ ca mở `/profile` trên giao diện khi chưa đăng nhập (NV-105), xem mục 9.
+- **Lý do chọn kỹ thuật.** Ba chức năng dịch vụ cùng một lớp "cần phiên đăng nhập" (cơ chế kiểm tra xác thực), kỳ vọng chung là từ chối truy cập do chưa đăng nhập. Lớp "có phiên đăng nhập" đã có ở KB-109 và KB-110.
+- **Cách tính.** 1 ca gồm ba yêu cầu cùng lớp = 1. Bỏ ca mở trang hồ sơ cá nhân trên giao diện khi chưa đăng nhập (NV-105), xem mục 9.
 - **Liên kết:** US-103, YC-112.
 
 ### KB-113 – Admin tìm người dùng → `OMNI-347`
@@ -228,7 +211,7 @@ Bản này chỉ nêu tình huống và số ca dự kiến. Bảng phân tích 
 - **Kỹ thuật:** Lớp tương đương
 - **Số ca dự kiến:** 1
 - **Ưu tiên kiểm thử:** Trung bình
-- **Tình huống.** Admin `dang@gmail.com` mở `/admin/users`, gõ `Khách` vào ô tìm.
+- **Tình huống.** Admin `dang@gmail.com` mở trang quản lý người dùng, gõ `Khách` vào ô tìm.
 - **Vai.** Admin.
 - **US và AC.** US-104-AC1.
 - **YC liên quan.** YC-117.
@@ -238,18 +221,18 @@ Bản này chỉ nêu tình huống và số ca dự kiến. Bảng phân tích 
 
 ### KB-114 – Admin đổi vai người dùng → `OMNI-348`
 
-- **Summary:** `[KB-114] Admin đổi vai tài khoản test_ trong danh sách; API từ chối vai ngoài danh sách`
+- **Summary:** `[KB-114] Admin đổi vai tài khoản test_ trong danh sách; dịch vụ hệ thống từ chối vai ngoài danh sách`
 - **Kỹ thuật:** Lớp tương đương; Đoán lỗi
 - **Số ca dự kiến:** 2
 - **Ưu tiên kiểm thử:** Cao
-- **Tình huống.** Admin chọn vai khác trong ô vai của một tài khoản `test_` ở `/admin/users`. Sau đó gọi `PUT /admin/users/:id/role` với vai `superadmin`.
+- **Tình huống.** Admin chọn vai khác trong ô vai của một tài khoản `test_` ở trang quản lý người dùng. Sau đó thực hiện chức năng quản lý người dùng với vai `superadmin`.
 - **Vai.** Admin.
 - **US và AC.** US-104-AC3.
 - **YC liên quan.** YC-120 (LN-104).
 - **Lý do chọn kỹ thuật.**
-  - Giá trị vai chia hai lớp: trong danh sách cho phép và ngoài danh sách.
-  - Lớp trong danh sách kiểm trên giao diện: lưu ngay, không hỏi xác nhận (NV-115).
-  - Lớp ngoài danh sách chỉ gửi được qua API. Kỳ vọng 400 "Invalid role".
+ - Giá trị vai chia hai lớp: trong danh sách cho phép và ngoài danh sách.
+ - Lớp trong danh sách kiểm trên giao diện: lưu ngay, không hỏi xác nhận (NV-115).
+ - Lớp ngoài danh sách chỉ gửi được qua dịch vụ hệ thống. Kỳ vọng từ chối do dữ liệu không hợp lệ.
 - **Cách tính.** 1 ca vai hợp lệ + 1 ca vai ngoài danh sách = 2.
 - **Liên kết:** US-104, YC-120.
 
@@ -260,15 +243,15 @@ Bản này chỉ nêu tình huống và số ca dự kiến. Bảng phân tích 
 - **Số ca dự kiến:** 2
 - **Ưu tiên kiểm thử:** Cao
 - **Tình huống.**
-  - Một tài khoản `test_` đang đăng nhập WebClient. Admin khoá tài khoản đó. Người dùng tiếp tục xem và sửa hồ sơ.
-  - Một tài khoản `test_` vai shipper đang đăng nhập WebAdmin. Admin hạ vai về customer. Người dùng tiếp tục mở Shipper Portal.
+ - Một tài khoản `test_` đang đăng nhập WebClient. Admin khoá tài khoản đó. Người dùng tiếp tục xem và sửa hồ sơ.
+ - Một tài khoản `test_` vai shipper đang đăng nhập WebAdmin. Admin hạ vai về customer. Người dùng tiếp tục mở Shipper Portal.
 - **Vai.** Admin, customer, shipper.
 - **US và AC.** US-104-AC4, US-104-AC5.
 - **YC liên quan.** YC-119, YC-121 (LN-103, LN-104). **Cả hai YC ở mức Phỏng đoán** (NV-112, NV-113).
 - **Lý do chọn kỹ thuật.**
-  - Sự kiện "khoá" và "đổi vai" xảy ra trong khi phiên đang ở trạng thái "đã đăng nhập". Câu hỏi là phiên có chuyển sang "bị chặn" hay không.
-  - Mã cho thấy khoá chỉ được kiểm ở bước đăng nhập (LN-103) và vai nằm trong JWT 7 ngày (LN-104). Vì vậy đây là đoán lỗi có căn cứ.
-  - Ca chỉ ghi lại hành vi. Chưa báo lỗi cho tới khi nhóm chốt kỳ vọng (câu hỏi 2 của B2c).
+ - Sự kiện "khoá" và "đổi vai" xảy ra trong khi phiên đang ở trạng thái "đã đăng nhập". Câu hỏi là phiên có chuyển sang "bị chặn" hay không.
+ - Mã cho thấy khoá chỉ được kiểm ở bước đăng nhập (LN-103) và vai nằm trong phiên đăng nhập 7 ngày (LN-104). Vì vậy đây là đoán lỗi có căn cứ.
+ - Ca chỉ ghi lại hành vi. Chưa báo lỗi cho tới khi nhóm chốt kỳ vọng (câu hỏi 2 của B2c).
 - **Cách tính.** 1 ca khoá khi đang đăng nhập + 1 ca hạ vai khi đang đăng nhập = 2.
 - **Liên kết:** US-104, YC-119, YC-121.
 
@@ -278,44 +261,44 @@ Bản này chỉ nêu tình huống và số ca dự kiến. Bảng phân tích 
 - **Kỹ thuật:** Bảng quyết định
 - **Số ca dự kiến:** 4
 - **Ưu tiên kiểm thử:** Trung bình
-- **Tình huống.** Lần lượt `dang@gmail.com`, `cskh@gmail.com`, `thukho@gmail.com`, `shipper@gmail.com` đăng nhập WebAdmin và xem Sidebar ở `/admin`.
+- **Tình huống.** Lần lượt `dang@gmail.com`, `cskh@gmail.com`, `thukho@gmail.com`, `shipper@gmail.com` đăng nhập WebAdmin và xem Sidebar ở trang quản trị WebAdmin.
 - **Vai.** Admin, cskh, thukho, shipper.
 - **US và AC.** US-105-AC1.
 - **YC liên quan.** YC-123 (LN-106).
 - **Lý do chọn kỹ thuật.**
-  - Điều kiện là vai, hành động là từng mục menu hiện hay ẩn (`Sidebar.jsx:27-43`).
-  - Bảng có 4 luật, mỗi vai nội bộ một luật. Kỳ vọng:
-    - cskh: Tổng quan, Đơn hàng, CSKH Chat.
-    - shipper: Tổng quan, Shipper Portal.
-    - thukho: Tổng quan, Danh mục, Sản phẩm, Đơn hàng.
-    - admin: 8 mục.
-  - Đây là một phần của "ma trận vai và chức năng" trong DOC-03 mục 5.
+ - Điều kiện là vai, hành động là từng mục menu hiện hay ẩn.
+ - Bảng có 4 luật, mỗi vai nội bộ một luật. Kỳ vọng:
+ - cskh: Tổng quan, Đơn hàng, CSKH Chat.
+ - shipper: Tổng quan, Shipper Portal.
+ - thukho: Tổng quan, Danh mục, Sản phẩm, Đơn hàng.
+ - admin: 8 mục.
+ - Đây là một phần của "ma trận vai và chức năng" trong DOC-03 mục 5.
 - **Cách tính.** 4 luật × 1 ca = 4.
 - **Liên kết:** US-105, YC-123.
 
 ### KB-117 – Chặn vào WebAdmin và chặn URL ngoài quyền → `OMNI-351`
 
-- **Summary:** `[KB-117] Customer bị giữ ở trang đăng nhập WebAdmin; shipper, cskh gõ thẳng URL ngoài quyền bị API 403`
+- **Summary:** `[KB-117] Customer bị giữ ở trang đăng nhập WebAdmin; shipper, cskh gõ thẳng URL ngoài quyền bị dịch vụ hệ thống từ chối do không đủ quyền`
 - **Kỹ thuật:** Bảng quyết định; Đoán lỗi
 - **Số ca dự kiến:** 3
 - **Ưu tiên kiểm thử:** Cao
 - **Tình huống.**
-  - `customer@gmail.com` đăng nhập WebAdmin bằng đúng mật khẩu.
-  - `shipper@gmail.com` đã đăng nhập gõ thẳng `/admin/users`.
-  - `cskh@gmail.com` đã đăng nhập gõ thẳng `/admin/products` và `/admin/vouchers`.
+ - `customer@gmail.com` đăng nhập WebAdmin bằng đúng mật khẩu.
+ - `shipper@gmail.com` đã đăng nhập gõ thẳng trang quản lý người dùng.
+ - `cskh@gmail.com` đã đăng nhập gõ thẳng trang quản lý sản phẩm và trang quản lý mã giảm giá.
 - **Vai.** Customer, shipper, cskh.
 - **US và AC.** US-105-AC2, US-105-AC3, US-104-AC6.
 - **YC liên quan.** YC-122, YC-124 (LN-106).
 - **Lý do chọn kỹ thuật.**
-  - Phân quyền WebAdmin có hai lớp (LN-106): giao diện kiểm "có phải vai nội bộ", API kiểm từng chức năng.
-  - Bảng hai điều kiện "vai nội bộ" và "chức năng có trong quyền của vai", gộp lại còn 3 luật:
-    - Không phải vai nội bộ thì bị giữ ở `/login`.
-    - Vai nội bộ, chức năng ngoài quyền thì API trả 403 "Forbidden", không có dữ liệu.
-    - Vai nội bộ, chức năng trong quyền thì vào được. Luật này đã có ở KB-116.
-  - Phần đoán lỗi theo NV-117: khung trang ngoài quyền vẫn mở dù không có dữ liệu. Ca ghi lại hành vi này.
-- **Cách tính.** 1 ca customer vào WebAdmin + 1 ca shipper mở `/admin/users` + 1 ca cskh mở `/admin/products`, `/admin/vouchers` = 3. Bỏ ca tài khoản `test_` vai seller, xem mục 9.
+ - Phân quyền WebAdmin có hai lớp (LN-106): giao diện kiểm "có phải vai nội bộ", dịch vụ hệ thống kiểm từng chức năng.
+ - Bảng hai điều kiện "vai nội bộ" và "chức năng có trong quyền của vai", gộp lại còn 3 luật:
+ - Không phải vai nội bộ thì bị giữ ở trang đăng nhập.
+ - Vai nội bộ, chức năng ngoài quyền thì dịch vụ hệ thống trả từ chối truy cập do không đủ quyền, không có dữ liệu.
+ - Vai nội bộ, chức năng trong quyền thì vào được. Luật này đã có ở KB-116.
+ - Phần đoán lỗi theo NV-117: khung trang ngoài quyền vẫn mở dù không có dữ liệu. Ca ghi lại hành vi này.
+- **Cách tính.** 1 ca customer vào WebAdmin + 1 ca shipper mở trang quản lý người dùng + 1 ca cskh mở trang quản lý sản phẩm, trang quản lý mã giảm giá = 3. Bỏ ca tài khoản `test_` vai seller, xem mục 9.
 - **Liên kết:** US-104, US-105, YC-122, YC-124.
-- **Phối hợp.** `/admin/vouchers` trùng ý với NV-405 của C4 (B2d mục 6). Lỗi phát hiện ở đây báo chung một Bug với C4, không báo hai lần.
+- **Phối hợp.** trang quản lý mã giảm giá trùng ý với NV-405 của C4 (B2d mục 6). Lỗi phát hiện ở đây báo chung một Bug với C4, không báo hai lần.
 
 ### KB-118 – Doanh thu toàn cửa hàng trên trang Tổng quan → `OMNI-352`
 
@@ -323,13 +306,13 @@ Bản này chỉ nêu tình huống và số ca dự kiến. Bảng phân tích 
 - **Kỹ thuật:** Lớp tương đương
 - **Số ca dự kiến:** 1
 - **Ưu tiên kiểm thử:** Trung bình
-- **Tình huống.** `thukho@gmail.com` đăng nhập WebAdmin, mở `/admin`, so ô Doanh thu, số Đơn hàng và biểu đồ 7 ngày với màn hình của admin.
+- **Tình huống.** `thukho@gmail.com` đăng nhập WebAdmin, mở trang quản trị WebAdmin, so ô Doanh thu, số Đơn hàng và biểu đồ 7 ngày với màn hình của admin.
 - **Vai.** Thủ kho, admin.
 - **US và AC.** US-105-AC4.
 - **YC liên quan.** YC-125.
 - **Lý do chọn kỹ thuật.**
-  - Vai không phải admin là một lớp. Chọn thukho làm đại diện.
-  - Vai nào được xem doanh thu CHƯA CÓ CĂN CỨ (NV-118). Ca chỉ ghi lại hành vi theo YC hiện tại.
+ - Vai không phải admin là một lớp. Chọn thukho làm đại diện.
+ - Vai nào được xem doanh thu CHƯA CÓ CĂN CỨ (NV-118). Ca chỉ ghi lại hành vi theo YC hiện tại.
 - **Cách tính.** 1 ca = 1.
 - **Liên kết:** US-105, YC-125.
 - **Phối hợp.** KB-517 của C5 (OMNI-306) đã cho ba vai nhân viên mở dashboard. Ở B6, nếu hai ca trùng bước, C1 dùng lại ca của C5 và ghi rõ, không chạy hai lần.
@@ -440,14 +423,14 @@ Cách giữ số ca vừa phải:
 - `HoSo_N07/nhap/C5/B4_kich_ban.md`: mẫu trình bày và KB-517 để tránh trùng.
 - Sổ tay mục B4, D5, D6, D7.
 - Slide `SlideLyThuyet/TaiLieuPDF/Bai3_Phuong_phap_va_Ky_thuat_kiem_thu_TLU_Master.pdf`: lớp tương đương, giá trị biên, bảng quyết định, chuyển trạng thái (0-switch), đoán lỗi.
-- Căn cứ mã đã trích ở B2b: `BE/routes/auth.js:10-126`, `BE/routes/user.js:8-98`, `BE/middlewares/upload.js:3`, `BE/middlewares/auth.js:8-24`, `BE/routes/admin.js:144-196`, `WC/pages/SignUp.jsx:20-33`, `WA/components/Sidebar.jsx:27-43`, `WA/App.jsx:16-26`.
+- Căn cứ mã đã trích ở B2b:.
 
 ## 7. Câu hỏi cần chốt
 
 1. **Kỳ vọng của KB-115.** YC-119 và YC-121 vẫn ở mức Phỏng đoán (câu hỏi 2 của B2c). Cần nhóm chốt: khoá hoặc đổi vai có phải chặn ngay phiên đang mở không. Nếu không chốt, KB-115 chỉ ghi hành vi.
 2. **Phạm vi đổi mật khẩu.** Nếu nhóm bỏ đổi mật khẩu khỏi phạm vi (câu hỏi 3 của B2c) thì bỏ KB-111 và trừ 1 ca.
 3. **Trùng với C5 ở dashboard.** KB-118 và KB-517 của C5 gần nhau. Đề xuất ở B6 dùng chung một ca, C1 chỉ thêm bước so doanh thu với admin.
-4. **YC Phi chức năng.** B2d mục 2 đề xuất C1 bổ sung một YC Phi chức năng (thời gian phản hồi `POST /auth/login`) để nhóm đạt cổng "≥ 3 YC Phi chức năng". Nếu nhóm đồng ý, phải sửa B2b, rồi thêm một KB ở B4.
+4. **YC Phi chức năng.** B2d mục 2 đề xuất C1 bổ sung một YC Phi chức năng (thời gian phản hồi chức năng đăng nhập) để nhóm đạt cổng "≥ 3 YC Phi chức năng". Nếu nhóm đồng ý, phải sửa B2b, rồi thêm một KB ở B4.
 5. **Tổng số ca của nhóm.** C1 có 33 ca, C5 có 31 ca, cộng đã 64 ca, gần hết mức 76 ca của DOC-03 mục 5. Đăng cần xem lại tổng khi các cụm còn lại xong B4.
 
 ## 8. Đã đẩy lên Jira
@@ -486,7 +469,7 @@ Các ca sau không nằm trong 33 ca dự kiến. Ghi lại để làm kiểm th
 | KB-106 | Đăng nhập bằng email chưa đăng ký | YC-107, NV-103 |
 | KB-107 | `locked@gmail.com` đăng nhập WebAdmin | YC-108 |
 | KB-109 | Để trống Họ và tên (trình duyệt chặn) | YC-114 |
-| KB-112 | Mở `/profile` trên giao diện khi chưa đăng nhập | NV-105 |
+| KB-112 | Mở trang hồ sơ cá nhân trên giao diện khi chưa đăng nhập | NV-105 |
 | KB-113 | Tìm chuỗi không khớp `zzz` | YC-117 |
 | KB-117 | Tài khoản `test_` vai seller đăng nhập WebAdmin | YC-122, NV-116 |
 

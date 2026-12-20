@@ -12,7 +12,7 @@ nguoi_ra_soat:
 - **Summary:** `[DOC-05] Chỉ số kiểm thử`
 - **Assignee:** `Phan Anh Nguyễn` (`712020:baa94501-6da2-4ec1-ab11-20e6481a5056`)
 - **Labels:** *(trống)*
-- **Nguồn tính toán:** Script [chi_so.py](../../jira/tools/chi_so.py) đọc trực tiếp snapshot Jira `OMNI` mới nhất (751 work items, kéo ngày 20/12/2026).
+- **Nguồn tính toán:** Script [] đọc trực tiếp snapshot Jira `OMNI` mới nhất (751 work items, kéo ngày 20/12/2026).
 
 ---
 
@@ -33,7 +33,7 @@ nguoi_ra_soat:
 | Tỷ lệ Đạt (`Pass Rate`) | `Đạt ÷ đã chạy` (`127 ÷ 164`) | **`77,44%`** | — | Tỷ lệ không đạt `22,56%` (37/164) phản ánh nhiều lỗ hổng nghiệp vụ & bảo mật còn tồn tại trong mã nguồn OmniMart. |
 | Tổng Bug & Bug hợp lệ còn mở | `project = OMNI AND type = "Bug" AND status NOT IN ("DUPLICATE", "NOT A BUG", "REJECTED")` | **`26`** (`26/26 CONFIRMED`) | **Đạt** (`100%` ca Không đạt có Bug; `100%` Bug Nghiêm trọng đã `CONFIRMED`) | 37 ca Không đạt được gộp thành 26 Bug hợp lệ (0 trùng lặp, 0 từ chối); Test Lead đã duyệt `CONFIRMED` và đặt `Priority` cho cả 26/26 Bug. |
 | Bug theo `Severity` | `Nghiêm trọng / Cao / Trung bình / Thấp` | `5 / 11 / 7 / 3` | — | `61,5%` Bug nằm ở mức `Nghiêm trọng` và `Cao` (16/26), tập trung vào phân quyền, IDOR, lộ password hash, bán vượt tồn kho và sai lệch tiền thanh toán. |
-| Mật độ lỗi (`Defect Density`) | `Bug hợp lệ ÷ tổng YC` (`26 ÷ 94`) | **`0,277` Bug/YC** | — | Cao nhất ở cụm C3 (`0,500`) và C6 (`0,444`) — 2 khu vực xử lý tính tiền/VIP phức tạp nhất. |
+| Mật độ lỗi (`Defect Density`) | `Bug hợp lệ ÷ tổng YC` (`26 ÷ 94`) | **`0,277` Bug/YC** | — | Cao nhất ở cụm C3 (`0,lỗi xử lý hệ thống`) và C6 (`0,444`) — 2 khu vực xử lý tính tiền/VIP phức tạp nhất. |
 | Tốc độ phát hiện lỗi (`Bug/giờ`) | `Bug hợp lệ ÷ tổng giờ` (`26 ÷ 5,51`) | **`4,72` Bug/giờ** | — | Tính trên `5,51` giờ ghi nhận trên Jira (`159,34` phút chạy L1 + `171` phút khám phá; mục 8 `cau_hinh_nhom.md` chưa chốt giờ làm ngoài nên tính = `0`). |
 | Chỉ số mức nghiêm trọng (`DSI`) | `(4×5 + 3×11 + 2×7 + 1×3) ÷ 26` (`70 ÷ 26`) | **`2,69` / 4,00** | — | Mức rủi ro chất lượng cao (trên trung bình `2,0`), hệ thống chưa đủ điều kiện phát hành nếu chưa khắc phục 5 Bug Nghiêm trọng. |
 | Tỷ lệ tự động hoá (Selenium B12) | `TC có KBA ÷ tổng TC` (`103 ÷ 164`) | **`62,80%`** (`103/164`) | Đạt phạm vi B12 | 12 KBA (`KBA-01`–`05` cốt lõi 14 ca chạy lặp 5/5 ổn định 100% + `KBA-06`–`12` mở rộng 89 ca; lượt quét full 103 ca đạt `83/103` Passed, bắt đúng 9 lỗi sản phẩm thật). |
@@ -48,7 +48,7 @@ nguoi_ra_soat:
 |---|---:|---:|---:|---:|---:|---:|---:|
 | **C1** (Tài khoản & phân quyền) | 25 | 0 | 2 | 1 | 0 | **3** | 0,120 |
 | **C2** (Sản phẩm, danh mục) | 11 | 0 | 2 | 1 | 0 | **3** | 0,273 |
-| **C3** (Giỏ hàng & đặt hàng) | 14 | 2 | 2 | 3 | 0 | **7** | **0,500** |
+| **C3** (Giỏ hàng & đặt hàng) | 14 | 2 | 2 | 3 | 0 | **7** | **0,lỗi xử lý hệ thống** |
 | **C4** (Voucher) | 8 | 0 | 1 | 1 | 0 | **2** | 0,250 |
 | **C5** (Vòng đời đơn hàng) | 18 | 1 | 2 | 0 | 1 | **4** | 0,222 |
 | **C6** (VIP & ưu đãi) | 9 | 1 | 2 | 1 | 0 | **4** | **0,444** |
@@ -66,7 +66,7 @@ nguoi_ra_soat:
 | **Bảng quyết định (Decision Table)** | **6** | Phát hiện các sai lệch tổ hợp điều kiện giá VIP, biến thể, phân quyền vai trò. |
 | **Lớp tương đương (EP)** | **5** | Phát hiện lỗi thiếu validate đầu vào khoảng trắng, số điện thoại, số âm. |
 | **Lớp tương đương và giá trị biên** | **4** | Phát hiện lỗi biên tồn kho `stock = 0/1`, biên phần trăm voucher `0/150`. |
-| **Giá trị biên (BVA)** | **3** | Phát hiện lỗi biên thời hạn VIP và ngưỡng hiệu năng `POST /checkout`. |
+| **Giá trị biên (BVA)** | **3** | Phát hiện lỗi biên thời hạn VIP và ngưỡng hiệu năng chức năng đặt hàng. |
 
 *(Lưu ý: Một Kịch bản có thể kết hợp nhiều kỹ thuật nên tổng số lượt lớn hơn 26 Bug.)*
 
@@ -76,13 +76,13 @@ nguoi_ra_soat:
 
 | Mã RR | Khoá Jira | Tên rủi ro | Điểm cũ (XS×TĐ) | Điểm mới (XS×TĐ) | Đề xuất trạng thái & căn cứ |
 |---|---|---|---|---|---|
-| `RR-01` | `OMNI-242` | Supabase gói Free tạm dừng dự án | `10` (`2×5`) | **`5`** (`1×5`) | **Đã giảm nhẹ / Đóng** — Hệ thống vận hành xuyên suốt 164/164 ca L1 không bị pause. |
-| `RR-02` | `OMNI-243` | Lỡ chạy `seed_qa.sql` lên CSDL thật | `10` (`2×5`) | **`5`** (`1×5`) | **Đã kiểm soát** — Cả nhóm tuân thủ không reset trên DB dùng chung, dùng tiền tố `TEST_` (0 ca Bị chặn sau khi chạy lại `TC-701`, `702` trên đơn mới `#29`). |
+| `RR-01` | `OMNI-242` | cơ sở dữ liệu gói Free tạm dừng dự án | `10` (`2×5`) | **`5`** (`1×5`) | **Đã giảm nhẹ / Đóng** — Hệ thống vận hành xuyên suốt 164/164 ca L1 không bị pause. |
+| `RR-02` | `OMNI-243` | Lỡ chạy lên CSDL thật | `10` (`2×5`) | **`5`** (`1×5`) | **Đã kiểm soát** — Cả nhóm tuân thủ không reset trên DB dùng chung, dùng tiền tố `TEST_` (0 ca Bị chặn sau khi chạy lại `TC-701`, `702` trên đơn mới `#29`). |
 | `RR-03` | `OMNI-244` | Người viết mã tự kiểm phần mình | `12` (`4×3`) | **`3`** (`1×3`) | **Đã đóng** — Toàn bộ 164 ca đã phân công chạy chéo theo `DOC-04`. |
 | `RR-04` | `OMNI-245` | Kịch bản Selenium dễ vỡ vì giao diện ít `id` | `12` (`4×3`) | **`3`** (`1×3`) | **Đã đóng** — Áp dụng đủ 10/10 quy tắc POM (`B12d`), 5/5 KBA chạy lặp 5 lần đạt ổn định 100%. |
 | `RR-05` | `OMNI-246` | Hình thức nộp bài chỉ bằng Jira | `8` (`2×4`) | **`4`** (`1×4`) | **Đã giảm nhẹ** — Toàn bộ sản phẩm (`DOC-00`–`05`, 751 work items) và AIO Tests (`OMNI-CY-4`, `OMNI-CY-5`) đã đồng bộ trên Jira `OMNI`. |
 | `RR-06` | `OMNI-247` | Thiếu thời gian | `16` (`4×4`) | **`4`** (`1×4`) | **Đã đóng** — Hoàn tất 100% B10 (164/164 ca), B11 (26/26 Bug `CONFIRMED`), B12 trước hạn nộp 20/12. |
-| `RR-07` | `OMNI-248` | Giới hạn của gói Jira Free | `9` (`3×3`) | **`3`** (`1×3`) | **Đã đóng** — Đã bổ sung dùng song song AIO Tests (`G0.8`) và script đồng bộ API để có đủ báo cáo. |
+| `RR-07` | `OMNI-248` | Giới hạn của gói Jira Free | `9` (`3×3`) | **`3`** (`1×3`) | **Đã đóng** — Đã bổ sung dùng song song AIO Tests (`G0.8`) và script đồng bộ dịch vụ hệ thống để có đủ báo cáo. |
 | `RR-08` | `OMNI-249` | Đặc tả chưa đủ trước khi viết ca | `12` (`4×3`) | **`3`** (`1×3`) | **Đã đóng** — 94 YC & 126 AC đã được rà soát, phủ 100% bởi 164 TC; 3 YC `Phỏng đoán` cuối cùng đã nâng lên `Đã kiểm chứng`. |
 
 ---
