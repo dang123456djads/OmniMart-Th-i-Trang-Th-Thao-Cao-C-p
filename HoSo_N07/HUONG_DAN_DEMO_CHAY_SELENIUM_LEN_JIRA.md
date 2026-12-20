@@ -110,9 +110,18 @@ $env:HEADLESS = "0"
 ```
 *(Thay `c4` bằng `c1`..`c7` hoặc `kba01`..`kba05` theo danh sách marker trong `pytest.ini`.)*
 
-### Đầu ra tự động sau khi chạy xong
+### Đầu ra tự động sau khi chạy xong & Xem báo cáo HTML ngay lập tức
 1. **File JUnit XML:** `HoSo_N07/kichban_tu_dong/selenium/bao_cao/ket_qua_full_103.xml` (chứa tên từng ca, trạng thái Pass/Fail, thời gian chạy từng ca theo giây, log lỗi chi tiết).
 2. **Ảnh chụp màn hình tự động (nếu có ca Failed):** `HoSo_N07/kichban_tu_dong/selenium/bao_cao/anh_loi/*.png`.
+3. **Xuất & tự động mở báo cáo HTML trực quan (kèm bảng Automation Coverage theo cụm C1–C7):**
+```powershell
+# Nếu vừa chạy toàn bộ 103 ca:
+.\.venv\Scripts\python tools/xuat_html.py --xml bao_cao/ket_qua_full_103.xml --open
+
+# Nếu vừa chạy 14 ca cốt lõi (-m core):
+.\.venv\Scripts\python tools/xuat_html.py --xml bao_cao/ket_qua_demo_core.xml --open
+```
+*(Lệnh mất chưa tới 1 giây, tự xuất file `.html` mới nhất và bật ngay trên trình duyệt để chiếu cho cô xem!)*
 
 ---
 
