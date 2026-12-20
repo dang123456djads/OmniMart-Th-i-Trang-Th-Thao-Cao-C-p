@@ -231,3 +231,11 @@
 | 2026-12-20 09:00:30 | Trương Nguyễn Chí Nguyên | Sửa (DOC-05 tự động hoá 62,80%) | DOC-05 | OMNI-811 | Thành công |
 | 2026-12-20 09:00:30 | Trương Nguyễn Chí Nguyên | Sửa (DOC-07 tự động hoá 62,80%) | DOC-07 | OMNI-813 | Thành công |
 | 2026-12-20 09:10:32 | Trương Nguyễn Chí Nguyên | Sửa (DOC-07 bổ sung bảng 103 Auto/61 Manual & chiến lược L1/L2) | DOC-07 | OMNI-813 | Thành công |
+
+## 2026-12-20 09:27:00 – Đặng Hải Đăng – J-PUSH B16 đính kèm coverage_lcov.zip & tạo DOC-08 (space OMNI)
+- 2026-12-20 09:27:02 | Đặng Hải Đăng | đính kèm | coverage_lcov.zip | OMNI-605 | HTTP 200
+- 2026-12-20 09:27:03 | Đặng Hải Đăng | đính kèm | coverage_lcov.zip | OMNI-606 | HTTP 200
+- 2026-12-20 09:27:05 | Đặng Hải Đăng | đính kèm | coverage_lcov.zip | OMNI-607 | HTTP 200
+- 2026-12-20 09:27:07 | Đặng Hải Đăng | đính kèm | coverage_lcov.zip | OMNI-608 | HTTP 200
+- 2026-12-20 09:27:08 | Đặng Hải Đăng | đính kèm | coverage_lcov.zip | OMNI-609 | HTTP 200
+- 2026-12-20 09:27:28 | Đặng Hải Đăng | tạo (Tài liệu) | DOC-08 | OMNI-821 | OK (Loại tài liệu = Danh mục kiểm tra)
