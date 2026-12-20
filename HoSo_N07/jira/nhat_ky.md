@@ -165,3 +165,45 @@
 | 2026-12-20 07:57:28 | Nguyễn Phan Anh | Cập nhật Rủi ro (Điểm=3) | RR-07 | OMNI-248 | Thành công |
 | 2026-12-20 07:57:30 | Nguyễn Phan Anh | Cập nhật Rủi ro (Điểm=3) | RR-08 | OMNI-249 | Thành công |
 | 2026-12-20 08:00:59 | Trương Nguyễn Chí Nguyên | Tạo (Tài liệu) | DOC-06 | OMNI-812 | Thành công |
+| 2026-12-20 08:26:46 | Trương Nguyễn Chí Nguyên | Cập nhật Assignee (-> Chí Nguyên) | — | OMNI-771 | Thành công |
+| 2026-12-20 08:26:47 | Trương Nguyễn Chí Nguyên | Cập nhật Assignee (-> Chí Nguyên) | — | OMNI-772 | Thành công |
+| 2026-12-20 08:26:49 | Trương Nguyễn Chí Nguyên | Cập nhật Assignee (-> Chí Nguyên) | — | OMNI-773 | Thành công |
+| 2026-12-20 08:26:51 | Trương Nguyễn Chí Nguyên | Cập nhật Assignee (-> Chí Nguyên) | — | OMNI-774 | Thành công |
+| 2026-12-20 08:26:53 | Trương Nguyễn Chí Nguyên | Cập nhật Assignee (-> Chí Nguyên) | — | OMNI-775 | Thành công |
+| 2026-12-20 08:26:55 | Trương Nguyễn Chí Nguyên | Cập nhật Assignee (-> Chí Nguyên) | — | OMNI-776 | Thành công |
+| 2026-12-20 08:26:58 | Trương Nguyễn Chí Nguyên | Cập nhật Assignee (-> Chí Nguyên) | — | OMNI-777 | Thành công |
+| 2026-12-20 08:27:00 | Trương Nguyễn Chí Nguyên | Cập nhật Assignee (-> Chí Nguyên) | — | OMNI-778 | Thành công |
+| 2026-12-20 08:27:02 | Trương Nguyễn Chí Nguyên | Cập nhật Assignee (-> Chí Nguyên) | — | OMNI-779 | Thành công |
+| 2026-12-20 08:27:04 | Trương Nguyễn Chí Nguyên | Cập nhật Assignee (-> Chí Nguyên) | — | OMNI-780 | Thành công |
+| 2026-12-20 08:27:05 | Trương Nguyễn Chí Nguyên | Cập nhật Assignee (-> Chí Nguyên) | — | OMNI-781 | Thành công |
+| 2026-12-20 08:27:07 | Trương Nguyễn Chí Nguyên | Cập nhật Assignee (-> Chí Nguyên) | — | OMNI-782 | Thành công |
+| 2026-12-20 08:27:09 | Trương Nguyễn Chí Nguyên | Cập nhật Assignee (-> Chí Nguyên) | — | OMNI-783 | Thành công |
+| 2026-12-20 08:27:11 | Trương Nguyễn Chí Nguyên | Cập nhật Assignee (-> Chí Nguyên) | — | OMNI-784 | Thành công |
+| 2026-12-20 08:27:12 | Trương Nguyễn Chí Nguyên | Cập nhật Assignee (-> Chí Nguyên) | — | OMNI-785 | Thành công |
+| 2026-12-20 08:27:14 | Trương Nguyễn Chí Nguyên | Cập nhật Assignee (-> Chí Nguyên) | — | OMNI-786 | Thành công |
+| 2026-12-20 08:27:16 | Trương Nguyễn Chí Nguyên | Cập nhật Assignee (-> Chí Nguyên) | — | OMNI-787 | Thành công |
+| 2026-12-20 08:27:18 | Trương Nguyễn Chí Nguyên | Cập nhật Assignee (-> Chí Nguyên) | — | OMNI-788 | Thành công |
+| 2026-12-20 08:27:20 | Trương Nguyễn Chí Nguyên | Cập nhật Assignee (-> Chí Nguyên) | — | OMNI-789 | Thành công |
+| 2026-12-20 08:27:21 | Trương Nguyễn Chí Nguyên | Cập nhật Assignee (-> Chí Nguyên) | — | OMNI-790 | Thành công |
+| 2026-12-20 08:27:23 | Trương Nguyễn Chí Nguyên | Cập nhật Assignee (-> Chí Nguyên) | — | OMNI-791 | Thành công |
+| 2026-12-20 08:27:25 | Trương Nguyễn Chí Nguyên | Cập nhật Assignee (-> Chí Nguyên) | — | OMNI-792 | Thành công |
+| 2026-12-20 08:27:27 | Trương Nguyễn Chí Nguyên | Cập nhật Assignee (-> Chí Nguyên) | — | OMNI-793 | Thành công |
+| 2026-12-20 08:27:29 | Trương Nguyễn Chí Nguyên | Cập nhật Assignee (-> Chí Nguyên) | — | OMNI-794 | Thành công |
+| 2026-12-20 08:27:30 | Trương Nguyễn Chí Nguyên | Cập nhật Assignee (-> Chí Nguyên) | — | OMNI-795 | Thành công |
+| 2026-12-20 08:27:32 | Trương Nguyễn Chí Nguyên | Cập nhật Assignee (-> Chí Nguyên) | — | OMNI-796 | Thành công |
+| 2026-12-20 08:27:34 | Trương Nguyễn Chí Nguyên | Cập nhật Assignee (-> Chí Nguyên) | — | OMNI-797 | Thành công |
+| 2026-12-20 08:27:36 | Trương Nguyễn Chí Nguyên | Cập nhật Assignee (-> Chí Nguyên) | — | OMNI-798 | Thành công |
+| 2026-12-20 08:27:38 | Trương Nguyễn Chí Nguyên | Cập nhật Assignee (-> Chí Nguyên) | — | OMNI-799 | Thành công |
+| 2026-12-20 08:27:39 | Trương Nguyễn Chí Nguyên | Cập nhật Assignee (-> Chí Nguyên) | — | OMNI-800 | Thành công |
+| 2026-12-20 08:27:41 | Trương Nguyễn Chí Nguyên | Cập nhật Assignee (-> Chí Nguyên) | — | OMNI-801 | Thành công |
+| 2026-12-20 08:27:43 | Trương Nguyễn Chí Nguyên | Cập nhật Assignee (-> Chí Nguyên) | — | OMNI-802 | Thành công |
+| 2026-12-20 08:27:45 | Trương Nguyễn Chí Nguyên | Cập nhật Assignee (-> Chí Nguyên) | — | OMNI-803 | Thành công |
+| 2026-12-20 08:27:47 | Trương Nguyễn Chí Nguyên | Cập nhật Assignee (-> Chí Nguyên) | — | OMNI-804 | Thành công |
+| 2026-12-20 08:27:49 | Trương Nguyễn Chí Nguyên | Cập nhật Assignee (-> Chí Nguyên) | — | OMNI-805 | Thành công |
+| 2026-12-20 08:27:51 | Trương Nguyễn Chí Nguyên | Cập nhật Assignee (-> Chí Nguyên) | — | OMNI-806 | Thành công |
+| 2026-12-20 08:27:52 | Trương Nguyễn Chí Nguyên | Cập nhật Assignee (-> Chí Nguyên) | — | OMNI-807 | Thành công |
+| 2026-12-20 08:27:54 | Trương Nguyễn Chí Nguyên | Cập nhật Assignee (-> Chí Nguyên) | — | OMNI-808 | Thành công |
+| 2026-12-20 08:27:57 | Trương Nguyễn Chí Nguyên | Cập nhật Assignee (-> Chí Nguyên) | — | OMNI-809 | Thành công |
+| 2026-12-20 08:28:00 | Trương Nguyễn Chí Nguyên | Cập nhật Assignee (-> Chí Nguyên) | — | OMNI-810 | Thành công |
+| 2026-12-20 08:28:02 | Trương Nguyễn Chí Nguyên | Cập nhật Assignee (-> Chí Nguyên) | — | OMNI-811 | Thành công |
+| 2026-12-20 08:29:55 | Trương Nguyễn Chí Nguyên | Tạo (Tài liệu) | DOC-07 | OMNI-813 | Thành công |
