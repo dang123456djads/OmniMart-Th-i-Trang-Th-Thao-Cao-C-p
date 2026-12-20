@@ -239,3 +239,4 @@
 - 2026-12-20 09:27:07 | Đặng Hải Đăng | đính kèm | coverage_lcov.zip | OMNI-608 | HTTP 200
 - 2026-12-20 09:27:08 | Đặng Hải Đăng | đính kèm | coverage_lcov.zip | OMNI-609 | HTTP 200
 - 2026-12-20 09:27:28 | Đặng Hải Đăng | tạo (Tài liệu) | DOC-08 | OMNI-821 | OK (Loại tài liệu = Danh mục kiểm tra)
+- 2026-12-20 09:49:21 | Đặng Hải Đăng | sửa (Tài liệu) cập nhật D9 13/13 Đã đủ (Selenium -m core 14/14 từ .venv sạch) | DOC-08 | OMNI-821 | OK
