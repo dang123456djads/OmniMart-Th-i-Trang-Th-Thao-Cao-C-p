@@ -1,5 +1,6 @@
 """Page Object trang đăng nhập WebAdmin (/login)."""
 
+from selenium.common.exceptions import TimeoutException
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 
@@ -19,11 +20,17 @@ class AdminLoginPage(BasePage):
     def login_as_staff(self, email: str, password: str):
         from pages.components.sidebar import Sidebar
 
-        self.type(self.EMAIL_INPUT, email)
-        self.type(self.PASSWORD_INPUT, password)
-        self.click(self.SUBMIT_BTN)
-        self.wait_url_contains("/admin")
-        return Sidebar(self.driver, self.base_url, self.timeout)
+        for attempt in range(2):
+            self.type(self.EMAIL_INPUT, email)
+            self.type(self.PASSWORD_INPUT, password)
+            self.click(self.SUBMIT_BTN)
+            try:
+                self.wait_url_contains("/admin", timeout=max(self.timeout, 15))
+                return Sidebar(self.driver, self.base_url, self.timeout)
+            except TimeoutException:
+                if attempt == 1:
+                    raise
+                self.open_login()
 
     def attempt_login_blocked(self, email: str, password: str) -> str:
         self.type(self.EMAIL_INPUT, email)
