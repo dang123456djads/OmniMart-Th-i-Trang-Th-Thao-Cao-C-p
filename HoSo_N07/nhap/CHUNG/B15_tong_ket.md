@@ -148,10 +148,29 @@ Tất cả **26/26 Bug hợp lệ** hiện đều ở trạng thái **`CONFIRMED
 
 ---
 
-## 11. Đánh giá công cụ tự động
+## 11. Đánh giá công cụ tự động & Phân tích phạm vi Tự động hoá (103 Auto / 61 Manual)
 
 - **Kiểm thử hộp trắng (`Jest + Supertest`, B7):** Chạy nhanh, ổn định, đo phủ nhánh đạt **`99,69%`** trên 5 hàm (`WB-F01`–`05`), phát hiện sớm các lỗ hổng logic cốt lõi (`H-01`, `H-02`, `H-03`, `H-05`, `H-06`, `H-08`, `H-16`).
-- **Kiểm thử E2E (`Selenium WebDriver Python + pytest + POM`, B12):** Tuân thủ `10/10` quy tắc Page Object Model (`B12d`), `5/5` KBA (14 ca cốt lõi) chạy lặp **5/5 lần đạt ổn định 100%** (thời gian `13,43s`–`51,69s`/KBA, `0` kịch bản flaky), đã import JUnit XML vào **AIO Tests Cycle `OMNI-CY-5`** (`14/14 Passed`, `2m 9s`).
+- **Kiểm thử E2E (`Selenium WebDriver Python + pytest + POM`, B12):** Tuân thủ `10/10` quy tắc Page Object Model (`B12d`), bao phủ trọn vẹn **`103 / 164` ca (`62,80%`)** gồm 5 KBA cốt lõi (`OMNI-758`–`762`, 14 ca chạy lặp 5/5 lần đạt ổn định 100%) và 7 KBA mở rộng (`OMNI-814`–`820`, 89 ca; lượt quét full 103 ca đạt `83/103` Passed trong `13m 08s`, bắt đúng 9 lỗi sản phẩm thật).
+
+### Bảng phân tích phạm vi tự động hoá theo cụm (164 TC trên Jira `OMNI`)
+
+| Cụm | Tổng TC | Tự động hoá được (`Có` – Selenium) | Thủ công / API (`Không`) | Bộ KBA tương ứng trên Jira |
+|---|---:|---:|---:|---|
+| **C1** | 39 | **23** | 16 | `KBA-01` (`OMNI-758`), `KBA-06` (`OMNI-814`) |
+| **C2** | 18 | **15** | 3 | `KBA-02` (`OMNI-759`), `KBA-07` (`OMNI-815`) |
+| **C3** | 25 | **14** | 11 | `KBA-03` (`OMNI-760`), `KBA-08` (`OMNI-816`) |
+| **C4** | 20 | **15** | 5 | `KBA-04` (`OMNI-761`), `KBA-09` (`OMNI-817`) |
+| **C5** | 31 | **17** | 14 | `KBA-05` (`OMNI-762`), `KBA-10` (`OMNI-818`) |
+| **C6** | 15 | **12** | 3 | `KBA-11` (`OMNI-819`) |
+| **C7** | 15 | **7** | 8 | `KBA-12` (`OMNI-820`) |
+| **CHUNG** | 1 (`TC-000`) | **0** | 1 | — |
+| **Tổng cộng** | **164** | **103 (`62,80%`)** | **61 (`37,20%`)** | **12 KBA (`OMNI-758`–`762`, `814`–`820`) · Cycle `OMNI-CY-5`** |
+
+- **Lý do 61 ca (`37,20%`) giữ ở nhóm thủ công / API:** Gồm `TC-000` (smoke môi trường) và 60 ca gọi API trực tiếp bằng PowerShell, giả mạo payload/IDOR, kiểm tra phản hồi JSON thô (như lộ `password` hash), upload tệp hoặc đo hiệu năng — không phù hợp chạy qua Selenium UI.
+- **Chiến lược phân tầng L1 (Baseline) và L2+ (Hồi quy):**
+  - **Lượt L1 (`OMNI-CY-4`):** Chạy thủ công đầy đủ **`164 / 164` ca** để thiết lập mốc cơ sở (*baseline*), quan sát trực quan UI/UX/toast ngoài kịch bản, thu thập đầy đủ ảnh bằng chứng cho `26` Bug và làm chuẩn đối chiếu (*test oracle*) cho bộ Selenium.
+  - **Từ lượt hồi quy L2 trở đi (sau khi dev sửa lỗi):** Áp dụng tách phạm vi — chạy tự động **`103` ca UI bằng Selenium (`OMNI-CY-5`)** và chỉ chạy tay **`61` ca API/đặc thù** (cùng xác minh lại các Bug đã sửa), giúp **giảm `62,80%` công sức kiểm thử hồi quy** mà vẫn giữ nguyên độ phủ `100%`.
 
 ---
 

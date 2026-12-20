@@ -230,3 +230,4 @@
 | 2026-12-20 09:00:24 | Trương Nguyễn Chí Nguyên | Liên kết 7 TC (relates to) | KBA-12 | OMNI-820 | Thành công |
 | 2026-12-20 09:00:30 | Trương Nguyễn Chí Nguyên | Sửa (DOC-05 tự động hoá 62,80%) | DOC-05 | OMNI-811 | Thành công |
 | 2026-12-20 09:00:30 | Trương Nguyễn Chí Nguyên | Sửa (DOC-07 tự động hoá 62,80%) | DOC-07 | OMNI-813 | Thành công |
+| 2026-12-20 09:10:32 | Trương Nguyễn Chí Nguyên | Sửa (DOC-07 bổ sung bảng 103 Auto/61 Manual & chiến lược L1/L2) | DOC-07 | OMNI-813 | Thành công |
