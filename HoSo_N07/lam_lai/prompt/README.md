@@ -19,9 +19,9 @@ Bản nháp đã viết xong, chưa chạy ca nào và chưa đưa gì lên Jira
 | Tệp | Nội dung |
 |---|---|
 | `01_prompt_manual_test.md` | Quy tắc viết, mẫu, dữ liệu mẫu |
-| `02_yeu_cau.md` | 23 User Story, 52 yêu cầu, 6 câu hỏi cần chốt |
-| `03_test_case_<Tên>.md` | 79 ca, chia theo người |
-| `04_bug.md` | 25 bug dự kiến, phải chạy lại mới được dùng |
+| `02_yeu_cau.md` | 23 User Story, 53 yêu cầu, 6 câu hỏi cần chốt |
+| `03_test_case_<Tên>.md` | 121 ca, chia theo người |
+| `04_bug.md` | 23 bug dự kiến, phải chạy lại mới được dùng |
 | `chay/` | Phiếu chạy, bug đã xác nhận, danh sách mã Jira của từng người |
 | `anh/` | Ảnh chụp khi chạy |
 
@@ -29,11 +29,11 @@ Bản nháp đã viết xong, chưa chạy ca nào và chưa đưa gì lên Jira
 
 | Người | Tên trong tệp | Cụm | Số ca | Bug cần thử lại | Rà soát bài của | Việc thêm |
 |---|---|---|---|---|---|---|
-| Đặng Hải Đăng | `Dang` | C5 | 14 | 17 đến 21 | Trường | M0, M6, M9 |
-| Lê Quang Trường | `Truong` | C1 | 18 | 01 đến 08, 25 | Quân | M8, xác nhận bug |
-| Hà Doãn Quân | `Quan` | C2, C4 | 16 | 09 đến 12 | Nguyên | |
-| Trương Nguyễn Chí Nguyên | `Nguyen` | C3 | 16 | 13 đến 16 | Phan Anh | |
-| Nguyễn Phan Anh | `Phan_Anh` | C6, C7 | 15 | 22 đến 24 | Đăng | |
+| Đặng Hải Đăng | `Dang` | C5 | 22 | 17 đến 21 | Trường | M0, M6, M9 |
+| Lê Quang Trường | `Truong` | C1 | 28 | 01 đến 08, 25 | Quân | M8, xác nhận bug |
+| Hà Doãn Quân | `Quan` | C2, C4 | 28 | 09 và 12 | Nguyên | |
+| Trương Nguyễn Chí Nguyên | `Nguyen` | C3 | 20 | 13 đến 16 | Phan Anh | |
+| Nguyễn Phan Anh | `Phan_Anh` | C6, C7 | 23 | 22 đến 24 | Đăng | |
 
 ## 4. Lộ trình
 
@@ -50,7 +50,7 @@ Bản nháp đã viết xong, chưa chạy ca nào và chưa đưa gì lên Jira
 | M8 | `M8_tong_ket.md` | Trường | Sau khi cả nhóm xong M7 | Báo cáo tổng kết có trên Jira |
 | M9 | `M9_kiem_tra_cuoi.md` | Đăng | Sau M8 | Không còn lỗi phải sửa, gửi link cho cô |
 
-Mỗi người cần khoảng 3 đến 5 giờ, lâu nhất là chạy tay ở M3 (5 đến 10 phút một ca).
+Mỗi người có 20 đến 28 ca, cần khoảng 4 đến 6 giờ, lâu nhất là chạy tay ở M3 (5 đến 10 phút một ca).
 
 Cô chưa chốt hạn. Nếu nộp tối 26/12 thì chia như sau:
 
@@ -125,7 +125,7 @@ trang_thai: NHAP
 
 - Chỉ sửa tệp có tên mình. Trong `02_yeu_cau.md` chỉ sửa cụm của mình. Không ai sửa `04_bug.md`, bug thật viết vào `chay/bug_<Tên>.md`.
 - Nếu nhiều người đang dùng chung một cơ sở dữ liệu thì hẹn giờ, mỗi lúc một người chạy. Người này nạp lại dữ liệu mẫu là mất dữ liệu của người kia. Tốt nhất mỗi người một cơ sở dữ liệu riêng, theo mục G0.3 của sổ tay cũ.
-- Bug mới, không có trong 25 bug dự kiến, lấy số theo dải: Trường 31 đến 39, Quân 41 đến 49, Nguyên 51 đến 59, Đăng 61 đến 69, Phan Anh 71 đến 79.
+- Bug mới, không có trong 23 bug dự kiến, lấy số theo dải: Trường 31 đến 39, Quân 41 đến 49, Nguyên 51 đến 59, Đăng 61 đến 69, Phan Anh 71 đến 79.
 
 ## 8. M0, chuẩn bị
 

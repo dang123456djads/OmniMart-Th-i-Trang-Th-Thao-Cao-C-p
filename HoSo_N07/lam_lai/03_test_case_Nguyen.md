@@ -7,7 +7,7 @@ trang_thai: NHAP
 
 # Test case của Trương Nguyễn Chí Nguyên
 
-Có 16 ca. Trước khi chạy, mở hệ thống, nạp lại dữ liệu mẫu và xoá sản phẩm còn trong giỏ. Mọi tài khoản mẫu có mật khẩu 123456. Trang bán hàng ở http://localhost:5174, trang quản trị ở http://localhost:5173.
+Có 20 ca. Trước khi chạy, mở hệ thống, nạp lại dữ liệu mẫu và xoá sản phẩm còn trong giỏ. Mọi tài khoản mẫu có mật khẩu 123456. Trang bán hàng ở http://localhost:5174, trang quản trị ở http://localhost:5173.
 
 ## [TC-301] Thêm hai size của cùng một sản phẩm vào giỏ
 
@@ -59,7 +59,7 @@ Tạm tính 900.000₫.
 
 Hai người dùng chung một máy. Người đăng nhập sau không được thấy hàng trong giỏ của người trước.
 
-Yêu cầu liên quan là YC-302. Ca có ưu tiên cao, thiết kế theo chuyển trạng thái.
+Yêu cầu liên quan là YC-302. Ca có ưu tiên trung bình, thiết kế theo chuyển trạng thái.
 
 ### Chuẩn bị
 
@@ -79,9 +79,9 @@ Tài khoản thứ hai noaddress@gmail.com với mật khẩu 123456.
 
 Ở bước 3, giỏ hàng trống, không có sản phẩm của customer@gmail.com.
 
-## [TC-304] Khách chưa đăng nhập không mua hàng và không thanh toán được
+## [TC-304] Khách chưa đăng nhập bấm mua hàng thì được yêu cầu đăng nhập
 
-Khách chưa đăng nhập muốn mua hàng hoặc mở thẳng trang thanh toán. Hệ thống phải yêu cầu đăng nhập trước.
+Khách chưa đăng nhập xem sản phẩm rồi bấm mua. Hệ thống phải yêu cầu đăng nhập trước.
 
 Yêu cầu liên quan là YC-303. Ca có ưu tiên cao, thiết kế theo phân quyền.
 
@@ -97,11 +97,10 @@ Sản phẩm [QA] Tồn kho & biến thể.
 
 1. Mở sản phẩm, bấm Đăng nhập để mua hàng.
 2. Đóng thông báo, xem trang hiện ra.
-3. Gõ vào thanh địa chỉ http://localhost:5174/checkout.
 
 ### Kết quả mong đợi
 
-Ở bước 1, trang báo cần đăng nhập để mua hàng. Ở bước 2, chuyển tới trang đăng nhập. Ở bước 3, cũng bị chuyển tới trang đăng nhập.
+Ở bước 1, trang báo cần đăng nhập để mua hàng. Ở bước 2, chuyển tới trang đăng nhập.
 
 ## [TC-305] Trang thanh toán chọn sẵn địa chỉ mặc định và đổi được địa chỉ
 
@@ -158,7 +157,7 @@ Yêu cầu liên quan là YC-305. Ca có ưu tiên cao, thiết kế theo lớp 
 
 ### Chuẩn bị
 
-Đã đăng nhập bằng noaddress@gmail.com, đang ở trang thanh toán.
+Đã đăng nhập bằng noaddress@gmail.com. Giỏ có 1 sản phẩm, đang ở trang thanh toán.
 
 ### Dữ liệu
 
@@ -181,7 +180,7 @@ Yêu cầu liên quan là YC-305. Ca có ưu tiên cao, thiết kế theo lớp 
 
 ### Chuẩn bị
 
-Đã đăng nhập bằng noaddress@gmail.com, đang ở trang thanh toán.
+Đã đăng nhập bằng noaddress@gmail.com. Giỏ có 1 sản phẩm, đang ở trang thanh toán.
 
 ### Dữ liệu
 
@@ -196,19 +195,19 @@ Họ tên Nguyễn Văn B, số điện thoại abc, địa chỉ 200 Cầu Gi�
 
 Ở bước 2, trang báo số điện thoại không hợp lệ, không có địa chỉ mới trong danh sách.
 
-## [TC-309] Phí vận chuyển đúng ở ba mức quanh 500.000₫
+## [TC-309] Đơn ngay dưới 500.000₫ thì tính phí vận chuyển 30.000₫
 
-Đơn từ 500.000₫ được miễn phí vận chuyển, dưới mức đó thì tính 30.000₫. Ca này thử ba mức tiền ngay dưới, bằng và ngay trên 500.000₫.
+Đơn từ 500.000₫ được miễn phí vận chuyển, dưới mức đó thì tính 30.000₫. Ca này thử đơn 499.999₫.
 
 Yêu cầu liên quan là YC-306 và YC-307. Ca có ưu tiên cao, thiết kế theo giá trị biên.
 
 ### Chuẩn bị
 
-Đã đăng nhập bằng customer@gmail.com. Giỏ hàng trống trước mỗi lần chạy.
+Đã đăng nhập bằng customer@gmail.com. Giỏ hàng trống.
 
 ### Dữ liệu
 
-Lần 1 dùng [QA] Biên ship 499.999. Lần 2 dùng [QA] Biên ship 500.000. Lần 3 dùng [QA] Biên ship 500.001.
+[QA] Biên ship 499.999, giá 499.999₫, số lượng 1.
 
 ### Các bước
 
@@ -218,7 +217,7 @@ Lần 1 dùng [QA] Biên ship 499.999. Lần 2 dùng [QA] Biên ship 500.000. L�
 
 ### Kết quả mong đợi
 
-Ở lần 1, phí 30.000₫, tổng 529.999₫. Ở lần 2, miễn phí vận chuyển, tổng 500.000₫. Ở lần 3, miễn phí vận chuyển, tổng 500.001₫. Cả ba lần, tổng tiền ở trang Đơn hàng bằng tổng ở trang thanh toán.
+Ở bước 2, phí vận chuyển là 30.000₫, tổng 529.999₫. Ở bước 3, đơn mới cũng có tổng 529.999₫.
 
 ## [TC-310] Đặt hàng chuyển khoản, chi tiết đơn hiện đúng thông tin đã chọn
 
@@ -361,6 +360,99 @@ Vừa nạp lại dữ liệu mẫu. Giỏ hàng trống. Trang bán hàng đăn
 ### Kết quả mong đợi
 
 Ở bước 1, size L còn 100. Ở bước 2, đặt hàng thành công. Ở bước 3, size L còn 99.
+
+## [TC-316] Phí vận chuyển ở giỏ hàng khớp với trang thanh toán
+
+Khách xem phí vận chuyển ở giỏ hàng trước khi thanh toán. Số này phải giống ở trang thanh toán để khách không bị bất ngờ.
+
+Yêu cầu liên quan là YC-306 và YC-307. Ca có ưu tiên cao, thiết kế theo luồng chính.
+
+### Chuẩn bị
+
+Đã đăng nhập bằng customer@gmail.com, giỏ hàng trống.
+
+### Dữ liệu
+
+[QA] Tồn kho & biến thể size L, giá 300.000₫.
+
+### Các bước
+
+1. Thêm 1 sản phẩm vào giỏ, mở giỏ hàng, đọc phí vận chuyển và tổng cộng.
+2. Bấm Thanh toán ngay, đọc phí vận chuyển và tổng thanh toán.
+
+### Kết quả mong đợi
+
+Ở bước 1 và bước 2, phí vận chuyển đều là 30.000₫, tổng đều là 330.000₫.
+
+## [TC-317] Khách chưa đăng nhập không mở được trang thanh toán
+
+Khách chưa đăng nhập gõ thẳng đường dẫn trang thanh toán. Hệ thống phải yêu cầu đăng nhập trước.
+
+Yêu cầu liên quan là YC-303. Ca có ưu tiên cao, thiết kế theo phân quyền.
+
+### Chuẩn bị
+
+Chưa đăng nhập.
+
+### Dữ liệu
+
+Đường dẫn trang thanh toán là http://localhost:5174/checkout.
+
+### Các bước
+
+1. Gõ đường dẫn trên vào thanh địa chỉ.
+
+### Kết quả mong đợi
+
+Chuyển tới trang đăng nhập, không thấy trang thanh toán.
+
+## [TC-318] Đơn đúng 500.000₫ thì được miễn phí vận chuyển
+
+Đơn từ 500.000₫ được miễn phí vận chuyển, dưới mức đó thì tính 30.000₫. Ca này thử đơn 500.000₫.
+
+Yêu cầu liên quan là YC-306 và YC-307. Ca có ưu tiên cao, thiết kế theo giá trị biên.
+
+### Chuẩn bị
+
+Đã đăng nhập bằng customer@gmail.com. Giỏ hàng trống.
+
+### Dữ liệu
+
+[QA] Biên ship 500.000, giá 500.000₫, số lượng 1.
+
+### Các bước
+
+1. Thêm 1 sản phẩm theo dữ liệu vào giỏ, mở trang thanh toán từ giỏ hàng.
+2. Đọc phí vận chuyển và tổng thanh toán.
+3. Chọn COD, bấm Xác nhận Đặt hàng, đọc tổng tiền của đơn mới ở trang Đơn hàng.
+
+### Kết quả mong đợi
+
+Ở bước 2, miễn phí vận chuyển, tổng 500.000₫. Ở bước 3, đơn mới cũng có tổng 500.000₫.
+
+## [TC-319] Đơn ngay trên 500.000₫ thì được miễn phí vận chuyển
+
+Đơn từ 500.000₫ được miễn phí vận chuyển, dưới mức đó thì tính 30.000₫. Ca này thử đơn 500.001₫.
+
+Yêu cầu liên quan là YC-306 và YC-307. Ca có ưu tiên cao, thiết kế theo giá trị biên.
+
+### Chuẩn bị
+
+Đã đăng nhập bằng customer@gmail.com. Giỏ hàng trống.
+
+### Dữ liệu
+
+[QA] Biên ship 500.001, giá 500.001₫, số lượng 1.
+
+### Các bước
+
+1. Thêm 1 sản phẩm theo dữ liệu vào giỏ, mở trang thanh toán từ giỏ hàng.
+2. Đọc phí vận chuyển và tổng thanh toán.
+3. Chọn COD, bấm Xác nhận Đặt hàng, đọc tổng tiền của đơn mới ở trang Đơn hàng.
+
+### Kết quả mong đợi
+
+Ở bước 2, miễn phí vận chuyển, tổng 500.001₫. Ở bước 3, đơn mới cũng có tổng 500.001₫.
 
 ## [TC-804] Luồng mã giảm giá: admin tạo mã, khách dùng mã, admin xoá mã
 

@@ -38,7 +38,7 @@ Nội dung đầy đủ ở cuối tệp `02_yeu_cau.md`. Đồng ý với đề
 |---|---|---|---|
 | NV-01 | Mật khẩu tối thiểu 6 ký tự | CHƯA CHỐT | TC-103, BUG-02 |
 | NV-02 | Mỗi tài khoản một giỏ hàng riêng | CHƯA CHỐT | TC-303, BUG-13 |
-| NV-03 | Nhân viên vào trang không thuộc vai mình thì bị chặn hoặc chuyển trang | CHƯA CHỐT | TC-208, TC-407, TC-708, BUG-11 |
 | NV-04 | Số điện thoại chỉ có chữ số, dài 10 số | CHƯA CHỐT | TC-108, TC-308 |
 | NV-05 | Chưa viết ca, để thành câu hỏi | CHƯA CHỐT | Chưa có ca |
-| NV-06 | Chỉ kiểm hai tổng tiền phải bằng nhau | CHƯA CHỐT | TC-605, BUG-23 |
+| NV-06 | Chỉ kiểm hai tổng tiền phải bằng nhau | CHƯA CHỐT | TC-611, BUG-23 |
+| NV-07 | Phí vận chuyển của VIP tính theo YC-306, chưa theo câu quảng cáo ở trang Hồ sơ | CHƯA CHỐT | TC-604, TC-605, TC-609, TC-610, TC-611, BUG-23 |

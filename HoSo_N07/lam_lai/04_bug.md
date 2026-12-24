@@ -1,6 +1,6 @@
 # Bug
 
-Có 25 bug dự kiến, chưa bug nào được chạy lại. Mỗi bug phải làm lại đúng các bước và chụp ảnh mới rồi mới đưa lên Jira. Nếu thấy khác thì sửa theo đúng những gì thấy. Không tái hiện được thì bỏ. Dòng ghi chú nội bộ ở đầu mỗi bug không đưa lên Jira.
+Có 23 bug dự kiến. BUG-10 và BUG-11 đã bỏ vì chạy lại thì hệ thống vẫn chặn đúng. Số của các bug còn lại giữ nguyên. AI còn gặp thêm 6 bug mới, ghi ở mục 5.2 của 05_kich_ban_chay.md. AI chạy thử ngày 24/12/2026 thấy lại đủ 23 bug, nhưng chưa ai trong nhóm tự chạy lại. Mỗi bug phải làm lại đúng các bước và chụp ảnh mới rồi mới đưa lên Jira. Nếu thấy khác thì sửa theo đúng những gì thấy. Không tái hiện được thì bỏ. Dòng ghi chú nội bộ ở đầu mỗi bug không đưa lên Jira.
 
 ## [BUG-01] Đăng ký được tài khoản với họ tên chỉ có khoảng trắng
 
@@ -58,7 +58,7 @@ Trang báo mật khẩu quá ngắn và không tạo tài khoản.
 
 > Ghi chú nội bộ. Lê Quang Trường chạy lại. Lần chạy cũ đã thấy lỗi này trên màn hình, cần chạy lại.
 
-Khách gõ email có chữ hoa thì không đăng nhập được, dù đó đúng là email của mình. Điện thoại hay tự viết hoa chữ đầu nên khách dễ gặp lỗi này.
+Khách gõ email có chữ hoa thì không đăng nhập được, dù đó đúng là email của mình.
 
 Mức độ trung bình. Bug được tìm thấy khi chạy TC-105, thuộc yêu cầu YC-103.
 
@@ -86,7 +86,7 @@ Vào được trang chủ, vì chữ hoa và chữ thường là cùng một ema
 
 Khi đăng nhập sai hoặc dùng tài khoản bị khoá, trang chỉ hiện một câu tiếng Anh khó hiểu. Khách không biết mình gõ sai mật khẩu hay tài khoản đã bị khoá.
 
-Mức độ thấp. Bug được tìm thấy khi chạy TC-106 và TC-107, thuộc yêu cầu YC-105.
+Mức độ thấp. Bug được tìm thấy khi chạy TC-106, TC-107 và TC-119, thuộc yêu cầu YC-105.
 
 ### Chuẩn bị
 
@@ -105,11 +105,11 @@ Cả hai lần trang chỉ hiện một câu tiếng Anh kỹ thuật, không n�
 
 Lần 1 báo email hoặc mật khẩu không đúng. Lần 2 báo tài khoản đã bị khoá.
 
-## [BUG-05] Lưu được số điện thoại là chữ trong hồ sơ
+## [BUG-05] Nhập số điện thoại là chữ trong hồ sơ vẫn báo cập nhật thành công
 
 > Ghi chú nội bộ. Lê Quang Trường chạy lại. Lần chạy cũ đã thấy lỗi này trên màn hình, cần chạy lại.
 
-Trong trang Hồ sơ, khách nhập chữ vào ô số điện thoại mà hệ thống vẫn lưu. Cửa hàng sẽ không gọi được cho khách khi cần.
+Trong trang Hồ sơ, khách nhập chữ vào ô số điện thoại mà trang vẫn báo cập nhật thành công. Khách không biết là mình nhập sai.
 
 Mức độ trung bình. Bug được tìm thấy khi chạy TC-108, thuộc yêu cầu YC-106.
 
@@ -125,7 +125,7 @@ Mức độ trung bình. Bug được tìm thấy khi chạy TC-108, thuộc yê
 
 ### Kết quả thực tế
 
-Trang báo "Cập nhật hồ sơ thành công!" và số điện thoại là abc.
+Trang báo "Cập nhật hồ sơ thành công!", không nhắc số điện thoại sai. Tải lại trang thì ô số điện thoại trống.
 
 ### Kết quả mong đợi
 
@@ -235,65 +235,13 @@ Cả hai lần đều thêm được, giỏ có 1 sản phẩm size S và 2 sả
 
 Không thêm được size S. Size M chỉ chọn được tối đa 1.
 
-## [BUG-10] Tạo sản phẩm giá âm chỉ báo lỗi chung, không nói giá sai
-
-> Ghi chú nội bộ. Hà Doãn Quân chạy lại. Lần chạy cũ ghi không rõ, chỉ dùng phần dưới nếu chạy ra đúng như vậy.
-
-Admin nhập giá âm khi tạo sản phẩm thì trang chỉ báo lỗi chung. Admin không biết phải sửa ô nào.
-
-Mức độ thấp. Bug được tìm thấy khi chạy TC-206, thuộc yêu cầu YC-205.
-
-### Chuẩn bị
-
-Đã đăng nhập trang quản trị bằng dang@gmail.com.
-
-### Các bước
-
-1. Mở Sản phẩm, bấm Thêm sản phẩm.
-2. Nhập tên TEST_SP_GIA_AM, giá -10000, danh mục Giày Sneaker.
-3. Bấm lưu.
-
-### Kết quả thực tế
-
-Chưa có, điền sau khi chạy.
-
-### Kết quả mong đợi
-
-Trang báo rõ giá phải là số không âm.
-
-## [BUG-11] CSKH và shipper mở được trang quản lý sản phẩm, danh mục bằng đường dẫn
-
-> Ghi chú nội bộ. Hà Doãn Quân chạy lại. Lần chạy cũ đã thấy lỗi này trên màn hình, cần chạy lại.
-
-CSKH và shipper không có mục Sản phẩm và Danh mục trên menu. Tuy vậy, khi gõ thẳng đường dẫn thì trang quản lý vẫn mở ra kèm nút thêm mới.
-
-Mức độ cao. Bug được tìm thấy khi chạy TC-208, thuộc yêu cầu YC-207.
-
-### Chuẩn bị
-
-Trang quản trị chưa đăng nhập.
-
-### Các bước
-
-1. Đăng nhập trang quản trị bằng cskh@gmail.com.
-2. Gõ vào thanh địa chỉ http://localhost:5173/admin/products.
-3. Đăng nhập lại bằng shipper@gmail.com, gõ http://localhost:5173/admin/categories.
-
-### Kết quả thực tế
-
-Trang quản lý vẫn mở ra, có nút Thêm sản phẩm và Thêm danh mục, danh sách trống.
-
-### Kết quả mong đợi
-
-Bị chặn hoặc chuyển về trang được phép.
-
 ## [BUG-12] Tạo mã giảm giá sai phần trăm hoặc trùng mã chỉ báo lỗi chung chung
 
 > Ghi chú nội bộ. Hà Doãn Quân chạy lại. Lần chạy cũ đã thấy lỗi này trên màn hình, cần chạy lại.
 
 Admin tạo mã giảm giá với phần trăm không hợp lệ hoặc trùng mã đã có. Trang chỉ báo lỗi chung bằng tiếng Anh, admin không biết sai ở đâu.
 
-Mức độ trung bình. Bug được tìm thấy khi chạy TC-405 và TC-406, thuộc yêu cầu YC-405.
+Mức độ trung bình. Bug được tìm thấy khi chạy TC-405, TC-406, TC-412 và TC-413, thuộc yêu cầu YC-405.
 
 ### Chuẩn bị
 
@@ -302,9 +250,9 @@ Mức độ trung bình. Bug được tìm thấy khi chạy TC-405 và TC-406, 
 ### Các bước
 
 1. Mở Mã giảm giá, bấm Thêm mã mới.
-2. Nhập mã TEST_V0 giảm 0%, bấm lưu.
-3. Nhập mã TEST_V150 giảm 150%, bấm lưu.
-4. Nhập mã VALID10 (đã có) giảm 10%, bấm lưu.
+2. Nhập mã TEST_V0 giảm 0%, bấm Tạo Voucher.
+3. Nhập mã TEST_V150 giảm 150%, bấm Tạo Voucher.
+4. Nhập mã VALID10 (đã có) giảm 10%, bấm Tạo Voucher.
 
 ### Kết quả thực tế
 
@@ -350,7 +298,7 @@ Mức độ trung bình. Bug được tìm thấy khi chạy TC-307 và TC-308, 
 
 ### Chuẩn bị
 
-Đã đăng nhập bằng noaddress@gmail.com, đang ở trang thanh toán.
+Đã đăng nhập bằng noaddress@gmail.com. Giỏ có 1 sản phẩm, đang ở trang thanh toán.
 
 ### Các bước
 
@@ -385,7 +333,7 @@ Mức độ trung bình. Bug được tìm thấy khi chạy TC-310, thuộc yê
 
 ### Kết quả thực tế
 
-Chi tiết đơn không hiện địa chỉ thật và không ghi là chuyển khoản.
+Chi tiết đơn ghi người nhận Minh Tú (Demo), địa chỉ Số 1 Đại Cồ Việt và hình thức COD, khác hẳn những gì đã chọn.
 
 ### Kết quả mong đợi
 
@@ -407,19 +355,20 @@ Vừa nạp lại dữ liệu mẫu. Khách customer@gmail.com, admin dang@gmail
 
 1. Admin mở Sản phẩm, xem Biến thể của [QA] Tồn kho & biến thể, size M còn 1.
 2. Khách thêm size M số lượng 2 vào giỏ, đặt hàng COD.
-3. Admin tải lại phần Biến thể.
+3. Admin tải lại phần Biến thể, xem số tồn size M.
+4. Khách đặt tiếp size L số lượng 1, đang còn 100. Admin tải lại phần Biến thể, xem số tồn size L.
 
 ### Kết quả thực tế
 
-Đặt hàng thành công 2 sản phẩm size M, số tồn vẫn là 1.
+Đặt hàng thành công 2 sản phẩm size M, số tồn size M vẫn là 1. Đặt xong size L thì số tồn vẫn là 100.
 
 ### Kết quả mong đợi
 
-Không đặt được, trang báo không đủ hàng.
+Không đặt được 2 sản phẩm size M, trang báo không đủ hàng. Đặt xong 1 sản phẩm size L thì số tồn còn 99.
 
 ## [BUG-17] Huỷ được đơn đã giao xong khi trang quản trị chưa tải lại
 
-> Ghi chú nội bộ. Đặng Hải Đăng chạy lại. Chưa thử trên màn hình lần nào, chỉ dùng phần dưới nếu chạy ra đúng như vậy.
+> Ghi chú nội bộ. Đặng Hải Đăng chạy lại. Lần chạy cũ chưa có kết quả rõ. AI chạy thử ngày 24/12/2026 đã thấy lỗi này, cần người chạy lại.
 
 Shipper đã giao xong đơn nhưng admin vẫn huỷ được từ trang mở từ trước. Đơn khách đã nhận hàng lại thành đơn đã huỷ.
 
@@ -437,7 +386,7 @@ Vừa nạp lại dữ liệu mẫu. Đơn 2 đang giao. Dùng hai trình duyệ
 
 ### Kết quả thực tế
 
-Chưa có, điền sau khi chạy.
+Trang vẫn báo "Cập nhật trạng thái thành công!". Tải lại thì đơn 2 là Đã hủy.
 
 ### Kết quả mong đợi
 
@@ -445,7 +394,7 @@ Bị từ chối, đơn 2 vẫn là Hoàn thành.
 
 ## [BUG-18] Shipper nhận được đơn khách vừa huỷ
 
-> Ghi chú nội bộ. Đặng Hải Đăng chạy lại. Chưa thử trên màn hình lần nào, chỉ dùng phần dưới nếu chạy ra đúng như vậy.
+> Ghi chú nội bộ. Đặng Hải Đăng chạy lại. Lần chạy cũ chưa có kết quả rõ. AI chạy thử ngày 24/12/2026 đã thấy lỗi này, cần người chạy lại.
 
 Khách đã huỷ đơn nhưng shipper vẫn nhận được từ danh sách mở từ trước. Shipper sẽ đi giao một đơn mà khách không còn muốn nhận.
 
@@ -464,7 +413,7 @@ Vừa nạp lại dữ liệu mẫu. Dùng hai trình duyệt.
 
 ### Kết quả thực tế
 
-Chưa có, điền sau khi chạy.
+Trang báo nhận đơn thành công. Phía khách, đơn 1 từ Đã hủy thành Đang giao.
 
 ### Kết quả mong đợi
 
@@ -476,7 +425,7 @@ Bị từ chối, đơn 1 vẫn là Đã hủy.
 
 Admin đã huỷ đơn nhưng shipper vẫn bấm hoàn tất được từ trang mở từ trước. Đơn đã huỷ thành đơn hoàn thành và bị tính vào doanh thu.
 
-Mức độ nghiêm trọng. Bug được tìm thấy khi chạy TC-510, thuộc yêu cầu YC-507.
+Mức độ nghiêm trọng. Bug được tìm thấy khi chạy TC-510, thuộc yêu cầu YC-505 và YC-507.
 
 ### Chuẩn bị
 
@@ -499,7 +448,7 @@ Bị từ chối, đơn 2 vẫn là Đã hủy.
 
 ## [BUG-20] Ô Đơn hàng chờ xử lý ở trang Tổng quan hiện 0 dù còn đơn chờ
 
-> Ghi chú nội bộ. Đặng Hải Đăng chạy lại. Lần chạy cũ ghi không rõ, chỉ dùng phần dưới nếu chạy ra đúng như vậy.
+> Ghi chú nội bộ. Đặng Hải Đăng chạy lại. Lần chạy cũ chưa có kết quả rõ. AI chạy thử ngày 24/12/2026 đã thấy lỗi này, cần người chạy lại.
 
 Trang Tổng quan hiện không có đơn nào chờ xử lý, trong khi danh sách đơn vẫn còn. Admin nhìn vào sẽ bỏ sót đơn của khách.
 
@@ -516,7 +465,7 @@ Vừa nạp lại dữ liệu mẫu. Đã đăng nhập trang quản trị bằn
 
 ### Kết quả thực tế
 
-Chưa có, điền sau khi chạy.
+Danh sách có 2 đơn chờ xử lý nhưng ô Đơn hàng chờ xử lý hiện 0.
 
 ### Kết quả mong đợi
 
@@ -528,7 +477,7 @@ Chưa có, điền sau khi chạy.
 
 CSKH, thủ kho và shipper mở trang Tổng quan thì thấy doanh thu giống hệt admin. Đây là số liệu chỉ admin được xem.
 
-Mức độ cao. Bug được tìm thấy khi chạy TC-512, thuộc yêu cầu YC-509.
+Mức độ cao. Bug được tìm thấy khi chạy TC-512, TC-516 và TC-517, thuộc yêu cầu YC-509.
 
 ### Chuẩn bị
 
@@ -579,7 +528,7 @@ Special Offers bị khoá, trang thanh toán và đơn đều là 600.000₫.
 
 Khách VIP thấy một số tiền ở trang thanh toán nhưng đơn đặt xong lại ghi số tiền cao hơn. Khách phải trả nhiều hơn số mình đã đồng ý.
 
-Mức độ cao. Bug được tìm thấy khi chạy TC-605, thuộc yêu cầu YC-604.
+Mức độ cao. Bug được tìm thấy khi chạy TC-605 và TC-611, thuộc yêu cầu YC-604.
 
 ### Chuẩn bị
 
@@ -597,13 +546,13 @@ Lần 1: trang thanh toán 210.000₫, đơn 230.000₫. Lần 2: trang thanh to
 
 ### Kết quả mong đợi
 
-Hai số bằng nhau ở cả hai lần. Lần 1 là 230.000₫.
+Hai số bằng nhau ở cả hai lần.
 
-## [BUG-24] Nút chat hiện 1 tin chưa đọc trong khi có 2 tin mới
+## [BUG-24] Số tin chưa đọc trên nút chat tự mất khi khách chưa mở khung chat
 
 > Ghi chú nội bộ. Nguyễn Phan Anh chạy lại. Lần chạy cũ đã thấy lỗi này trên màn hình, cần chạy lại.
 
-Khách nhận hai tin nhắn mới khi khung chat đang đóng nhưng nút chat chỉ báo một tin. Tin nhắn không bị mất, chỉ sai con số hiển thị.
+Khách nhận hai tin nhắn mới khi khung chat đang đóng. Nút chat hiện số 2 rồi số này tự mất, nên khách dễ bỏ lỡ tin. Tin nhắn không bị mất.
 
 Mức độ thấp. Bug được tìm thấy khi chạy TC-707, thuộc yêu cầu YC-704.
 
@@ -615,15 +564,15 @@ Khách customer@gmail.com đã gửi ít nhất một tin. Dùng hai trình duy�
 
 1. Ở trình duyệt B, khách mở khung chat rồi đóng lại.
 2. Ở trình duyệt A, CSKH gửi liên tiếp hai tin cho Customer Demo.
-3. Ở trình duyệt B, chờ khoảng 10 giây, xem nút chat.
+3. Ở trình duyệt B, xem nút chat ngay khi tin tới. Không mở khung chat, chờ thêm 10 giây rồi xem lại.
 
 ### Kết quả thực tế
 
-Nút chat hiện số 1.
+Nút chat hiện số 2, khoảng 5 giây sau thì số này mất dù khách chưa mở khung chat.
 
 ### Kết quả mong đợi
 
-Nút chat hiện số 2.
+Nút chat hiện số 2 cho tới khi khách mở khung chat.
 
 ## [BUG-25] Chọn tệp văn bản làm ảnh đại diện vẫn báo thành công, ảnh bị vỡ
 
