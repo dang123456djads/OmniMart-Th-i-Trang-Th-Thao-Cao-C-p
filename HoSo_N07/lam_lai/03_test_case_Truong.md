@@ -7,7 +7,7 @@ trang_thai: NHAP
 
 # Test case của Lê Quang Trường
 
-Có 14 ca. Trước khi chạy, mở hệ thống, nạp lại dữ liệu mẫu và xoá sản phẩm còn trong giỏ. Mọi tài khoản mẫu có mật khẩu 123456. Trang bán hàng ở http://localhost:5174, trang quản trị ở http://localhost:5173.
+Có 18 ca. Trước khi chạy, mở hệ thống, nạp lại dữ liệu mẫu và xoá sản phẩm còn trong giỏ. Mọi tài khoản mẫu có mật khẩu 123456. Trang bán hàng ở http://localhost:5174, trang quản trị ở http://localhost:5173.
 
 ## [TC-101] Không đăng ký được khi xác nhận mật khẩu không khớp
 
@@ -125,9 +125,9 @@ Email Customer@Gmail.com, mật khẩu 123456.
 
 Ở bước 2, vào trang chủ và thấy nút Logout, giống như khi gõ customer@gmail.com.
 
-## [TC-106] Đăng nhập sai mật khẩu thì bị từ chối và được báo rõ
+## [TC-106] Đăng nhập sai mật khẩu hoặc email chưa đăng ký thì bị từ chối và được báo rõ
 
-Khách nhập sai mật khẩu. Hệ thống không cho vào và phải nói rõ lý do để khách biết đường sửa.
+Khách nhập sai mật khẩu, rồi thử một email chưa đăng ký. Hệ thống không cho vào và phải nói rõ lý do để khách biết đường sửa.
 
 Yêu cầu liên quan là YC-105. Ca có ưu tiên cao, thiết kế theo lớp tương đương.
 
@@ -137,16 +137,16 @@ Chưa đăng nhập.
 
 ### Dữ liệu
 
-Email customer@gmail.com, mật khẩu sai 654321.
+Email customer@gmail.com, mật khẩu sai 654321. Email chưa đăng ký khongco@gmail.com, mật khẩu 123456.
 
 ### Các bước
 
-1. Mở trang đăng nhập, nhập dữ liệu, bấm Đăng nhập.
-2. Đọc thông báo trên trang.
+1. Mở trang đăng nhập, nhập customer@gmail.com với mật khẩu sai, bấm Đăng nhập, đọc thông báo.
+2. Nhập khongco@gmail.com với mật khẩu 123456, bấm Đăng nhập, đọc thông báo.
 
 ### Kết quả mong đợi
 
-Ở bước 1, không đăng nhập được, vẫn ở trang đăng nhập. Ở bước 2, thông báo cho biết email hoặc mật khẩu không đúng, bằng câu người dùng hiểu được.
+Ở cả hai bước, không đăng nhập được, vẫn ở trang đăng nhập. Thông báo cho biết email hoặc mật khẩu không đúng, bằng câu người dùng hiểu được.
 
 ## [TC-107] Tài khoản bị khoá không đăng nhập được
 
@@ -171,9 +171,9 @@ locked@gmail.com với mật khẩu 123456.
 
 Ở bước 1, không đăng nhập được, vẫn ở trang đăng nhập. Ở bước 2, thông báo cho biết tài khoản đã bị khoá.
 
-## [TC-108] Không lưu được số điện thoại có chữ trong hồ sơ
+## [TC-108] Không lưu được hồ sơ có số điện thoại là chữ hoặc họ tên để trống
 
-Khách sửa số điện thoại trong hồ sơ thành chữ. Hệ thống phải từ chối vì số điện thoại chỉ gồm chữ số.
+Khách sửa số điện thoại trong hồ sơ thành chữ, rồi thử xoá trống họ tên. Hệ thống phải từ chối cả hai lần. Email của tài khoản cũng không được cho sửa.
 
 Yêu cầu liên quan là YC-106. Ca có ưu tiên trung bình, thiết kế theo lớp tương đương.
 
@@ -183,16 +183,17 @@ Yêu cầu liên quan là YC-106. Ca có ưu tiên trung bình, thiết kế the
 
 ### Dữ liệu
 
-Số điện thoại abc.
+Lần 1 nhập số điện thoại abc. Lần 2 để trống họ tên.
 
 ### Các bước
 
-1. Mở trang Hồ sơ, tab Hồ sơ cá nhân.
+1. Mở trang Hồ sơ, tab Hồ sơ cá nhân, thử sửa ô email.
 2. Xoá số điện thoại, nhập abc, bấm Lưu thay đổi.
+3. Tải lại trang, xoá trống họ tên, bấm Lưu thay đổi.
 
 ### Kết quả mong đợi
 
-Ở bước 2, trang báo số điện thoại không hợp lệ, không báo cập nhật thành công.
+Ở bước 1, không sửa được email. Ở bước 2, trang báo số điện thoại không hợp lệ, không báo cập nhật thành công. Ở bước 3, trang yêu cầu nhập họ tên, không báo cập nhật thành công.
 
 ## [TC-109] Khách hàng đổi mật khẩu ở tab Bảo mật
 
@@ -313,6 +314,101 @@ Tệp note.txt có sẵn trên máy.
 ### Kết quả mong đợi
 
 Ở bước 2, trang báo chỉ nhận tệp ảnh, không báo cập nhật thành công. Ở bước 3, ảnh đại diện vẫn như cũ.
+
+## [TC-114] Đăng ký tài khoản mới thành công
+
+Khách nhập đủ thông tin hợp lệ để mở tài khoản. Tài khoản mới phải đăng nhập được ngay và có vai khách hàng.
+
+Yêu cầu liên quan là YC-101. Ca có ưu tiên cao, thiết kế theo luồng chính.
+
+### Chuẩn bị
+
+Chưa đăng nhập. Email test_dangky@gmail.com chưa đăng ký.
+
+### Dữ liệu
+
+Họ tên Test Đăng Ký, email test_dangky@gmail.com, mật khẩu và xác nhận mật khẩu 123456. Admin dang@gmail.com.
+
+### Các bước
+
+1. Mở trang đăng ký, nhập theo dữ liệu, bấm Tạo tài khoản.
+2. Đăng nhập trang bán hàng bằng tài khoản vừa tạo.
+3. Đăng nhập trang quản trị bằng admin, mở Khách hàng, tìm test_dangky.
+
+### Kết quả mong đợi
+
+Ở bước 1, trang báo đăng ký thành công và chuyển tới trang đăng nhập. Ở bước 2, vào trang chủ, có nút Logout. Ở bước 3, có tài khoản test_dangky với vai Customer.
+
+## [TC-115] Đăng nhập thành công bằng email và mật khẩu đúng
+
+Khách đã có tài khoản nhập đúng email và mật khẩu. Hệ thống phải đưa khách vào trang chủ.
+
+Yêu cầu liên quan là YC-104. Ca có ưu tiên cao, thiết kế theo luồng chính.
+
+### Chuẩn bị
+
+Chưa đăng nhập.
+
+### Dữ liệu
+
+customer@gmail.com với mật khẩu 123456.
+
+### Các bước
+
+1. Mở trang đăng nhập của trang bán hàng.
+2. Nhập dữ liệu, bấm Đăng nhập.
+
+### Kết quả mong đợi
+
+Ở bước 2, vào trang chủ và thấy nút Logout.
+
+## [TC-116] Đăng xuất rồi thì không xem được trang Hồ sơ
+
+Khách đăng xuất sau khi dùng xong. Người dùng máy sau đó không được xem trang cá nhân của khách.
+
+Yêu cầu liên quan là YC-104. Ca có ưu tiên cao, thiết kế theo chuyển trạng thái.
+
+### Chuẩn bị
+
+Đã đăng nhập trang bán hàng bằng customer@gmail.com.
+
+### Dữ liệu
+
+Đường dẫn trang Hồ sơ là http://localhost:5174/profile.
+
+### Các bước
+
+1. Mở trang Hồ sơ.
+2. Bấm Logout.
+3. Gõ đường dẫn trang Hồ sơ vào thanh địa chỉ.
+
+### Kết quả mong đợi
+
+Ở bước 1, thấy thông tin của khách. Ở bước 2, chuyển về trang đăng nhập. Ở bước 3, không thấy thông tin của khách, bị đưa về trang đăng nhập.
+
+## [TC-117] Tài khoản được mở khoá thì đăng nhập lại được
+
+Admin mở khoá cho một người đang bị khoá. Người đó phải đăng nhập lại được bằng mật khẩu cũ.
+
+Yêu cầu liên quan là YC-108. Ca có ưu tiên cao, thiết kế theo chuyển trạng thái.
+
+### Chuẩn bị
+
+Đã đăng ký sẵn tài khoản test_mokhoa@gmail.com với mật khẩu 123456 và admin đã khoá tài khoản này. Dùng hai trình duyệt.
+
+### Dữ liệu
+
+Trình duyệt A dùng admin dang@gmail.com. Trình duyệt B dùng test_mokhoa@gmail.com.
+
+### Các bước
+
+1. Ở trình duyệt B, đăng nhập trang bán hàng.
+2. Ở trình duyệt A, mở Khách hàng, tìm test_mokhoa, mở khoá tài khoản.
+3. Ở trình duyệt B, đăng nhập lại.
+
+### Kết quả mong đợi
+
+Ở bước 1, không đăng nhập được. Ở bước 2, dòng test_mokhoa trở lại trạng thái hoạt động. Ở bước 3, đăng nhập được, vào trang chủ.
 
 ## [TC-803] Luồng tài khoản: đăng ký, sửa hồ sơ, được cấp vai CSKH
 

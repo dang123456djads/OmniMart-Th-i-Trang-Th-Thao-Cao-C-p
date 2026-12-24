@@ -103,9 +103,9 @@ Vừa nạp lại dữ liệu mẫu. Đã đăng nhập bằng customer@gmail.co
 
 Ở bước 1 và 2, không đơn nào có nút Hủy đơn hàng.
 
-## [TC-505] Admin xem đơn của mọi khách và tìm đơn
+## [TC-505] Admin, CSKH, thủ kho xem đơn của mọi khách và tìm đơn
 
-Admin cần tìm nhanh một đơn trong danh sách. Ca này tìm theo mã đơn và theo tên khách, gõ cả chữ thường lẫn chữ hoa.
+Admin cần tìm nhanh một đơn trong danh sách. Ca này tìm theo mã đơn và theo tên khách, gõ cả chữ thường lẫn chữ hoa. CSKH và thủ kho cũng phải thấy đủ đơn.
 
 Yêu cầu liên quan là YC-504. Ca có ưu tiên trung bình, thiết kế theo lớp tương đương.
 
@@ -115,7 +115,7 @@ Vừa nạp lại dữ liệu mẫu. Đã đăng nhập trang quản trị bằn
 
 ### Dữ liệu
 
-Từ khoá 3, customer demo, CUSTOMER DEMO.
+Từ khoá 3, customer demo, CUSTOMER DEMO. Tài khoản cskh@gmail.com và thukho@gmail.com, mật khẩu 123456.
 
 ### Các bước
 
@@ -123,14 +123,15 @@ Từ khoá 3, customer demo, CUSTOMER DEMO.
 2. Gõ 3 vào ô tìm kiếm.
 3. Xoá từ khoá, gõ customer demo.
 4. Xoá từ khoá, gõ CUSTOMER DEMO.
+5. Đăng xuất, đăng nhập bằng cskh@gmail.com, mở Đơn hàng. Làm lại với thukho@gmail.com.
 
 ### Kết quả mong đợi
 
-Ở bước 1, có đủ năm đơn, gồm đơn của Customer Demo và Khách VIP Demo. Ở bước 2, chỉ còn đơn 3. Ở bước 3 và 4, đều ra đúng bốn đơn 1, 2, 3, 4.
+Ở bước 1, có đủ năm đơn, gồm đơn của Customer Demo và Khách VIP Demo. Ở bước 2, chỉ còn đơn 3. Ở bước 3 và 4, đều ra đúng bốn đơn 1, 2, 3, 4. Ở bước 5, cả hai vai đều thấy đủ năm đơn.
 
-## [TC-506] Admin chuyển đơn từ chờ xử lý sang đang giao rồi hoàn thành
+## [TC-506] Admin chuyển đơn sang đang giao rồi hoàn thành, và huỷ một đơn đang chờ
 
-Admin xử lý một đơn từ lúc chờ đến lúc giao xong. Mỗi trạng thái chỉ được hiện nút của bước kế tiếp, đơn đã hoàn thành thì không còn nút nào.
+Admin xử lý một đơn từ lúc chờ đến lúc giao xong. Mỗi trạng thái chỉ được hiện nút của bước kế tiếp, đơn đã hoàn thành hoặc đã huỷ thì không còn nút nào.
 
 Yêu cầu liên quan là YC-505. Ca có ưu tiên cao, thiết kế theo chuyển trạng thái.
 
@@ -140,7 +141,7 @@ Vừa nạp lại dữ liệu mẫu. Đã đăng nhập trang quản trị bằn
 
 ### Dữ liệu
 
-Đơn 1 đang chờ xử lý.
+Đơn 1 và đơn 5 đang chờ xử lý.
 
 ### Các bước
 
@@ -148,10 +149,11 @@ Vừa nạp lại dữ liệu mẫu. Đã đăng nhập trang quản trị bằn
 2. Bấm Xác nhận & Giao hàng, sau đó tải lại trang.
 3. Mở lại Chi tiết đơn 1, xem các nút, bấm Giao hàng thành công, sau đó tải lại trang.
 4. Mở lại Chi tiết đơn 1.
+5. Mở Chi tiết đơn 5, bấm Hủy đơn, tải lại trang, mở lại Chi tiết đơn 5.
 
 ### Kết quả mong đợi
 
-Ở bước 1, chỉ có hai nút Xác nhận & Giao hàng và Hủy đơn, không có nút hoàn thành. Ở bước 2, trang báo "Cập nhật trạng thái thành công!", đơn 1 là Đang giao. Ở bước 3, có hai nút Giao hàng thành công và Hủy đơn. Bấm xong đơn 1 là Hoàn thành. Ở bước 4, không còn nút đổi trạng thái nào.
+Ở bước 1, chỉ có hai nút Xác nhận & Giao hàng và Hủy đơn, không có nút hoàn thành. Ở bước 2, trang báo "Cập nhật trạng thái thành công!", đơn 1 là Đang giao. Ở bước 3, có hai nút Giao hàng thành công và Hủy đơn. Bấm xong đơn 1 là Hoàn thành. Ở bước 4, không còn nút đổi trạng thái nào. Ở bước 5, đơn 5 là Đã hủy và cũng không còn nút nào.
 
 ## [TC-507] Không huỷ được đơn đã hoàn thành từ trang mở từ trước
 

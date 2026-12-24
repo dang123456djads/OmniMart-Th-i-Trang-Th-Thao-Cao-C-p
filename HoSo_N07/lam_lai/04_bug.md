@@ -397,7 +397,7 @@ Chi tiết đơn hiện địa chỉ 96A Trần Phú và hình thức chuyển k
 
 Khách đặt được nhiều hơn số hàng cửa hàng còn. Sau khi đặt, số tồn trên trang quản trị cũng không giảm, nên cửa hàng có thể bán quá số hàng đang có.
 
-Mức độ nghiêm trọng. Bug được tìm thấy khi chạy TC-312, thuộc yêu cầu YC-310.
+Mức độ nghiêm trọng. Bug được tìm thấy khi chạy TC-312 và TC-315, thuộc yêu cầu YC-310.
 
 ### Chuẩn bị
 

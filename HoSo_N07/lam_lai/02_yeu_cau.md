@@ -10,7 +10,7 @@ Bộ này có 23 User Story và 52 yêu cầu. Mỗi yêu cầu nói người d�
 
 Khách nhập họ tên, email, mật khẩu và xác nhận mật khẩu hợp lệ rồi bấm Tạo tài khoản. Hệ thống báo đăng ký thành công, chuyển sang trang đăng nhập và tài khoản mới đăng nhập được ngay với vai khách hàng.
 
-Yêu cầu này có ưu tiên cao, lấy từ SRS v2.0. Ca kiểm tra là TC-803.
+Yêu cầu này có ưu tiên cao, lấy từ SRS v2.0. Ca kiểm tra là TC-114 và TC-803.
 
 #### YC-102. Trang đăng ký kiểm tra dữ liệu nhập
 
@@ -30,7 +30,7 @@ Yêu cầu này có ưu tiên cao, lấy từ SRS v2.0. Ca kiểm tra là TC-104
 
 Nhập đúng email và mật khẩu thì vào trang chủ và thấy nút Logout. Bấm Logout thì về trang đăng nhập và không xem được trang cá nhân nữa.
 
-Yêu cầu này có ưu tiên cao, lấy từ SRS v2.0. Ca kiểm tra là TC-803.
+Yêu cầu này có ưu tiên cao, lấy từ SRS v2.0. Ca kiểm tra là TC-115, TC-116 và TC-803.
 
 #### YC-105. Từ chối đăng nhập khi sai thông tin hoặc tài khoản bị khoá
 
@@ -58,7 +58,7 @@ Yêu cầu này có ưu tiên trung bình, lấy từ SRS v2.0. Ca kiểm tra l�
 
 Admin tìm người dùng theo tên hoặc email, bấm khoá hoặc mở khoá. Tài khoản bị khoá không đăng nhập được, và nếu đang mở trang thì cũng không thao tác tiếp được.
 
-Yêu cầu này có ưu tiên cao, lấy từ SRS v2.0. Ca kiểm tra là TC-110.
+Yêu cầu này có ưu tiên cao, lấy từ SRS v2.0. Ca kiểm tra là TC-110 và TC-117.
 
 #### YC-109. Admin đổi vai người dùng, có hiệu lực ngay
 
@@ -132,7 +132,7 @@ Yêu cầu này có ưu tiên cao, lấy từ SRS v2.0. Ca kiểm tra là TC-208
 
 Khách hàng thêm sản phẩm theo size vào giỏ, tăng giảm số lượng, xoá sản phẩm. Tạm tính cập nhật ngay.
 
-Yêu cầu này có ưu tiên cao, lấy từ SRS v2.0. Ca kiểm tra là TC-301.
+Yêu cầu này có ưu tiên cao, lấy từ SRS v2.0. Ca kiểm tra là TC-301, TC-313 và TC-314.
 
 #### YC-302. Giỏ hàng giữ nguyên khi tải lại và tách riêng từng tài khoản
 
@@ -192,7 +192,7 @@ Yêu cầu này có ưu tiên cao, lấy từ SRS v2.0. Ca kiểm tra là TC-311
 
 Không đặt được quá số hàng còn lại. Đặt thành công thì số tồn giảm đúng bằng số đã mua.
 
-Yêu cầu này có ưu tiên cao, lấy từ SRS v2.0. Ca kiểm tra là TC-312.
+Yêu cầu này có ưu tiên cao, lấy từ SRS v2.0. Ca kiểm tra là TC-312 và TC-315.
 
 ## C4. Mã giảm giá
 
@@ -310,7 +310,7 @@ Yêu cầu này có ưu tiên cao, lấy từ SRS v2.0. Ca kiểm tra là TC-512
 
 Khách hàng nâng cấp ở tab Thành viên VIP. Hạn VIP là 30 ngày kể từ ngày nâng cấp và vẫn còn sau khi tải lại trang.
 
-Yêu cầu này có ưu tiên cao, lấy từ SRS v2.0. Ca kiểm tra là TC-806.
+Yêu cầu này có ưu tiên cao, lấy từ SRS v2.0. Ca kiểm tra là TC-606 và TC-806.
 
 #### YC-602. Khu vực ưu đãi và giá dành cho VIP
 

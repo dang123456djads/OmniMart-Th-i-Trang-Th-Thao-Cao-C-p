@@ -20,7 +20,7 @@ Bản nháp đã viết xong, chưa chạy ca nào và chưa đưa gì lên Jira
 |---|---|
 | `01_prompt_manual_test.md` | Quy tắc viết, mẫu, dữ liệu mẫu |
 | `02_yeu_cau.md` | 23 User Story, 52 yêu cầu, 6 câu hỏi cần chốt |
-| `03_test_case_<Tên>.md` | 71 ca, chia theo người |
+| `03_test_case_<Tên>.md` | 79 ca, chia theo người |
 | `04_bug.md` | 25 bug dự kiến, phải chạy lại mới được dùng |
 | `chay/` | Phiếu chạy, bug đã xác nhận, danh sách mã Jira của từng người |
 | `anh/` | Ảnh chụp khi chạy |
@@ -30,10 +30,10 @@ Bản nháp đã viết xong, chưa chạy ca nào và chưa đưa gì lên Jira
 | Người | Tên trong tệp | Cụm | Số ca | Bug cần thử lại | Rà soát bài của | Việc thêm |
 |---|---|---|---|---|---|---|
 | Đặng Hải Đăng | `Dang` | C5 | 14 | 17 đến 21 | Trường | M0, M6, M9 |
-| Lê Quang Trường | `Truong` | C1 | 14 | 01 đến 08, 25 | Quân | M8, xác nhận bug |
+| Lê Quang Trường | `Truong` | C1 | 18 | 01 đến 08, 25 | Quân | M8, xác nhận bug |
 | Hà Doãn Quân | `Quan` | C2, C4 | 16 | 09 đến 12 | Nguyên | |
-| Trương Nguyễn Chí Nguyên | `Nguyen` | C3 | 13 | 13 đến 16 | Phan Anh | |
-| Nguyễn Phan Anh | `Phan_Anh` | C6, C7 | 14 | 22 đến 24 | Đăng | |
+| Trương Nguyễn Chí Nguyên | `Nguyen` | C3 | 16 | 13 đến 16 | Phan Anh | |
+| Nguyễn Phan Anh | `Phan_Anh` | C6, C7 | 15 | 22 đến 24 | Đăng | |
 
 ## 4. Lộ trình
 

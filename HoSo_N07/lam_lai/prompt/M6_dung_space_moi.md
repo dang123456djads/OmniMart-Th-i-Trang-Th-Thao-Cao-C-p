@@ -4,7 +4,7 @@
 
 **Bạn làm tay trước:**
 
-1. Trên Jira bấm Create space, chọn Kanban, loại team-managed. Đặt tên và khoá mới, không dùng lại OMNI.
+1. Dùng space trống N7 đã có sẵn trên Jira. Space này mới có Epic, Story, Bug, Task, Subtask nên vẫn phải làm bước 2. Nếu không dùng N7 thì bấm Create space, loại team-managed, đặt khoá mới, không dùng lại OMNI.
 2. Vào Space settings, mục Work types, tạo đủ các loại và trường chọn như trong `cau_hinh.md`. Đổi tên Subtask thành Lần chạy.
 3. Sửa luồng trạng thái của Bug theo `cau_hinh.md`.
 4. Mời 4 bạn và cô vào space.

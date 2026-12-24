@@ -11,7 +11,7 @@
 | Trang bán hàng | http://localhost:5174 |
 | Trang quản trị | http://localhost:5173 |
 | Site Jira | https://nhom6dacntt.atlassian.net |
-| Khoá space mới | CHƯA CHỐT (Đăng điền ở M6) |
+| Khoá space mới | CHƯA CHỐT (Jira đang có space trống khoá N7, tên nhóm 7, do Đăng tạo. Dùng space này thì điền N7) |
 | Space cũ | OMNI, chỉ xem, không ghi thêm gì |
 
 ## Loại mục trên Jira

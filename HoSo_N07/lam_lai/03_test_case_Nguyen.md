@@ -7,11 +7,11 @@ trang_thai: NHAP
 
 # Test case của Trương Nguyễn Chí Nguyên
 
-Có 13 ca. Trước khi chạy, mở hệ thống, nạp lại dữ liệu mẫu và xoá sản phẩm còn trong giỏ. Mọi tài khoản mẫu có mật khẩu 123456. Trang bán hàng ở http://localhost:5174, trang quản trị ở http://localhost:5173.
+Có 16 ca. Trước khi chạy, mở hệ thống, nạp lại dữ liệu mẫu và xoá sản phẩm còn trong giỏ. Mọi tài khoản mẫu có mật khẩu 123456. Trang bán hàng ở http://localhost:5174, trang quản trị ở http://localhost:5173.
 
-## [TC-301] Thêm hai size vào giỏ, tăng số lượng rồi xoá
+## [TC-301] Thêm hai size của cùng một sản phẩm vào giỏ
 
-Khách thêm hai size của cùng một sản phẩm vào giỏ, sau đó tăng số lượng và xoá. Tạm tính phải thay đổi đúng theo từng thao tác.
+Khách thêm hai size của cùng một sản phẩm. Mỗi size phải nằm ở một dòng riêng với giá riêng, tạm tính là tổng của hai dòng.
 
 Yêu cầu liên quan là YC-301. Ca có ưu tiên cao, thiết kế theo luồng chính.
 
@@ -27,12 +27,10 @@ Yêu cầu liên quan là YC-301. Ca có ưu tiên cao, thiết kế theo luồn
 
 1. Mở sản phẩm, thêm size L vào giỏ, rồi thêm size XL vào giỏ.
 2. Mở giỏ hàng.
-3. Bấm dấu cộng ở dòng giá 300.000₫.
-4. Bấm biểu tượng thùng rác để xoá cả hai dòng.
 
 ### Kết quả mong đợi
 
-Ở bước 1, mỗi lần thêm, trang báo "Đã thêm sản phẩm vào giỏ hàng!". Ở bước 2, có hai dòng riêng, tạm tính 650.000₫. Ở bước 3, số lượng là 2, tạm tính 950.000₫. Ở bước 4, trang hiện "Giỏ hàng của bạn trống".
+Ở bước 1, mỗi lần thêm, trang báo đã thêm vào giỏ hàng. Ở bước 2, có hai dòng riêng, tạm tính 650.000₫.
 
 ## [TC-302] Tải lại trang thì giỏ hàng vẫn còn
 
@@ -150,7 +148,7 @@ Họ tên Nguyễn Văn A, số điện thoại 0912345678, địa chỉ 100 C�
 
 ### Kết quả mong đợi
 
-Ở bước 2, trang báo "Thêm địa chỉ giao hàng thành công!", địa chỉ mới được chọn và có nhãn Mặc định. Ở bước 3, địa chỉ vừa thêm vẫn còn.
+Ở bước 2, trang báo thêm địa chỉ thành công, địa chỉ mới được chọn và có nhãn Mặc định. Ở bước 3, địa chỉ vừa thêm vẫn còn.
 
 ## [TC-307] Không lưu được địa chỉ toàn khoảng trắng
 
@@ -270,9 +268,9 @@ Không thêm địa chỉ.
 
 Ở bước 2, trang báo cần chọn địa chỉ giao hàng, không báo đặt hàng thành công. Ở bước 3, không có đơn nào.
 
-## [TC-312] Đặt hàng thì số tồn giảm, đặt quá số còn lại thì bị từ chối
+## [TC-312] Không đặt được quá số hàng còn lại
 
-Khách đặt nhiều hơn số hàng còn lại thì phải bị từ chối. Khi đặt được hàng thì số tồn trên trang quản trị phải giảm đúng số đã mua.
+Khách đặt nhiều hơn số hàng cửa hàng đang có. Hệ thống phải từ chối và giữ nguyên số tồn.
 
 Yêu cầu liên quan là YC-310. Ca có ưu tiên cao, thiết kế theo giá trị biên.
 
@@ -282,18 +280,87 @@ Vừa nạp lại dữ liệu mẫu. Giỏ hàng trống. Trang bán hàng đăn
 
 ### Dữ liệu
 
-[QA] Tồn kho & biến thể có size M còn 1, size L còn 100.
+[QA] Tồn kho & biến thể, size M còn 1. Số lượng đặt là 2.
 
 ### Các bước
 
-1. Ở trang quản trị, mở Sản phẩm, mở phần Biến thể của sản phẩm, ghi lại số tồn size M và L.
+1. Ở trang quản trị, mở Sản phẩm, mở phần Biến thể của sản phẩm, ghi lại số tồn size M.
 2. Ở trang bán hàng, thêm size M số lượng 2 vào giỏ rồi đặt hàng COD. Nếu bị chặn sớm hơn thì ghi lại bị chặn ở bước nào.
-3. Xoá giỏ hàng, thêm size L số lượng 1, đặt hàng COD.
-4. Ở trang quản trị, tải lại phần Biến thể, xem số tồn.
+3. Ở trang quản trị, tải lại phần Biến thể, xem số tồn size M.
 
 ### Kết quả mong đợi
 
-Ở bước 2, không đặt được, trang báo không đủ hàng. Ở bước 3, đặt hàng thành công. Ở bước 4, size M vẫn còn 1, size L còn 99.
+Ở bước 1, size M còn 1. Ở bước 2, không đặt được, trang báo không đủ hàng. Ở bước 3, size M vẫn còn 1.
+
+## [TC-313] Tăng giảm số lượng trong giỏ thì tạm tính thay đổi theo
+
+Khách tăng rồi giảm số lượng của một sản phẩm trong giỏ. Tạm tính phải cập nhật ngay, sản phẩm còn lại không bị ảnh hưởng.
+
+Yêu cầu liên quan là YC-301. Ca có ưu tiên cao, thiết kế theo luồng chính.
+
+### Chuẩn bị
+
+Đã đăng nhập bằng customer@gmail.com. Giỏ có [QA] Tồn kho & biến thể size L và size XL, mỗi size số lượng 1.
+
+### Dữ liệu
+
+Size L giá 300.000₫, size XL giá 350.000₫, tạm tính ban đầu 650.000₫.
+
+### Các bước
+
+1. Mở giỏ hàng, bấm dấu cộng ở dòng giá 300.000₫.
+2. Bấm dấu trừ ở dòng đó.
+
+### Kết quả mong đợi
+
+Ở bước 1, số lượng dòng này là 2, tạm tính 950.000₫. Ở bước 2, số lượng trở lại 1, tạm tính 650.000₫. Dòng size XL luôn giữ số lượng 1.
+
+## [TC-314] Xoá sản phẩm khỏi giỏ hàng
+
+Khách xoá lần lượt từng sản phẩm trong giỏ. Chỉ dòng được xoá mất đi, xoá hết thì giỏ trống.
+
+Yêu cầu liên quan là YC-301. Ca có ưu tiên cao, thiết kế theo luồng chính.
+
+### Chuẩn bị
+
+Đã đăng nhập bằng customer@gmail.com. Giỏ có [QA] Tồn kho & biến thể size L và size XL, mỗi size số lượng 1.
+
+### Dữ liệu
+
+Size L giá 300.000₫, size XL giá 350.000₫, tạm tính ban đầu 650.000₫.
+
+### Các bước
+
+1. Mở giỏ hàng, bấm biểu tượng thùng rác ở dòng size XL.
+2. Bấm biểu tượng thùng rác ở dòng size L.
+
+### Kết quả mong đợi
+
+Ở bước 1, chỉ còn dòng size L, tạm tính 300.000₫. Ở bước 2, trang cho biết giỏ hàng đang trống.
+
+## [TC-315] Đặt hàng thành công thì số tồn giảm đúng số đã mua
+
+Khách mua một sản phẩm còn hàng. Số tồn trên trang quản trị phải giảm đúng bằng số khách đã mua.
+
+Yêu cầu liên quan là YC-310. Ca có ưu tiên cao, thiết kế theo luồng chính.
+
+### Chuẩn bị
+
+Vừa nạp lại dữ liệu mẫu. Giỏ hàng trống. Trang bán hàng đăng nhập bằng customer@gmail.com, trang quản trị đăng nhập bằng dang@gmail.com.
+
+### Dữ liệu
+
+[QA] Tồn kho & biến thể, size L còn 100. Số lượng đặt là 1.
+
+### Các bước
+
+1. Ở trang quản trị, mở Sản phẩm, mở phần Biến thể của sản phẩm, ghi lại số tồn size L.
+2. Ở trang bán hàng, thêm size L số lượng 1 vào giỏ, đặt hàng COD.
+3. Ở trang quản trị, tải lại phần Biến thể, xem số tồn size L.
+
+### Kết quả mong đợi
+
+Ở bước 1, size L còn 100. Ở bước 2, đặt hàng thành công. Ở bước 3, size L còn 99.
 
 ## [TC-804] Luồng mã giảm giá: admin tạo mã, khách dùng mã, admin xoá mã
 

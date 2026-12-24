@@ -7,7 +7,7 @@ trang_thai: NHAP
 
 # Test case của Nguyễn Phan Anh
 
-Có 14 ca. Trước khi chạy, mở hệ thống, nạp lại dữ liệu mẫu và xoá sản phẩm còn trong giỏ. Mọi tài khoản mẫu có mật khẩu 123456. Trang bán hàng ở http://localhost:5174, trang quản trị ở http://localhost:5173.
+Có 15 ca. Trước khi chạy, mở hệ thống, nạp lại dữ liệu mẫu và xoá sản phẩm còn trong giỏ. Mọi tài khoản mẫu có mật khẩu 123456. Trang bán hàng ở http://localhost:5174, trang quản trị ở http://localhost:5173.
 
 ## [TC-601] VIP xem được khu ưu đãi, khách thường và khách chưa đăng nhập thì không
 
@@ -130,6 +130,30 @@ Lần 1 dùng [QA] Không có giá VIP, giá 200.000₫. Lần 2 dùng [QA] Tồ
 
 Ở lần 1, không có giảm giá VIP, tổng 230.000₫, đơn mới cũng 230.000₫. Ở lần 2, tổng của đơn mới bằng đúng tổng ở trang thanh toán.
 
+## [TC-606] Nâng cấp VIP thành công, hạn dùng 30 ngày
+
+Khách thường nâng cấp lên VIP ở trang Hồ sơ. Khách phải thành VIP ngay, hạn dùng 30 ngày và vẫn còn sau khi tải lại trang.
+
+Yêu cầu liên quan là YC-601. Ca có ưu tiên cao, thiết kế theo chuyển trạng thái.
+
+### Chuẩn bị
+
+Vừa nạp lại dữ liệu mẫu. Đã đăng nhập bằng customer@gmail.com (chưa là VIP).
+
+### Dữ liệu
+
+Ngày nâng cấp là ngày chạy ca này.
+
+### Các bước
+
+1. Mở Hồ sơ, tab Thành viên VIP, bấm Nâng cấp ngay.
+2. Xem hạn dùng của gói VIP.
+3. Nhấn F5, mở lại tab Thành viên VIP.
+
+### Kết quả mong đợi
+
+Ở bước 1, trang báo đã trở thành thành viên VIP. Ở bước 2, hạn dùng là 30 ngày kể từ hôm nay. Ở bước 3, vẫn là thành viên VIP với hạn dùng như ở bước 2.
+
 ## [TC-701] Chỉ đơn hoàn thành mới có nút Viết đánh giá
 
 Khách chỉ được đánh giá sau khi đã nhận hàng. Ca này mở bốn đơn ở bốn trạng thái để xem đơn nào có nút đánh giá.
@@ -174,7 +198,7 @@ Lần 1 để trống nhận xét. Lần 2 nhập ba dấu cách.
 
 ### Kết quả mong đợi
 
-Ở bước 2 và 3, trang báo "Vui lòng nhập nội dung đánh giá", khung đánh giá vẫn mở.
+Ở bước 2 và 3, trang nhắc nhập nội dung đánh giá, khung đánh giá vẫn mở.
 
 ## [TC-703] Mỗi sản phẩm trong đơn chỉ đánh giá được một lần
 
@@ -197,7 +221,7 @@ Vừa nạp lại dữ liệu mẫu. Đã đăng nhập bằng customer@gmail.co
 
 ### Kết quả mong đợi
 
-Ở bước 1, trang báo "Cảm ơn bạn đã đánh giá sản phẩm!". Ở bước 2, hiện Đã đánh giá, không còn nút Viết đánh giá.
+Ở bước 1, trang báo đã gửi đánh giá thành công. Ở bước 2, hiện Đã đánh giá, không còn nút Viết đánh giá.
 
 ## [TC-704] Khách gửi tin nhắn hỗ trợ và lịch sử vẫn còn sau khi tải lại
 

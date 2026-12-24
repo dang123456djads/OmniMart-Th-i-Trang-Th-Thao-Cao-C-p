@@ -175,7 +175,7 @@ Lần 1 để trống tên. Lần 2 nhập tên TEST_DM_01, mô tả Danh mục 
 
 ### Kết quả mong đợi
 
-Ở bước 2, trang yêu cầu nhập tên, không tạo danh mục. Ở bước 3, trang báo "Thêm danh mục thành công!" và có thẻ TEST_DM_01 trong danh sách.
+Ở bước 2, trang yêu cầu nhập tên, không tạo danh mục. Ở bước 3, trang báo thêm danh mục thành công và có thẻ TEST_DM_01 trong danh sách.
 
 ## [TC-208] CSKH và shipper không vào được trang quản lý sản phẩm, danh mục
 
@@ -344,9 +344,9 @@ Mã VALID10, giảm 10%, hạn dùng 31/12/2027.
 
 Ở bước 2, bị từ chối, thông báo cho biết mã đã tồn tại. Ở bước 3, chỉ có một mã VALID10.
 
-## [TC-407] Thủ kho không quản lý được mã giảm giá
+## [TC-407] Thủ kho, CSKH và shipper không quản lý được mã giảm giá
 
-Thủ kho không phụ trách mã giảm giá. Họ không được thấy mục này trên menu, và gõ thẳng đường dẫn cũng phải bị chặn.
+Chỉ admin phụ trách mã giảm giá. Ca này kiểm tra ba vai còn lại. Họ không được thấy mục này trên menu, và gõ thẳng đường dẫn cũng phải bị chặn.
 
 Yêu cầu liên quan là YC-406. Ca có ưu tiên cao, thiết kế theo phân quyền.
 
@@ -356,16 +356,17 @@ Trang quản trị chưa đăng nhập.
 
 ### Dữ liệu
 
-thukho@gmail.com với mật khẩu 123456.
+thukho@gmail.com, cskh@gmail.com và shipper@gmail.com, mật khẩu 123456.
 
 ### Các bước
 
-1. Đăng nhập trang quản trị, xem menu trái.
+1. Đăng nhập trang quản trị bằng thukho@gmail.com, xem menu trái.
 2. Gõ vào thanh địa chỉ http://localhost:5173/admin/vouchers.
+3. Đăng xuất, làm lại với cskh@gmail.com, rồi với shipper@gmail.com.
 
 ### Kết quả mong đợi
 
-Ở bước 1, không có mục Mã giảm giá. Ở bước 2, trang bị chặn hoặc chuyển về trang được phép, không thấy mã nào và không có nút Thêm mã mới.
+Ở bước 1, không có mục Mã giảm giá. Ở bước 2, trang bị chặn hoặc chuyển về trang được phép, không thấy mã nào và không có nút Thêm mã mới. Ở bước 3, hai vai này cũng bị chặn như thủ kho.
 
 ## [TC-805] Luồng sản phẩm: thủ kho thêm, khách tìm thấy, thủ kho xoá
 
