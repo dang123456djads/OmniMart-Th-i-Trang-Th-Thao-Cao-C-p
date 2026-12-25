@@ -1,5 +1,7 @@
 # M3. Tạo phiếu và tự chạy test
 
+> Cách làm cũ, không cần chạy nữa. Xem lộ trình mới ở mục 4 của `README.md`.
+
 **Ai:** mọi người. **Khi nào:** test case của mình đã `DAT`.
 
 ```text

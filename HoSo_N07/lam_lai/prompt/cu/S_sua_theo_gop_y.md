@@ -1,5 +1,7 @@
 # S. Sửa bài theo góp ý
 
+> Cách làm cũ, không cần chạy nữa. Xem lộ trình mới ở mục 4 của `README.md`.
+
 **Ai:** người viết. **Khi nào:** bài của mình có trạng thái `CAN_SUA`.
 
 ```text

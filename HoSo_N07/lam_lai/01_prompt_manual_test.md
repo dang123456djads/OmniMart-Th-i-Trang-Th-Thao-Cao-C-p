@@ -113,4 +113,4 @@ Mọi tài khoản có mật khẩu 123456. Đây là tài khoản thử trong d
 
 Nạp lại dữ liệu mẫu trước mỗi lượt và xoá sản phẩm còn trong giỏ. Nếu cả nhóm dùng chung một cơ sở dữ liệu thì hẹn giờ để không hai người chạy cùng lúc. Lần trước số liệu trang Tổng quan bị lệch vì lý do này.
 
-Mỗi ca chụp ít nhất một ảnh toàn màn hình, thấy rõ thanh địa chỉ và kết quả. Không mở cửa sổ công cụ của lập trình viên khi chụp. Ghi kết quả vào phiếu chạy của mình, tạo bằng prompt/M3_tao_phieu_chay.md. File Excel do Trường cập nhật một lần ở cuối.
+Mỗi ca chụp ít nhất một ảnh toàn màn hình, thấy rõ thanh địa chỉ và kết quả. Không mở cửa sổ công cụ của lập trình viên khi chụp. Ghi kết quả vào `chay/ket_qua_<Tên>.md` của mình. File Excel do Trường cập nhật một lần ở cuối.

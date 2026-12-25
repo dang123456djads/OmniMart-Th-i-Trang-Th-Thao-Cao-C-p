@@ -1,5 +1,7 @@
 # M4. Kiểm phiếu chạy
 
+> Cách làm cũ, không cần chạy nữa. Xem lộ trình mới ở mục 4 của `README.md`.
+
 **Ai:** mọi người, phiếu của mình. **Khi nào:** đã chạy tay và điền xong phiếu.
 
 ```text

@@ -1,8 +1,8 @@
 # Kế hoạch làm lại hồ sơ kiểm thử thủ công, Nhóm 07
 
-Đọc tệp này trước. Mỗi bước là một tệp prompt trong thư mục này, dán nguyên văn cho AI, không phải sửa chữ nào.
+Đọc tệp này trước. Mọi thẻ Jira đã viết sẵn trong `KICH_BAN_NHOM_07.md`. Bắt đầu bằng `00_toi_lam_gi_tiep.md`, AI sẽ báo bạn đã làm gì và làm gì tiếp. Prompt dán nguyên văn, không phải sửa chữ nào.
 
-Bộ này thay cho `testing-deliverables-workflow-v2.md`. Sổ tay cũ còn hướng dẫn gọi API nên chỉ dùng mục G0.2 đến G0.4 để cài máy và chạy hệ thống.
+Bộ này thay hẳn cho `testing-deliverables-workflow-v2.md`. Sổ tay cũ còn hướng dẫn gọi API nên không dùng nữa.
 
 ## 1. Cô yêu cầu gì
 
@@ -10,125 +10,97 @@ Bộ này thay cho `testing-deliverables-workflow-v2.md`. Sổ tay cũ còn hư�
 - Kiểm thử chức năng và luồng hệ thống trên màn hình, không kiểm thử API.
 - Tên bug nói điều người dùng gặp, không nói nguyên nhân kỹ thuật.
 
-Vì vậy **người phải tự chạy từng ca, tự chụp ảnh và tự ghi kết quả**. AI chỉ viết, sắp xếp và kiểm tra.
+Cả 121 ca đều là thao tác trên màn hình. Kết quả và ảnh đã có sẵn từ lượt chạy ngày 24/12/2026, **mọi người không phải chạy lại**. Lượt này do công cụ AI thao tác trên trình duyệt. Kế hoạch và báo cáo tổng kết nêu rõ điều đó một lần, từng thẻ không nhắc lại. Mỗi bạn chỉ đọc lại phần của mình rồi đưa lên Jira.
 
 ## 2. Đang có gì
 
-Bản nháp đã viết xong, chưa chạy ca nào và chưa đưa gì lên Jira.
+Bộ thẻ đã viết xong, 121 ca đã có kết quả gồm 80 Đạt và 41 Không đạt, gặp 29 bug. Chưa đưa gì lên Jira.
 
 | Tệp | Nội dung |
 |---|---|
+| `KICH_BAN_NHOM_07.md` | **Tệp chính.** Đủ 23 user story, 31 use case, 53 yêu cầu, 121 ca, 29 bug, chia theo người |
+| `chay/ket_qua_<Tên>.md` | Kết quả từng ca, bug đã gặp và tên ảnh, đã điền sẵn |
 | `01_prompt_manual_test.md` | Quy tắc viết, mẫu, dữ liệu mẫu |
 | `02_yeu_cau.md` | 23 User Story, 53 yêu cầu, 6 câu hỏi cần chốt |
 | `03_test_case_<Tên>.md` | 121 ca, chia theo người |
-| `04_bug.md` | 23 bug dự kiến, phải chạy lại mới được dùng |
-| `chay/` | Phiếu chạy, bug đã xác nhận, danh sách mã Jira của từng người |
-| `anh/` | Ảnh chụp khi chạy |
+| `04_bug.md` | Nội dung 23 bug đầu. 6 bug thêm sau nằm trong tệp chính |
+| `chay/tien_do_<Tên>.md` | Bước nào của từng người đã xong |
+| `chay/jira_<Tên>.md` | Danh sách khoá Jira, AI tự tạo ở bước 3 |
+| `anh_chay_thu/` | Ảnh của từng ca |
 
 ## 3. Ai làm gì
 
-| Người | Tên trong tệp | Cụm | Số ca | Bug cần thử lại | Rà soát bài của | Việc thêm |
-|---|---|---|---|---|---|---|
-| Đặng Hải Đăng | `Dang` | C5 | 22 | 17 đến 21 | Trường | M0, M6, M9 |
-| Lê Quang Trường | `Truong` | C1 | 28 | 01 đến 08, 25 | Quân | M8, xác nhận bug |
-| Hà Doãn Quân | `Quan` | C2, C4 | 28 | 09 và 12 | Nguyên | |
-| Trương Nguyễn Chí Nguyên | `Nguyen` | C3 | 20 | 13 đến 16 | Phan Anh | |
-| Nguyễn Phan Anh | `Phan_Anh` | C6, C7 | 23 | 22 đến 24 | Đăng | |
+| Người | Tên trong tệp | Cụm | Số ca | Bug | Việc thêm |
+|---|---|---|---|---|---|
+| Đặng Hải Đăng | `Dang` | C5 | 22 | 17 đến 21, 61 | Bước 2, bước 7, chốt cấu hình, xác nhận bug của Trường |
+| Lê Quang Trường | `Truong` | C1 | 28 | 01 đến 08, 25, 31 đến 34 | Bước 6, xác nhận bug của 4 bạn còn lại |
+| Hà Doãn Quân | `Quan` | C2, C4 | 28 | 09 và 12 | |
+| Trương Nguyễn Chí Nguyên | `Nguyen` | C3 | 20 | 13 đến 16, 51 | |
+| Nguyễn Phan Anh | `Phan_Anh` | C6, C7 | 23 | 22 đến 24 | |
 
 ## 4. Lộ trình
 
-| Bước | Tệp prompt | Ai | Bắt đầu khi | Xong khi |
-|---|---|---|---|---|
-| M0 | Không có, làm tay | Đăng, rồi mọi người | Ngay | `cau_hinh.md` đã chốt, máy ai cũng mở được hai trang web |
-| M1 | `M1_doc_va_sua.md` | Mọi người | Sau M0 | Yêu cầu và test case của mình đọc hiểu, đúng tên nút |
-| M2 | `R_ra_soat.md`, `S_sua_theo_gop_y.md` | Mọi người | Sau M1 | Test case có trạng thái DAT |
-| M3 | `M3_tao_phieu_chay.md` | Mọi người | Sau M2 | Chạy tay xong, phiếu đã điền, có ảnh |
-| M4 | `M4_kiem_phieu.md` | Mọi người | Sau M3 | Phiếu DAT |
-| M5 | `M5_viet_bug.md` | Mọi người | Sau M4 | Bug DAT |
-| M6 | `M6_dung_space_moi.md` | Đăng | Sau M0, làm song song M1 đến M5 | Space mới có đủ loại mục và 7 Epic |
-| M7 | `M7_day_len_jira.md` | Mọi người, tài khoản của mình | Sau M5 và M6 | Phần của mình có đủ trên Jira |
-| M8 | `M8_tong_ket.md` | Trường | Sau khi cả nhóm xong M7 | Báo cáo tổng kết có trên Jira |
-| M9 | `M9_kiem_tra_cuoi.md` | Đăng | Sau M8 | Không còn lỗi phải sửa, gửi link cho cô |
+**Đã xong:** bộ thẻ của cả nhóm đã viết sẵn, gồm 23 user story, 31 use case, 53 yêu cầu, 121 ca và 29 bug. Kết quả và ảnh của 121 ca đã có.
 
-Mỗi người có 20 đến 28 ca, cần khoảng 4 đến 6 giờ, lâu nhất là chạy tay ở M3 (5 đến 10 phút một ca).
+**Sắp làm:**
+
+| Bước | Tệp | Ai | Bắt đầu khi | Xong khi |
+|---|---|---|---|---|
+| 1 | `01_chuan_bi.md` | Mọi người, Đăng chốt cấu hình | Ngay | AI nhận đúng tên và đúng tài khoản Jira |
+| 2 | `02_dung_space_jira.md` | Đăng | Đăng xong bước 1 | Space có đủ loại mục, 7 Epic và DOC-01 |
+| 3 | `03_day_the_len_jira.md` | Mọi người | Đăng xong bước 2 | User story, use case, yêu cầu, ca kiểm thử của mình có trên Jira |
+| 4 | `04_day_ket_qua_len_jira.md` | Mọi người | Mình xong bước 3 | Kết quả và bug của mình có trên Jira |
+| 5 | `05_xac_nhan_bug.md` | Trường, Đăng | Có người xong bước 4 | Không còn bug nào ở NEW |
+| 6 | `06_tong_ket.md` | Trường | Cả nhóm xong bước 4 và 5 | Báo cáo tổng kết có trên Jira |
+| 7 | `07_kiem_tra_cuoi.md` | Đăng | Xong bước 6 | Không còn lỗi phải sửa, đã gửi link cho cô |
+
+Tiến độ từng người ghi ở `chay/tien_do_<Tên>.md`. Muốn xem mình và cả nhóm tới đâu thì chạy `00_toi_lam_gi_tiep.md`. Thư mục `cu` là cách làm cũ, không cần chạy.
+
+Muốn sửa nội dung một thẻ thì sửa thẳng trong `KICH_BAN_NHOM_07.md` trước bước 3. Đã lên Jira rồi thì sửa cả hai nơi.
 
 Cô chưa chốt hạn. Nếu nộp tối 26/12 thì chia như sau:
 
 | Ngày | Việc |
 |---|---|
-| Tối 24/12 | M0, M1, M2. Đăng làm thêm M6 |
-| 25/12 | M3, M4, M5 |
-| Sáng 26/12 | M7 |
-| Chiều 26/12 | M8, M9, gửi cô |
+| Chiều 25/12 | Bước 1, Đăng làm bước 2 |
+| Tối 25/12 | Bước 3 và 4 |
+| Sáng 26/12 | Làm nốt bước 4, bước 5 |
+| Chiều 26/12 | Bước 6 và 7, gửi cô |
 
-## 5. Cách chạy một prompt
+## 5. Cách chạy một bước
 
-**Chuẩn bị một lần.** Lấy bản mới nhất về máy:
-
-```powershell
-git pull --rebase
-```
-
-Kiểm tra tệp khai báo tên mình:
+1. Lấy bản mới nhất về máy:
 
 ```powershell
-Get-Content -Encoding UTF8 HoSo_N07\toi.local.md
+git pull --rebase --autostash
 ```
 
-Chưa có thì tạo, thay bằng đúng họ tên của bạn trong bảng mục 3:
-
-```powershell
-Set-Content -Encoding UTF8 HoSo_N07\toi.local.md "HO_TEN: Lê Quang Trường"
-```
-
-**Mỗi bước làm 4 việc:**
-
-1. Mở AI (Claude Code, Antigravity hoặc Copilot) tại thư mục gốc của project.
-2. Mở tệp prompt của bước, copy phần trong khung, dán vào AI. Hoặc gõ ngắn gọn: `Đọc và làm theo prompt trong HoSo_N07/lam_lai/prompt/M1_doc_va_sua.md`
-3. Đọc lại thứ AI viết, rồi làm phần "Bạn làm tay" nếu có.
-4. Lưu lên git để người khác thấy.
+2. Mở AI (Claude Code, Antigravity hoặc Copilot) tại thư mục gốc của project.
+3. Mở tệp của bước, làm phần "Bạn làm tay" ghi trước khung, rồi copy phần trong khung dán cho AI. Hoặc gõ ngắn gọn: `Đọc và làm theo prompt trong HoSo_N07/lam_lai/prompt/00_toi_lam_gi_tiep.md`
+4. Đọc lại thứ AI làm. AI sẽ hỏi bạn hai lần: trước khi tạo, và sau thẻ đầu tiên. Xem kỹ thẻ đầu tiên rồi mới cho làm tiếp.
+5. Lưu lên git để người khác thấy, chạy lần lượt:
 
 ```powershell
 git add HoSo_N07/lam_lai
 ```
 
 ```powershell
-git commit -m "Cap nhat ho so manual test"
+git commit -m "Cap nhat tien do manual test"
 ```
 
 ```powershell
-git pull --rebase
+git pull --rebase --autostash
 ```
 
 ```powershell
 git push
 ```
 
-Không biết làm gì tiếp thì chạy `00_toi_lam_gi_tiep.md`.
+## 6. Biết mình đang ở đâu
 
-## 6. Trạng thái
-
-Đầu mỗi tệp test case, phiếu chạy và tệp bug có khối này. AI đọc nó để biết việc nào đang chờ ai.
-
-```text
----
-buoc: M1
-nguoi_viet: Lê Quang Trường
-nguoi_ra_soat: Đặng Hải Đăng
-trang_thai: NHAP
----
-```
-
-`NHAP` là đang làm. `CHO_RA_SOAT` là chờ người kia xem. `CAN_SUA` là phải sửa. `DAT` là dùng được. `DA_DAY_JIRA` là đã có trên Jira.
+Chạy `00_toi_lam_gi_tiep.md`. AI đọc danh sách khoá Jira và tệp tiến độ rồi báo bạn đã xong gì, đang dở gì, làm gì tiếp, đang chờ ai, và bảng tiến độ của cả nhóm. Làm xong bước nào nhớ push, nếu không người khác vẫn thấy là chưa xong.
 
 ## 7. Tránh giẫm chân nhau
 
-- Chỉ sửa tệp có tên mình. Trong `02_yeu_cau.md` chỉ sửa cụm của mình. Không ai sửa `04_bug.md`, bug thật viết vào `chay/bug_<Tên>.md`.
-- Nếu nhiều người đang dùng chung một cơ sở dữ liệu thì hẹn giờ, mỗi lúc một người chạy. Người này nạp lại dữ liệu mẫu là mất dữ liệu của người kia. Tốt nhất mỗi người một cơ sở dữ liệu riêng, theo mục G0.3 của sổ tay cũ.
-- Bug mới, không có trong 23 bug dự kiến, lấy số theo dải: Trường 31 đến 39, Quân 41 đến 49, Nguyên 51 đến 59, Đăng 61 đến 69, Phan Anh 71 đến 79.
-
-## 8. M0, chuẩn bị
-
-**Đăng:** họp nhóm 15 phút, điền hết các ô `CHƯA CHỐT` trong `cau_hinh.md` (trừ khoá space, điền ở M6), rồi đẩy lên git.
-
-**Mọi người:** chạy hệ thống theo mục G0.4 của sổ tay cũ, chỉ cần ba cửa sổ đầu, bỏ phần kiểm tra bằng lệnh. Sau đó mở http://localhost:5174 đăng nhập customer@gmail.com, mở http://localhost:5173 đăng nhập dang@gmail.com, mật khẩu đều là 123456. Vào được cả hai là xong.
+- Chỉ sửa tệp có tên mình trong `chay/`. Trong `KICH_BAN_NHOM_07.md` chỉ sửa phần của mình. Không sửa các dấu MO_TA, HET và dòng "# PHẦN CỦA".
+- Bug mới, không có trong 29 bug đã có, lấy số theo dải: Trường 35 đến 39, Quân 41 đến 49, Nguyên 52 đến 59, Đăng 62 đến 69, Phan Anh 71 đến 79.

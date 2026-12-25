@@ -1,5 +1,7 @@
 # M1. Đọc và sửa yêu cầu, test case của mình
 
+> Cách làm cũ, không cần chạy nữa. Xem lộ trình mới ở mục 4 của `README.md`.
+
 **Ai:** mọi người, cụm của mình. **Khi nào:** sau M0.
 
 **Bạn làm tay trước:** mở trang web, đi thử nhanh một lượt các màn hình của cụm mình. Ghi lại nút hoặc ô nhập nào có tên khác với trong ca. Chỉ sửa tên cho khớp màn hình, không sửa kết quả mong đợi cho giống cách web đang chạy.

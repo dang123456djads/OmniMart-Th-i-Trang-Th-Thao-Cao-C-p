@@ -1,5 +1,7 @@
 # M5. Viết bug từ kết quả chạy
 
+> Cách làm cũ, không cần chạy nữa. Xem lộ trình mới ở mục 4 của `README.md`.
+
 **Ai:** người chạy ca. **Khi nào:** phiếu của mình đã `DAT`.
 
 ```text

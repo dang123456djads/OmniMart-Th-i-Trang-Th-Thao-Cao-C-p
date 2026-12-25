@@ -1,5 +1,7 @@
 # R. Rà soát bài của người khác
 
+> Cách làm cũ, không cần chạy nữa. Xem lộ trình mới ở mục 4 của `README.md`.
+
 **Ai:** mọi người, theo cột "Rà soát bài của" trong README. **Khi nào:** bài của người đó đang `CHO_RA_SOAT`. Dùng cho test case, phiếu chạy và bug.
 
 ```text

@@ -1,5 +1,7 @@
 # M7. Đưa phần của mình lên Jira
 
+> Cách làm cũ, không cần chạy nữa. Xem lộ trình mới ở mục 4 của `README.md`.
+
 **Ai:** mọi người, **dùng tài khoản Jira của chính mình** để người tạo đúng tên. **Khi nào:** test case, phiếu, bug của mình đều `DAT` và M6 đã xong.
 
 **Bạn làm tay trước:** kết nối AI với Jira theo mục G0.7 cách 1 của sổ tay cũ, đăng nhập bằng tài khoản của bạn.

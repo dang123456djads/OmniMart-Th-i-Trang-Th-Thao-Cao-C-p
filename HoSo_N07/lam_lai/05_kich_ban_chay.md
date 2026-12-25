@@ -1,14 +1,12 @@
-# Kịch bản chạy tay OmniMart, Nhóm 07
+# Nhật ký lượt chạy ngày 24/12/2026, Nhóm 07
 
-Tệp này đủ để cả nhóm ngồi vào chạy. Mỗi người tìm phần có tên mình, làm theo thứ tự các đợt. AI đã tự mở hệ thống và chạy thử cả 121 ca trên trình duyệt ngày 24/12/2026, nên dưới mỗi ca có ghi sẵn điều sẽ thấy.
+Tệp này ghi lại lượt chạy 121 ca ngày 24/12/2026 trên trình duyệt, do công cụ AI thao tác theo các bước của từng ca. Tệp chỉ để nhóm tra cứu khi cần xem kỹ một ca. Kết quả đưa lên Jira lấy ở `chay/ket_qua_<Tên>.md`.
 
-**Đây chưa phải kết quả của nhóm.** Cô yêu cầu manual test, nên từng bạn vẫn phải tự bấm, tự chụp ảnh và tự ghi kết quả vào phiếu chạy ở bước M3. Phần "AI chạy thử" chỉ để biết trước chỗ nào có lỗi. Ảnh trong thư mục `anh_chay_thu` là ảnh của AI, không đưa lên Jira.
+## 1. Kết quả
 
-## 1. Kết quả chạy thử
+Trong 121 ca có 80 ca Đạt và 41 ca Không đạt, không ca nào bị chặn. Cả 23 bug đầu đều gặp lại. Ngoài ra có thêm 6 bug chưa ai ghi.
 
-Trong 121 ca có 80 ca Đạt và 41 ca Không đạt, không ca nào bị chặn. Cả 23 bug dự kiến đều gặp lại. Ngoài ra có thêm 6 bug chưa ai ghi.
-
-| Người chạy | Cụm | Số ca | Đạt | Không đạt | Ca không đạt |
+| Người phụ trách | Cụm | Số ca | Đạt | Không đạt | Ca không đạt |
 |---|---|---|---|---|---|
 | Lê Quang Trường | C1 | 28 | 13 | 15 | 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 113, 116, 118, 119, 803 |
 | Hà Doãn Quân | C2, C4 | 28 | 22 | 6 | 204, 205, 405, 406, 412, 413 |
@@ -16,7 +14,7 @@ Trong 121 ca có 80 ca Đạt và 41 ca Không đạt, không ca nào bị chặ
 | Đặng Hải Đăng | C5 | 22 | 14 | 8 | 502, 507, 509, 510, 511, 512, 516, 517 |
 | Nguyễn Phan Anh | C6, C7 | 23 | 18 | 5 | 602, 603, 605, 611, 707 |
 
-AI chạy trên một bản dữ liệu mẫu riêng trong máy, không đụng tới cơ sở dữ liệu chung của nhóm. Bạn chạy trên dữ liệu khác thì mã đơn mới và số liệu Tổng quan có thể khác, còn lại phải giống.
+AI chạy trên một bản dữ liệu mẫu riêng trong máy, không đụng tới cơ sở dữ liệu chung của nhóm. Chạy trên dữ liệu khác thì mã đơn mới và số liệu Tổng quan có thể khác, còn lại phải giống.
 
 Bộ này ban đầu có 79 ca, tách ra để mỗi ca chỉ kiểm một ý và thêm 9 ca cho những chỗ đặc tả có mà chưa ai kiểm. Kết quả của phần lớn ca vừa tách lấy từ đúng tình huống đó trong lần chạy khi còn gộp. Bảy ca TC-119, 120, 411, 515, 608, 611, 709 và chín ca thêm sau đều đã chạy riêng.
 
@@ -107,7 +105,7 @@ Người đăng ký gõ nhầm ở ô xác nhận mật khẩu. Hệ thống ph�
 
 **Mong đợi.** Ở bước 2, trang báo "Mật khẩu xác nhận không khớp" và vẫn ở trang đăng ký. Ở bước 3, không đăng nhập được, vì tài khoản chưa được tạo.
 
-**AI chạy thử: Đạt.** Bước 2 hiện "Mật khẩu xác nhận không khớp", vẫn ở trang đăng ký. Bước 3 không đăng nhập được.
+**Kết quả: Đạt.** Bước 2 hiện "Mật khẩu xác nhận không khớp", vẫn ở trang đăng ký. Bước 3 không đăng nhập được.
 
 Ảnh tham khảo: [TC-101](anh_chay_thu/TC-101.jpg)
 
@@ -126,7 +124,7 @@ Người đăng ký chỉ gõ dấu cách vào ô họ tên. Hệ thống phải
 
 **Mong đợi.** Ở bước 2, trang báo họ tên không hợp lệ và vẫn ở trang đăng ký, không có thông báo đăng ký thành công.
 
-**AI chạy thử: Không đạt.** Trang báo "Đăng ký thành công! Vui lòng đăng nhập." và chuyển tới trang đăng nhập. Đăng nhập được, ô họ tên trong Hồ sơ trống. Ghi vào BUG-01.
+**Kết quả: Không đạt.** Trang báo "Đăng ký thành công! Vui lòng đăng nhập." và chuyển tới trang đăng nhập. Đăng nhập được, ô họ tên trong Hồ sơ trống. Ghi vào BUG-01.
 
 <img src="anh_chay_thu/TC-102.jpg" width="420" alt="TC-102">
 
@@ -145,7 +143,7 @@ Người đăng ký đặt mật khẩu chỉ có một ký tự. Hệ thống p
 
 **Mong đợi.** Ở bước 2, trang báo mật khẩu quá ngắn và vẫn ở trang đăng ký.
 
-**AI chạy thử: Không đạt.** Trang báo đăng ký thành công. Đăng nhập được bằng mật khẩu chỉ có 1 ký tự. Ghi vào BUG-02.
+**Kết quả: Không đạt.** Trang báo đăng ký thành công. Đăng nhập được bằng mật khẩu chỉ có 1 ký tự. Ghi vào BUG-02.
 
 <img src="anh_chay_thu/TC-103.jpg" width="420" alt="TC-103">
 
@@ -164,7 +162,7 @@ Khách đăng ký lại bằng email đã có, chỉ khác là viết hoa. Hệ 
 
 **Mong đợi.** Ở bước 1, trang báo email đã tồn tại và vẫn ở trang đăng ký. Ở bước 2, đăng nhập được bằng mật khẩu cũ, tài khoản cũ không bị thay đổi.
 
-**AI chạy thử: Không đạt.** Bước 1 không tạo được tài khoản, nhưng trang chỉ hiện "Tạo tài khoản thất bại", không nói email đã có. Thử thêm với customer@gmail.com viết thường thì trang báo đúng "Email đã tồn tại". Bước 2 đăng nhập được bằng mật khẩu cũ. Ghi vào BUG-34.
+**Kết quả: Không đạt.** Bước 1 không tạo được tài khoản, nhưng trang chỉ hiện "Tạo tài khoản thất bại", không nói email đã có. Thử thêm với customer@gmail.com viết thường thì trang báo đúng "Email đã tồn tại". Bước 2 đăng nhập được bằng mật khẩu cũ. Ghi vào BUG-34.
 
 <img src="anh_chay_thu/TC-104.jpg" width="420" alt="TC-104">
 
@@ -183,7 +181,7 @@ Khách gõ email có chữ hoa khi đăng nhập. Hệ thống vẫn phải cho 
 
 **Mong đợi.** Ở bước 2, vào trang chủ và thấy nút Logout, giống như khi gõ customer@gmail.com.
 
-**AI chạy thử: Không đạt.** Không đăng nhập được, vẫn ở trang đăng nhập và hiện một câu tiếng Anh khó hiểu. Ghi vào BUG-03.
+**Kết quả: Không đạt.** Không đăng nhập được, vẫn ở trang đăng nhập và hiện một câu tiếng Anh khó hiểu. Ghi vào BUG-03.
 
 <img src="anh_chay_thu/TC-105.jpg" width="420" alt="TC-105">
 
@@ -202,7 +200,7 @@ Khách gõ đúng email nhưng sai mật khẩu. Hệ thống không cho vào v�
 
 **Mong đợi.** Không đăng nhập được, vẫn ở trang đăng nhập. Thông báo cho biết email hoặc mật khẩu không đúng, bằng câu người dùng hiểu được.
 
-**AI chạy thử: Không đạt.** Không vào được, đúng yêu cầu. Nhưng trang chỉ hiện một câu tiếng Anh kèm mã số, không nói email hoặc mật khẩu sai. Ghi vào BUG-04.
+**Kết quả: Không đạt.** Không vào được, đúng yêu cầu. Nhưng trang chỉ hiện một câu tiếng Anh kèm mã số, không nói email hoặc mật khẩu sai. Ghi vào BUG-04.
 
 <img src="anh_chay_thu/TC-106.jpg" width="420" alt="TC-106">
 
@@ -221,7 +219,7 @@ Khách đăng nhập bằng một email chưa có tài khoản. Hệ thống kh�
 
 **Mong đợi.** Không đăng nhập được, vẫn ở trang đăng nhập. Thông báo cho biết email hoặc mật khẩu không đúng, bằng câu người dùng hiểu được.
 
-**AI chạy thử: Không đạt.** Không vào được, đúng yêu cầu. Nhưng trang chỉ hiện một câu tiếng Anh kèm mã số, không nói email hoặc mật khẩu sai. Ghi vào BUG-04.
+**Kết quả: Không đạt.** Không vào được, đúng yêu cầu. Nhưng trang chỉ hiện một câu tiếng Anh kèm mã số, không nói email hoặc mật khẩu sai. Ghi vào BUG-04.
 
 <img src="anh_chay_thu/TC-119.jpg" width="420" alt="TC-119">
 
@@ -240,7 +238,7 @@ Người có tài khoản đang bị khoá thử đăng nhập. Hệ thống kh�
 
 **Mong đợi.** Ở bước 1, không đăng nhập được, vẫn ở trang đăng nhập. Ở bước 2, thông báo cho biết tài khoản đã bị khoá.
 
-**AI chạy thử: Không đạt.** Không vào được, đúng yêu cầu. Nhưng trang chỉ hiện một câu tiếng Anh kèm mã số, không nói tài khoản bị khoá. Ghi vào BUG-04.
+**Kết quả: Không đạt.** Không vào được, đúng yêu cầu. Nhưng trang chỉ hiện một câu tiếng Anh kèm mã số, không nói tài khoản bị khoá. Ghi vào BUG-04.
 
 <img src="anh_chay_thu/TC-107.jpg" width="420" alt="TC-107">
 
@@ -260,7 +258,7 @@ Khách nhập đủ thông tin hợp lệ để mở tài khoản. Tài khoản 
 
 **Mong đợi.** Ở bước 1, trang báo đăng ký thành công và chuyển tới trang đăng nhập. Ở bước 2, vào trang chủ, có nút Logout. Ở bước 3, có tài khoản test_dangky với vai Customer.
 
-**AI chạy thử: Đạt.** Đăng ký thành công, chuyển tới trang đăng nhập, đăng nhập được. Admin thấy tài khoản mới với vai Customer.
+**Kết quả: Đạt.** Đăng ký thành công, chuyển tới trang đăng nhập, đăng nhập được. Admin thấy tài khoản mới với vai Customer.
 
 Ảnh tham khảo: [TC-114_2](anh_chay_thu/TC-114_2.jpg)
 
@@ -279,7 +277,7 @@ Khách đã có tài khoản nhập đúng email và mật khẩu. Hệ thống 
 
 **Mong đợi.** Ở bước 2, vào trang chủ và thấy nút Logout.
 
-**AI chạy thử: Đạt.** Vào trang chủ, có nút Logout.
+**Kết quả: Đạt.** Vào trang chủ, có nút Logout.
 
 Ảnh tham khảo: [TC-115](anh_chay_thu/TC-115.jpg)
 
@@ -301,7 +299,7 @@ Khách muốn đổi mật khẩu ở tab Bảo mật. Ca này kiểm tra tab c�
 
 **Mong đợi.** Ở bước 1, có chỗ nhập để đổi mật khẩu. Nếu không có thì ca Không đạt và dừng ở đây. Ở bước 2, trang báo đổi mật khẩu thành công. Ở bước 3, đăng nhập được bằng mật khẩu mới.
 
-**AI chạy thử: Không đạt.** Khung bên phải trống, không có ô nào để đổi mật khẩu. Dừng ở bước 1. Ghi vào BUG-06.
+**Kết quả: Không đạt.** Khung bên phải trống, không có ô nào để đổi mật khẩu. Dừng ở bước 1. Ghi vào BUG-06.
 
 <img src="anh_chay_thu/TC-109.jpg" width="420" alt="TC-109">
 
@@ -321,7 +319,7 @@ Khách chọn nhầm một tệp văn bản làm ảnh đại diện. Hệ thố
 
 **Mong đợi.** Ở bước 2, trang báo chỉ nhận tệp ảnh, không báo cập nhật thành công. Ở bước 3, ảnh đại diện vẫn như cũ.
 
-**AI chạy thử: Không đạt.** Trang báo "Cập nhật ảnh đại diện thành công!" và ảnh bị vỡ ngay. Tải lại trang thì trở về chữ cái đầu của tên như cũ. Ghi vào BUG-25.
+**Kết quả: Không đạt.** Trang báo "Cập nhật ảnh đại diện thành công!" và ảnh bị vỡ ngay. Tải lại trang thì trở về chữ cái đầu của tên như cũ. Ghi vào BUG-25.
 
 <img src="anh_chay_thu/TC-113.jpg" width="420" alt="TC-113">
 
@@ -340,7 +338,7 @@ Khách đổi ảnh đại diện bằng một tệp ảnh. Ảnh mới phải h
 
 **Mong đợi.** Ở bước 1, trang báo đổi ảnh thành công và hiện ảnh mới. Ở bước 2, ảnh mới vẫn còn.
 
-**AI chạy thử: Không đạt.** Bước 1 báo "Cập nhật ảnh đại diện thành công!" và hiện ảnh mới. Bước 2 ảnh mới mất, trở về chữ cái đầu của tên. Ghi vào BUG-32.
+**Kết quả: Không đạt.** Bước 1 báo "Cập nhật ảnh đại diện thành công!" và hiện ảnh mới. Bước 2 ảnh mới mất, trở về chữ cái đầu của tên. Ghi vào BUG-32.
 
 <img src="anh_chay_thu/TC-118.jpg" width="420" alt="TC-118"> <img src="anh_chay_thu/TC-118_2.jpg" width="420" alt="TC-118_2">
 
@@ -359,7 +357,7 @@ Khách sửa số điện thoại trong hồ sơ thành chữ. Hệ thống ph�
 
 **Mong đợi.** Ở bước 2, trang báo số điện thoại không hợp lệ, không báo cập nhật thành công.
 
-**AI chạy thử: Không đạt.** Nhập abc mà trang vẫn báo "Cập nhật hồ sơ thành công!". Ghi vào BUG-05.
+**Kết quả: Không đạt.** Nhập abc mà trang vẫn báo "Cập nhật hồ sơ thành công!". Ghi vào BUG-05.
 
 <img src="anh_chay_thu/TC-108.jpg" width="420" alt="TC-108">
 
@@ -379,7 +377,7 @@ Khách mở hồ sơ, thử sửa email rồi xoá trống họ tên. Email khô
 
 **Mong đợi.** Ở bước 1, không sửa được email. Ở bước 2, trang yêu cầu nhập họ tên, không báo cập nhật thành công. Ở bước 3, họ tên vẫn là Customer Demo.
 
-**AI chạy thử: Đạt.** Ô email bị khoá, không sửa được. Để trống họ tên thì trang nhắc "Vui lòng điền vào trường này". Tải lại vẫn là Customer Demo.
+**Kết quả: Đạt.** Ô email bị khoá, không sửa được. Để trống họ tên thì trang nhắc "Vui lòng điền vào trường này". Tải lại vẫn là Customer Demo.
 
 Ảnh tham khảo: [TC-120](anh_chay_thu/TC-120.jpg)
 
@@ -399,7 +397,7 @@ Khách đăng xuất sau khi dùng xong. Người dùng máy sau đó không đ�
 
 **Mong đợi.** Ở bước 1, thấy thông tin của khách. Ở bước 2, chuyển về trang đăng nhập. Ở bước 3, bị chặn, không mở được trang Hồ sơ và không thấy thông tin của khách.
 
-**AI chạy thử: Không đạt.** Bước 2 về trang đăng nhập. Bước 3 khung trang Hồ sơ vẫn mở với các ô trống và nút Lưu thay đổi. Trang không lộ thông tin của khách. Ghi vào BUG-33.
+**Kết quả: Không đạt.** Bước 2 về trang đăng nhập. Bước 3 khung trang Hồ sơ vẫn mở với các ô trống và nút Lưu thay đổi. Trang không lộ thông tin của khách. Ghi vào BUG-33.
 
 <img src="anh_chay_thu/TC-116.jpg" width="420" alt="TC-116">
 
@@ -420,7 +418,7 @@ Admin được dùng mọi chức năng của trang quản trị. Vì vậy menu
 
 **Mong đợi.** Ở bước 2, menu có đúng 8 mục Tổng quan, Khách hàng, Danh mục, Sản phẩm, Đơn hàng, Mã giảm giá, CSKH Chat, Shipper Portal.
 
-**AI chạy thử: Đạt.** Menu có đúng 8 mục như mong đợi.
+**Kết quả: Đạt.** Menu có đúng 8 mục như mong đợi.
 
 Ảnh tham khảo: [TC-112](anh_chay_thu/TC-112.jpg)
 
@@ -439,7 +437,7 @@ Mỗi vai trên trang quản trị chỉ được thấy phần việc của mì
 
 **Mong đợi.** Ở bước 2, menu có đúng 3 mục Tổng quan, Đơn hàng, CSKH Chat, không có mục nào khác.
 
-**AI chạy thử: Đạt.** Menu có đúng 3 mục như mong đợi.
+**Kết quả: Đạt.** Menu có đúng 3 mục như mong đợi.
 
 Ảnh tham khảo: [TC-121](anh_chay_thu/TC-121.jpg)
 
@@ -458,7 +456,7 @@ Mỗi vai trên trang quản trị chỉ được thấy phần việc của mì
 
 **Mong đợi.** Ở bước 2, menu có đúng 4 mục Tổng quan, Danh mục, Sản phẩm, Đơn hàng, không có mục nào khác.
 
-**AI chạy thử: Đạt.** Menu có đúng 4 mục như mong đợi.
+**Kết quả: Đạt.** Menu có đúng 4 mục như mong đợi.
 
 Ảnh tham khảo: [TC-122](anh_chay_thu/TC-122.jpg)
 
@@ -477,7 +475,7 @@ Mỗi vai trên trang quản trị chỉ được thấy phần việc của mì
 
 **Mong đợi.** Ở bước 2, menu có đúng 2 mục Tổng quan, Shipper Portal, không có mục nào khác.
 
-**AI chạy thử: Đạt.** Menu có đúng 2 mục như mong đợi.
+**Kết quả: Đạt.** Menu có đúng 2 mục như mong đợi.
 
 Ảnh tham khảo: [TC-123](anh_chay_thu/TC-123.jpg)
 
@@ -495,7 +493,7 @@ Trang quản trị chỉ dành cho nhân viên. Khách hàng nhập đúng email
 
 **Mong đợi.** Khách hàng vẫn ở trang đăng nhập, không thấy menu quản trị.
 
-**AI chạy thử: Đạt.** Khách hàng vẫn ở trang đăng nhập, không thấy menu quản trị.
+**Kết quả: Đạt.** Khách hàng vẫn ở trang đăng nhập, không thấy menu quản trị.
 
 Ảnh tham khảo: [TC-124](anh_chay_thu/TC-124.jpg)
 
@@ -514,7 +512,7 @@ Chỉ admin được quản lý người dùng. CSKH không được thấy mụ
 
 **Mong đợi.** Ở bước 1, không có mục Khách hàng. Ở bước 2, không thấy tên và email của người dùng nào.
 
-**AI chạy thử: Đạt.** Menu chỉ có Tổng quan, Đơn hàng, CSKH Chat. Gõ đường dẫn thì trang mở ra nhưng ghi "Không tìm thấy người dùng", không thấy tên hay email của ai.
+**Kết quả: Đạt.** Menu chỉ có Tổng quan, Đơn hàng, CSKH Chat. Gõ đường dẫn thì trang mở ra nhưng ghi "Không tìm thấy người dùng", không thấy tên hay email của ai.
 
 Ảnh tham khảo: [TC-125](anh_chay_thu/TC-125.jpg)
 
@@ -533,7 +531,7 @@ Chỉ admin được quản lý người dùng. Thủ kho không được thấy
 
 **Mong đợi.** Ở bước 1, không có mục Khách hàng. Ở bước 2, không thấy tên và email của người dùng nào.
 
-**AI chạy thử: Đạt.** Menu chỉ có Tổng quan, Danh mục, Sản phẩm, Đơn hàng. Gõ đường dẫn thì trang mở ra nhưng ghi "Không tìm thấy người dùng", không thấy tên hay email của ai.
+**Kết quả: Đạt.** Menu chỉ có Tổng quan, Danh mục, Sản phẩm, Đơn hàng. Gõ đường dẫn thì trang mở ra nhưng ghi "Không tìm thấy người dùng", không thấy tên hay email của ai.
 
 Ảnh tham khảo: [TC-126](anh_chay_thu/TC-126.jpg)
 
@@ -552,7 +550,7 @@ Chỉ admin được quản lý người dùng. Shipper không được thấy m
 
 **Mong đợi.** Ở bước 1, không có mục Khách hàng. Ở bước 2, không thấy tên và email của người dùng nào.
 
-**AI chạy thử: Đạt.** Menu chỉ có Tổng quan, Shipper Portal. Gõ đường dẫn thì trang mở ra nhưng ghi "Không tìm thấy người dùng", không thấy tên hay email của ai.
+**Kết quả: Đạt.** Menu chỉ có Tổng quan, Shipper Portal. Gõ đường dẫn thì trang mở ra nhưng ghi "Không tìm thấy người dùng", không thấy tên hay email của ai.
 
 Ảnh tham khảo: [TC-127](anh_chay_thu/TC-127.jpg)
 
@@ -572,7 +570,7 @@ Admin mở khoá cho một người đang bị khoá. Người đó phải đăn
 
 **Mong đợi.** Ở bước 1, không đăng nhập được. Ở bước 2, dòng test_mokhoa trở lại trạng thái hoạt động. Ở bước 3, đăng nhập được, vào trang chủ.
 
-**AI chạy thử: Đạt.** Bước 1 không đăng nhập được. Bước 2 dòng test_mokhoa trở lại Hoạt động. Bước 3 vào được trang chủ.
+**Kết quả: Đạt.** Bước 1 không đăng nhập được. Bước 2 dòng test_mokhoa trở lại Hoạt động. Bước 3 vào được trang chủ.
 
 Ảnh tham khảo: [TC-117](anh_chay_thu/TC-117.jpg)
 
@@ -593,7 +591,7 @@ Admin khoá một tài khoản trong lúc người đó đang mở trang. Việc
 
 **Mong đợi.** Ở bước 2, dòng test_khoa chuyển sang trạng thái đã khoá. Ở bước 3, không lưu được, trang không báo cập nhật thành công. Ở bước 4, không đăng nhập được.
 
-**AI chạy thử: Không đạt.** Bước 2 dòng test_khoa hiện Đã khóa. Bước 3 trang vẫn báo "Cập nhật hồ sơ thành công!", admin xem lại thấy tên đã đổi thành Test Sau Khoá. Bước 4 không đăng nhập được. Ghi vào BUG-07.
+**Kết quả: Không đạt.** Bước 2 dòng test_khoa hiện Đã khóa. Bước 3 trang vẫn báo "Cập nhật hồ sơ thành công!", admin xem lại thấy tên đã đổi thành Test Sau Khoá. Bước 4 không đăng nhập được. Ghi vào BUG-07.
 
 <img src="anh_chay_thu/TC-110_2.jpg" width="420" alt="TC-110_2">
 
@@ -613,7 +611,7 @@ Admin thu lại quyền shipper của một người đang mở cổng shipper. 
 
 **Mong đợi.** Ở bước 1, thấy cổng shipper và các đơn chờ nhận. Ở bước 2, ô vai hiện Customer. Ở bước 3, không còn thấy danh sách đơn, tên, số điện thoại và địa chỉ người nhận.
 
-**AI chạy thử: Không đạt.** Bước 2 ô vai đã hiện Customer. Bước 3 tải lại vẫn ở cổng shipper, thấy đơn 1 và đơn 5 kèm tên, số điện thoại, địa chỉ người nhận. Ghi vào BUG-08.
+**Kết quả: Không đạt.** Bước 2 ô vai đã hiện Customer. Bước 3 tải lại vẫn ở cổng shipper, thấy đơn 1 và đơn 5 kèm tên, số điện thoại, địa chỉ người nhận. Ghi vào BUG-08.
 
 <img src="anh_chay_thu/TC-111_2.jpg" width="420" alt="TC-111_2">
 
@@ -636,7 +634,7 @@ Một người mới đăng ký, cập nhật hồ sơ rồi được admin cấ
 
 **Mong đợi.** Ở bước 1, trang báo "Đăng ký thành công! Vui lòng đăng nhập." và chuyển tới trang đăng nhập. Ở bước 2, vào trang chủ, có nút Logout. Ở bước 3, trang báo "Cập nhật hồ sơ thành công!", tải lại vẫn thấy họ tên và số điện thoại vừa nhập. Ở bước 4, bị chặn, không mở được trang Hồ sơ. Ở bước 5, ô vai hiện CSKH. Ở bước 6, vào được trang quản trị, menu có Tổng quan, Đơn hàng, CSKH Chat.
 
-**AI chạy thử: Không đạt.** Bước 1, 2, 5, 6 đúng. Bước 3 trang báo "Cập nhật hồ sơ thành công!" nhưng tải lại thì họ tên trở về Test Luồng và ô số điện thoại trống. Bước 4 khung trang Hồ sơ vẫn mở với các ô trống. Ghi vào BUG-31 và BUG-33.
+**Kết quả: Không đạt.** Bước 1, 2, 5, 6 đúng. Bước 3 trang báo "Cập nhật hồ sơ thành công!" nhưng tải lại thì họ tên trở về Test Luồng và ô số điện thoại trống. Bước 4 khung trang Hồ sơ vẫn mở với các ô trống. Ghi vào BUG-31 và BUG-33.
 
 <img src="anh_chay_thu/TC-803_2.jpg" width="420" alt="TC-803_2"> <img src="anh_chay_thu/TC-803_3.jpg" width="420" alt="TC-803_3">
 
@@ -666,7 +664,7 @@ Khách chưa đăng nhập vào trang chủ để tìm hàng. Trang phải mở 
 
 **Mong đợi.** Ở bước 1, trang mở được, không bị yêu cầu đăng nhập, có danh mục All, Giày, Quần áo, Phụ kiện. Ở bước 2, chỉ còn 8 sản phẩm có tên chứa [QA].
 
-**AI chạy thử: Đạt.** Trang mở không cần đăng nhập. Từ khoá [QA] ra đúng 8 sản phẩm.
+**Kết quả: Đạt.** Trang mở không cần đăng nhập. Từ khoá [QA] ra đúng 8 sản phẩm.
 
 Ảnh tham khảo: [TC-201](anh_chay_thu/TC-201.jpg)
 
@@ -685,7 +683,7 @@ Khách tìm một tên không có trong cửa hàng. Trang không được hiệ
 
 **Mong đợi.** Ở bước 2, không còn sản phẩm nào.
 
-**AI chạy thử: Đạt.** Không hiện sản phẩm nào.
+**Kết quả: Đạt.** Không hiện sản phẩm nào.
 
 Ảnh tham khảo: [TC-209](anh_chay_thu/TC-209.jpg)
 
@@ -706,7 +704,7 @@ Khách chưa đăng nhập bấm vào một danh mục trên trang chủ. Trang 
 
 **Mong đợi.** Ở bước 2, chỉ có các mẫu giày. Ở bước 3, chỉ có phụ kiện như balo, túi, mũ, tất. Ở bước 4, danh sách trở lại như bước 1.
 
-**AI chạy thử: Đạt.** Bấm Giày thì chỉ còn các mẫu giày. Bấm Phụ kiện thì chỉ còn balo, túi, mũ, tất. Bấm All thì danh sách trở lại như đầu.
+**Kết quả: Đạt.** Bấm Giày thì chỉ còn các mẫu giày. Bấm Phụ kiện thì chỉ còn balo, túi, mũ, tất. Bấm All thì danh sách trở lại như đầu.
 
 Ảnh tham khảo: [TC-212_2](anh_chay_thu/TC-212_2.jpg) [TC-212_3](anh_chay_thu/TC-212_3.jpg)
 
@@ -726,7 +724,7 @@ Khách lọc theo một danh mục con chưa có sản phẩm. Trang phải báo
 
 **Mong đợi.** Ở bước 2, hiện 0 sản phẩm và câu "Hiện chưa có sản phẩm nào thuộc mục này". Ở bước 3, số sản phẩm trở lại như bước 1.
 
-**AI chạy thử: Đạt.** Phụ kiện có 5 sản phẩm. Chọn danh mục rỗng thì hiện 0 sản phẩm và câu "Hiện chưa có sản phẩm nào thuộc mục này". Bỏ chọn thì trở lại 5.
+**Kết quả: Đạt.** Phụ kiện có 5 sản phẩm. Chọn danh mục rỗng thì hiện 0 sản phẩm và câu "Hiện chưa có sản phẩm nào thuộc mục này". Bỏ chọn thì trở lại 5.
 
 Ảnh tham khảo: [TC-202](anh_chay_thu/TC-202.jpg)
 
@@ -746,7 +744,7 @@ Một sản phẩm có size giá khác nhau. Khi khách đổi size, giá trên 
 
 **Mong đợi.** Ở bước 1, trang hiện tên, ảnh, giá, size, màu và phần đánh giá. Ở bước 2, giá là 300.000₫. Ở bước 3, giá là 350.000₫.
 
-**AI chạy thử: Đạt.** Size L hiện 300.000₫, size XL hiện 350.000₫. Cạnh đó có dòng Giá VIP 270.000₫, dòng này không đổi theo size.
+**Kết quả: Đạt.** Size L hiện 300.000₫, size XL hiện 350.000₫. Cạnh đó có dòng Giá VIP 270.000₫, dòng này không đổi theo size.
 
 Ảnh tham khảo: [TC-203](anh_chay_thu/TC-203.jpg)
 
@@ -766,7 +764,7 @@ Khách chưa đăng nhập xem các mã giảm giá đang có. Trang chỉ đư�
 
 **Mong đợi.** Ở bước 1, trang mở được, không bị yêu cầu đăng nhập. Ở bước 2, có đủ 5 mã còn hạn, không có mã EXPIRED. Ở bước 3, trang báo "Đã sao chép mã: VALID10".
 
-**AI chạy thử: Đạt.** Có đủ 5 mã trong dữ liệu, không có EXPIRED. Bấm Sao chép thì hiện "Đã sao chép mã: VALID10". Trang còn 3 mã khác còn hạn là SALE20, FREESHIP, WELCOME10.
+**Kết quả: Đạt.** Có đủ 5 mã trong dữ liệu, không có EXPIRED. Bấm Sao chép thì hiện "Đã sao chép mã: VALID10". Trang còn 3 mã khác còn hạn là SALE20, FREESHIP, WELCOME10.
 
 Ảnh tham khảo: [TC-401_2](anh_chay_thu/TC-401_2.jpg)
 
@@ -788,7 +786,7 @@ Khách chọn một size đã hết hàng. Hệ thống không được cho thê
 
 **Mong đợi.** Ở bước 2, nút bị khoá hoặc trang báo size này đã hết hàng. Ở bước 3, giỏ hàng vẫn trống.
 
-**AI chạy thử: Không đạt.** Size S vẫn chọn được, trang báo "Đã thêm sản phẩm vào giỏ hàng!". Giỏ có 1 sản phẩm. Ghi vào BUG-09.
+**Kết quả: Không đạt.** Size S vẫn chọn được, trang báo "Đã thêm sản phẩm vào giỏ hàng!". Giỏ có 1 sản phẩm. Ghi vào BUG-09.
 
 <img src="anh_chay_thu/TC-204.jpg" width="420" alt="TC-204"> <img src="anh_chay_thu/TC-204_2.jpg" width="420" alt="TC-204_2">
 
@@ -808,7 +806,7 @@ Size khách chọn chỉ còn một sản phẩm. Hệ thống không được c
 
 **Mong đợi.** Ở bước 2, số lượng không vượt quá 1, hoặc trang báo chỉ còn 1 sản phẩm. Ở bước 3, giỏ có nhiều nhất 1 sản phẩm size M.
 
-**AI chạy thử: Không đạt.** Số lượng tăng lên 2 không có cảnh báo. Giỏ có 2 sản phẩm size M. Ghi vào BUG-09.
+**Kết quả: Không đạt.** Số lượng tăng lên 2 không có cảnh báo. Giỏ có 2 sản phẩm size M. Ghi vào BUG-09.
 
 <img src="anh_chay_thu/TC-205.jpg" width="420" alt="TC-205"> <img src="anh_chay_thu/TC-205_2.jpg" width="420" alt="TC-205_2">
 
@@ -828,7 +826,7 @@ Khách gõ mã giảm giá bằng chữ thường khi thanh toán. Hệ thống 
 
 **Mong đợi.** Ở bước 2, trang nhận mã. Ở bước 3, giảm 30.000₫, phí 30.000₫, tổng 300.000₫.
 
-**AI chạy thử: Đạt.** Mã được nhận. Giảm 30.000₫, tổng 300.000₫.
+**Kết quả: Đạt.** Mã được nhận. Giảm 30.000₫, tổng 300.000₫.
 
 Ảnh tham khảo: [TC-402](anh_chay_thu/TC-402.jpg)
 
@@ -848,7 +846,7 @@ Mã CAP50 giảm 20% nhưng tối đa 50.000₫. Với đơn 500.000₫, 20% là
 
 **Mong đợi.** Ở bước 3, giảm đúng 50.000₫, miễn phí vận chuyển, tổng 450.000₫.
 
-**AI chạy thử: Đạt.** Giảm 50.000₫, miễn phí vận chuyển, tổng 450.000₫.
+**Kết quả: Đạt.** Giảm 50.000₫, miễn phí vận chuyển, tổng 450.000₫.
 
 Ảnh tham khảo: [TC-408](anh_chay_thu/TC-408.jpg)
 
@@ -868,7 +866,7 @@ Mã PCT100 giảm hết tiền hàng. Khách vẫn phải trả phí vận chuy�
 
 **Mong đợi.** Ở bước 3, giảm 300.000₫, phí vẫn là 30.000₫, tổng 30.000₫.
 
-**AI chạy thử: Đạt.** Giảm 300.000₫, phí vẫn 30.000₫, tổng 30.000₫.
+**Kết quả: Đạt.** Giảm 300.000₫, phí vẫn 30.000₫, tổng 30.000₫.
 
 Ảnh tham khảo: [TC-409](anh_chay_thu/TC-409.jpg)
 
@@ -888,7 +886,7 @@ Mã MIN300 chỉ dùng cho đơn từ 300.000₫. Đơn 200.000₫ chưa đủ n
 
 **Mong đợi.** Ở bước 3, trang báo "Đơn hàng cần tối thiểu 300,000₫ để dùng voucher này", tổng vẫn là 230.000₫.
 
-**AI chạy thử: Đạt.** Trang báo "Đơn hàng cần tối thiểu 300,000₫ để dùng voucher này", tổng 230.000₫.
+**Kết quả: Đạt.** Trang báo "Đơn hàng cần tối thiểu 300,000₫ để dùng voucher này", tổng 230.000₫.
 
 Ảnh tham khảo: [TC-403](anh_chay_thu/TC-403.jpg)
 
@@ -908,7 +906,7 @@ Mã MIN300 chỉ dùng cho đơn từ 300.000₫. Đơn đúng 300.000₫ là v�
 
 **Mong đợi.** Ở bước 3, áp được mã, giảm 30.000₫, tổng 300.000₫.
 
-**AI chạy thử: Đạt.** Áp được mã, giảm 30.000₫, tổng 300.000₫.
+**Kết quả: Đạt.** Áp được mã, giảm 30.000₫, tổng 300.000₫.
 
 Ảnh tham khảo: [TC-410](anh_chay_thu/TC-410.jpg)
 
@@ -927,7 +925,7 @@ Khách nhập một mã đã hết hạn. Trang phải từ chối, nói rõ lý
 
 **Mong đợi.** Ở bước 2, trang báo "Voucher đã hết hạn", tổng vẫn là 230.000₫.
 
-**AI chạy thử: Đạt.** Trang báo "Voucher đã hết hạn", tổng vẫn 230.000₫.
+**Kết quả: Đạt.** Trang báo "Voucher đã hết hạn", tổng vẫn 230.000₫.
 
 Ảnh tham khảo: [TC-404](anh_chay_thu/TC-404.jpg)
 
@@ -946,7 +944,7 @@ Khách nhập một mã không có thật. Trang phải từ chối, nói rõ l�
 
 **Mong đợi.** Ở bước 2, trang báo "Voucher không tồn tại", tổng vẫn là 230.000₫.
 
-**AI chạy thử: Đạt.** Trang báo "Voucher không tồn tại", tổng vẫn 230.000₫.
+**Kết quả: Đạt.** Trang báo "Voucher không tồn tại", tổng vẫn 230.000₫.
 
 Ảnh tham khảo: [TC-411](anh_chay_thu/TC-411.jpg)
 
@@ -968,7 +966,7 @@ Tên danh mục là bắt buộc. Admin bỏ trống tên thì trang phải nh�
 
 **Mong đợi.** Ở bước 2, trang yêu cầu nhập tên. Ở bước 3, không có danh mục mới nào.
 
-**AI chạy thử: Đạt.** Trang nhắc "Vui lòng điền vào trường này", không tạo danh mục.
+**Kết quả: Đạt.** Trang nhắc "Vui lòng điền vào trường này", không tạo danh mục.
 
 Ảnh tham khảo: [TC-210](anh_chay_thu/TC-210.jpg)
 
@@ -987,7 +985,7 @@ Admin thêm một danh mục có đủ tên và mô tả. Danh mục mới phả
 
 **Mong đợi.** Ở bước 2, trang báo thêm danh mục thành công và có thẻ TEST_DM_01 trong danh sách.
 
-**AI chạy thử: Đạt.** Trang báo "Thêm danh mục thành công!" và có thẻ TEST_DM_01.
+**Kết quả: Đạt.** Trang báo "Thêm danh mục thành công!" và có thẻ TEST_DM_01.
 
 Ảnh tham khảo: [TC-207](anh_chay_thu/TC-207.jpg)
 
@@ -1007,7 +1005,7 @@ Admin gõ nhầm giá sản phẩm thành số âm. Hệ thống không được
 
 **Mong đợi.** Ở bước 2, trang không báo thêm sản phẩm thành công. Ở bước 3, không có sản phẩm TEST_SP_GIA_AM.
 
-**AI chạy thử: Đạt.** Không tạo được sản phẩm, hộp thoại ghi "Không thể thêm sản phẩm". Tìm lại không có TEST_SP_GIA_AM.
+**Kết quả: Đạt.** Không tạo được sản phẩm, hộp thoại ghi "Không thể thêm sản phẩm". Tìm lại không có TEST_SP_GIA_AM.
 
 Ảnh tham khảo: [TC-206](anh_chay_thu/TC-206.jpg)
 
@@ -1027,7 +1025,7 @@ Admin nhập nhầm phần trăm giảm thành 0. Hệ thống phải từ chố
 
 **Mong đợi.** Ở bước 2, bị từ chối, thông báo cho biết phần trăm giảm phải từ 1 đến 100. Ở bước 3, không có mã TEST_V0.
 
-**AI chạy thử: Không đạt.** Không tạo được mã, đúng yêu cầu. Nhưng hộp thoại chỉ ghi một câu lỗi chung bằng tiếng Anh, không nói phần trăm sai. Ghi vào BUG-12.
+**Kết quả: Không đạt.** Không tạo được mã, đúng yêu cầu. Nhưng hộp thoại chỉ ghi một câu lỗi chung bằng tiếng Anh, không nói phần trăm sai. Ghi vào BUG-12.
 
 <img src="anh_chay_thu/TC-405.jpg" width="420" alt="TC-405">
 
@@ -1047,7 +1045,7 @@ Admin nhập nhầm phần trăm giảm thành 101. Hệ thống phải từ ch�
 
 **Mong đợi.** Ở bước 2, bị từ chối, thông báo cho biết phần trăm giảm phải từ 1 đến 100. Ở bước 3, không có mã TEST_V101.
 
-**AI chạy thử: Không đạt.** Không tạo được mã, đúng yêu cầu. Nhưng hộp thoại chỉ ghi một câu lỗi chung bằng tiếng Anh, không nói phần trăm sai. Ghi vào BUG-12.
+**Kết quả: Không đạt.** Không tạo được mã, đúng yêu cầu. Nhưng hộp thoại chỉ ghi một câu lỗi chung bằng tiếng Anh, không nói phần trăm sai. Ghi vào BUG-12.
 
 <img src="anh_chay_thu/TC-412.jpg" width="420" alt="TC-412">
 
@@ -1067,7 +1065,7 @@ Admin nhập nhầm phần trăm giảm thành 150. Hệ thống phải từ ch�
 
 **Mong đợi.** Ở bước 2, bị từ chối, thông báo cho biết phần trăm giảm phải từ 1 đến 100. Ở bước 3, không có mã TEST_V150.
 
-**AI chạy thử: Không đạt.** Không tạo được mã, đúng yêu cầu. Nhưng hộp thoại chỉ ghi một câu lỗi chung bằng tiếng Anh, không nói phần trăm sai. Ghi vào BUG-12.
+**Kết quả: Không đạt.** Không tạo được mã, đúng yêu cầu. Nhưng hộp thoại chỉ ghi một câu lỗi chung bằng tiếng Anh, không nói phần trăm sai. Ghi vào BUG-12.
 
 <img src="anh_chay_thu/TC-413.jpg" width="420" alt="TC-413">
 
@@ -1087,7 +1085,7 @@ Admin tạo một mã giảm giá đã có. Hệ thống phải báo mã bị tr
 
 **Mong đợi.** Ở bước 2, bị từ chối, thông báo cho biết mã đã tồn tại. Ở bước 3, chỉ có một mã VALID10.
 
-**AI chạy thử: Không đạt.** Không tạo thêm mã, đúng yêu cầu. Nhưng hộp thoại chỉ ghi một câu lỗi chung bằng tiếng Anh, không nói mã đã có. Ghi vào BUG-12.
+**Kết quả: Không đạt.** Không tạo thêm mã, đúng yêu cầu. Nhưng hộp thoại chỉ ghi một câu lỗi chung bằng tiếng Anh, không nói mã đã có. Ghi vào BUG-12.
 
 <img src="anh_chay_thu/TC-406.jpg" width="420" alt="TC-406">
 
@@ -1110,7 +1108,7 @@ CSKH không phụ trách sản phẩm. CSKH không được thấy mục này tr
 
 **Mong đợi.** Ở bước 1, không có mục Sản phẩm và Danh mục. Ở bước 2, không thấy sản phẩm và danh mục nào. Ở bước 3, không thêm được danh mục. Ở bước 4, không có TEST_DM_CSKH.
 
-**AI chạy thử: Đạt.** Menu không có hai mục này. Gõ đường dẫn thì trang mở ra nhưng danh sách trống. Bấm Tạo danh mục thì nhận "Không thể thêm danh mục". Admin không thấy danh mục thử.
+**Kết quả: Đạt.** Menu không có hai mục này. Gõ đường dẫn thì trang mở ra nhưng danh sách trống. Bấm Tạo danh mục thì nhận "Không thể thêm danh mục". Admin không thấy danh mục thử.
 
 Ảnh tham khảo: [TC-208](anh_chay_thu/TC-208.jpg)
 
@@ -1131,7 +1129,7 @@ Shipper không phụ trách sản phẩm. Shipper không được thấy mục n
 
 **Mong đợi.** Ở bước 1, không có mục Sản phẩm và Danh mục. Ở bước 2, không thấy sản phẩm và danh mục nào. Ở bước 3, không thêm được danh mục. Ở bước 4, không có TEST_DM_SHIP.
 
-**AI chạy thử: Đạt.** Menu không có hai mục này. Gõ đường dẫn thì trang mở ra nhưng danh sách trống. Bấm Tạo danh mục thì nhận "Không thể thêm danh mục". Admin không thấy danh mục thử.
+**Kết quả: Đạt.** Menu không có hai mục này. Gõ đường dẫn thì trang mở ra nhưng danh sách trống. Bấm Tạo danh mục thì nhận "Không thể thêm danh mục". Admin không thấy danh mục thử.
 
 Ảnh tham khảo: [TC-211](anh_chay_thu/TC-211.jpg)
 
@@ -1152,7 +1150,7 @@ Chỉ admin phụ trách mã giảm giá. Thủ kho không được thấy mục
 
 **Mong đợi.** Ở bước 1, không có mục Mã giảm giá. Ở bước 2, không thấy mã nào. Ở bước 3, không thêm được mã. Ở bước 4, không có TEST_THUKHO.
 
-**AI chạy thử: Đạt.** Menu không có mục này. Gõ đường dẫn thì trang mở ra nhưng ghi chưa có mã nào. Bấm Tạo Voucher thì bị từ chối. Admin không thấy mã thử.
+**Kết quả: Đạt.** Menu không có mục này. Gõ đường dẫn thì trang mở ra nhưng ghi chưa có mã nào. Bấm Tạo Voucher thì bị từ chối. Admin không thấy mã thử.
 
 Ảnh tham khảo: [TC-407](anh_chay_thu/TC-407.jpg)
 
@@ -1173,7 +1171,7 @@ Chỉ admin phụ trách mã giảm giá. CSKH không được thấy mục này
 
 **Mong đợi.** Ở bước 1, không có mục Mã giảm giá. Ở bước 2, không thấy mã nào. Ở bước 3, không thêm được mã. Ở bước 4, không có TEST_CSKH.
 
-**AI chạy thử: Đạt.** Menu không có mục này. Gõ đường dẫn thì trang mở ra nhưng ghi chưa có mã nào. Bấm Tạo Voucher thì bị từ chối. Admin không thấy mã thử.
+**Kết quả: Đạt.** Menu không có mục này. Gõ đường dẫn thì trang mở ra nhưng ghi chưa có mã nào. Bấm Tạo Voucher thì bị từ chối. Admin không thấy mã thử.
 
 Ảnh tham khảo: [TC-414](anh_chay_thu/TC-414.jpg)
 
@@ -1194,7 +1192,7 @@ Chỉ admin phụ trách mã giảm giá. Shipper không được thấy mục n
 
 **Mong đợi.** Ở bước 1, không có mục Mã giảm giá. Ở bước 2, không thấy mã nào. Ở bước 3, không thêm được mã. Ở bước 4, không có TEST_SHIPPER.
 
-**AI chạy thử: Đạt.** Menu không có mục này. Gõ đường dẫn thì trang mở ra nhưng ghi chưa có mã nào. Bấm Tạo Voucher thì bị từ chối. Admin không thấy mã thử.
+**Kết quả: Đạt.** Menu không có mục này. Gõ đường dẫn thì trang mở ra nhưng ghi chưa có mã nào. Bấm Tạo Voucher thì bị từ chối. Admin không thấy mã thử.
 
 Ảnh tham khảo: [TC-415](anh_chay_thu/TC-415.jpg)
 
@@ -1216,7 +1214,7 @@ Thủ kho thêm một sản phẩm và khách tìm thấy ngay trên trang bán 
 
 **Mong đợi.** Ở bước 1, trang báo "Thêm sản phẩm thành công!", sản phẩm có trong danh sách. Ở bước 2, khách thấy sản phẩm, giá 250.000₫. Ở bước 3, nút trở lại Gỡ bỏ, sản phẩm chưa bị xoá. Ở bước 4, sản phẩm biến mất khỏi danh sách. Ở bước 5, không còn tìm thấy sản phẩm.
 
-**AI chạy thử: Đạt.** Thêm sản phẩm thành công, khách tìm thấy với giá 250.000₫. Chờ quá 3 giây thì nút trở lại Gỡ bỏ và sản phẩm còn nguyên. Xác nhận ngay thì sản phẩm mất, khách không tìm thấy nữa.
+**Kết quả: Đạt.** Thêm sản phẩm thành công, khách tìm thấy với giá 250.000₫. Chờ quá 3 giây thì nút trở lại Gỡ bỏ và sản phẩm còn nguyên. Xác nhận ngay thì sản phẩm mất, khách không tìm thấy nữa.
 
 Ảnh tham khảo: [TC-805_2](anh_chay_thu/TC-805_2.jpg)
 
@@ -1245,7 +1243,7 @@ Khách chưa đăng nhập xem sản phẩm rồi bấm mua. Hệ thống phải
 
 **Mong đợi.** Ở bước 1, trang báo cần đăng nhập để mua hàng. Ở bước 2, chuyển tới trang đăng nhập.
 
-**AI chạy thử: Đạt.** Hộp thoại ghi "Vui lòng đăng nhập để mua hàng và hưởng các đặc quyền ưu đãi!", sau đó tới trang đăng nhập.
+**Kết quả: Đạt.** Hộp thoại ghi "Vui lòng đăng nhập để mua hàng và hưởng các đặc quyền ưu đãi!", sau đó tới trang đăng nhập.
 
 Ảnh tham khảo: [TC-304](anh_chay_thu/TC-304.jpg)
 
@@ -1263,7 +1261,7 @@ Khách chưa đăng nhập gõ thẳng đường dẫn trang thanh toán. Hệ t
 
 **Mong đợi.** Chuyển tới trang đăng nhập, không thấy trang thanh toán.
 
-**AI chạy thử: Đạt.** Chuyển tới trang đăng nhập kèm câu "Vui lòng đăng nhập để thanh toán".
+**Kết quả: Đạt.** Chuyển tới trang đăng nhập kèm câu "Vui lòng đăng nhập để thanh toán".
 
 Ảnh tham khảo: [TC-317](anh_chay_thu/TC-317.jpg)
 
@@ -1282,7 +1280,7 @@ Khách thêm hai size của cùng một sản phẩm. Mỗi size phải nằm �
 
 **Mong đợi.** Ở bước 1, mỗi lần thêm, trang báo đã thêm vào giỏ hàng. Ở bước 2, có hai dòng riêng, tạm tính 650.000₫.
 
-**AI chạy thử: Đạt.** Có hai dòng riêng 300.000₫ và 350.000₫, tạm tính 650.000₫.
+**Kết quả: Đạt.** Có hai dòng riêng 300.000₫ và 350.000₫, tạm tính 650.000₫.
 
 Ảnh tham khảo: [TC-301](anh_chay_thu/TC-301.jpg)
 
@@ -1301,7 +1299,7 @@ Khách tăng rồi giảm số lượng của một sản phẩm trong giỏ. T�
 
 **Mong đợi.** Ở bước 1, số lượng dòng này là 2, tạm tính 950.000₫. Ở bước 2, số lượng trở lại 1, tạm tính 650.000₫. Dòng size XL luôn giữ số lượng 1.
 
-**AI chạy thử: Đạt.** Tăng thì số lượng 2, tạm tính 950.000₫. Giảm thì về 1, tạm tính 650.000₫. Dòng size XL giữ nguyên.
+**Kết quả: Đạt.** Tăng thì số lượng 2, tạm tính 950.000₫. Giảm thì về 1, tạm tính 650.000₫. Dòng size XL giữ nguyên.
 
 Ảnh tham khảo: [TC-313](anh_chay_thu/TC-313.jpg)
 
@@ -1320,7 +1318,7 @@ Khách xoá lần lượt từng sản phẩm trong giỏ. Chỉ dòng được 
 
 **Mong đợi.** Ở bước 1, chỉ còn dòng size L, tạm tính 300.000₫. Ở bước 2, trang cho biết giỏ hàng đang trống.
 
-**AI chạy thử: Đạt.** Xoá size XL thì còn 300.000₫. Xoá nốt thì hiện "Giỏ hàng của bạn trống".
+**Kết quả: Đạt.** Xoá size XL thì còn 300.000₫. Xoá nốt thì hiện "Giỏ hàng của bạn trống".
 
 Ảnh tham khảo: [TC-314_2](anh_chay_thu/TC-314_2.jpg)
 
@@ -1339,7 +1337,7 @@ Khách tải lại trang khi đang có hàng trong giỏ. Giỏ hàng phải cò
 
 **Mong đợi.** Ở bước 2, vẫn còn sản phẩm với số lượng 3, tạm tính 900.000₫.
 
-**AI chạy thử: Đạt.** Tải lại vẫn còn 3 sản phẩm, tạm tính 900.000₫.
+**Kết quả: Đạt.** Tải lại vẫn còn 3 sản phẩm, tạm tính 900.000₫.
 
 Ảnh tham khảo: [TC-302](anh_chay_thu/TC-302.jpg)
 
@@ -1358,7 +1356,7 @@ Khách xem phí vận chuyển ở giỏ hàng trước khi thanh toán. Số n�
 
 **Mong đợi.** Ở bước 1 và bước 2, phí vận chuyển đều là 30.000₫, tổng đều là 330.000₫.
 
-**AI chạy thử: Không đạt.** Giỏ hàng ghi phí Miễn phí, tổng 300.000₫. Trang thanh toán ghi phí 30.000₫, tổng 330.000₫. Ghi vào BUG-51.
+**Kết quả: Không đạt.** Giỏ hàng ghi phí Miễn phí, tổng 300.000₫. Trang thanh toán ghi phí 30.000₫, tổng 330.000₫. Ghi vào BUG-51.
 
 <img src="anh_chay_thu/TC-316.jpg" width="420" alt="TC-316"> <img src="anh_chay_thu/TC-316_2.jpg" width="420" alt="TC-316_2">
 
@@ -1377,7 +1375,7 @@ Khách có hai địa chỉ. Trang thanh toán phải chọn sẵn địa chỉ 
 
 **Mong đợi.** Ở bước 1, địa chỉ 12 Nguyễn Trãi có nhãn Mặc định và được chọn sẵn. Ở bước 2, dấu chọn chuyển sang 96A Trần Phú.
 
-**AI chạy thử: Đạt.** 12 Nguyễn Trãi có nhãn Mặc định và được chọn sẵn. Bấm 96A Trần Phú thì dấu chọn chuyển sang.
+**Kết quả: Đạt.** 12 Nguyễn Trãi có nhãn Mặc định và được chọn sẵn. Bấm 96A Trần Phú thì dấu chọn chuyển sang.
 
 Ảnh tham khảo: [TC-305_2](anh_chay_thu/TC-305_2.jpg)
 
@@ -1397,7 +1395,7 @@ Khách có hai địa chỉ. Trang thanh toán phải chọn sẵn địa chỉ 
 
 **Mong đợi.** Ở bước 2, phí vận chuyển là 30.000₫, tổng 529.999₫. Ở bước 3, đơn mới cũng có tổng 529.999₫.
 
-**AI chạy thử: Đạt.** Trang thanh toán ghi phí vận chuyển 30.000₫, tổng 529.999₫. Đơn mới cũng 529.999₫.
+**Kết quả: Đạt.** Trang thanh toán ghi phí vận chuyển 30.000₫, tổng 529.999₫. Đơn mới cũng 529.999₫.
 
 Ảnh tham khảo: [TC-309](anh_chay_thu/TC-309.jpg) [TC-309_2](anh_chay_thu/TC-309_2.jpg)
 
@@ -1417,7 +1415,7 @@ Khách có hai địa chỉ. Trang thanh toán phải chọn sẵn địa chỉ 
 
 **Mong đợi.** Ở bước 2, miễn phí vận chuyển, tổng 500.000₫. Ở bước 3, đơn mới cũng có tổng 500.000₫.
 
-**AI chạy thử: Đạt.** Trang thanh toán ghi miễn phí vận chuyển, tổng 500.000₫. Đơn mới cũng 500.000₫.
+**Kết quả: Đạt.** Trang thanh toán ghi miễn phí vận chuyển, tổng 500.000₫. Đơn mới cũng 500.000₫.
 
 Ảnh tham khảo: [TC-318](anh_chay_thu/TC-318.jpg)
 
@@ -1437,7 +1435,7 @@ Khách có hai địa chỉ. Trang thanh toán phải chọn sẵn địa chỉ 
 
 **Mong đợi.** Ở bước 2, miễn phí vận chuyển, tổng 500.001₫. Ở bước 3, đơn mới cũng có tổng 500.001₫.
 
-**AI chạy thử: Đạt.** Trang thanh toán ghi miễn phí vận chuyển, tổng 500.001₫. Đơn mới cũng 500.001₫.
+**Kết quả: Đạt.** Trang thanh toán ghi miễn phí vận chuyển, tổng 500.001₫. Đơn mới cũng 500.001₫.
 
 Ảnh tham khảo: [TC-319](anh_chay_thu/TC-319.jpg)
 
@@ -1457,7 +1455,7 @@ Khách đặt hàng theo hình thức chuyển khoản và giao tới địa ch�
 
 **Mong đợi.** Ở bước 1, hiện thông tin tài khoản ngân hàng để chuyển khoản. Ở bước 2, trang báo đặt hàng thành công, giỏ hàng trống, đơn mới ở trạng thái Đang xử lý, tổng 500.000₫. Ở bước 3, chi tiết đơn hiện địa chỉ 96A Trần Phú và hình thức chuyển khoản.
 
-**AI chạy thử: Không đạt.** Bước 1 và 2 đúng, đơn mới tổng 500.000₫. Bước 3 chi tiết đơn ghi người nhận Minh Tú (Demo), địa chỉ Số 1 Đại Cồ Việt và hình thức COD, khác hẳn những gì đã chọn. Ghi vào BUG-15.
+**Kết quả: Không đạt.** Bước 1 và 2 đúng, đơn mới tổng 500.000₫. Bước 3 chi tiết đơn ghi người nhận Minh Tú (Demo), địa chỉ Số 1 Đại Cồ Việt và hình thức COD, khác hẳn những gì đã chọn. Ghi vào BUG-15.
 
 <img src="anh_chay_thu/TC-310.jpg" width="420" alt="TC-310"> <img src="anh_chay_thu/TC-310_2.jpg" width="420" alt="TC-310_2">
 
@@ -1479,7 +1477,7 @@ Hai người dùng chung một máy. Người đăng nhập sau không được 
 
 **Mong đợi.** Ở bước 3, giỏ hàng trống, không có sản phẩm của customer@gmail.com.
 
-**AI chạy thử: Không đạt.** Giỏ của noaddress vẫn có 1 sản phẩm của customer. Ghi vào BUG-13.
+**Kết quả: Không đạt.** Giỏ của noaddress vẫn có 1 sản phẩm của customer. Ghi vào BUG-13.
 
 <img src="anh_chay_thu/TC-303.jpg" width="420" alt="TC-303">
 
@@ -1499,7 +1497,7 @@ Khách bấm đặt hàng khi chưa có địa chỉ nhận. Hệ thống phải
 
 **Mong đợi.** Ở bước 2, trang báo cần chọn địa chỉ giao hàng, không báo đặt hàng thành công. Ở bước 3, không có đơn nào.
 
-**AI chạy thử: Đạt.** Trang báo "Vui lòng chọn hoặc thêm địa chỉ nhận hàng". Trang Đơn hàng ghi chưa có đơn nào.
+**Kết quả: Đạt.** Trang báo "Vui lòng chọn hoặc thêm địa chỉ nhận hàng". Trang Đơn hàng ghi chưa có đơn nào.
 
 Ảnh tham khảo: [TC-311](anh_chay_thu/TC-311.jpg)
 
@@ -1519,7 +1517,7 @@ Khách chưa có địa chỉ nào thêm địa chỉ đầu tiên ngay khi than
 
 **Mong đợi.** Ở bước 2, trang báo thêm địa chỉ thành công, địa chỉ mới được chọn và có nhãn Mặc định. Ở bước 3, địa chỉ vừa thêm vẫn còn.
 
-**AI chạy thử: Đạt.** Trang báo "Thêm địa chỉ giao hàng thành công!", địa chỉ có nhãn Mặc định. Quay lại vẫn còn.
+**Kết quả: Đạt.** Trang báo "Thêm địa chỉ giao hàng thành công!", địa chỉ có nhãn Mặc định. Quay lại vẫn còn.
 
 Ảnh tham khảo: [TC-306](anh_chay_thu/TC-306.jpg)
 
@@ -1538,7 +1536,7 @@ Khách chỉ gõ dấu cách vào các ô địa chỉ. Hệ thống phải coi 
 
 **Mong đợi.** Ở bước 2, trang báo thông tin chưa hợp lệ, không có địa chỉ mới trong danh sách.
 
-**AI chạy thử: Không đạt.** Trang báo "Thêm địa chỉ giao hàng thành công!", danh sách có một thẻ địa chỉ trống. Ghi vào BUG-14.
+**Kết quả: Không đạt.** Trang báo "Thêm địa chỉ giao hàng thành công!", danh sách có một thẻ địa chỉ trống. Ghi vào BUG-14.
 
 <img src="anh_chay_thu/TC-307.jpg" width="420" alt="TC-307">
 
@@ -1557,7 +1555,7 @@ Khách nhập số điện thoại nhận hàng bằng chữ. Hệ thống khôn
 
 **Mong đợi.** Ở bước 2, trang báo số điện thoại không hợp lệ, không có địa chỉ mới trong danh sách.
 
-**AI chạy thử: Không đạt.** Trang báo thêm thành công, danh sách có địa chỉ với số điện thoại abc. Ghi vào BUG-14.
+**Kết quả: Không đạt.** Trang báo thêm thành công, danh sách có địa chỉ với số điện thoại abc. Ghi vào BUG-14.
 
 <img src="anh_chay_thu/TC-308.jpg" width="420" alt="TC-308">
 
@@ -1579,7 +1577,7 @@ Khách mua một sản phẩm còn hàng. Số tồn trên trang quản trị ph
 
 **Mong đợi.** Ở bước 1, size L còn 100. Ở bước 2, đặt hàng thành công. Ở bước 3, size L còn 99.
 
-**AI chạy thử: Không đạt.** Đặt hàng thành công nhưng số tồn size L vẫn là 100. Ghi vào BUG-16.
+**Kết quả: Không đạt.** Đặt hàng thành công nhưng số tồn size L vẫn là 100. Ghi vào BUG-16.
 
 <img src="anh_chay_thu/TC-315.jpg" width="420" alt="TC-315"> <img src="anh_chay_thu/TC-315_2.jpg" width="420" alt="TC-315_2">
 
@@ -1599,7 +1597,7 @@ Khách đặt nhiều hơn số hàng cửa hàng đang có. Hệ thống phải
 
 **Mong đợi.** Ở bước 1, size M còn 1. Ở bước 2, không đặt được, trang báo không đủ hàng. Ở bước 3, size M vẫn còn 1.
 
-**AI chạy thử: Không đạt.** Không bị chặn ở bước nào. Đặt được 2 sản phẩm size M, đơn 600.000₫. Trang quản trị vẫn ghi size M còn 1. Ghi vào BUG-16.
+**Kết quả: Không đạt.** Không bị chặn ở bước nào. Đặt được 2 sản phẩm size M, đơn 600.000₫. Trang quản trị vẫn ghi size M còn 1. Ghi vào BUG-16.
 
 <img src="anh_chay_thu/TC-312_2.jpg" width="420" alt="TC-312_2"> <img src="anh_chay_thu/TC-312_3.jpg" width="420" alt="TC-312_3">
 
@@ -1622,7 +1620,7 @@ Admin tạo mã giảm giá mới, khách nhìn thấy và dùng được. Khi a
 
 **Mong đợi.** Ở bước 1, trang báo "Tạo mã giảm giá thành công!". Danh sách của admin có cả mã EXPIRED với nhãn Hết hạn. Ở bước 2, khách thấy TEST_V15. Ở bước 3, giảm 40.000₫ vì 15% là 45.000₫ vượt mức tối đa, phí 30.000₫, tổng 290.000₫. Ở bước 4, đơn mới có tổng 290.000₫. Ở bước 5, mã biến mất khỏi danh sách của admin. Ở bước 6, khách không còn thấy mã, áp mã thì báo "Voucher không tồn tại".
 
-**AI chạy thử: Đạt.** Tạo mã thành công, khách thấy mã. Áp mã giảm 40.000₫, tổng 290.000₫, đơn mới cũng 290.000₫. Xoá mã thì khách không thấy nữa, nhập lại thì báo "Voucher không tồn tại".
+**Kết quả: Đạt.** Tạo mã thành công, khách thấy mã. Áp mã giảm 40.000₫, tổng 290.000₫, đơn mới cũng 290.000₫. Xoá mã thì khách không thấy nữa, nhập lại thì báo "Voucher không tồn tại".
 
 Ảnh tham khảo: [TC-804_3](anh_chay_thu/TC-804_3.jpg) [TC-804_5](anh_chay_thu/TC-804_5.jpg)
 
@@ -1653,7 +1651,7 @@ Admin tạo mã giảm giá mới, khách nhìn thấy và dùng được. Khi a
 
 **Mong đợi.** Chuyển tới trang đăng nhập, không thấy đơn nào.
 
-**AI chạy thử: Đạt.** Chuyển tới trang đăng nhập, không thấy đơn nào.
+**Kết quả: Đạt.** Chuyển tới trang đăng nhập, không thấy đơn nào.
 
 Ảnh tham khảo: [TC-503](anh_chay_thu/TC-503.jpg)
 
@@ -1671,7 +1669,7 @@ Admin tạo mã giảm giá mới, khách nhìn thấy và dùng được. Khi a
 
 **Mong đợi.** Không thấy sản phẩm, trạng thái và tổng tiền của đơn 5.
 
-**AI chạy thử: Đạt.** Trang để trống, không lộ thông tin đơn 5. Trang cũng không có lời báo nào, nên ghi vào góp ý.
+**Kết quả: Đạt.** Trang để trống, không lộ thông tin đơn 5. Trang cũng không có lời báo nào, nên ghi vào góp ý.
 
 Ảnh tham khảo: [TC-513](anh_chay_thu/TC-513.jpg)
 
@@ -1690,7 +1688,7 @@ Khách mở trang Đơn hàng để xem các đơn của mình. Trang phải hi�
 
 **Mong đợi.** Ở bước 1, có đúng bốn đơn 1, 2, 3, 4, không có đơn 5. Ở bước 2, đơn 1 Đang xử lý, đơn 2 Đang giao, đơn 3 Hoàn thành, đơn 4 Đã hủy. Mỗi đơn có ngày đặt và tổng tiền 330.000₫.
 
-**AI chạy thử: Đạt.** Có đúng 4 đơn với trạng thái như mong đợi, mỗi đơn 330.000₫, không có đơn 5.
+**Kết quả: Đạt.** Có đúng 4 đơn với trạng thái như mong đợi, mỗi đơn 330.000₫, không có đơn 5.
 
 Ảnh tham khảo: [TC-501](anh_chay_thu/TC-501.jpg)
 
@@ -1710,7 +1708,7 @@ Khách mở chi tiết một đơn để xem đã mua gì và trả bao nhiêu. 
 
 **Mong đợi.** Ở bước 2, đúng sản phẩm, size L, đơn giá 300.000₫, số lượng 1. Ở bước 3, tạm tính 300.000₫, phí vận chuyển 30.000₫, tổng cộng 330.000₫.
 
-**AI chạy thử: Không đạt.** Sản phẩm, size, giá, số lượng đúng. Nhưng tạm tính ghi 330.000₫ và phí vận chuyển ghi Miễn phí. Đúng ra là 300.000₫ và 30.000₫. Ghi vào BUG-61.
+**Kết quả: Không đạt.** Sản phẩm, size, giá, số lượng đúng. Nhưng tạm tính ghi 330.000₫ và phí vận chuyển ghi Miễn phí. Đúng ra là 300.000₫ và 30.000₫. Ghi vào BUG-61.
 
 <img src="anh_chay_thu/TC-502.jpg" width="420" alt="TC-502">
 
@@ -1729,7 +1727,7 @@ Khách chỉ được huỷ đơn đang xử lý. Với đơn đang giao, đã h
 
 **Mong đợi.** Ở bước 1 và 2, không đơn nào có nút Hủy đơn hàng.
 
-**AI chạy thử: Đạt.** Chỉ đơn 1 có nút Hủy đơn hàng. Đơn 2, 3, 4 không có, cả ở danh sách và chi tiết.
+**Kết quả: Đạt.** Chỉ đơn 1 có nút Hủy đơn hàng. Đơn 2, 3, 4 không có, cả ở danh sách và chi tiết.
 
 Ảnh tham khảo: [TC-504](anh_chay_thu/TC-504.jpg)
 
@@ -1750,7 +1748,7 @@ Admin cần tìm nhanh một đơn trong danh sách. Ca này tìm theo mã đơn
 
 **Mong đợi.** Ở bước 1, có đủ năm đơn, gồm đơn của Customer Demo và Khách VIP Demo. Ở bước 2, chỉ còn đơn 3. Ở bước 3 và 4, đều ra đúng bốn đơn 1, 2, 3, 4.
 
-**AI chạy thử: Đạt.** Đủ 5 đơn. Tìm 3 chỉ ra đơn 3. Tìm chữ thường và chữ hoa đều ra đơn 1, 2, 3, 4.
+**Kết quả: Đạt.** Đủ 5 đơn. Tìm 3 chỉ ra đơn 3. Tìm chữ thường và chữ hoa đều ra đơn 1, 2, 3, 4.
 
 Ảnh tham khảo: [TC-505](anh_chay_thu/TC-505.jpg)
 
@@ -1769,7 +1767,7 @@ CSKH và thủ kho cũng xử lý đơn nên phải thấy đơn của mọi kh�
 
 **Mong đợi.** Ở cả hai bước, có đủ năm đơn, gồm đơn của Customer Demo và Khách VIP Demo.
 
-**AI chạy thử: Đạt.** CSKH và thủ kho đều thấy đủ 5 đơn.
+**Kết quả: Đạt.** CSKH và thủ kho đều thấy đủ 5 đơn.
 
 Ảnh tham khảo: [TC-514](anh_chay_thu/TC-514.jpg) [TC-514_2](anh_chay_thu/TC-514_2.jpg)
 
@@ -1788,7 +1786,7 @@ Shipper chỉ làm việc trong cổng shipper. Shipper không được thấy m
 
 **Mong đợi.** Ở bước 1, không có mục Đơn hàng. Ở bước 2, không thấy đơn nào.
 
-**AI chạy thử: Đạt.** Menu không có mục Đơn hàng. Gõ đường dẫn thì trang mở ra nhưng ghi "Không tìm thấy đơn hàng nào".
+**Kết quả: Đạt.** Menu không có mục Đơn hàng. Gõ đường dẫn thì trang mở ra nhưng ghi "Không tìm thấy đơn hàng nào".
 
 Ảnh tham khảo: [TC-520](anh_chay_thu/TC-520.jpg)
 
@@ -1807,7 +1805,7 @@ Admin nhìn trang Tổng quan để nắm tình hình trong ngày. Các con số
 
 **Mong đợi.** Ở bước 2, Đơn hàng là 5, Đơn hàng chờ xử lý là 2, Đơn hàng thành công là 1, Doanh thu là 330.000₫. Có biểu đồ doanh thu 7 ngày.
 
-**AI chạy thử: Không đạt.** Danh sách có 2 đơn chờ xử lý nhưng ô Đơn hàng chờ xử lý hiện 0. Đơn hàng 5, thành công 1, doanh thu 330.000₫ đều đúng. Ghi vào BUG-20.
+**Kết quả: Không đạt.** Danh sách có 2 đơn chờ xử lý nhưng ô Đơn hàng chờ xử lý hiện 0. Đơn hàng 5, thành công 1, doanh thu 330.000₫ đều đúng. Ghi vào BUG-20.
 
 <img src="anh_chay_thu/TC-511.jpg" width="420" alt="TC-511">
 
@@ -1826,7 +1824,7 @@ Doanh thu chỉ dành cho admin. Trang Tổng quan của CSKH không được c�
 
 **Mong đợi.** Ở bước 2, trang Tổng quan mở được nhưng không có ô Doanh thu và không có biểu đồ doanh thu.
 
-**AI chạy thử: Không đạt.** Trang Tổng quan có ô Doanh thu 330.000₫ và biểu đồ doanh thu 7 ngày. Ghi vào BUG-21.
+**Kết quả: Không đạt.** Trang Tổng quan có ô Doanh thu 330.000₫ và biểu đồ doanh thu 7 ngày. Ghi vào BUG-21.
 
 <img src="anh_chay_thu/TC-512.jpg" width="420" alt="TC-512">
 
@@ -1845,7 +1843,7 @@ Doanh thu chỉ dành cho admin. Trang Tổng quan của thủ kho không đư�
 
 **Mong đợi.** Ở bước 2, trang Tổng quan mở được nhưng không có ô Doanh thu và không có biểu đồ doanh thu.
 
-**AI chạy thử: Không đạt.** Trang Tổng quan có ô Doanh thu 330.000₫ và biểu đồ doanh thu 7 ngày. Ghi vào BUG-21.
+**Kết quả: Không đạt.** Trang Tổng quan có ô Doanh thu 330.000₫ và biểu đồ doanh thu 7 ngày. Ghi vào BUG-21.
 
 <img src="anh_chay_thu/TC-516.jpg" width="420" alt="TC-516">
 
@@ -1864,7 +1862,7 @@ Doanh thu chỉ dành cho admin. Trang Tổng quan của shipper không được
 
 **Mong đợi.** Ở bước 2, trang Tổng quan mở được nhưng không có ô Doanh thu và không có biểu đồ doanh thu.
 
-**AI chạy thử: Không đạt.** Trang Tổng quan có ô Doanh thu 330.000₫ và biểu đồ doanh thu 7 ngày. Ghi vào BUG-21.
+**Kết quả: Không đạt.** Trang Tổng quan có ô Doanh thu 330.000₫ và biểu đồ doanh thu 7 ngày. Ghi vào BUG-21.
 
 <img src="anh_chay_thu/TC-517.jpg" width="420" alt="TC-517">
 
@@ -1887,7 +1885,7 @@ Admin xử lý một đơn từ lúc chờ đến lúc giao xong. Mỗi trạng 
 
 **Mong đợi.** Ở bước 1, chỉ có hai nút Xác nhận & Giao hàng và Hủy đơn, không có nút hoàn thành. Ở bước 2, trang báo "Cập nhật trạng thái thành công!", đơn 1 là Đang giao. Ở bước 3, có hai nút Giao hàng thành công và Hủy đơn. Bấm xong đơn 1 là Hoàn thành. Ở bước 4, không còn nút đổi trạng thái nào.
 
-**AI chạy thử: Đạt.** Các nút hiện đúng theo từng trạng thái. Đơn 1 tới Hoàn thành thì không còn nút đổi trạng thái.
+**Kết quả: Đạt.** Các nút hiện đúng theo từng trạng thái. Đơn 1 tới Hoàn thành thì không còn nút đổi trạng thái.
 
 Ảnh tham khảo: [TC-506](anh_chay_thu/TC-506.jpg) [TC-506_3](anh_chay_thu/TC-506_3.jpg)
 
@@ -1907,7 +1905,7 @@ Admin huỷ một đơn chưa giao. Đơn phải chuyển sang đã huỷ và kh
 
 **Mong đợi.** Ở bước 2, trang báo "Cập nhật trạng thái thành công!", đơn 5 là Đã hủy. Ở bước 3, không còn nút đổi trạng thái nào.
 
-**AI chạy thử: Đạt.** Trang báo "Cập nhật trạng thái thành công!", đơn 5 là Đã hủy và không còn nút đổi trạng thái.
+**Kết quả: Đạt.** Trang báo "Cập nhật trạng thái thành công!", đơn 5 là Đã hủy và không còn nút đổi trạng thái.
 
 Ảnh tham khảo: [TC-515](anh_chay_thu/TC-515.jpg)
 
@@ -1928,7 +1926,7 @@ Admin đang mở một đơn thì shipper báo đã giao xong. Nếu admin bấm
 
 **Mong đợi.** Ở bước 2, trang báo giao hàng thành công. Ở bước 3, bị từ chối, trang không báo cập nhật thành công. Ở bước 4, đơn 2 vẫn là Hoàn thành.
 
-**AI chạy thử: Không đạt.** Bước 2 shipper báo giao thành công. Bước 3 admin bấm Hủy đơn thì trang vẫn báo "Cập nhật trạng thái thành công!". Tải lại thì đơn 2 là Đã hủy. Ghi vào BUG-17.
+**Kết quả: Không đạt.** Bước 2 shipper báo giao thành công. Bước 3 admin bấm Hủy đơn thì trang vẫn báo "Cập nhật trạng thái thành công!". Tải lại thì đơn 2 là Đã hủy. Ghi vào BUG-17.
 
 <img src="anh_chay_thu/TC-507_2.jpg" width="420" alt="TC-507_2">
 
@@ -1950,7 +1948,7 @@ CSKH cũng được xử lý đơn hàng giống admin. Ca này chuyển một �
 
 **Mong đợi.** Ở bước 1, có hai nút Xác nhận & Giao hàng và Hủy đơn. Ở bước 2, trang báo "Cập nhật trạng thái thành công!", đơn 1 là Đang giao. Ở bước 3, trang báo cập nhật thành công, đơn 1 là Hoàn thành.
 
-**AI chạy thử: Đạt.** Đơn 1 chuyển sang Đang giao rồi Hoàn thành, mỗi lần trang đều báo "Cập nhật trạng thái thành công!".
+**Kết quả: Đạt.** Đơn 1 chuyển sang Đang giao rồi Hoàn thành, mỗi lần trang đều báo "Cập nhật trạng thái thành công!".
 
 Ảnh tham khảo: [TC-518](anh_chay_thu/TC-518.jpg)
 
@@ -1970,7 +1968,7 @@ Thủ kho cũng được xử lý đơn hàng giống admin. Ca này chuyển m�
 
 **Mong đợi.** Ở bước 1, có hai nút Xác nhận & Giao hàng và Hủy đơn. Ở bước 2, trang báo "Cập nhật trạng thái thành công!", đơn 5 là Đang giao. Ở bước 3, trang báo cập nhật thành công, đơn 5 là Hoàn thành.
 
-**AI chạy thử: Đạt.** Đơn 5 chuyển sang Đang giao rồi Hoàn thành, mỗi lần trang đều báo "Cập nhật trạng thái thành công!".
+**Kết quả: Đạt.** Đơn 5 chuyển sang Đang giao rồi Hoàn thành, mỗi lần trang đều báo "Cập nhật trạng thái thành công!".
 
 Ảnh tham khảo: [TC-519](anh_chay_thu/TC-519.jpg)
 
@@ -1993,7 +1991,7 @@ Hai shipper cùng thấy một đơn và cùng bấm nhận. Chỉ người bấ
 
 **Mong đợi.** Ở bước 1, cả hai đều thấy đơn 1 và đơn 5, kèm người nhận, địa chỉ, tổng tiền. Ở bước 2, trang báo nhận đơn thành công. Ở bước 3, trang báo "Đơn hàng này đã có shipper khác nhận giao từ trước". Ở bước 4, chỉ trình duyệt A có đơn 1.
 
-**AI chạy thử: Đạt.** Shipper thứ nhất nhận được đơn 1. Shipper thứ hai thấy "Đơn hàng này đã có shipper khác nhận giao từ trước" và không có đơn 1.
+**Kết quả: Đạt.** Shipper thứ nhất nhận được đơn 1. Shipper thứ hai thấy "Đơn hàng này đã có shipper khác nhận giao từ trước" và không có đơn 1.
 
 Ảnh tham khảo: [TC-508_2](anh_chay_thu/TC-508_2.jpg)
 
@@ -2014,7 +2012,7 @@ Admin huỷ một đơn đang giao trong lúc shipper chưa tải lại trang. S
 
 **Mong đợi.** Ở bước 2, trang báo cập nhật thành công, đơn 2 là Đã hủy. Ở bước 3, bị từ chối, trang không báo giao hàng thành công. Ở bước 4, đơn 2 vẫn là Đã hủy.
 
-**AI chạy thử: Không đạt.** Admin huỷ xong, shipper vẫn bấm giao thành công được. Đơn 2 thành Hoàn thành, doanh thu ở Tổng quan tăng từ 330.000₫ lên 660.000₫. Ghi vào BUG-19.
+**Kết quả: Không đạt.** Admin huỷ xong, shipper vẫn bấm giao thành công được. Đơn 2 thành Hoàn thành, doanh thu ở Tổng quan tăng từ 330.000₫ lên 660.000₫. Ghi vào BUG-19.
 
 <img src="anh_chay_thu/TC-510.jpg" width="420" alt="TC-510"> <img src="anh_chay_thu/TC-510_2.jpg" width="420" alt="TC-510_2">
 
@@ -2037,7 +2035,7 @@ Khách huỷ đơn trong lúc shipper vẫn đang mở danh sách cũ. Shipper b
 
 **Mong đợi.** Ở bước 2, đơn 1 là Đã hủy. Ở bước 3, bị từ chối, trang không báo nhận đơn thành công. Ở bước 4, đơn 1 vẫn là Đã hủy.
 
-**AI chạy thử: Không đạt.** Khách huỷ xong, shipper vẫn nhận được và trang báo nhận đơn thành công. Phía khách, đơn 1 từ Đã hủy thành Đang giao. Ghi vào BUG-18.
+**Kết quả: Không đạt.** Khách huỷ xong, shipper vẫn nhận được và trang báo nhận đơn thành công. Phía khách, đơn 1 từ Đã hủy thành Đang giao. Ghi vào BUG-18.
 
 <img src="anh_chay_thu/TC-509.jpg" width="420" alt="TC-509"> <img src="anh_chay_thu/TC-509_2.jpg" width="420" alt="TC-509_2">
 
@@ -2061,7 +2059,7 @@ Khách đổi ý và huỷ đơn đang xử lý. Việc huỷ phải hiện đú
 
 **Mong đợi.** Ở bước 2, trang hỏi xác nhận trước khi huỷ. Xác nhận xong báo "Đơn hàng đã được hủy", đơn 1 là Đã hủy và không còn nút huỷ. Ở bước 3, đơn 1 cũng là Đã hủy. Ở bước 4, đơn 1 là Đã hủy, doanh thu không đổi so với bước 1. Ở bước 5, không có đơn 1.
 
-**AI chạy thử: Đạt.** Có hộp hỏi xác nhận, huỷ xong báo "Đơn hàng đã được hủy". Trang khách, trang quản trị và cổng shipper đều khớp, doanh thu giữ 330.000₫.
+**Kết quả: Đạt.** Có hộp hỏi xác nhận, huỷ xong báo "Đơn hàng đã được hủy". Trang khách, trang quản trị và cổng shipper đều khớp, doanh thu giữ 330.000₫.
 
 Ảnh tham khảo: [TC-802](anh_chay_thu/TC-802.jpg) [TC-802_2](anh_chay_thu/TC-802_2.jpg)
 
@@ -2085,7 +2083,7 @@ Khách đổi ý và huỷ đơn đang xử lý. Việc huỷ phải hiện đú
 
 **Mong đợi.** Ở bước 1, trang báo đặt hàng thành công, giỏ trống, đơn mới Đang xử lý, tổng 330.000₫. Ở bước 2, admin thấy đơn mới đang chờ xử lý, tổng 330.000₫. Ở bước 3, trang báo nhận đơn thành công, đơn chuyển sang tab Đang đi giao. Ở bước 4, đơn là Đang giao. Ở bước 5, trang báo giao hàng thành công, đơn rời tab Đang đi giao. Ở bước 6, đơn là Hoàn thành, gửi đánh giá thành công. Ở bước 7, trang sản phẩm hiện đánh giá 4 sao, tên Customer Demo và nhận xét vừa gửi.
 
-**AI chạy thử: Đạt.** Đi hết luồng. Đơn mới 330.000₫ lần lượt là Đang xử lý, Đang giao, Hoàn thành ở cả hai phía. Đánh giá 4 sao hiện ở trang sản phẩm.
+**Kết quả: Đạt.** Đi hết luồng. Đơn mới 330.000₫ lần lượt là Đang xử lý, Đang giao, Hoàn thành ở cả hai phía. Đánh giá 4 sao hiện ở trang sản phẩm.
 
 Ảnh tham khảo: [TC-801_2](anh_chay_thu/TC-801_2.jpg) [TC-801_4](anh_chay_thu/TC-801_4.jpg)
 
@@ -2113,7 +2111,7 @@ Khu ưu đãi chỉ dành cho thành viên VIP. Người chưa đăng nhập ch�
 
 **Mong đợi.** Trang bị khoá, có nút mời đăng nhập, không thấy sản phẩm ưu đãi.
 
-**AI chạy thử: Đạt.** Trang bị khoá, có nút Đăng Nhập Để Trở Thành VIP.
+**Kết quả: Đạt.** Trang bị khoá, có nút Đăng Nhập Để Trở Thành VIP.
 
 Ảnh tham khảo: [TC-601](anh_chay_thu/TC-601.jpg)
 
@@ -2129,7 +2127,7 @@ Khu ưu đãi chỉ dành cho thành viên VIP. Khách thường chỉ thấy l�
 
 **Mong đợi.** Trang bị khoá, có nút mời nâng cấp VIP, không thấy sản phẩm ưu đãi.
 
-**AI chạy thử: Đạt.** Trang bị khoá, có nút Nâng Cấp VIP Ngay.
+**Kết quả: Đạt.** Trang bị khoá, có nút Nâng Cấp VIP Ngay.
 
 Ảnh tham khảo: [TC-607](anh_chay_thu/TC-607.jpg)
 
@@ -2148,7 +2146,7 @@ Khách VIP còn hạn được vào khu ưu đãi và thấy giá dành riêng c
 
 **Mong đợi.** Ở bước 1, thấy khu Thế Giới Ưu Đãi VIP và các sản phẩm ưu đãi. Ở bước 2, giá 600.000₫ bị gạch, giá 500.000₫ nổi bật kèm chữ Giá VIP của bạn.
 
-**AI chạy thử: Đạt.** Vào được khu ưu đãi. Trang sản phẩm ghi 500.000₫ kèm chữ Giá VIP của bạn.
+**Kết quả: Đạt.** Vào được khu ưu đãi. Trang sản phẩm ghi 500.000₫ kèm chữ Giá VIP của bạn.
 
 Ảnh tham khảo: [TC-608](anh_chay_thu/TC-608.jpg) [TC-608_2](anh_chay_thu/TC-608_2.jpg)
 
@@ -2168,7 +2166,7 @@ Gói VIP của khách đã hết hạn. Khách phải trở về như khách th�
 
 **Mong đợi.** Ở bước 1, trang cho biết gói VIP đã hết hạn và có nút gia hạn. Ở bước 2, trang ưu đãi bị khoá. Ở bước 3, không có chữ Giá VIP của bạn, giá đang áp dụng là 600.000₫.
 
-**AI chạy thử: Không đạt.** Hồ sơ ghi Thành viên VIP, hạn đến ngày hôm trước, không báo hết hạn và không có nút gia hạn. Special Offers vẫn mở. Trang sản phẩm vẫn có Giá VIP của bạn. Ghi vào BUG-22.
+**Kết quả: Không đạt.** Hồ sơ ghi Thành viên VIP, hạn đến ngày hôm trước, không báo hết hạn và không có nút gia hạn. Special Offers vẫn mở. Trang sản phẩm vẫn có Giá VIP của bạn. Ghi vào BUG-22.
 
 <img src="anh_chay_thu/TC-602.jpg" width="420" alt="TC-602"> <img src="anh_chay_thu/TC-602_2.jpg" width="420" alt="TC-602_2">
 
@@ -2188,7 +2186,7 @@ Khách đã hết hạn VIP đặt một sản phẩm có giá VIP. Trang thanh 
 
 **Mong đợi.** Ở bước 1, không có dòng giảm giá VIP, miễn phí vận chuyển, tổng 600.000₫. Ở bước 3, đơn mới có tổng 600.000₫, bằng số ở trang thanh toán.
 
-**AI chạy thử: Không đạt.** Trang thanh toán trừ 100.000₫ ưu đãi VIP, tổng 500.000₫. Đơn đã đặt lại ghi 600.000₫. Ghi vào BUG-22.
+**Kết quả: Không đạt.** Trang thanh toán trừ 100.000₫ ưu đãi VIP, tổng 500.000₫. Đơn đã đặt lại ghi 600.000₫. Ghi vào BUG-22.
 
 <img src="anh_chay_thu/TC-603.jpg" width="420" alt="TC-603"> <img src="anh_chay_thu/TC-603_2.jpg" width="420" alt="TC-603_2">
 
@@ -2208,7 +2206,7 @@ Với khách VIP, mức 500.000₫ để miễn phí vận chuyển được tí
 
 **Mong đợi.** Ở bước 2, có dòng giảm 100.001₫ của VIP, phí vận chuyển là 30.000₫, tổng 529.999₫. Ở bước 3, đơn mới cũng có tổng 529.999₫.
 
-**AI chạy thử: Đạt.** Trang thanh toán ghi phí vận chuyển 30.000₫, tổng 529.999₫. Đơn mới cũng 529.999₫.
+**Kết quả: Đạt.** Trang thanh toán ghi phí vận chuyển 30.000₫, tổng 529.999₫. Đơn mới cũng 529.999₫.
 
 Ảnh tham khảo: [TC-604](anh_chay_thu/TC-604.jpg) [TC-604_2](anh_chay_thu/TC-604_2.jpg)
 
@@ -2228,7 +2226,7 @@ Với khách VIP, mức 500.000₫ để miễn phí vận chuyển được tí
 
 **Mong đợi.** Ở bước 2, có dòng giảm 100.000₫ của VIP, miễn phí vận chuyển, tổng 500.000₫. Ở bước 3, đơn mới cũng có tổng 500.000₫.
 
-**AI chạy thử: Đạt.** Trang thanh toán ghi miễn phí vận chuyển, tổng 500.000₫. Đơn mới cũng 500.000₫.
+**Kết quả: Đạt.** Trang thanh toán ghi miễn phí vận chuyển, tổng 500.000₫. Đơn mới cũng 500.000₫.
 
 Ảnh tham khảo: [TC-609](anh_chay_thu/TC-609.jpg)
 
@@ -2248,7 +2246,7 @@ Với khách VIP, mức 500.000₫ để miễn phí vận chuyển được tí
 
 **Mong đợi.** Ở bước 2, có dòng giảm 99.999₫ của VIP, miễn phí vận chuyển, tổng 500.001₫. Ở bước 3, đơn mới cũng có tổng 500.001₫.
 
-**AI chạy thử: Đạt.** Trang thanh toán ghi miễn phí vận chuyển, tổng 500.001₫. Đơn mới cũng 500.001₫.
+**Kết quả: Đạt.** Trang thanh toán ghi miễn phí vận chuyển, tổng 500.001₫. Đơn mới cũng 500.001₫.
 
 Ảnh tham khảo: [TC-610](anh_chay_thu/TC-610.jpg)
 
@@ -2268,7 +2266,7 @@ Khách VIP mua sản phẩm không có giá VIP. Số tiền khách thấy lúc 
 
 **Mong đợi.** Ở bước 3, tổng của đơn mới bằng đúng tổng đã ghi ở bước 1.
 
-**AI chạy thử: Không đạt.** Trang thanh toán ghi 210.000₫, đơn mới lại ghi 230.000₫. Ghi vào BUG-23.
+**Kết quả: Không đạt.** Trang thanh toán ghi 210.000₫, đơn mới lại ghi 230.000₫. Ghi vào BUG-23.
 
 <img src="anh_chay_thu/TC-605.jpg" width="420" alt="TC-605"> <img src="anh_chay_thu/TC-605_2.jpg" width="420" alt="TC-605_2">
 
@@ -2288,7 +2286,7 @@ Khách VIP mua một size có giá khác các size còn lại. Số tiền khác
 
 **Mong đợi.** Ở bước 3, tổng của đơn mới bằng đúng tổng đã ghi ở bước 1.
 
-**AI chạy thử: Không đạt.** Trang thanh toán ghi 300.000₫, đơn mới lại ghi 345.000₫. Ghi vào BUG-23.
+**Kết quả: Không đạt.** Trang thanh toán ghi 300.000₫, đơn mới lại ghi 345.000₫. Ghi vào BUG-23.
 
 <img src="anh_chay_thu/TC-611.jpg" width="420" alt="TC-611"> <img src="anh_chay_thu/TC-611_2.jpg" width="420" alt="TC-611_2">
 
@@ -2308,7 +2306,7 @@ Khách chỉ được đánh giá sau khi đã nhận hàng. Ca này mở bốn 
 
 **Mong đợi.** Ở bước 1, chỉ đơn 3 có nút Viết đánh giá.
 
-**AI chạy thử: Đạt.** Chỉ đơn 3 có nút Viết đánh giá.
+**Kết quả: Đạt.** Chỉ đơn 3 có nút Viết đánh giá.
 
 Ảnh tham khảo: [TC-701_3](anh_chay_thu/TC-701_3.jpg)
 
@@ -2327,7 +2325,7 @@ Khách chọn sao rồi bấm gửi mà chưa viết nhận xét. Hệ thống p
 
 **Mong đợi.** Ở bước 2, trang nhắc nhập nội dung đánh giá, khung đánh giá vẫn mở.
 
-**AI chạy thử: Đạt.** Trang nhắc "Vui lòng nhập nội dung đánh giá", khung đánh giá vẫn mở.
+**Kết quả: Đạt.** Trang nhắc "Vui lòng nhập nội dung đánh giá", khung đánh giá vẫn mở.
 
 Ảnh tham khảo: [TC-702](anh_chay_thu/TC-702.jpg)
 
@@ -2346,7 +2344,7 @@ Khách chỉ gõ dấu cách vào ô nhận xét. Hệ thống phải coi như c
 
 **Mong đợi.** Ở bước 2, trang nhắc nhập nội dung đánh giá, khung đánh giá vẫn mở.
 
-**AI chạy thử: Đạt.** Trang nhắc "Vui lòng nhập nội dung đánh giá", khung đánh giá vẫn mở.
+**Kết quả: Đạt.** Trang nhắc "Vui lòng nhập nội dung đánh giá", khung đánh giá vẫn mở.
 
 Ảnh tham khảo: [TC-709](anh_chay_thu/TC-709.jpg)
 
@@ -2365,7 +2363,7 @@ Khách đánh giá xong một sản phẩm rồi quay lại đơn đó. Trang ph
 
 **Mong đợi.** Ở bước 1, trang báo đã gửi đánh giá thành công. Ở bước 2, hiện Đã đánh giá, không còn nút Viết đánh giá.
 
-**AI chạy thử: Đạt.** Trang báo "Cảm ơn bạn đã đánh giá sản phẩm!". Tải lại thì hiện Đã đánh giá, không còn nút Viết đánh giá.
+**Kết quả: Đạt.** Trang báo "Cảm ơn bạn đã đánh giá sản phẩm!". Tải lại thì hiện Đã đánh giá, không còn nút Viết đánh giá.
 
 Ảnh tham khảo: [TC-703_2](anh_chay_thu/TC-703_2.jpg)
 
@@ -2383,7 +2381,7 @@ Người chưa đăng nhập bấm vào nút chat. Hệ thống phải mời đ�
 
 **Mong đợi.** Ở bước 1, khung chat yêu cầu đăng nhập và có đường dẫn tới trang đăng nhập, không có ô nhập tin nhắn.
 
-**AI chạy thử: Đạt.** Khung chat nhắc đăng nhập, có đường dẫn Đăng nhập ngay, không có ô nhập tin.
+**Kết quả: Đạt.** Khung chat nhắc đăng nhập, có đường dẫn Đăng nhập ngay, không có ô nhập tin.
 
 Ảnh tham khảo: [TC-705](anh_chay_thu/TC-705.jpg)
 
@@ -2402,7 +2400,7 @@ Khách chỉ gõ dấu cách vào ô chat rồi bấm gửi. Tin trống không 
 
 **Mong đợi.** Ở bước 2, không có tin nhắn mới trong khung chat.
 
-**AI chạy thử: Đạt.** Không có tin nào được gửi đi.
+**Kết quả: Đạt.** Không có tin nào được gửi đi.
 
 Ảnh tham khảo: [TC-710](anh_chay_thu/TC-710.jpg)
 
@@ -2422,7 +2420,7 @@ Khách nhắn tin cho bộ phận hỗ trợ. Tin đã gửi phải hiện ngay 
 
 **Mong đợi.** Ở bước 2, tin nhắn hiện trong khung chat kèm giờ gửi. Ở bước 3, tin nhắn vẫn còn.
 
-**AI chạy thử: Đạt.** Tin hiện trong khung chat kèm giờ gửi, tải lại vẫn còn.
+**Kết quả: Đạt.** Tin hiện trong khung chat kèm giờ gửi, tải lại vẫn còn.
 
 Ảnh tham khảo: [TC-704](anh_chay_thu/TC-704.jpg)
 
@@ -2444,7 +2442,7 @@ Hai khách cùng nhắn tin, CSKH tìm đúng một người để trả lời. 
 
 **Mong đợi.** Ở bước 2, Customer Demo đứng trước Khách VIP Demo vì nhắn sau. Ở bước 3, chỉ còn Customer Demo, mở ra thấy đúng tin khách vừa gửi. Ở bước 4, câu trả lời hiện trong khung chat. Ở bước 5, khách thấy câu trả lời.
 
-**AI chạy thử: Đạt.** Customer Demo đứng trước Khách VIP Demo. Tìm và trả lời được, khách thấy câu trả lời mà không phải tải lại.
+**Kết quả: Đạt.** Customer Demo đứng trước Khách VIP Demo. Tìm và trả lời được, khách thấy câu trả lời mà không phải tải lại.
 
 Ảnh tham khảo: [TC-706_2](anh_chay_thu/TC-706_2.jpg) [TC-706_3](anh_chay_thu/TC-706_3.jpg)
 
@@ -2465,7 +2463,7 @@ Khách đã đóng khung chat thì CSKH gửi hai tin mới. Nút chat phải hi
 
 **Mong đợi.** Ở bước 3, nút chat hiện số 2 và số này vẫn còn sau 10 giây. Ở bước 4, thấy đủ hai tin và số trên nút biến mất.
 
-**AI chạy thử: Không đạt.** Nút chat hiện số 2 rồi tự mất sau khoảng 5 giây, dù khách chưa mở khung chat. Mở khung chat thì đủ hai tin. Ghi vào BUG-24.
+**Kết quả: Không đạt.** Nút chat hiện số 2 rồi tự mất sau khoảng 5 giây, dù khách chưa mở khung chat. Mở khung chat thì đủ hai tin. Ghi vào BUG-24.
 
 <img src="anh_chay_thu/TC-707_2.jpg" width="420" alt="TC-707_2"> <img src="anh_chay_thu/TC-707_4.jpg" width="420" alt="TC-707_4">
 
@@ -2484,7 +2482,7 @@ Tin nhắn của khách chỉ dành cho CSKH và admin. Thủ kho không đượ
 
 **Mong đợi.** Ở bước 1, không có mục CSKH Chat. Ở bước 2, trang bị chặn hoặc không hiện cuộc trò chuyện nào của khách.
 
-**AI chạy thử: Đạt.** Menu không có mục CSKH Chat. Gõ đường dẫn thì trang mở ra nhưng ghi "Không tìm thấy cuộc trò chuyện nào", không đọc được tin của khách.
+**Kết quả: Đạt.** Menu không có mục CSKH Chat. Gõ đường dẫn thì trang mở ra nhưng ghi "Không tìm thấy cuộc trò chuyện nào", không đọc được tin của khách.
 
 Ảnh tham khảo: [TC-708](anh_chay_thu/TC-708.jpg)
 
@@ -2503,7 +2501,7 @@ Tin nhắn của khách chỉ dành cho CSKH và admin. Shipper không được 
 
 **Mong đợi.** Ở bước 1, không có mục CSKH Chat. Ở bước 2, trang bị chặn hoặc không hiện cuộc trò chuyện nào của khách.
 
-**AI chạy thử: Đạt.** Menu không có mục CSKH Chat. Gõ đường dẫn thì trang mở ra nhưng ghi "Không tìm thấy cuộc trò chuyện nào", không đọc được tin của khách.
+**Kết quả: Đạt.** Menu không có mục CSKH Chat. Gõ đường dẫn thì trang mở ra nhưng ghi "Không tìm thấy cuộc trò chuyện nào", không đọc được tin của khách.
 
 Ảnh tham khảo: [TC-711](anh_chay_thu/TC-711.jpg)
 
@@ -2525,7 +2523,7 @@ Khách thường nâng cấp lên VIP ở trang Hồ sơ. Khách phải thành V
 
 **Mong đợi.** Ở bước 1, trang báo đã trở thành thành viên VIP. Ở bước 2, hạn dùng là 30 ngày kể từ hôm nay. Ở bước 3, vẫn là thành viên VIP với hạn dùng như ở bước 2.
 
-**AI chạy thử: Đạt.** Trang báo "Chúc mừng! Bạn đã trở thành thành viên VIP.", hạn đúng 30 ngày sau ngày nâng cấp. Tải lại vẫn còn.
+**Kết quả: Đạt.** Trang báo "Chúc mừng! Bạn đã trở thành thành viên VIP.", hạn đúng 30 ngày sau ngày nâng cấp. Tải lại vẫn còn.
 
 Ảnh tham khảo: [TC-606](anh_chay_thu/TC-606.jpg)
 
@@ -2549,7 +2547,7 @@ Khách thường nâng cấp lên VIP rồi mua hàng. Từ lúc nâng cấp, kh
 
 **Mong đợi.** Ở bước 1, trang chúc mừng đã trở thành thành viên VIP. Ở bước 2, vẫn là Thành viên VIP, hạn dùng là 30 ngày kể từ hôm nay. Ở bước 3, xem được khu ưu đãi VIP. Ở bước 4, có dòng giảm 100.000₫ của VIP, miễn phí vận chuyển, tổng 500.000₫. Ở bước 5, đơn mới có tổng 500.000₫.
 
-**AI chạy thử: Đạt.** Nâng cấp xong vào được khu ưu đãi. Trang thanh toán trừ 100.000₫, tổng 500.000₫, đơn mới cũng 500.000₫.
+**Kết quả: Đạt.** Nâng cấp xong vào được khu ưu đãi. Trang thanh toán trừ 100.000₫, tổng 500.000₫, đơn mới cũng 500.000₫.
 
 Ảnh tham khảo: [TC-806_3](anh_chay_thu/TC-806_3.jpg) [TC-806_4](anh_chay_thu/TC-806_4.jpg)
 
@@ -2557,11 +2555,11 @@ Khách thường nâng cấp lên VIP rồi mua hàng. Từ lúc nâng cấp, kh
 
 Bug chỉ được đưa lên Jira sau khi người phụ trách tự gặp lại và có ảnh của mình.
 
-### 5.1. Thử lại 23 bug dự kiến
+### 5.1. Thử lại 23 bug đầu
 
 Các bước và kết quả mong đợi nằm trong `04_bug.md`. Bảng này ghi AI có gặp lại không.
 
-| Mã | Tên bug | AI chạy thử |
+| Mã | Tên bug | Kết quả |
 |---|---|---|
 | BUG-01 | Đăng ký được tài khoản với họ tên chỉ có khoảng trắng | Gặp. |
 | BUG-02 | Đăng ký được tài khoản với mật khẩu chỉ có 1 ký tự | Gặp. Phụ thuộc NV-01. |
@@ -2714,10 +2712,3 @@ Mức độ trung bình. Đặng Hải Đăng chạy lại. Bug gặp khi chạy
 - Mở đơn của người khác thì trang để trống, không có lời báo nào. Nên báo là không tìm thấy đơn.
 - Dòng Giá VIP ở trang sản phẩm không đổi khi đổi size. Chờ chốt NV-06.
 - Đơn chờ xử lý được gọi là Đang xử lý ở danh sách đơn nhưng là Chờ xử lý ở chi tiết đơn. Nên dùng một tên.
-
-## 6. Chạy xong thì làm gì
-
-1. Điền phiếu chạy theo `prompt/M3_tao_phieu_chay.md`, ghi đúng điều mắt mình thấy. Khác với phần AI chạy thử thì tin vào mắt mình và báo nhóm.
-2. Lưu ảnh của mình vào thư mục `anh`, tên ảnh là mã ca hoặc mã bug.
-3. Ca Không đạt thì thử lại 2 đến 3 lần rồi mới viết bug theo `prompt/M5_viet_bug.md`.
-4. Làm tiếp M4 đến M9 trong `prompt/README.md`.

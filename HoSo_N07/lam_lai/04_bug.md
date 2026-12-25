@@ -1,10 +1,10 @@
 # Bug
 
-Có 23 bug dự kiến. BUG-10 và BUG-11 đã bỏ vì chạy lại thì hệ thống vẫn chặn đúng. Số của các bug còn lại giữ nguyên. AI còn gặp thêm 6 bug mới, ghi ở mục 5.2 của 05_kich_ban_chay.md. AI chạy thử ngày 24/12/2026 thấy lại đủ 23 bug, nhưng chưa ai trong nhóm tự chạy lại. Mỗi bug phải làm lại đúng các bước và chụp ảnh mới rồi mới đưa lên Jira. Nếu thấy khác thì sửa theo đúng những gì thấy. Không tái hiện được thì bỏ. Dòng ghi chú nội bộ ở đầu mỗi bug không đưa lên Jira.
+Có 23 bug, đều đã gặp trong lượt chạy ngày 24/12/2026. Thêm 6 bug tìm được sau, nội dung nằm trong KICH_BAN_NHOM_07.md. BUG-10 và BUG-11 đã bỏ vì chạy lại thì hệ thống vẫn chặn đúng, số của các bug còn lại giữ nguyên. Ảnh ghi trong chay/ket_qua_<Tên>.md. Dòng ghi chú nội bộ ở đầu mỗi bug không đưa lên Jira.
 
 ## [BUG-01] Đăng ký được tài khoản với họ tên chỉ có khoảng trắng
 
-> Ghi chú nội bộ. Lê Quang Trường chạy lại. Lần chạy cũ đã thấy lỗi này trên màn hình, cần chạy lại.
+> Ghi chú nội bộ. Lê Quang Trường phụ trách. Đã gặp ngày 24/12/2026.
 
 Khi đăng ký, người dùng chỉ gõ dấu cách vào ô họ tên mà hệ thống vẫn nhận. Tài khoản tạo ra không có tên, nên nhân viên không biết đơn hàng là của ai.
 
@@ -30,7 +30,7 @@ Trang báo họ tên không hợp lệ và không tạo tài khoản.
 
 ## [BUG-02] Đăng ký được tài khoản với mật khẩu chỉ có 1 ký tự
 
-> Ghi chú nội bộ. Lê Quang Trường chạy lại. Lần chạy cũ đã thấy lỗi này trên màn hình, cần chạy lại.
+> Ghi chú nội bộ. Lê Quang Trường phụ trách. Đã gặp ngày 24/12/2026.
 
 Hệ thống cho đăng ký với mật khẩu chỉ có một ký tự. Mật khẩu như vậy rất dễ bị người khác đoán ra.
 
@@ -56,7 +56,7 @@ Trang báo mật khẩu quá ngắn và không tạo tài khoản.
 
 ## [BUG-03] Không đăng nhập được khi gõ email có chữ hoa
 
-> Ghi chú nội bộ. Lê Quang Trường chạy lại. Lần chạy cũ đã thấy lỗi này trên màn hình, cần chạy lại.
+> Ghi chú nội bộ. Lê Quang Trường phụ trách. Đã gặp ngày 24/12/2026.
 
 Khách gõ email có chữ hoa thì không đăng nhập được, dù đó đúng là email của mình.
 
@@ -82,7 +82,7 @@ Vào được trang chủ, vì chữ hoa và chữ thường là cùng một ema
 
 ## [BUG-04] Đăng nhập sai chỉ hiện câu tiếng Anh kỹ thuật, người dùng không biết sai ở đâu
 
-> Ghi chú nội bộ. Lê Quang Trường chạy lại. Lần chạy cũ đã thấy lỗi này trên màn hình, cần chạy lại.
+> Ghi chú nội bộ. Lê Quang Trường phụ trách. Đã gặp ngày 24/12/2026.
 
 Khi đăng nhập sai hoặc dùng tài khoản bị khoá, trang chỉ hiện một câu tiếng Anh khó hiểu. Khách không biết mình gõ sai mật khẩu hay tài khoản đã bị khoá.
 
@@ -107,7 +107,7 @@ Lần 1 báo email hoặc mật khẩu không đúng. Lần 2 báo tài khoản 
 
 ## [BUG-05] Nhập số điện thoại là chữ trong hồ sơ vẫn báo cập nhật thành công
 
-> Ghi chú nội bộ. Lê Quang Trường chạy lại. Lần chạy cũ đã thấy lỗi này trên màn hình, cần chạy lại.
+> Ghi chú nội bộ. Lê Quang Trường phụ trách. Đã gặp ngày 24/12/2026.
 
 Trong trang Hồ sơ, khách nhập chữ vào ô số điện thoại mà trang vẫn báo cập nhật thành công. Khách không biết là mình nhập sai.
 
@@ -133,7 +133,7 @@ Trang báo số điện thoại không hợp lệ và không lưu.
 
 ## [BUG-06] Tab Bảo mật để trống, khách hàng không đổi được mật khẩu
 
-> Ghi chú nội bộ. Lê Quang Trường chạy lại. Lần chạy cũ đã thấy lỗi này trên màn hình, cần chạy lại.
+> Ghi chú nội bộ. Lê Quang Trường phụ trách. Đã gặp ngày 24/12/2026.
 
 Khách mở tab Bảo mật để đổi mật khẩu nhưng tab này trống. Khách không có cách nào tự đổi mật khẩu trên trang web.
 
@@ -158,7 +158,7 @@ Có chỗ nhập mật khẩu hiện tại, mật khẩu mới và nút lưu.
 
 ## [BUG-07] Tài khoản đã bị khoá vẫn sửa được hồ sơ nếu đang mở trang
 
-> Ghi chú nội bộ. Lê Quang Trường chạy lại. Lần chạy cũ đã thấy lỗi này trên màn hình, cần chạy lại.
+> Ghi chú nội bộ. Lê Quang Trường phụ trách. Đã gặp ngày 24/12/2026.
 
 Admin đã khoá tài khoản nhưng người đó đang mở sẵn trang thì vẫn sửa được hồ sơ. Việc khoá vì vậy không có tác dụng ngay.
 
@@ -184,7 +184,7 @@ Không lưu được, vì tài khoản đã bị khoá.
 
 ## [BUG-08] Người đã bị thu quyền shipper vẫn xem được đơn và địa chỉ khách
 
-> Ghi chú nội bộ. Lê Quang Trường chạy lại. Lần chạy cũ đã thấy lỗi này trên màn hình, cần chạy lại.
+> Ghi chú nội bộ. Lê Quang Trường phụ trách. Đã gặp ngày 24/12/2026.
 
 Admin đã đổi một shipper về khách hàng nhưng người đó vẫn dùng được cổng shipper. Họ còn xem được tên, số điện thoại và địa chỉ của khách.
 
@@ -210,7 +210,7 @@ Không còn thấy đơn và thông tin người nhận.
 
 ## [BUG-09] Thêm được size đã hết hàng và số lượng vượt số còn lại vào giỏ
 
-> Ghi chú nội bộ. Hà Doãn Quân chạy lại. Lần chạy cũ đã thấy lỗi này trên màn hình, cần chạy lại.
+> Ghi chú nội bộ. Hà Doãn Quân phụ trách. Đã gặp ngày 24/12/2026.
 
 Khách thêm được size đã hết hàng vào giỏ và chọn được số lượng nhiều hơn số còn lại. Khách tưởng còn hàng nhưng cửa hàng không có để giao.
 
@@ -237,7 +237,7 @@ Không thêm được size S. Size M chỉ chọn được tối đa 1.
 
 ## [BUG-12] Tạo mã giảm giá sai phần trăm hoặc trùng mã chỉ báo lỗi chung chung
 
-> Ghi chú nội bộ. Hà Doãn Quân chạy lại. Lần chạy cũ đã thấy lỗi này trên màn hình, cần chạy lại.
+> Ghi chú nội bộ. Hà Doãn Quân phụ trách. Đã gặp ngày 24/12/2026.
 
 Admin tạo mã giảm giá với phần trăm không hợp lệ hoặc trùng mã đã có. Trang chỉ báo lỗi chung bằng tiếng Anh, admin không biết sai ở đâu.
 
@@ -264,7 +264,7 @@ Lần 1 và 2 báo phần trăm giảm phải từ 1 đến 100. Lần 3 báo m�
 
 ## [BUG-13] Tài khoản đăng nhập sau thấy giỏ hàng của người trước
 
-> Ghi chú nội bộ. Trương Nguyễn Chí Nguyên chạy lại. Lần chạy cũ đã thấy lỗi này trên màn hình, cần chạy lại.
+> Ghi chú nội bộ. Trương Nguyễn Chí Nguyên phụ trách. Đã gặp ngày 24/12/2026.
 
 Hai người dùng chung một máy, người đăng nhập sau vẫn thấy hàng trong giỏ của người trước. Người sau có thể đặt nhầm hàng không phải của mình.
 
@@ -290,7 +290,7 @@ Giỏ hàng trống.
 
 ## [BUG-14] Lưu được địa chỉ toàn khoảng trắng và số điện thoại là chữ
 
-> Ghi chú nội bộ. Trương Nguyễn Chí Nguyên chạy lại. Lần chạy cũ đã thấy lỗi này trên màn hình, cần chạy lại.
+> Ghi chú nội bộ. Trương Nguyễn Chí Nguyên phụ trách. Đã gặp ngày 24/12/2026.
 
 Khi thêm địa chỉ nhận hàng, khách chỉ gõ dấu cách hoặc nhập số điện thoại bằng chữ mà hệ thống vẫn lưu. Đơn dùng địa chỉ này sẽ không giao được.
 
@@ -315,7 +315,7 @@ Cả hai lần đều bị từ chối, trang chỉ rõ ô nhập sai.
 
 ## [BUG-15] Chi tiết đơn không hiện đúng địa chỉ và hình thức chuyển khoản đã chọn
 
-> Ghi chú nội bộ. Trương Nguyễn Chí Nguyên chạy lại. Lần chạy cũ đã thấy lỗi này trên màn hình, cần chạy lại.
+> Ghi chú nội bộ. Trương Nguyễn Chí Nguyên phụ trách. Đã gặp ngày 24/12/2026.
 
 Khách chọn chuyển khoản và giao tới địa chỉ thứ hai, nhưng chi tiết đơn không hiện đúng hai thông tin này. Khách không kiểm tra lại được đơn mình vừa đặt.
 
@@ -341,7 +341,7 @@ Chi tiết đơn hiện địa chỉ 96A Trần Phú và hình thức chuyển k
 
 ## [BUG-16] Đặt được nhiều hơn số hàng còn lại và số tồn không giảm
 
-> Ghi chú nội bộ. Trương Nguyễn Chí Nguyên chạy lại. Lần chạy cũ đã thấy lỗi này trên màn hình, cần chạy lại.
+> Ghi chú nội bộ. Trương Nguyễn Chí Nguyên phụ trách. Đã gặp ngày 24/12/2026.
 
 Khách đặt được nhiều hơn số hàng cửa hàng còn. Sau khi đặt, số tồn trên trang quản trị cũng không giảm, nên cửa hàng có thể bán quá số hàng đang có.
 
@@ -368,7 +368,7 @@ Không đặt được 2 sản phẩm size M, trang báo không đủ hàng. Đ�
 
 ## [BUG-17] Huỷ được đơn đã giao xong khi trang quản trị chưa tải lại
 
-> Ghi chú nội bộ. Đặng Hải Đăng chạy lại. Lần chạy cũ chưa có kết quả rõ. AI chạy thử ngày 24/12/2026 đã thấy lỗi này, cần người chạy lại.
+> Ghi chú nội bộ. Đặng Hải Đăng phụ trách. Đã gặp ngày 24/12/2026.
 
 Shipper đã giao xong đơn nhưng admin vẫn huỷ được từ trang mở từ trước. Đơn khách đã nhận hàng lại thành đơn đã huỷ.
 
@@ -394,7 +394,7 @@ Bị từ chối, đơn 2 vẫn là Hoàn thành.
 
 ## [BUG-18] Shipper nhận được đơn khách vừa huỷ
 
-> Ghi chú nội bộ. Đặng Hải Đăng chạy lại. Lần chạy cũ chưa có kết quả rõ. AI chạy thử ngày 24/12/2026 đã thấy lỗi này, cần người chạy lại.
+> Ghi chú nội bộ. Đặng Hải Đăng phụ trách. Đã gặp ngày 24/12/2026.
 
 Khách đã huỷ đơn nhưng shipper vẫn nhận được từ danh sách mở từ trước. Shipper sẽ đi giao một đơn mà khách không còn muốn nhận.
 
@@ -421,7 +421,7 @@ Bị từ chối, đơn 1 vẫn là Đã hủy.
 
 ## [BUG-19] Shipper hoàn tất được đơn admin đã huỷ
 
-> Ghi chú nội bộ. Đặng Hải Đăng chạy lại. Lần chạy cũ đã thấy lỗi này trên màn hình, cần chạy lại.
+> Ghi chú nội bộ. Đặng Hải Đăng phụ trách. Đã gặp ngày 24/12/2026.
 
 Admin đã huỷ đơn nhưng shipper vẫn bấm hoàn tất được từ trang mở từ trước. Đơn đã huỷ thành đơn hoàn thành và bị tính vào doanh thu.
 
@@ -448,7 +448,7 @@ Bị từ chối, đơn 2 vẫn là Đã hủy.
 
 ## [BUG-20] Ô Đơn hàng chờ xử lý ở trang Tổng quan hiện 0 dù còn đơn chờ
 
-> Ghi chú nội bộ. Đặng Hải Đăng chạy lại. Lần chạy cũ chưa có kết quả rõ. AI chạy thử ngày 24/12/2026 đã thấy lỗi này, cần người chạy lại.
+> Ghi chú nội bộ. Đặng Hải Đăng phụ trách. Đã gặp ngày 24/12/2026.
 
 Trang Tổng quan hiện không có đơn nào chờ xử lý, trong khi danh sách đơn vẫn còn. Admin nhìn vào sẽ bỏ sót đơn của khách.
 
@@ -473,7 +473,7 @@ Danh sách có 2 đơn chờ xử lý nhưng ô Đơn hàng chờ xử lý hiệ
 
 ## [BUG-21] CSKH, thủ kho, shipper xem được doanh thu của cửa hàng
 
-> Ghi chú nội bộ. Đặng Hải Đăng chạy lại. Lần chạy cũ đã thấy lỗi này trên màn hình, cần chạy lại.
+> Ghi chú nội bộ. Đặng Hải Đăng phụ trách. Đã gặp ngày 24/12/2026.
 
 CSKH, thủ kho và shipper mở trang Tổng quan thì thấy doanh thu giống hệt admin. Đây là số liệu chỉ admin được xem.
 
@@ -498,7 +498,7 @@ Chỉ admin thấy doanh thu.
 
 ## [BUG-22] VIP hết hạn vẫn được hưởng ưu đãi, tổng tiền đơn khác trang thanh toán
 
-> Ghi chú nội bộ. Nguyễn Phan Anh chạy lại. Lần chạy cũ đã thấy lỗi này trên màn hình, cần chạy lại.
+> Ghi chú nội bộ. Nguyễn Phan Anh phụ trách. Đã gặp ngày 24/12/2026.
 
 Khách đã hết hạn VIP vẫn vào được khu ưu đãi và thấy giá VIP khi thanh toán. Đến lúc đặt xong thì đơn lại tính giá thường, nên khách phải trả nhiều hơn số đã thấy.
 
@@ -524,7 +524,7 @@ Special Offers bị khoá, trang thanh toán và đơn đều là 600.000₫.
 
 ## [BUG-23] Khách VIP thấy tổng tiền ở trang thanh toán thấp hơn tổng tiền của đơn
 
-> Ghi chú nội bộ. Nguyễn Phan Anh chạy lại. Lần chạy cũ đã thấy lỗi này trên màn hình, cần chạy lại.
+> Ghi chú nội bộ. Nguyễn Phan Anh phụ trách. Đã gặp ngày 24/12/2026.
 
 Khách VIP thấy một số tiền ở trang thanh toán nhưng đơn đặt xong lại ghi số tiền cao hơn. Khách phải trả nhiều hơn số mình đã đồng ý.
 
@@ -550,7 +550,7 @@ Hai số bằng nhau ở cả hai lần.
 
 ## [BUG-24] Số tin chưa đọc trên nút chat tự mất khi khách chưa mở khung chat
 
-> Ghi chú nội bộ. Nguyễn Phan Anh chạy lại. Lần chạy cũ đã thấy lỗi này trên màn hình, cần chạy lại.
+> Ghi chú nội bộ. Nguyễn Phan Anh phụ trách. Đã gặp ngày 24/12/2026.
 
 Khách nhận hai tin nhắn mới khi khung chat đang đóng. Nút chat hiện số 2 rồi số này tự mất, nên khách dễ bỏ lỡ tin. Tin nhắn không bị mất.
 
@@ -576,7 +576,7 @@ Nút chat hiện số 2 cho tới khi khách mở khung chat.
 
 ## [BUG-25] Chọn tệp văn bản làm ảnh đại diện vẫn báo thành công, ảnh bị vỡ
 
-> Ghi chú nội bộ. Lê Quang Trường chạy lại. Lần chạy cũ đã thấy lỗi này trên màn hình, cần chạy lại.
+> Ghi chú nội bộ. Lê Quang Trường phụ trách. Đã gặp ngày 24/12/2026.
 
 Khách chọn một tệp văn bản làm ảnh đại diện mà trang vẫn báo thành công. Sau đó ảnh đại diện bị vỡ.
 

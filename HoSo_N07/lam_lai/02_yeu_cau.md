@@ -144,7 +144,7 @@ Yêu cầu này có ưu tiên cao, lấy từ SRS v2.0. Ca kiểm tra là TC-301
 
 Tải lại trang thì giỏ vẫn còn. Đăng nhập tài khoản khác thì không thấy hàng trong giỏ của người trước.
 
-Yêu cầu này có ưu tiên trung bình, lấy từ bản yêu cầu cũ của nhóm, SRS v2.0 không ghi chi tiết. Việc tách giỏ theo từng tài khoản là nhóm đề xuất, xem NV-02. Ca kiểm tra là TC-302 và TC-303.
+Yêu cầu này có ưu tiên trung bình, lấy từ bản yêu cầu cũ của nhóm, SRS v2.0 không ghi chi tiết. Việc tách giỏ theo từng tài khoản là nhóm đề xuất, cần xác nhận. Ca kiểm tra là TC-302 và TC-303.
 
 #### YC-303. Phải đăng nhập mới được mua hàng
 
