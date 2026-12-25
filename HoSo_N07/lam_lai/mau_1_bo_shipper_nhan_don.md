@@ -40,7 +40,12 @@ Người thực hiện là shipper. Use case này thuộc US-503.
 
 Shipper thấy các đơn chờ nhận kèm người nhận, địa chỉ, tổng tiền. Mỗi đơn chỉ một shipper nhận được. Đơn đã huỷ thì không nhận được.
 
-Yêu cầu này có ưu tiên cao, lấy từ SRS v2.0. Ca kiểm tra là TC-508, TC-509, TC-801 và TC-802.
+Yêu cầu này có ưu tiên cao, được kiểm tra bằng các ca sau.
+
+- [TC-508](https://nhom6dacntt.atlassian.net/browse/N7-39) Hai shipper cùng bấm nhận một đơn thì chỉ một người nhận được
+- [TC-509](https://nhom6dacntt.atlassian.net/browse/N7-40) Shipper không nhận được đơn khách vừa huỷ
+- [TC-801](https://nhom6dacntt.atlassian.net/browse/N7-41) Luồng mua hàng trọn vẹn: đặt hàng, giao hàng, hoàn thành, đánh giá
+- [TC-802](https://nhom6dacntt.atlassian.net/browse/N7-20) Luồng huỷ đơn: khách huỷ, shipper và admin đều thấy
 
 ## 4. Ca kiểm tra
 

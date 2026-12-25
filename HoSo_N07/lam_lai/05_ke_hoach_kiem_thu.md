@@ -25,7 +25,7 @@ Kết quả của 121 ca lấy từ lượt chạy ngày 24/12/2026. Trong lư�
 
 **Môi trường và dữ liệu mẫu.** Trang web chạy trên máy cá nhân, trang bán hàng ở http://localhost:5174 và trang quản trị ở http://localhost:5173. Dữ liệu mẫu có sẵn tài khoản cho khách thường, khách chưa có địa chỉ, khách VIP còn hạn, khách VIP hết hạn, tài khoản bị khoá, admin, CSKH, thủ kho và hai shipper. Ca cần hai người thao tác cùng lúc thì dùng hai trình duyệt.
 
-**Quy ước của nhóm.** Đặc tả có vài chỗ chưa rõ nên nhóm thống nhất như sau. Mật khẩu có ít nhất 6 ký tự. Mỗi tài khoản có một giỏ hàng riêng. Số điện thoại chỉ gồm chữ số và dài 10 số. Khách VIP trả phí vận chuyển như khách thường, đơn từ 500.000₫ trở lên thì được miễn phí. Khi khách VIP mua size có giá riêng, nhóm chỉ kiểm tổng tiền ở trang thanh toán có bằng tổng tiền của đơn hay không. Khách VIP còn hạn mà nâng cấp tiếp thì được cộng thêm 30 ngày, việc này chưa có ca kiểm thử.
+**Quy ước của nhóm.** Khi viết ca kiểm thử, nhóm thống nhất các quy tắc sau. Mật khẩu có ít nhất 6 ký tự. Mỗi tài khoản có một giỏ hàng riêng. Số điện thoại chỉ gồm chữ số và dài 10 số. Khách VIP trả phí vận chuyển như khách thường, đơn từ 500.000₫ trở lên thì được miễn phí. Khi khách VIP mua size có giá riêng, nhóm chỉ kiểm tổng tiền ở trang thanh toán có bằng tổng tiền của đơn hay không. Khách VIP còn hạn mà nâng cấp tiếp thì được cộng thêm 30 ngày. Nhóm không viết ca cho việc này vì trang web không có nút nâng cấp cho khách còn hạn VIP.
 
 **Phân công thêm.** Đăng dựng space Jira, xác nhận bug của Trường và kiểm tra lần cuối. Trường xác nhận bug của bốn bạn còn lại và viết báo cáo tổng kết. Không ai tự xác nhận bug của mình.
 

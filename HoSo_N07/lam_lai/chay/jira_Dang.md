@@ -86,8 +86,4 @@
 
 ## Chờ nối
 
-TC-801 (N7-41) còn phải nối với ba yêu cầu của bạn khác, khi các thẻ đó có trên Jira.
-
-- TC-801 với YC-307
-- TC-801 với YC-308
-- TC-801 với YC-701
+Không có.
