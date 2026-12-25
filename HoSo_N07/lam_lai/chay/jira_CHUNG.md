@@ -12,3 +12,4 @@ Space N7. Bảy Epic và DOC-01 do Đăng tạo ngày 25/12/2026.
 | C6 | N7-6 |
 | C7 | N7-7 |
 | DOC-01 | N7-8 |
+| DOC-02 | N7-387 |
