@@ -5,7 +5,7 @@ Báo cáo này tổng kết kết quả kiểm thử thủ công của Nhóm 07 
 
 Kết quả của 121 ca lấy từ lượt chạy ngày 24/12/2026. Trong lượt này, công cụ AI mở trang web trên trình duyệt và thao tác theo các bước của từng ca, dùng một bản dữ liệu mẫu riêng. Các thành viên đọc lại kết quả và ảnh của cụm mình trước khi đưa lên Jira.
 
-**Phạm vi đã kiểm.** Nhóm đã kiểm tra chức năng và luồng sử dụng trên màn hình của cả trang bán hàng và trang quản trị, bao gồm cả cổng giao hàng của shipper. Hồ sơ trên Jira có đủ 7 cụm chức năng, 23 user story, 31 use case, 53 yêu cầu, 121 ca kiểm thử, 121 lần chạy và 29 bug, khớp hoàn toàn với tệp kết quả của năm thành viên. Cả 29 bug đều đã được thành viên khác rà soát ảnh và xác nhận.
+**Phạm vi đã kiểm.** Nhóm đã kiểm tra chức năng và luồng sử dụng trên màn hình của cả trang bán hàng và trang quản trị, bao gồm cả cổng giao hàng của shipper. Hồ sơ trên Jira có đủ 7 cụm chức năng, 23 user story, 31 use case, 53 yêu cầu, 121 ca kiểm thử, 121 lần chạy và 29 bug. Cả 29 bug đều đã được thành viên khác rà soát ảnh và xác nhận.
 
 **Kết quả chạy theo từng cụm.** Trong tổng số 121 ca kiểm thử đã thực hiện, có 80 ca Đạt, 41 ca Không đạt và 0 ca Bị chặn. Tỷ lệ đạt toàn hệ thống là 66,1 phần trăm. Cụm C7 và cụm C2 có tỷ lệ đạt cao nhất, trong khi cụm C1 có số ca không đạt và số bug nhiều nhất.
 
