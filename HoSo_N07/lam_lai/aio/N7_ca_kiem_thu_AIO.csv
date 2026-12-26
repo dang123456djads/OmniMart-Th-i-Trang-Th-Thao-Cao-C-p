@@ -1,0 +1,818 @@
+﻿Existing case ID,Title,Description,Pre-condition,Folder,Priority,Status,Type,Automation Status,Tags,Requirements,Step,Data,Expected Result
+TC-501,[TC-501] Khách hàng xem danh sách đơn của mình,"Khách mở trang Đơn hàng để xem các đơn của mình. Trang phải hiện đủ đơn, đúng trạng thái và không lẫn đơn của người khác.
+
+Yêu cầu liên quan là YC-501. Ca có ưu tiên cao, thiết kế theo luồng chính.
+
+Thẻ ca kiểm thử trên Jira là N7-15.",Vừa nạp lại dữ liệu mẫu. Đã đăng nhập bằng customer@gmail.com.,C5. Vòng đời đơn hàng,High,Published,Functional,Manual,C5,N7-12,1. Mở trang Đơn hàng.,"Đơn 1, 2, 3, 4 của customer. Đơn 5 của khách VIP.","Ở bước 1, có đúng bốn đơn 1, 2, 3, 4, không có đơn 5."
+,,,,,,,,,,,"2. Đọc mã, ngày đặt, trạng thái và tổng tiền của từng đơn.",,"Ở bước 2, đơn 1 Đang xử lý, đơn 2 Đang giao, đơn 3 Hoàn thành, đơn 4 Đã hủy. Mỗi đơn có ngày đặt và tổng tiền 330.000₫."
+TC-502,[TC-502] Chi tiết đơn hiện đủ thông tin và các dòng tiền cộng đúng,"Khách mở chi tiết một đơn để xem đã mua gì và trả bao nhiêu. Thông tin sản phẩm phải đúng và các khoản tiền cộng lại phải bằng tổng cộng.
+
+Yêu cầu liên quan là YC-501. Ca có ưu tiên cao, thiết kế theo luồng chính.
+
+Thẻ ca kiểm thử trên Jira là N7-16.",Vừa nạp lại dữ liệu mẫu. Đã đăng nhập bằng customer@gmail.com.,C5. Vòng đời đơn hàng,High,Published,Functional,Manual,C5,N7-12,"1. Mở trang Đơn hàng, bấm Xem chi tiết ở đơn 3.
+2. Đọc tên sản phẩm, size, màu, đơn giá, số lượng.","Đơn 3 gồm [QA] Tồn kho & biến thể size L, giá 300.000₫, số lượng 1, tổng 330.000₫.","Ở bước 2, đúng sản phẩm, size L, đơn giá 300.000₫, số lượng 1."
+,,,,,,,,,,,"3. Đọc Tạm tính, Phí vận chuyển, Tổng cộng và cộng lại.",,"Ở bước 3, tạm tính 300.000₫, phí vận chuyển 30.000₫, tổng cộng 330.000₫."
+TC-503,[TC-503] Không xem được đơn hàng khi chưa đăng nhập,"Đơn hàng có thông tin riêng của khách. Người chưa đăng nhập không được xem, kể cả khi gõ thẳng đường dẫn.
+
+Yêu cầu liên quan là YC-502. Ca có ưu tiên cao, thiết kế theo phân quyền.
+
+Thẻ ca kiểm thử trên Jira là N7-17.",Chưa đăng nhập trang bán hàng.,C5. Vòng đời đơn hàng,High,Published,Functional,Manual,C5,N7-13,1. Gõ đường dẫn trên vào thanh địa chỉ.,Đường dẫn trang đơn hàng là http://localhost:5174/orders.,"Chuyển tới trang đăng nhập, không thấy đơn nào."
+TC-504,"[TC-504] Không có nút huỷ ở đơn đang giao, đã hoàn thành, đã huỷ","Khách chỉ được huỷ đơn đang xử lý. Với đơn đang giao, đã hoàn thành hoặc đã huỷ thì trang không được hiện nút huỷ.
+
+Yêu cầu liên quan là YC-503. Ca có ưu tiên cao, thiết kế theo chuyển trạng thái.
+
+Thẻ ca kiểm thử trên Jira là N7-18.",Vừa nạp lại dữ liệu mẫu. Đã đăng nhập bằng customer@gmail.com.,C5. Vòng đời đơn hàng,High,Published,Functional,Manual,C5,N7-14,"1. Mở trang Đơn hàng, xem các nút ở đơn 2, 3, 4.
+2. Lần lượt mở chi tiết ba đơn này.","Đơn 2 Đang giao, đơn 3 Hoàn thành, đơn 4 Đã hủy.","Ở bước 1 và 2, không đơn nào có nút Hủy đơn hàng."
+TC-513,[TC-513] Không xem được đơn hàng của người khác,"Đơn hàng có thông tin riêng của khách. Khách khác không được xem, kể cả khi gõ thẳng đường dẫn.
+
+Yêu cầu liên quan là YC-502. Ca có ưu tiên cao, thiết kế theo phân quyền.
+
+Thẻ ca kiểm thử trên Jira là N7-19.",Đã đăng nhập trang bán hàng bằng customer@gmail.com.,C5. Vòng đời đơn hàng,High,Published,Functional,Manual,C5,N7-13,1. Gõ đường dẫn trên vào thanh địa chỉ.,Đơn 5 thuộc khách VIP. Đường dẫn là http://localhost:5174/orders/5.,"Không thấy sản phẩm, trạng thái và tổng tiền của đơn 5."
+TC-802,"[TC-802] Luồng huỷ đơn: khách huỷ, shipper và admin đều thấy","Khách đổi ý và huỷ đơn đang xử lý. Việc huỷ phải hiện đúng ở trang của khách, trang quản trị và cổng shipper, và không làm thay đổi doanh thu.
+
+Yêu cầu liên quan là YC-503, YC-506 và YC-508. Ca có ưu tiên cao, thiết kế theo luồng hệ thống.
+
+Thẻ ca kiểm thử trên Jira là N7-20.",Vừa nạp lại dữ liệu mẫu. Dùng hai trình duyệt.,C5. Vòng đời đơn hàng,High,Published,Functional,Manual,C5,"N7-14, N7-37, N7-44","1. Admin mở Tổng quan, ghi lại doanh thu.
+2. Khách mở Đơn hàng, bấm Hủy đơn hàng ở đơn 1, đọc câu hỏi, bấm Xác nhận hủy.",Đơn 1 đang xử lý. Khách customer@gmail.com ở trang bán hàng. Admin dang@gmail.com và shipper@gmail.com ở trang quản trị.,"Ở bước 2, trang hỏi xác nhận trước khi huỷ. Xác nhận xong báo ""Đơn hàng đã được hủy"", đơn 1 là Đã hủy và không còn nút huỷ."
+,,,,,,,,,,,"3. Khách mở Hồ sơ, chọn Đơn hàng của tôi.",,"Ở bước 3, đơn 1 cũng là Đã hủy."
+,,,,,,,,,,,"4. Admin mở Đơn hàng xem đơn 1, rồi mở lại Tổng quan. Sau đó đăng xuất.",,"Ở bước 4, đơn 1 là Đã hủy, doanh thu không đổi so với bước 1."
+,,,,,,,,,,,"5. Shipper mở Shipper Portal, tab Đơn hàng chờ nhận.",,"Ở bước 5, không có đơn 1."
+TC-505,[TC-505] Admin xem đơn của mọi khách và tìm đơn,"Admin cần tìm nhanh một đơn trong danh sách. Ca này tìm theo mã đơn và theo tên khách, gõ cả chữ thường lẫn chữ hoa.
+
+Yêu cầu liên quan là YC-504. Ca có ưu tiên trung bình, thiết kế theo lớp tương đương.
+
+Thẻ ca kiểm thử trên Jira là N7-25.",Vừa nạp lại dữ liệu mẫu. Đã đăng nhập trang quản trị bằng dang@gmail.com.,C5. Vòng đời đơn hàng,Medium,Published,Functional,Manual,C5,N7-23,1. Mở Đơn hàng.,"Từ khoá 3, customer demo, CUSTOMER DEMO.","Ở bước 1, có đủ năm đơn, gồm đơn của Customer Demo và Khách VIP Demo."
+,,,,,,,,,,,2. Gõ 3 vào ô tìm kiếm.,,"Ở bước 2, chỉ còn đơn 3."
+,,,,,,,,,,,"3. Xoá từ khoá, gõ customer demo.
+4. Xoá từ khoá, gõ CUSTOMER DEMO.",,"Ở bước 3 và 4, đều ra đúng bốn đơn 1, 2, 3, 4."
+TC-506,[TC-506] Admin chuyển đơn sang đang giao rồi hoàn thành,"Admin xử lý một đơn từ lúc chờ đến lúc giao xong. Mỗi trạng thái chỉ được hiện nút của bước kế tiếp, đơn đã hoàn thành thì không còn nút nào.
+
+Yêu cầu liên quan là YC-505. Ca có ưu tiên cao, thiết kế theo chuyển trạng thái.
+
+Thẻ ca kiểm thử trên Jira là N7-26.",Vừa nạp lại dữ liệu mẫu. Đã đăng nhập trang quản trị bằng dang@gmail.com.,C5. Vòng đời đơn hàng,High,Published,Functional,Manual,C5,N7-24,"1. Mở Đơn hàng, bấm Chi tiết ở đơn 1, xem các nút.",Đơn 1 đang chờ xử lý.,"Ở bước 1, chỉ có hai nút Xác nhận & Giao hàng và Hủy đơn, không có nút hoàn thành."
+,,,,,,,,,,,"2. Bấm Xác nhận & Giao hàng, sau đó tải lại trang.",,"Ở bước 2, trang báo ""Cập nhật trạng thái thành công!"", đơn 1 là Đang giao."
+,,,,,,,,,,,"3. Mở lại Chi tiết đơn 1, xem các nút, bấm Giao hàng thành công, sau đó tải lại trang.",,"Ở bước 3, có hai nút Giao hàng thành công và Hủy đơn. Bấm xong đơn 1 là Hoàn thành."
+,,,,,,,,,,,4. Mở lại Chi tiết đơn 1.,,"Ở bước 4, không còn nút đổi trạng thái nào."
+TC-507,[TC-507] Không huỷ được đơn đã hoàn thành từ trang mở từ trước,"Admin đang mở một đơn thì shipper báo đã giao xong. Nếu admin bấm huỷ trên trang chưa tải lại, hệ thống phải từ chối vì đơn đã hoàn thành.
+
+Yêu cầu liên quan là YC-505. Ca có ưu tiên cao, thiết kế theo chuyển trạng thái.
+
+Thẻ ca kiểm thử trên Jira là N7-27.",Vừa nạp lại dữ liệu mẫu. Dùng hai trình duyệt trên trang quản trị.,C5. Vòng đời đơn hàng,High,Published,Functional,Manual,C5,N7-24,"1. Ở trình duyệt A, mở Đơn hàng, bấm Chi tiết ở đơn 2 và để nguyên.
+2. Ở trình duyệt B, mở Shipper Portal, tab Đang đi giao, bấm Đã giao thành công ở đơn 2.",Đơn 2 đang giao. Trình duyệt A dùng dang@gmail.com. Trình duyệt B dùng shipper@gmail.com.,"Ở bước 2, trang báo giao hàng thành công."
+,,,,,,,,,,,"3. Ở trình duyệt A, không tải lại trang, bấm Hủy đơn.",,"Ở bước 3, bị từ chối, trang không báo cập nhật thành công."
+,,,,,,,,,,,"4. Ở trình duyệt A, tải lại trang, xem đơn 2.",,"Ở bước 4, đơn 2 vẫn là Hoàn thành."
+TC-510,[TC-510] Shipper không hoàn tất được đơn admin vừa huỷ,"Admin huỷ một đơn đang giao trong lúc shipper chưa tải lại trang. Shipper bấm đã giao thì phải bị từ chối và đơn vẫn là đã huỷ.
+
+Yêu cầu liên quan là YC-505 và YC-507. Ca có ưu tiên cao, thiết kế theo chuyển trạng thái.
+
+Thẻ ca kiểm thử trên Jira là N7-28.",Vừa nạp lại dữ liệu mẫu. Dùng hai trình duyệt trên trang quản trị.,C5. Vòng đời đơn hàng,High,Published,Functional,Manual,C5,"N7-24, N7-38","1. Ở trình duyệt A, mở Shipper Portal, tab Đang đi giao và để nguyên.
+2. Ở trình duyệt B, mở Đơn hàng, bấm Chi tiết ở đơn 2, bấm Hủy đơn.",Đơn 2 đang giao. Trình duyệt A dùng shipper@gmail.com. Trình duyệt B dùng dang@gmail.com.,"Ở bước 2, trang báo cập nhật thành công, đơn 2 là Đã hủy."
+,,,,,,,,,,,"3. Ở trình duyệt A, không tải lại trang, bấm Đã giao thành công ở đơn 2.",,"Ở bước 3, bị từ chối, trang không báo giao hàng thành công."
+,,,,,,,,,,,"4. Ở trình duyệt B, tải lại trang, xem đơn 2.",,"Ở bước 4, đơn 2 vẫn là Đã hủy."
+TC-514,[TC-514] CSKH và thủ kho xem được đơn của mọi khách,"CSKH và thủ kho cũng xử lý đơn nên phải thấy đơn của mọi khách, giống admin.
+
+Yêu cầu liên quan là YC-504. Ca có ưu tiên trung bình, thiết kế theo phân quyền.
+
+Thẻ ca kiểm thử trên Jira là N7-29.",Vừa nạp lại dữ liệu mẫu. Trang quản trị chưa đăng nhập.,C5. Vòng đời đơn hàng,Medium,Published,Functional,Manual,C5,N7-23,"1. Đăng nhập trang quản trị bằng cskh@gmail.com, mở Đơn hàng.
+2. Đăng xuất, đăng nhập bằng thukho@gmail.com, mở Đơn hàng.","cskh@gmail.com và thukho@gmail.com, mật khẩu 123456.","Ở cả hai bước, có đủ năm đơn, gồm đơn của Customer Demo và Khách VIP Demo."
+TC-515,[TC-515] Admin huỷ đơn đang chờ xử lý,"Admin huỷ một đơn chưa giao. Đơn phải chuyển sang đã huỷ và không còn đổi trạng thái được nữa.
+
+Yêu cầu liên quan là YC-505. Ca có ưu tiên cao, thiết kế theo chuyển trạng thái.
+
+Thẻ ca kiểm thử trên Jira là N7-30.",Vừa nạp lại dữ liệu mẫu. Đã đăng nhập trang quản trị bằng dang@gmail.com.,C5. Vòng đời đơn hàng,High,Published,Functional,Manual,C5,N7-24,"1. Mở Đơn hàng, bấm Chi tiết ở đơn 5.
+2. Bấm Hủy đơn, sau đó tải lại trang.",Đơn 5 đang chờ xử lý.,"Ở bước 2, trang báo ""Cập nhật trạng thái thành công!"", đơn 5 là Đã hủy."
+,,,,,,,,,,,3. Mở lại Chi tiết đơn 5.,,"Ở bước 3, không còn nút đổi trạng thái nào."
+TC-518,[TC-518] CSKH chuyển được trạng thái đơn,"CSKH cũng được xử lý đơn hàng giống admin. Ca này chuyển một đơn từ chờ xử lý sang đang giao rồi hoàn thành.
+
+Yêu cầu liên quan là YC-505. Ca có ưu tiên cao, thiết kế theo phân quyền.
+
+Thẻ ca kiểm thử trên Jira là N7-31.",Vừa nạp lại dữ liệu mẫu. Trang quản trị chưa đăng nhập.,C5. Vòng đời đơn hàng,High,Published,Functional,Manual,C5,N7-24,"1. Đăng nhập trang quản trị bằng cskh@gmail.com, mở Đơn hàng, bấm Chi tiết ở đơn 1.","cskh@gmail.com, mật khẩu 123456. Đơn 1 đang chờ xử lý.","Ở bước 1, có hai nút Xác nhận & Giao hàng và Hủy đơn."
+,,,,,,,,,,,"2. Bấm Xác nhận & Giao hàng, sau đó tải lại trang.",,"Ở bước 2, trang báo ""Cập nhật trạng thái thành công!"", đơn 1 là Đang giao."
+,,,,,,,,,,,"3. Mở lại Chi tiết đơn 1, bấm Giao hàng thành công, sau đó tải lại trang.",,"Ở bước 3, trang báo cập nhật thành công, đơn 1 là Hoàn thành."
+TC-519,[TC-519] Thủ kho chuyển được trạng thái đơn,"Thủ kho cũng được xử lý đơn hàng giống admin. Ca này chuyển một đơn từ chờ xử lý sang đang giao rồi hoàn thành.
+
+Yêu cầu liên quan là YC-505. Ca có ưu tiên cao, thiết kế theo phân quyền.
+
+Thẻ ca kiểm thử trên Jira là N7-32.",Vừa nạp lại dữ liệu mẫu. Trang quản trị chưa đăng nhập.,C5. Vòng đời đơn hàng,High,Published,Functional,Manual,C5,N7-24,"1. Đăng nhập trang quản trị bằng thukho@gmail.com, mở Đơn hàng, bấm Chi tiết ở đơn 5.","thukho@gmail.com, mật khẩu 123456. Đơn 5 đang chờ xử lý.","Ở bước 1, có hai nút Xác nhận & Giao hàng và Hủy đơn."
+,,,,,,,,,,,"2. Bấm Xác nhận & Giao hàng, sau đó tải lại trang.",,"Ở bước 2, trang báo ""Cập nhật trạng thái thành công!"", đơn 5 là Đang giao."
+,,,,,,,,,,,"3. Mở lại Chi tiết đơn 5, bấm Giao hàng thành công, sau đó tải lại trang.",,"Ở bước 3, trang báo cập nhật thành công, đơn 5 là Hoàn thành."
+TC-520,[TC-520] Shipper không xem được trang quản lý đơn hàng,"Shipper chỉ làm việc trong cổng shipper. Shipper không được thấy mục Đơn hàng trên menu, và gõ thẳng đường dẫn cũng không xem được đơn nào.
+
+Yêu cầu liên quan là YC-504. Ca có ưu tiên trung bình, thiết kế theo phân quyền.
+
+Thẻ ca kiểm thử trên Jira là N7-33.",Trang quản trị chưa đăng nhập.,C5. Vòng đời đơn hàng,Medium,Published,Functional,Manual,C5,N7-23,"1. Đăng nhập trang quản trị bằng shipper@gmail.com, xem menu trái.","shipper@gmail.com, mật khẩu 123456.","Ở bước 1, không có mục Đơn hàng."
+,,,,,,,,,,,"2. Gõ vào thanh địa chỉ http://localhost:5173/admin/orders, chờ tải xong.",,"Ở bước 2, không thấy đơn nào."
+TC-508,[TC-508] Hai shipper cùng bấm nhận một đơn thì chỉ một người nhận được,"Hai shipper cùng thấy một đơn và cùng bấm nhận. Chỉ người bấm trước nhận được, người sau phải được báo là đơn đã có người nhận.
+
+Yêu cầu liên quan là YC-506. Ca có ưu tiên cao, thiết kế theo chuyển trạng thái.
+
+Thẻ ca kiểm thử trên Jira là N7-39.",Vừa nạp lại dữ liệu mẫu. Dùng hai trình duyệt trên trang quản trị.,C5. Vòng đời đơn hàng,High,Published,Functional,Manual,C5,N7-37,"1. Ở cả hai trình duyệt, mở Shipper Portal, tab Đơn hàng chờ nhận.",Đơn 1. Trình duyệt A dùng shipper@gmail.com. Trình duyệt B dùng shipper2@gmail.com.,"Ở bước 1, cả hai đều thấy đơn 1 và đơn 5, kèm người nhận, địa chỉ, tổng tiền."
+,,,,,,,,,,,"2. Ở trình duyệt A, bấm Nhận giao đơn này ở đơn 1.",,"Ở bước 2, trang báo nhận đơn thành công."
+,,,,,,,,,,,"3. Ở trình duyệt B, không tải lại trang, bấm Nhận giao đơn này ở đơn 1.",,"Ở bước 3, trang báo ""Đơn hàng này đã có shipper khác nhận giao từ trước""."
+,,,,,,,,,,,"4. Ở cả hai trình duyệt, tải lại trang, mở tab Đang đi giao.",,"Ở bước 4, chỉ trình duyệt A có đơn 1."
+TC-509,[TC-509] Shipper không nhận được đơn khách vừa huỷ,"Khách huỷ đơn trong lúc shipper vẫn đang mở danh sách cũ. Shipper bấm nhận thì phải bị từ chối vì đơn đã huỷ.
+
+Yêu cầu liên quan là YC-506. Ca có ưu tiên cao, thiết kế theo chuyển trạng thái.
+
+Thẻ ca kiểm thử trên Jira là N7-40.",Vừa nạp lại dữ liệu mẫu. Dùng hai trình duyệt.,C5. Vòng đời đơn hàng,High,Published,Functional,Manual,C5,N7-37,"1. Ở trình duyệt A, mở Shipper Portal, tab Đơn hàng chờ nhận và để nguyên.
+2. Ở trình duyệt B, mở Đơn hàng, huỷ đơn 1.",Đơn 1. Trình duyệt A dùng shipper@gmail.com ở trang quản trị. Trình duyệt B dùng customer@gmail.com ở trang bán hàng.,"Ở bước 2, đơn 1 là Đã hủy."
+,,,,,,,,,,,"3. Ở trình duyệt A, không tải lại trang, bấm Nhận giao đơn này ở đơn 1.",,"Ở bước 3, bị từ chối, trang không báo nhận đơn thành công."
+,,,,,,,,,,,"4. Ở trình duyệt B, tải lại trang, xem đơn 1.",,"Ở bước 4, đơn 1 vẫn là Đã hủy."
+TC-801,"[TC-801] Luồng mua hàng trọn vẹn: đặt hàng, giao hàng, hoàn thành, đánh giá","Đây là luồng mua hàng trọn vẹn. Khách đặt hàng, shipper nhận và giao, đơn hoàn thành rồi khách viết đánh giá. Sau mỗi bước, trạng thái đơn phải khớp ở cả phía khách và phía quản trị.
+
+Yêu cầu liên quan là YC-307, YC-308, YC-506, YC-507 và YC-701. Ca có ưu tiên cao, thiết kế theo luồng hệ thống.
+
+Thẻ ca kiểm thử trên Jira là N7-41.","Vừa nạp lại dữ liệu mẫu, giỏ hàng trống. Dùng hai trình duyệt.",C5. Vòng đời đơn hàng,High,Published,Functional,Manual,C5,"N7-101, N7-109, N7-37, N7-38, N7-249","1. Khách thêm sản phẩm vào giỏ, mở trang thanh toán, chọn COD, bấm Xác nhận Đặt hàng. Ghi lại mã đơn mới.","[QA] Tồn kho & biến thể size L, số lượng 1, giá 300.000₫. Khách customer@gmail.com ở trang bán hàng. Admin dang@gmail.com và shipper@gmail.com ở trang quản trị. Đánh giá 4 sao, nhận xét Vải tốt, đúng mô tả.","Ở bước 1, trang báo đặt hàng thành công, giỏ trống, đơn mới Đang xử lý, tổng 330.000₫."
+,,,,,,,,,,,"2. Admin mở Đơn hàng, tìm mã đơn mới. Sau đó đăng xuất.",,"Ở bước 2, admin thấy đơn mới đang chờ xử lý, tổng 330.000₫."
+,,,,,,,,,,,"3. Shipper mở Shipper Portal, tab Đơn hàng chờ nhận, bấm Nhận giao đơn này ở đơn mới.",,"Ở bước 3, trang báo nhận đơn thành công, đơn chuyển sang tab Đang đi giao."
+,,,,,,,,,,,4. Khách tải lại trang Đơn hàng.,,"Ở bước 4, đơn là Đang giao."
+,,,,,,,,,,,"5. Shipper mở tab Đang đi giao, bấm Đã giao thành công.",,"Ở bước 5, trang báo giao hàng thành công, đơn rời tab Đang đi giao."
+,,,,,,,,,,,"6. Khách tải lại trang Đơn hàng, mở chi tiết đơn, bấm Viết đánh giá, nhập dữ liệu, gửi.",,"Ở bước 6, đơn là Hoàn thành, gửi đánh giá thành công."
+,,,,,,,,,,,"7. Khách đăng xuất, mở trang sản phẩm vừa mua.",,"Ở bước 7, trang sản phẩm hiện đánh giá 4 sao, tên Customer Demo và nhận xét vừa gửi."
+TC-511,[TC-511] Số liệu trang Tổng quan khớp với danh sách đơn,"Admin nhìn trang Tổng quan để nắm tình hình trong ngày. Các con số ở đây phải khớp với danh sách đơn hàng.
+
+Yêu cầu liên quan là YC-508. Ca có ưu tiên trung bình, thiết kế theo luồng chính.
+
+Thẻ ca kiểm thử trên Jira là N7-46.",Vừa nạp lại dữ liệu mẫu. Đã đăng nhập trang quản trị bằng dang@gmail.com.,C5. Vòng đời đơn hàng,Medium,Published,Functional,Manual,C5,N7-44,"1. Mở Đơn hàng, đếm số đơn theo từng trạng thái.
+2. Mở Tổng quan, chờ tải xong, đọc các ô số liệu.","Năm đơn mẫu gồm 2 đơn chờ xử lý, 1 đang giao, 1 hoàn thành 330.000₫, 1 đã huỷ.","Ở bước 2, Đơn hàng là 5, Đơn hàng chờ xử lý là 2, Đơn hàng thành công là 1, Doanh thu là 330.000₫. Có biểu đồ doanh thu 7 ngày."
+TC-512,[TC-512] CSKH không thấy doanh thu,"Doanh thu chỉ dành cho admin. Trang Tổng quan của CSKH không được có số doanh thu.
+
+Yêu cầu liên quan là YC-509. Ca có ưu tiên cao, thiết kế theo phân quyền.
+
+Thẻ ca kiểm thử trên Jira là N7-47.",Trang quản trị chưa đăng nhập.,C5. Vòng đời đơn hàng,High,Published,Functional,Manual,C5,N7-45,"1. Đăng nhập trang quản trị bằng tài khoản trên.
+2. Mở Tổng quan, chờ tải xong.","cskh@gmail.com, mật khẩu 123456.","Ở bước 2, trang Tổng quan mở được nhưng không có ô Doanh thu và không có biểu đồ doanh thu."
+TC-516,[TC-516] Thủ kho không thấy doanh thu,"Doanh thu chỉ dành cho admin. Trang Tổng quan của thủ kho không được có số doanh thu.
+
+Yêu cầu liên quan là YC-509. Ca có ưu tiên cao, thiết kế theo phân quyền.
+
+Thẻ ca kiểm thử trên Jira là N7-48.",Trang quản trị chưa đăng nhập.,C5. Vòng đời đơn hàng,High,Published,Functional,Manual,C5,N7-45,"1. Đăng nhập trang quản trị bằng tài khoản trên.
+2. Mở Tổng quan, chờ tải xong.","thukho@gmail.com, mật khẩu 123456.","Ở bước 2, trang Tổng quan mở được nhưng không có ô Doanh thu và không có biểu đồ doanh thu."
+TC-517,[TC-517] Shipper không thấy doanh thu,"Doanh thu chỉ dành cho admin. Trang Tổng quan của shipper không được có số doanh thu.
+
+Yêu cầu liên quan là YC-509. Ca có ưu tiên cao, thiết kế theo phân quyền.
+
+Thẻ ca kiểm thử trên Jira là N7-49.",Trang quản trị chưa đăng nhập.,C5. Vòng đời đơn hàng,High,Published,Functional,Manual,C5,N7-45,"1. Đăng nhập trang quản trị bằng tài khoản trên.
+2. Mở Tổng quan, chờ tải xong.","shipper@gmail.com, mật khẩu 123456.","Ở bước 2, trang Tổng quan mở được nhưng không có ô Doanh thu và không có biểu đồ doanh thu."
+TC-101,[TC-101] Không đăng ký được khi xác nhận mật khẩu không khớp,"Người đăng ký gõ nhầm ở ô xác nhận mật khẩu. Hệ thống phải chỉ ra chỗ sai và chưa tạo tài khoản.
+
+Yêu cầu liên quan là YC-102. Ca có ưu tiên cao, thiết kế theo lớp tương đương.
+
+Thẻ ca kiểm thử trên Jira là N7-273.",Chưa đăng nhập.,C1. Tài khoản và phân quyền,High,Published,Functional,Manual,C1,N7-272,"1. Mở trang bán hàng, vào trang đăng ký.
+2. Nhập bốn ô theo dữ liệu, bấm Tạo tài khoản.","Họ tên Test Không Khớp, email test_102@gmail.com, mật khẩu 123456, xác nhận mật khẩu 1234567.","Ở bước 2, trang báo ""Mật khẩu xác nhận không khớp"" và vẫn ở trang đăng ký."
+,,,,,,,,,,,"3. Mở trang đăng nhập, đăng nhập bằng test_102@gmail.com với mật khẩu 123456.",,"Ở bước 3, không đăng nhập được, vì tài khoản chưa được tạo."
+TC-102,[TC-102] Không đăng ký được khi họ tên chỉ có khoảng trắng,"Người đăng ký chỉ gõ dấu cách vào ô họ tên. Hệ thống phải coi như chưa nhập họ tên và không cho đăng ký.
+
+Yêu cầu liên quan là YC-102. Ca có ưu tiên cao, thiết kế theo lớp tương đương.
+
+Thẻ ca kiểm thử trên Jira là N7-274.",Chưa đăng nhập.,C1. Tài khoản và phân quyền,High,Published,Functional,Manual,C1,N7-272,"1. Mở trang đăng ký, nhập theo dữ liệu.
+2. Bấm Tạo tài khoản.","Họ tên là ba dấu cách, email test_103@gmail.com, mật khẩu và xác nhận mật khẩu 123456.","Ở bước 2, trang báo họ tên không hợp lệ và vẫn ở trang đăng ký, không có thông báo đăng ký thành công."
+TC-103,[TC-103] Không đăng ký được với mật khẩu quá ngắn,"Người đăng ký đặt mật khẩu chỉ có một ký tự. Hệ thống phải từ chối vì mật khẩu quá ngắn.
+
+Yêu cầu liên quan là YC-102. Ca có ưu tiên cao, thiết kế theo lớp tương đương.
+
+Thẻ ca kiểm thử trên Jira là N7-275.",Chưa đăng nhập. Nhóm đã chốt độ dài mật khẩu tối thiểu.,C1. Tài khoản và phân quyền,High,Published,Functional,Manual,C1,N7-272,"1. Mở trang đăng ký, nhập theo dữ liệu.
+2. Bấm Tạo tài khoản.","Họ tên Test Mật Khẩu Ngắn, email test_104@gmail.com, mật khẩu và xác nhận mật khẩu là 1.","Ở bước 2, trang báo mật khẩu quá ngắn và vẫn ở trang đăng ký."
+TC-114,[TC-114] Đăng ký tài khoản mới thành công,"Khách nhập đủ thông tin hợp lệ để mở tài khoản. Tài khoản mới phải đăng nhập được ngay và có vai khách hàng.
+
+Yêu cầu liên quan là YC-101. Ca có ưu tiên cao, thiết kế theo luồng chính.
+
+Thẻ ca kiểm thử trên Jira là N7-276.",Chưa đăng nhập. Email test_dangky@gmail.com chưa đăng ký.,C1. Tài khoản và phân quyền,High,Published,Functional,Manual,C1,N7-271,"1. Mở trang đăng ký, nhập theo dữ liệu, bấm Tạo tài khoản.","Họ tên Test Đăng Ký, email test_dangky@gmail.com, mật khẩu và xác nhận mật khẩu 123456. Admin dang@gmail.com.","Ở bước 1, trang báo đăng ký thành công và chuyển tới trang đăng nhập."
+,,,,,,,,,,,2. Đăng nhập trang bán hàng bằng tài khoản vừa tạo.,,"Ở bước 2, vào trang chủ, có nút Logout."
+,,,,,,,,,,,"3. Đăng nhập trang quản trị bằng admin, mở Khách hàng, tìm test_dangky.",,"Ở bước 3, có tài khoản test_dangky với vai Customer."
+TC-803,"[TC-803] Luồng tài khoản: đăng ký, sửa hồ sơ, được cấp vai CSKH","Một người mới đăng ký, cập nhật hồ sơ rồi được admin cấp vai CSKH. Sau đó người này vào được trang quản trị với đúng menu của CSKH.
+
+Yêu cầu liên quan là YC-101, YC-104, YC-106 và YC-109. Ca có ưu tiên cao, thiết kế theo luồng hệ thống.
+
+Thẻ ca kiểm thử trên Jira là N7-277.",Email test_luong01@gmail.com chưa đăng ký. Dùng hai trình duyệt.,C1. Tài khoản và phân quyền,High,Published,Functional,Manual,C1,"N7-271, N7-281, N7-293, N7-304","1. Người dùng mở trang đăng ký, nhập dữ liệu, bấm Tạo tài khoản.","Họ tên Test Luồng, email test_luong01@gmail.com, mật khẩu 123456, họ tên mới Test Luồng Mới, số điện thoại 0912345678. Admin dang@gmail.com.","Ở bước 1, trang báo ""Đăng ký thành công! Vui lòng đăng nhập."" và chuyển tới trang đăng nhập."
+,,,,,,,,,,,2. Người dùng đăng nhập trang bán hàng bằng tài khoản mới.,,"Ở bước 2, vào trang chủ, có nút Logout."
+,,,,,,,,,,,"3. Người dùng mở Hồ sơ, sửa họ tên thành Test Luồng Mới, nhập số điện thoại, bấm Lưu thay đổi. Sau đó tải lại trang.",,"Ở bước 3, trang báo ""Cập nhật hồ sơ thành công!"", tải lại vẫn thấy họ tên và số điện thoại vừa nhập."
+,,,,,,,,,,,"4. Người dùng bấm Logout, rồi gõ vào thanh địa chỉ http://localhost:5174/profile.",,"Ở bước 4, bị chặn, không mở được trang Hồ sơ."
+,,,,,,,,,,,"5. Admin đăng nhập trang quản trị, mở Khách hàng, tìm test_luong01, đổi vai sang CSKH.",,"Ở bước 5, ô vai hiện CSKH."
+,,,,,,,,,,,6. Người dùng đăng nhập trang quản trị bằng tài khoản mới.,,"Ở bước 6, vào được trang quản trị, menu có Tổng quan, Đơn hàng, CSKH Chat."
+TC-104,"[TC-104] Không đăng ký được bằng email đã có, viết khác chữ hoa","Khách đăng ký lại bằng email đã có, chỉ khác là viết hoa. Hệ thống phải nhận ra đây là email cũ và giữ nguyên tài khoản đang có.
+
+Yêu cầu liên quan là YC-103. Ca có ưu tiên cao, thiết kế theo lớp tương đương.
+
+Thẻ ca kiểm thử trên Jira là N7-283.",Chưa đăng nhập. Tài khoản customer@gmail.com đã có sẵn.,C1. Tài khoản và phân quyền,High,Published,Functional,Manual,C1,N7-280,"1. Mở trang đăng ký, nhập theo dữ liệu, bấm Tạo tài khoản.","Họ tên Test Trùng Email, email CUSTOMER@gmail.com, mật khẩu và xác nhận mật khẩu 654321.","Ở bước 1, trang báo email đã tồn tại và vẫn ở trang đăng ký."
+,,,,,,,,,,,"2. Mở trang đăng nhập, đăng nhập bằng customer@gmail.com với mật khẩu 123456.",,"Ở bước 2, đăng nhập được bằng mật khẩu cũ, tài khoản cũ không bị thay đổi."
+TC-105,[TC-105] Đăng nhập được khi gõ email có chữ hoa,"Khách gõ email có chữ hoa khi đăng nhập. Hệ thống vẫn phải cho vào vì chữ hoa và chữ thường là cùng một email.
+
+Yêu cầu liên quan là YC-103. Ca có ưu tiên cao, thiết kế theo lớp tương đương.
+
+Thẻ ca kiểm thử trên Jira là N7-284.",Chưa đăng nhập.,C1. Tài khoản và phân quyền,High,Published,Functional,Manual,C1,N7-280,"1. Mở trang đăng nhập của trang bán hàng.
+2. Nhập dữ liệu, bấm Đăng nhập.","Email Customer@Gmail.com, mật khẩu 123456.","Ở bước 2, vào trang chủ và thấy nút Logout, giống như khi gõ customer@gmail.com."
+TC-106,[TC-106] Đăng nhập sai mật khẩu thì bị từ chối và được báo rõ,"Khách gõ đúng email nhưng sai mật khẩu. Hệ thống không cho vào và phải nói rõ lý do để khách biết đường sửa.
+
+Yêu cầu liên quan là YC-105. Ca có ưu tiên cao, thiết kế theo lớp tương đương.
+
+Thẻ ca kiểm thử trên Jira là N7-285.",Chưa đăng nhập.,C1. Tài khoản và phân quyền,High,Published,Functional,Manual,C1,N7-282,"1. Mở trang đăng nhập, nhập dữ liệu.
+2. Bấm Đăng nhập, đọc thông báo.","Email customer@gmail.com, mật khẩu sai 654321.","Không đăng nhập được, vẫn ở trang đăng nhập. Thông báo cho biết email hoặc mật khẩu không đúng, bằng câu người dùng hiểu được."
+TC-107,[TC-107] Tài khoản bị khoá không đăng nhập được,"Người có tài khoản đang bị khoá thử đăng nhập. Hệ thống không cho vào và phải báo là tài khoản đã bị khoá.
+
+Yêu cầu liên quan là YC-105. Ca có ưu tiên cao, thiết kế theo lớp tương đương.
+
+Thẻ ca kiểm thử trên Jira là N7-286.",Chưa đăng nhập. Tài khoản locked@gmail.com đang bị khoá trong dữ liệu mẫu.,C1. Tài khoản và phân quyền,High,Published,Functional,Manual,C1,N7-282,"1. Mở trang đăng nhập, nhập dữ liệu, bấm Đăng nhập.",locked@gmail.com với mật khẩu 123456.,"Ở bước 1, không đăng nhập được, vẫn ở trang đăng nhập."
+,,,,,,,,,,,2. Đọc thông báo trên trang.,,"Ở bước 2, thông báo cho biết tài khoản đã bị khoá."
+TC-115,[TC-115] Đăng nhập thành công bằng email và mật khẩu đúng,"Khách đã có tài khoản nhập đúng email và mật khẩu. Hệ thống phải đưa khách vào trang chủ.
+
+Yêu cầu liên quan là YC-104. Ca có ưu tiên cao, thiết kế theo luồng chính.
+
+Thẻ ca kiểm thử trên Jira là N7-287.",Chưa đăng nhập.,C1. Tài khoản và phân quyền,High,Published,Functional,Manual,C1,N7-281,"1. Mở trang đăng nhập của trang bán hàng.
+2. Nhập dữ liệu, bấm Đăng nhập.",customer@gmail.com với mật khẩu 123456.,"Ở bước 2, vào trang chủ và thấy nút Logout."
+TC-116,[TC-116] Đăng xuất rồi thì không vào được trang Hồ sơ,"Khách đăng xuất sau khi dùng xong. Người dùng máy sau đó không được vào trang cá nhân của khách.
+
+Yêu cầu liên quan là YC-104. Ca có ưu tiên cao, thiết kế theo chuyển trạng thái.
+
+Thẻ ca kiểm thử trên Jira là N7-288.",Đã đăng nhập trang bán hàng bằng customer@gmail.com.,C1. Tài khoản và phân quyền,High,Published,Functional,Manual,C1,N7-281,1. Mở trang Hồ sơ.,Đường dẫn trang Hồ sơ là http://localhost:5174/profile.,"Ở bước 1, thấy thông tin của khách."
+,,,,,,,,,,,2. Bấm Logout.,,"Ở bước 2, chuyển về trang đăng nhập."
+,,,,,,,,,,,3. Gõ đường dẫn trang Hồ sơ vào thanh địa chỉ.,,"Ở bước 3, bị chặn, không mở được trang Hồ sơ và không thấy thông tin của khách."
+TC-119,[TC-119] Đăng nhập bằng email chưa đăng ký thì bị từ chối và được báo rõ,"Khách đăng nhập bằng một email chưa có tài khoản. Hệ thống không cho vào và phải nói rõ lý do để khách biết đường sửa.
+
+Yêu cầu liên quan là YC-105. Ca có ưu tiên cao, thiết kế theo lớp tương đương.
+
+Thẻ ca kiểm thử trên Jira là N7-289.",Chưa đăng nhập.,C1. Tài khoản và phân quyền,High,Published,Functional,Manual,C1,N7-282,"1. Mở trang đăng nhập, nhập dữ liệu.
+2. Bấm Đăng nhập, đọc thông báo.","Email khongco@gmail.com, mật khẩu 123456.","Không đăng nhập được, vẫn ở trang đăng nhập. Thông báo cho biết email hoặc mật khẩu không đúng, bằng câu người dùng hiểu được."
+TC-108,[TC-108] Không lưu được hồ sơ có số điện thoại là chữ,"Khách sửa số điện thoại trong hồ sơ thành chữ. Hệ thống phải từ chối và báo số điện thoại chưa đúng.
+
+Yêu cầu liên quan là YC-106. Ca có ưu tiên trung bình, thiết kế theo lớp tương đương.
+
+Thẻ ca kiểm thử trên Jira là N7-295.",Đã đăng nhập trang bán hàng bằng customer@gmail.com.,C1. Tài khoản và phân quyền,Medium,Published,Functional,Manual,C1,N7-293,"1. Mở trang Hồ sơ, tab Hồ sơ cá nhân.
+2. Xoá số điện thoại, nhập abc, bấm Lưu thay đổi.",Số điện thoại abc.,"Ở bước 2, trang báo số điện thoại không hợp lệ, không báo cập nhật thành công."
+TC-109,[TC-109] Khách hàng đổi mật khẩu ở tab Bảo mật,"Khách muốn đổi mật khẩu ở tab Bảo mật. Ca này kiểm tra tab có chỗ đổi mật khẩu và mật khẩu mới dùng được.
+
+Yêu cầu liên quan là YC-107. Ca có ưu tiên trung bình, thiết kế theo luồng chính.
+
+Thẻ ca kiểm thử trên Jira là N7-296.",Đã đăng nhập trang bán hàng bằng customer@gmail.com. Nếu đổi được mật khẩu thì nạp lại dữ liệu mẫu trước khi chạy ca khác.,C1. Tài khoản và phân quyền,Medium,Published,Functional,Manual,C1,N7-294,"1. Mở trang Hồ sơ, bấm tab Bảo mật.","Mật khẩu hiện tại 123456, mật khẩu mới 1234567.","Ở bước 1, có chỗ nhập để đổi mật khẩu. Nếu không có thì ca Không đạt và dừng ở đây."
+,,,,,,,,,,,"2. Nhập mật khẩu hiện tại và mật khẩu mới, bấm lưu.",,"Ở bước 2, trang báo đổi mật khẩu thành công."
+,,,,,,,,,,,"3. Đăng xuất, đăng nhập lại bằng mật khẩu mới.",,"Ở bước 3, đăng nhập được bằng mật khẩu mới."
+TC-113,[TC-113] Không nhận tệp văn bản làm ảnh đại diện,"Khách chọn nhầm một tệp văn bản làm ảnh đại diện. Hệ thống phải từ chối và giữ nguyên ảnh cũ.
+
+Yêu cầu liên quan là YC-106. Ca có ưu tiên trung bình, thiết kế theo lớp tương đương.
+
+Thẻ ca kiểm thử trên Jira là N7-297.",Đã đăng nhập trang bán hàng bằng customer@gmail.com.,C1. Tài khoản và phân quyền,Medium,Published,Functional,Manual,C1,N7-293,"1. Mở trang Hồ sơ, bấm đổi ảnh đại diện.
+2. Trong cửa sổ chọn tệp, đổi kiểu tệp sang All files, chọn note.txt.",Tệp note.txt có sẵn trên máy.,"Ở bước 2, trang báo chỉ nhận tệp ảnh, không báo cập nhật thành công."
+,,,,,,,,,,,3. Nhấn F5.,,"Ở bước 3, ảnh đại diện vẫn như cũ."
+TC-118,"[TC-118] Đổi ảnh đại diện bằng ảnh hợp lệ, tải lại vẫn còn","Khách đổi ảnh đại diện bằng một tệp ảnh. Ảnh mới phải hiện ngay và vẫn còn sau khi tải lại trang.
+
+Yêu cầu liên quan là YC-106. Ca có ưu tiên trung bình, thiết kế theo lớp tương đương.
+
+Thẻ ca kiểm thử trên Jira là N7-298.",Đã đăng nhập trang bán hàng bằng customer@gmail.com.,C1. Tài khoản và phân quyền,Medium,Published,Functional,Manual,C1,N7-293,"1. Mở trang Hồ sơ, bấm biểu tượng máy ảnh, chọn tệp ảnh.",Một tệp ảnh PNG hoặc JPG có sẵn trên máy.,"Ở bước 1, trang báo đổi ảnh thành công và hiện ảnh mới."
+,,,,,,,,,,,2. Nhấn F5.,,"Ở bước 2, ảnh mới vẫn còn."
+TC-120,"[TC-120] Không lưu được hồ sơ khi để trống họ tên, không sửa được email","Khách mở hồ sơ, thử sửa email rồi xoá trống họ tên. Email không được cho sửa, còn họ tên là bắt buộc.
+
+Yêu cầu liên quan là YC-106. Ca có ưu tiên trung bình, thiết kế theo lớp tương đương.
+
+Thẻ ca kiểm thử trên Jira là N7-299.",Đã đăng nhập trang bán hàng bằng customer@gmail.com.,C1. Tài khoản và phân quyền,Medium,Published,Functional,Manual,C1,N7-293,"1. Mở trang Hồ sơ, tab Hồ sơ cá nhân, thử sửa ô email.",Ô họ tên để trống.,"Ở bước 1, không sửa được email."
+,,,,,,,,,,,"2. Xoá trống họ tên, bấm Lưu thay đổi.",,"Ở bước 2, trang yêu cầu nhập họ tên, không báo cập nhật thành công."
+,,,,,,,,,,,3. Tải lại trang.,,"Ở bước 3, họ tên vẫn là Customer Demo."
+TC-110,[TC-110] Tài khoản bị khoá khi đang mở trang thì không thao tác tiếp được,"Admin khoá một tài khoản trong lúc người đó đang mở trang. Việc khoá phải có hiệu lực ngay, người bị khoá không lưu thêm được gì.
+
+Yêu cầu liên quan là YC-108. Ca có ưu tiên cao, thiết kế theo chuyển trạng thái.
+
+Thẻ ca kiểm thử trên Jira là N7-305.",Đã đăng ký sẵn tài khoản test_khoa@gmail.com với mật khẩu 123456 trên trang đăng ký. Dùng hai trình duyệt.,C1. Tài khoản và phân quyền,High,Published,Functional,Manual,C1,N7-303,"1. Ở trình duyệt B, đăng nhập trang bán hàng, mở trang Hồ sơ và để nguyên.
+2. Ở trình duyệt A, đăng nhập trang quản trị, mở Khách hàng, tìm test_khoa, bấm Khóa tài khoản.",Trình duyệt A dùng admin dang@gmail.com. Trình duyệt B dùng test_khoa@gmail.com. Họ tên mới Test Sau Khoá.,"Ở bước 2, dòng test_khoa chuyển sang trạng thái đã khoá."
+,,,,,,,,,,,"3. Ở trình duyệt B, không tải lại trang, đổi họ tên theo dữ liệu, bấm Lưu thay đổi.",,"Ở bước 3, không lưu được, trang không báo cập nhật thành công."
+,,,,,,,,,,,"4. Ở trình duyệt B, đăng xuất rồi đăng nhập lại.",,"Ở bước 4, không đăng nhập được."
+TC-111,[TC-111] Shipper bị đổi về khách hàng thì không dùng được cổng shipper nữa,"Admin thu lại quyền shipper của một người đang mở cổng shipper. Người đó phải mất quyền xem đơn và địa chỉ khách ngay.
+
+Yêu cầu liên quan là YC-109. Ca có ưu tiên cao, thiết kế theo chuyển trạng thái.
+
+Thẻ ca kiểm thử trên Jira là N7-306.",Đã đăng ký sẵn tài khoản test_vai@gmail.com với mật khẩu 123456 và admin đã đổi vai sang Shipper. Dùng hai trình duyệt.,C1. Tài khoản và phân quyền,High,Published,Functional,Manual,C1,N7-304,"1. Ở trình duyệt B, đăng nhập trang quản trị, mở Shipper Portal.",Trình duyệt A dùng admin dang@gmail.com. Trình duyệt B dùng test_vai@gmail.com.,"Ở bước 1, thấy cổng shipper và các đơn chờ nhận."
+,,,,,,,,,,,"2. Ở trình duyệt A, mở Khách hàng, tìm test_vai, đổi vai về Customer.",,"Ở bước 2, ô vai hiện Customer."
+,,,,,,,,,,,"3. Ở trình duyệt B, tải lại trang.",,"Ở bước 3, không còn thấy danh sách đơn, tên, số điện thoại và địa chỉ người nhận."
+TC-117,[TC-117] Tài khoản được mở khoá thì đăng nhập lại được,"Admin mở khoá cho một người đang bị khoá. Người đó phải đăng nhập lại được bằng mật khẩu cũ.
+
+Yêu cầu liên quan là YC-108. Ca có ưu tiên cao, thiết kế theo chuyển trạng thái.
+
+Thẻ ca kiểm thử trên Jira là N7-307.",Đã đăng ký sẵn tài khoản test_mokhoa@gmail.com với mật khẩu 123456 và admin đã khoá tài khoản này. Dùng hai trình duyệt.,C1. Tài khoản và phân quyền,High,Published,Functional,Manual,C1,N7-303,"1. Ở trình duyệt B, đăng nhập trang bán hàng.",Trình duyệt A dùng admin dang@gmail.com. Trình duyệt B dùng test_mokhoa@gmail.com.,"Ở bước 1, không đăng nhập được."
+,,,,,,,,,,,"2. Ở trình duyệt A, mở Khách hàng, tìm test_mokhoa, mở khoá tài khoản.",,"Ở bước 2, dòng test_mokhoa trở lại trạng thái hoạt động."
+,,,,,,,,,,,"3. Ở trình duyệt B, đăng nhập lại.",,"Ở bước 3, đăng nhập được, vào trang chủ."
+TC-112,[TC-112] Admin thấy đủ menu ở trang quản trị,"Admin được dùng mọi chức năng của trang quản trị. Vì vậy menu của admin phải có đủ tất cả các mục.
+
+Yêu cầu liên quan là YC-110. Ca có ưu tiên cao, thiết kế theo phân quyền.
+
+Thẻ ca kiểm thử trên Jira là N7-312.",Trang quản trị chưa đăng nhập.,C1. Tài khoản và phân quyền,High,Published,Functional,Manual,C1,N7-310,"1. Đăng nhập trang quản trị bằng tài khoản trên.
+2. Đọc các mục ở menu trái.","dang@gmail.com, mật khẩu 123456.","Ở bước 2, menu có đúng 8 mục Tổng quan, Khách hàng, Danh mục, Sản phẩm, Đơn hàng, Mã giảm giá, CSKH Chat, Shipper Portal."
+TC-121,[TC-121] CSKH chỉ thấy đúng menu của mình ở trang quản trị,"Mỗi vai trên trang quản trị chỉ được thấy phần việc của mình. Ca này kiểm tra menu của CSKH.
+
+Yêu cầu liên quan là YC-110. Ca có ưu tiên cao, thiết kế theo phân quyền.
+
+Thẻ ca kiểm thử trên Jira là N7-313.",Trang quản trị chưa đăng nhập.,C1. Tài khoản và phân quyền,High,Published,Functional,Manual,C1,N7-310,"1. Đăng nhập trang quản trị bằng tài khoản trên.
+2. Đọc các mục ở menu trái.","cskh@gmail.com, mật khẩu 123456.","Ở bước 2, menu có đúng 3 mục Tổng quan, Đơn hàng, CSKH Chat, không có mục nào khác."
+TC-122,[TC-122] Thủ kho chỉ thấy đúng menu của mình ở trang quản trị,"Mỗi vai trên trang quản trị chỉ được thấy phần việc của mình. Ca này kiểm tra menu của thủ kho.
+
+Yêu cầu liên quan là YC-110. Ca có ưu tiên cao, thiết kế theo phân quyền.
+
+Thẻ ca kiểm thử trên Jira là N7-314.",Trang quản trị chưa đăng nhập.,C1. Tài khoản và phân quyền,High,Published,Functional,Manual,C1,N7-310,"1. Đăng nhập trang quản trị bằng tài khoản trên.
+2. Đọc các mục ở menu trái.","thukho@gmail.com, mật khẩu 123456.","Ở bước 2, menu có đúng 4 mục Tổng quan, Danh mục, Sản phẩm, Đơn hàng, không có mục nào khác."
+TC-123,[TC-123] Shipper chỉ thấy đúng menu của mình ở trang quản trị,"Mỗi vai trên trang quản trị chỉ được thấy phần việc của mình. Ca này kiểm tra menu của shipper.
+
+Yêu cầu liên quan là YC-110. Ca có ưu tiên cao, thiết kế theo phân quyền.
+
+Thẻ ca kiểm thử trên Jira là N7-315.",Trang quản trị chưa đăng nhập.,C1. Tài khoản và phân quyền,High,Published,Functional,Manual,C1,N7-310,"1. Đăng nhập trang quản trị bằng tài khoản trên.
+2. Đọc các mục ở menu trái.","shipper@gmail.com, mật khẩu 123456.","Ở bước 2, menu có đúng 2 mục Tổng quan, Shipper Portal, không có mục nào khác."
+TC-124,[TC-124] Khách hàng không đăng nhập được trang quản trị,"Trang quản trị chỉ dành cho nhân viên. Khách hàng nhập đúng email và mật khẩu của mình cũng không được vào.
+
+Yêu cầu liên quan là YC-110. Ca có ưu tiên cao, thiết kế theo phân quyền.
+
+Thẻ ca kiểm thử trên Jira là N7-316.",Trang quản trị chưa đăng nhập.,C1. Tài khoản và phân quyền,High,Published,Functional,Manual,C1,N7-310,"1. Mở trang quản trị, nhập dữ liệu, bấm nút đăng nhập.","customer@gmail.com, mật khẩu 123456.","Khách hàng vẫn ở trang đăng nhập, không thấy menu quản trị."
+TC-125,[TC-125] CSKH không xem được danh sách khách hàng,"Chỉ admin được quản lý người dùng. CSKH không được thấy mục này trên menu, và gõ thẳng đường dẫn cũng không xem được thông tin của ai.
+
+Yêu cầu liên quan là YC-111. Ca có ưu tiên cao, thiết kế theo phân quyền.
+
+Thẻ ca kiểm thử trên Jira là N7-317.",Trang quản trị chưa đăng nhập.,C1. Tài khoản và phân quyền,High,Published,Functional,Manual,C1,N7-311,"1. Đăng nhập trang quản trị bằng cskh@gmail.com, xem menu trái.","cskh@gmail.com, mật khẩu 123456.","Ở bước 1, không có mục Khách hàng."
+,,,,,,,,,,,"2. Gõ vào thanh địa chỉ http://localhost:5173/admin/users, chờ tải xong.",,"Ở bước 2, không thấy tên và email của người dùng nào."
+TC-126,[TC-126] Thủ kho không xem được danh sách khách hàng,"Chỉ admin được quản lý người dùng. Thủ kho không được thấy mục này trên menu, và gõ thẳng đường dẫn cũng không xem được thông tin của ai.
+
+Yêu cầu liên quan là YC-111. Ca có ưu tiên cao, thiết kế theo phân quyền.
+
+Thẻ ca kiểm thử trên Jira là N7-318.",Trang quản trị chưa đăng nhập.,C1. Tài khoản và phân quyền,High,Published,Functional,Manual,C1,N7-311,"1. Đăng nhập trang quản trị bằng thukho@gmail.com, xem menu trái.","thukho@gmail.com, mật khẩu 123456.","Ở bước 1, không có mục Khách hàng."
+,,,,,,,,,,,"2. Gõ vào thanh địa chỉ http://localhost:5173/admin/users, chờ tải xong.",,"Ở bước 2, không thấy tên và email của người dùng nào."
+TC-127,[TC-127] Shipper không xem được danh sách khách hàng,"Chỉ admin được quản lý người dùng. Shipper không được thấy mục này trên menu, và gõ thẳng đường dẫn cũng không xem được thông tin của ai.
+
+Yêu cầu liên quan là YC-111. Ca có ưu tiên cao, thiết kế theo phân quyền.
+
+Thẻ ca kiểm thử trên Jira là N7-319.",Trang quản trị chưa đăng nhập.,C1. Tài khoản và phân quyền,High,Published,Functional,Manual,C1,N7-311,"1. Đăng nhập trang quản trị bằng shipper@gmail.com, xem menu trái.","shipper@gmail.com, mật khẩu 123456.","Ở bước 1, không có mục Khách hàng."
+,,,,,,,,,,,"2. Gõ vào thanh địa chỉ http://localhost:5173/admin/users, chờ tải xong.",,"Ở bước 2, không thấy tên và email của người dùng nào."
+TC-201,[TC-201] Tìm sản phẩm theo tên trên trang chủ khi chưa đăng nhập,"Khách chưa đăng nhập vào trang chủ để tìm hàng. Trang phải mở bình thường và chỉ hiện các sản phẩm có tên khớp với từ khoá.
+
+Yêu cầu liên quan là YC-201. Ca có ưu tiên cao, thiết kế theo lớp tương đương.
+
+Thẻ ca kiểm thử trên Jira là N7-146.",Chưa đăng nhập.,C2. Sản phẩm và danh mục,High,Published,Functional,Manual,C2,N7-143,1. Mở trang chủ.,Từ khoá [QA].,"Ở bước 1, trang mở được, không bị yêu cầu đăng nhập, có danh mục All, Giày, Quần áo, Phụ kiện."
+,,,,,,,,,,,2. Gõ [QA] vào ô tìm kiếm.,,"Ở bước 2, chỉ còn 8 sản phẩm có tên chứa [QA]."
+TC-202,[TC-202] Lọc danh mục con không có sản phẩm rồi bỏ lọc,"Khách lọc theo một danh mục con chưa có sản phẩm. Trang phải báo là chưa có sản phẩm, và khi bỏ lọc thì danh sách trở lại như cũ.
+
+Yêu cầu liên quan là YC-202. Ca có ưu tiên trung bình, thiết kế theo lớp tương đương.
+
+Thẻ ca kiểm thử trên Jira là N7-147.",Chưa đăng nhập.,C2. Sản phẩm và danh mục,Medium,Published,Functional,Manual,C2,N7-144,"1. Mở trang Categories, chọn Phụ kiện, ghi lại số sản phẩm.
+2. Bấm danh mục con [QA] Danh mục rỗng.","Danh mục cha Phụ kiện, danh mục con [QA] Danh mục rỗng.","Ở bước 2, hiện 0 sản phẩm và câu ""Hiện chưa có sản phẩm nào thuộc mục này""."
+,,,,,,,,,,,3. Bấm lại danh mục con đó lần nữa.,,"Ở bước 3, số sản phẩm trở lại như bước 1."
+TC-203,[TC-203] Đổi size thì giá đổi theo,"Một sản phẩm có size giá khác nhau. Khi khách đổi size, giá trên trang phải đổi theo đúng size đó.
+
+Yêu cầu liên quan là YC-203. Ca có ưu tiên cao, thiết kế theo lớp tương đương.
+
+Thẻ ca kiểm thử trên Jira là N7-148.",Chưa đăng nhập.,C2. Sản phẩm và danh mục,High,Published,Functional,Manual,C2,N7-145,1. Tìm và mở sản phẩm.,"Sản phẩm [QA] Tồn kho & biến thể, size L giá 300.000₫, size XL giá 350.000₫.","Ở bước 1, trang hiện tên, ảnh, giá, size, màu và phần đánh giá."
+,,,,,,,,,,,"2. Chọn size L, xem giá.",,"Ở bước 2, giá là 300.000₫."
+,,,,,,,,,,,"3. Chọn size XL, xem giá.",,"Ở bước 3, giá là 350.000₫."
+TC-209,[TC-209] Tìm từ khoá không có thì không hiện sản phẩm nào,"Khách tìm một tên không có trong cửa hàng. Trang không được hiện sản phẩm không liên quan.
+
+Yêu cầu liên quan là YC-201. Ca có ưu tiên cao, thiết kế theo lớp tương đương.
+
+Thẻ ca kiểm thử trên Jira là N7-149.",Chưa đăng nhập.,C2. Sản phẩm và danh mục,High,Published,Functional,Manual,C2,N7-143,"1. Mở trang chủ.
+2. Gõ khongtontai123 vào ô tìm kiếm.",Từ khoá khongtontai123.,"Ở bước 2, không còn sản phẩm nào."
+TC-212,[TC-212] Lọc sản phẩm theo danh mục trên trang chủ,"Khách chưa đăng nhập bấm vào một danh mục trên trang chủ. Trang chỉ được hiện các sản phẩm thuộc danh mục đó.
+
+Yêu cầu liên quan là YC-201. Ca có ưu tiên cao, thiết kế theo lớp tương đương.
+
+Thẻ ca kiểm thử trên Jira là N7-150.",Chưa đăng nhập.,C2. Sản phẩm và danh mục,High,Published,Functional,Manual,C2,N7-143,"1. Mở trang chủ, xem các sản phẩm khi đang chọn All.
+2. Bấm Giày.",Danh mục Giày và danh mục Phụ kiện.,"Ở bước 2, chỉ có các mẫu giày."
+,,,,,,,,,,,3. Bấm Phụ kiện.,,"Ở bước 3, chỉ có phụ kiện như balo, túi, mũ, tất."
+,,,,,,,,,,,4. Bấm All.,,"Ở bước 4, danh sách trở lại như bước 1."
+TC-805,"[TC-805] Luồng sản phẩm: thủ kho thêm, khách tìm thấy, thủ kho xoá","Thủ kho thêm một sản phẩm và khách tìm thấy ngay trên trang bán hàng. Khi thủ kho xoá thì khách không còn thấy sản phẩm đó.
+
+Yêu cầu liên quan là YC-201, YC-205 và YC-207. Ca có ưu tiên cao, thiết kế theo luồng hệ thống.
+
+Thẻ ca kiểm thử trên Jira là N7-151.",Đã nạp lại dữ liệu mẫu. Dùng hai trình duyệt.,C2. Sản phẩm và danh mục,High,Published,Functional,Manual,C2,"N7-143, N7-160, N7-162","1. Thủ kho đăng nhập trang quản trị, mở Sản phẩm, bấm Thêm sản phẩm, nhập dữ liệu, bấm lưu.","Sản phẩm TEST_SP_01, giá 250000, danh mục Giày Sneaker. Thủ kho thukho@gmail.com ở trang quản trị. Khách chưa đăng nhập ở trang bán hàng.","Ở bước 1, trang báo ""Thêm sản phẩm thành công!"", sản phẩm có trong danh sách."
+,,,,,,,,,,,"2. Khách mở trang chủ, tìm TEST_SP_01, mở sản phẩm.",,"Ở bước 2, khách thấy sản phẩm, giá 250.000₫."
+,,,,,,,,,,,3. Thủ kho bấm Gỡ bỏ ở TEST_SP_01 rồi chờ quá 3 giây.,,"Ở bước 3, nút trở lại Gỡ bỏ, sản phẩm chưa bị xoá."
+,,,,,,,,,,,"4. Thủ kho bấm Gỡ bỏ, bấm tiếp Xác nhận xóa? ngay.",,"Ở bước 4, sản phẩm biến mất khỏi danh sách."
+,,,,,,,,,,,"5. Khách tải lại trang chủ, tìm lại TEST_SP_01.",,"Ở bước 5, không còn tìm thấy sản phẩm."
+TC-204,[TC-204] Không thêm được size đã hết hàng vào giỏ,"Khách chọn một size đã hết hàng. Hệ thống không được cho thêm vào giỏ.
+
+Yêu cầu liên quan là YC-204. Ca có ưu tiên cao, thiết kế theo giá trị biên.
+
+Thẻ ca kiểm thử trên Jira là N7-155.","Đã đăng nhập bằng customer@gmail.com, giỏ hàng trống.",C2. Sản phẩm và danh mục,High,Published,Functional,Manual,C2,N7-154,"1. Mở sản phẩm, chọn size S.
+2. Bấm Thêm vào giỏ hàng.","Sản phẩm [QA] Tồn kho & biến thể, size S, tồn kho 0.","Ở bước 2, nút bị khoá hoặc trang báo size này đã hết hàng."
+,,,,,,,,,,,3. Mở giỏ hàng.,,"Ở bước 3, giỏ hàng vẫn trống."
+TC-205,[TC-205] Không chọn được số lượng nhiều hơn số còn lại,"Size khách chọn chỉ còn một sản phẩm. Hệ thống không được cho chọn nhiều hơn số còn lại.
+
+Yêu cầu liên quan là YC-204. Ca có ưu tiên cao, thiết kế theo giá trị biên.
+
+Thẻ ca kiểm thử trên Jira là N7-156.","Đã đăng nhập bằng customer@gmail.com, giỏ hàng trống.",C2. Sản phẩm và danh mục,High,Published,Functional,Manual,C2,N7-154,"1. Mở sản phẩm, chọn size M.
+2. Bấm dấu cộng để tăng số lượng lên 2.","Sản phẩm [QA] Tồn kho & biến thể, size M, tồn kho 1.","Ở bước 2, số lượng không vượt quá 1, hoặc trang báo chỉ còn 1 sản phẩm."
+,,,,,,,,,,,"3. Bấm Thêm vào giỏ hàng, mở giỏ hàng.",,"Ở bước 3, giỏ có nhiều nhất 1 sản phẩm size M."
+TC-206,[TC-206] Không tạo được sản phẩm có giá âm,"Admin gõ nhầm giá sản phẩm thành số âm. Hệ thống không được tạo sản phẩm này.
+
+Yêu cầu liên quan là YC-205. Ca có ưu tiên cao, thiết kế theo lớp tương đương.
+
+Thẻ ca kiểm thử trên Jira là N7-163.",Đã đăng nhập trang quản trị bằng dang@gmail.com.,C2. Sản phẩm và danh mục,High,Published,Functional,Manual,C2,N7-160,"1. Mở Sản phẩm, bấm Thêm sản phẩm.
+2. Nhập dữ liệu, bấm lưu.","Tên TEST_SP_GIA_AM, giá -10000, danh mục Giày Sneaker.","Ở bước 2, trang không báo thêm sản phẩm thành công."
+,,,,,,,,,,,"3. Đóng biểu mẫu, tải lại trang, tìm TEST_SP_GIA_AM.",,"Ở bước 3, không có sản phẩm TEST_SP_GIA_AM."
+TC-207,[TC-207] Thêm danh mục mới thành công,"Admin thêm một danh mục có đủ tên và mô tả. Danh mục mới phải được tạo và hiện trong danh sách.
+
+Yêu cầu liên quan là YC-206. Ca có ưu tiên trung bình, thiết kế theo lớp tương đương.
+
+Thẻ ca kiểm thử trên Jira là N7-164.",Đã đăng nhập trang quản trị bằng dang@gmail.com.,C2. Sản phẩm và danh mục,Medium,Published,Functional,Manual,C2,N7-161,"1. Mở Danh mục, bấm Thêm danh mục.
+2. Nhập dữ liệu, bấm Tạo danh mục.","Tên TEST_DM_01, mô tả Danh mục kiểm thử.","Ở bước 2, trang báo thêm danh mục thành công và có thẻ TEST_DM_01 trong danh sách."
+TC-208,"[TC-208] CSKH không quản lý được sản phẩm, danh mục","CSKH không phụ trách sản phẩm. CSKH không được thấy mục này trên menu, và gõ thẳng đường dẫn cũng không xem hay thêm được gì.
+
+Yêu cầu liên quan là YC-207. Ca có ưu tiên cao, thiết kế theo phân quyền.
+
+Thẻ ca kiểm thử trên Jira là N7-165.",Trang quản trị chưa đăng nhập.,C2. Sản phẩm và danh mục,High,Published,Functional,Manual,C2,N7-162,"1. Đăng nhập trang quản trị bằng cskh@gmail.com, xem menu trái.","cskh@gmail.com, mật khẩu 123456. Tên danh mục thử là TEST_DM_CSKH.","Ở bước 1, không có mục Sản phẩm và Danh mục."
+,,,,,,,,,,,"2. Gõ vào thanh địa chỉ http://localhost:5173/admin/products, rồi http://localhost:5173/admin/categories. Xem danh sách trên từng trang.",,"Ở bước 2, không thấy sản phẩm và danh mục nào."
+,,,,,,,,,,,"3. Ở trang danh mục, bấm Thêm danh mục, nhập TEST_DM_CSKH, bấm Tạo danh mục.",,"Ở bước 3, không thêm được danh mục."
+,,,,,,,,,,,"4. Đăng xuất, đăng nhập bằng dang@gmail.com, mở Danh mục.",,"Ở bước 4, không có TEST_DM_CSKH."
+TC-210,[TC-210] Không tạo được danh mục khi để trống tên,"Tên danh mục là bắt buộc. Admin bỏ trống tên thì trang phải nhắc và không tạo danh mục.
+
+Yêu cầu liên quan là YC-206. Ca có ưu tiên trung bình, thiết kế theo lớp tương đương.
+
+Thẻ ca kiểm thử trên Jira là N7-166.",Đã đăng nhập trang quản trị bằng dang@gmail.com.,C2. Sản phẩm và danh mục,Medium,Published,Functional,Manual,C2,N7-161,"1. Mở Danh mục, bấm Thêm danh mục.
+2. Để trống tên, bấm Tạo danh mục.",Tên danh mục để trống.,"Ở bước 2, trang yêu cầu nhập tên."
+,,,,,,,,,,,"3. Đóng biểu mẫu, xem lại danh sách.",,"Ở bước 3, không có danh mục mới nào."
+TC-211,"[TC-211] Shipper không quản lý được sản phẩm, danh mục","Shipper không phụ trách sản phẩm. Shipper không được thấy mục này trên menu, và gõ thẳng đường dẫn cũng không xem hay thêm được gì.
+
+Yêu cầu liên quan là YC-207. Ca có ưu tiên cao, thiết kế theo phân quyền.
+
+Thẻ ca kiểm thử trên Jira là N7-167.",Trang quản trị chưa đăng nhập.,C2. Sản phẩm và danh mục,High,Published,Functional,Manual,C2,N7-162,"1. Đăng nhập trang quản trị bằng shipper@gmail.com, xem menu trái.","shipper@gmail.com, mật khẩu 123456. Tên danh mục thử là TEST_DM_SHIP.","Ở bước 1, không có mục Sản phẩm và Danh mục."
+,,,,,,,,,,,"2. Gõ vào thanh địa chỉ http://localhost:5173/admin/products, rồi http://localhost:5173/admin/categories. Xem danh sách trên từng trang.",,"Ở bước 2, không thấy sản phẩm và danh mục nào."
+,,,,,,,,,,,"3. Ở trang danh mục, bấm Thêm danh mục, nhập TEST_DM_SHIP, bấm Tạo danh mục.",,"Ở bước 3, không thêm được danh mục."
+,,,,,,,,,,,"4. Đăng xuất, đăng nhập bằng dang@gmail.com, mở Danh mục.",,"Ở bước 4, không có TEST_DM_SHIP."
+TC-401,[TC-401] Khách xem mã giảm giá còn hạn và sao chép mã,"Khách chưa đăng nhập xem các mã giảm giá đang có. Trang chỉ được hiện mã còn hạn, và khách sao chép được mã để dùng.
+
+Yêu cầu liên quan là YC-401. Ca có ưu tiên trung bình, thiết kế theo lớp tương đương.
+
+Thẻ ca kiểm thử trên Jira là N7-171.","Vừa nạp lại dữ liệu mẫu trong ngày, vì mã TODAY hết hạn vào cuối ngày. Chưa đăng nhập.",C4. Mã giảm giá,Medium,Published,Functional,Manual,C4,N7-170,1. Bấm Mã Giảm Giá trên thanh menu.,"Năm mã còn hạn là VALID10, MIN300, CAP50, TODAY, PCT100. Mã đã hết hạn là EXPIRED.","Ở bước 1, trang mở được, không bị yêu cầu đăng nhập."
+,,,,,,,,,,,2. Xem danh sách mã.,,"Ở bước 2, có đủ 5 mã còn hạn, không có mã EXPIRED."
+,,,,,,,,,,,3. Bấm Sao chép ở mã VALID10.,,"Ở bước 3, trang báo ""Đã sao chép mã: VALID10""."
+TC-402,"[TC-402] Áp mã giảm 10%, gõ chữ thường vẫn nhận","Khách gõ mã giảm giá bằng chữ thường khi thanh toán. Hệ thống vẫn nhận mã và giảm đúng phần trăm.
+
+Yêu cầu liên quan là YC-402. Ca có ưu tiên cao, thiết kế theo bảng quyết định.
+
+Thẻ ca kiểm thử trên Jira là N7-176.",Đã đăng nhập bằng customer@gmail.com. Giỏ hàng trống.,C4. Mã giảm giá,High,Published,Functional,Manual,C4,N7-174,"1. Thêm 1 sản phẩm theo dữ liệu vào giỏ, mở giỏ hàng, bấm Thanh toán ngay.
+2. Nhập mã, bấm Áp dụng.","[QA] Tồn kho & biến thể size L giá 300.000₫, mã valid10 viết thường, giảm 10%.","Ở bước 2, trang nhận mã."
+,,,,,,,,,,,"3. Đọc số tiền giảm, phí vận chuyển và tổng thanh toán.",,"Ở bước 3, giảm 30.000₫, phí 30.000₫, tổng 300.000₫."
+TC-403,[TC-403] Không áp được mã khi đơn chưa đủ giá trị tối thiểu,"Mã MIN300 chỉ dùng cho đơn từ 300.000₫. Đơn 200.000₫ chưa đủ nên phải bị từ chối.
+
+Yêu cầu liên quan là YC-403. Ca có ưu tiên cao, thiết kế theo giá trị biên.
+
+Thẻ ca kiểm thử trên Jira là N7-177.",Đã đăng nhập bằng customer@gmail.com. Giỏ hàng trống.,C4. Mã giảm giá,High,Published,Functional,Manual,C4,N7-175,"1. Thêm 1 sản phẩm theo dữ liệu vào giỏ, mở trang thanh toán từ giỏ hàng.
+2. Nhập MIN300, bấm Áp dụng.
+3. Đọc thông báo và tổng thanh toán.","Mã MIN300 giảm 10%, đơn tối thiểu 300.000₫. Sản phẩm [QA] Không có giá VIP, giá 200.000₫.","Ở bước 3, trang báo ""Đơn hàng cần tối thiểu 300,000₫ để dùng voucher này"", tổng vẫn là 230.000₫."
+TC-404,[TC-404] Không áp được mã đã hết hạn,"Khách nhập một mã đã hết hạn. Trang phải từ chối, nói rõ lý do và giữ nguyên tổng tiền.
+
+Yêu cầu liên quan là YC-403. Ca có ưu tiên cao, thiết kế theo lớp tương đương.
+
+Thẻ ca kiểm thử trên Jira là N7-178.","Đã đăng nhập bằng customer@gmail.com. Giỏ có 1 sản phẩm [QA] Không có giá VIP, giá 200.000₫.",C4. Mã giảm giá,High,Published,Functional,Manual,C4,N7-175,"1. Mở trang thanh toán từ giỏ hàng.
+2. Nhập EXPIRED, bấm Áp dụng.",Mã EXPIRED.,"Ở bước 2, trang báo ""Voucher đã hết hạn"", tổng vẫn là 230.000₫."
+TC-408,[TC-408] Mã có mức giảm tối đa thì không giảm quá mức đó,"Mã CAP50 giảm 20% nhưng tối đa 50.000₫. Với đơn 500.000₫, 20% là 100.000₫ nên chỉ được giảm 50.000₫.
+
+Yêu cầu liên quan là YC-402. Ca có ưu tiên cao, thiết kế theo bảng quyết định.
+
+Thẻ ca kiểm thử trên Jira là N7-179.",Đã đăng nhập bằng customer@gmail.com. Giỏ hàng trống.,C4. Mã giảm giá,High,Published,Functional,Manual,C4,N7-174,"1. Thêm 1 sản phẩm theo dữ liệu vào giỏ, mở giỏ hàng, bấm Thanh toán ngay.
+2. Nhập mã, bấm Áp dụng.
+3. Đọc số tiền giảm, phí vận chuyển và tổng thanh toán.","[QA] Biên ship 500.000, mã CAP50 giảm 20%, tối đa 50.000₫.","Ở bước 3, giảm đúng 50.000₫, miễn phí vận chuyển, tổng 450.000₫."
+TC-409,[TC-409] Mã giảm 100% không trừ vào phí vận chuyển,"Mã PCT100 giảm hết tiền hàng. Khách vẫn phải trả phí vận chuyển.
+
+Yêu cầu liên quan là YC-402. Ca có ưu tiên cao, thiết kế theo bảng quyết định.
+
+Thẻ ca kiểm thử trên Jira là N7-180.",Đã đăng nhập bằng customer@gmail.com. Giỏ hàng trống.,C4. Mã giảm giá,High,Published,Functional,Manual,C4,N7-174,"1. Thêm 1 sản phẩm theo dữ liệu vào giỏ, mở giỏ hàng, bấm Thanh toán ngay.
+2. Nhập mã, bấm Áp dụng.
+3. Đọc số tiền giảm, phí vận chuyển và tổng thanh toán.","[QA] Tồn kho & biến thể size L giá 300.000₫, mã PCT100 giảm 100%.","Ở bước 3, giảm 300.000₫, phí vẫn là 30.000₫, tổng 30.000₫."
+TC-410,[TC-410] Áp được mã khi đơn vừa đủ giá trị tối thiểu,"Mã MIN300 chỉ dùng cho đơn từ 300.000₫. Đơn đúng 300.000₫ là vừa đủ nên phải áp được.
+
+Yêu cầu liên quan là YC-402 và YC-403. Ca có ưu tiên cao, thiết kế theo giá trị biên.
+
+Thẻ ca kiểm thử trên Jira là N7-181.",Đã đăng nhập bằng customer@gmail.com. Giỏ hàng trống.,C4. Mã giảm giá,High,Published,Functional,Manual,C4,"N7-174, N7-175","1. Thêm 1 sản phẩm theo dữ liệu vào giỏ, mở trang thanh toán từ giỏ hàng.
+2. Nhập MIN300, bấm Áp dụng.
+3. Đọc thông báo và tổng thanh toán.","Mã MIN300 giảm 10%, đơn tối thiểu 300.000₫. Sản phẩm [QA] Tồn kho & biến thể size L, giá 300.000₫.","Ở bước 3, áp được mã, giảm 30.000₫, tổng 300.000₫."
+TC-411,[TC-411] Không áp được mã không tồn tại,"Khách nhập một mã không có thật. Trang phải từ chối, nói rõ lý do và giữ nguyên tổng tiền.
+
+Yêu cầu liên quan là YC-403. Ca có ưu tiên cao, thiết kế theo lớp tương đương.
+
+Thẻ ca kiểm thử trên Jira là N7-182.","Đã đăng nhập bằng customer@gmail.com. Giỏ có 1 sản phẩm [QA] Không có giá VIP, giá 200.000₫.",C4. Mã giảm giá,High,Published,Functional,Manual,C4,N7-175,"1. Mở trang thanh toán từ giỏ hàng.
+2. Nhập KHONGTONTAI, bấm Áp dụng.",Mã KHONGTONTAI.,"Ở bước 2, trang báo ""Voucher không tồn tại"", tổng vẫn là 230.000₫."
+TC-405,[TC-405] Không tạo được mã giảm giá 0%,"Admin nhập nhầm phần trăm giảm thành 0. Hệ thống phải từ chối và nói rõ phần trăm phải từ 1 đến 100.
+
+Yêu cầu liên quan là YC-405. Ca có ưu tiên cao, thiết kế theo giá trị biên.
+
+Thẻ ca kiểm thử trên Jira là N7-189.",Đã đăng nhập trang quản trị bằng dang@gmail.com.,C4. Mã giảm giá,High,Published,Functional,Manual,C4,N7-187,"1. Mở Mã giảm giá, bấm Thêm mã mới.
+2. Nhập dữ liệu, bấm Tạo Voucher, đọc thông báo.","Mã TEST_V0, giảm 0%, hạn dùng 31/12/2027.","Ở bước 2, bị từ chối, thông báo cho biết phần trăm giảm phải từ 1 đến 100."
+,,,,,,,,,,,"3. Tải lại trang, tìm TEST_V0.",,"Ở bước 3, không có mã TEST_V0."
+TC-406,[TC-406] Không tạo được mã giảm giá trùng,"Admin tạo một mã giảm giá đã có. Hệ thống phải báo mã bị trùng và không tạo thêm.
+
+Yêu cầu liên quan là YC-405. Ca có ưu tiên cao, thiết kế theo lớp tương đương.
+
+Thẻ ca kiểm thử trên Jira là N7-190.",Đã đăng nhập trang quản trị bằng dang@gmail.com. Mã VALID10 đã có.,C4. Mã giảm giá,High,Published,Functional,Manual,C4,N7-187,"1. Mở Mã giảm giá, bấm Thêm mã mới.
+2. Nhập dữ liệu, bấm Tạo Voucher, đọc thông báo.","Mã VALID10, giảm 10%, hạn dùng 31/12/2027.","Ở bước 2, bị từ chối, thông báo cho biết mã đã tồn tại."
+,,,,,,,,,,,"3. Tải lại trang, đếm số mã VALID10.",,"Ở bước 3, chỉ có một mã VALID10."
+TC-407,[TC-407] Thủ kho không quản lý được mã giảm giá,"Chỉ admin phụ trách mã giảm giá. Thủ kho không được thấy mục này trên menu, và gõ thẳng đường dẫn cũng không xem hay thêm được mã.
+
+Yêu cầu liên quan là YC-406. Ca có ưu tiên cao, thiết kế theo phân quyền.
+
+Thẻ ca kiểm thử trên Jira là N7-191.",Trang quản trị chưa đăng nhập.,C4. Mã giảm giá,High,Published,Functional,Manual,C4,N7-188,"1. Đăng nhập trang quản trị bằng thukho@gmail.com, xem menu trái.","thukho@gmail.com, mật khẩu 123456. Mã thử là TEST_THUKHO, giảm 10%, hạn 31/12/2027.","Ở bước 1, không có mục Mã giảm giá."
+,,,,,,,,,,,"2. Gõ vào thanh địa chỉ http://localhost:5173/admin/vouchers, xem danh sách.",,"Ở bước 2, không thấy mã nào."
+,,,,,,,,,,,"3. Bấm Thêm mã mới, nhập TEST_THUKHO theo dữ liệu, bấm Tạo Voucher.",,"Ở bước 3, không thêm được mã."
+,,,,,,,,,,,"4. Đăng xuất, đăng nhập bằng dang@gmail.com, mở Mã giảm giá.",,"Ở bước 4, không có TEST_THUKHO."
+TC-412,[TC-412] Không tạo được mã giảm giá 101%,"Admin nhập nhầm phần trăm giảm thành 101. Hệ thống phải từ chối và nói rõ phần trăm phải từ 1 đến 100.
+
+Yêu cầu liên quan là YC-405. Ca có ưu tiên cao, thiết kế theo giá trị biên.
+
+Thẻ ca kiểm thử trên Jira là N7-192.",Đã đăng nhập trang quản trị bằng dang@gmail.com.,C4. Mã giảm giá,High,Published,Functional,Manual,C4,N7-187,"1. Mở Mã giảm giá, bấm Thêm mã mới.
+2. Nhập dữ liệu, bấm Tạo Voucher, đọc thông báo.","Mã TEST_V101, giảm 101%, hạn dùng 31/12/2027.","Ở bước 2, bị từ chối, thông báo cho biết phần trăm giảm phải từ 1 đến 100."
+,,,,,,,,,,,"3. Tải lại trang, tìm TEST_V101.",,"Ở bước 3, không có mã TEST_V101."
+TC-413,[TC-413] Không tạo được mã giảm giá 150%,"Admin nhập nhầm phần trăm giảm thành 150. Hệ thống phải từ chối và nói rõ phần trăm phải từ 1 đến 100.
+
+Yêu cầu liên quan là YC-405. Ca có ưu tiên cao, thiết kế theo lớp tương đương.
+
+Thẻ ca kiểm thử trên Jira là N7-193.",Đã đăng nhập trang quản trị bằng dang@gmail.com.,C4. Mã giảm giá,High,Published,Functional,Manual,C4,N7-187,"1. Mở Mã giảm giá, bấm Thêm mã mới.
+2. Nhập dữ liệu, bấm Tạo Voucher, đọc thông báo.","Mã TEST_V150, giảm 150%, hạn dùng 31/12/2027.","Ở bước 2, bị từ chối, thông báo cho biết phần trăm giảm phải từ 1 đến 100."
+,,,,,,,,,,,"3. Tải lại trang, tìm TEST_V150.",,"Ở bước 3, không có mã TEST_V150."
+TC-414,[TC-414] CSKH không quản lý được mã giảm giá,"Chỉ admin phụ trách mã giảm giá. CSKH không được thấy mục này trên menu, và gõ thẳng đường dẫn cũng không xem hay thêm được mã.
+
+Yêu cầu liên quan là YC-406. Ca có ưu tiên cao, thiết kế theo phân quyền.
+
+Thẻ ca kiểm thử trên Jira là N7-194.",Trang quản trị chưa đăng nhập.,C4. Mã giảm giá,High,Published,Functional,Manual,C4,N7-188,"1. Đăng nhập trang quản trị bằng cskh@gmail.com, xem menu trái.","cskh@gmail.com, mật khẩu 123456. Mã thử là TEST_CSKH, giảm 10%, hạn 31/12/2027.","Ở bước 1, không có mục Mã giảm giá."
+,,,,,,,,,,,"2. Gõ vào thanh địa chỉ http://localhost:5173/admin/vouchers, xem danh sách.",,"Ở bước 2, không thấy mã nào."
+,,,,,,,,,,,"3. Bấm Thêm mã mới, nhập TEST_CSKH theo dữ liệu, bấm Tạo Voucher.",,"Ở bước 3, không thêm được mã."
+,,,,,,,,,,,"4. Đăng xuất, đăng nhập bằng dang@gmail.com, mở Mã giảm giá.",,"Ở bước 4, không có TEST_CSKH."
+TC-415,[TC-415] Shipper không quản lý được mã giảm giá,"Chỉ admin phụ trách mã giảm giá. Shipper không được thấy mục này trên menu, và gõ thẳng đường dẫn cũng không xem hay thêm được mã.
+
+Yêu cầu liên quan là YC-406. Ca có ưu tiên cao, thiết kế theo phân quyền.
+
+Thẻ ca kiểm thử trên Jira là N7-195.",Trang quản trị chưa đăng nhập.,C4. Mã giảm giá,High,Published,Functional,Manual,C4,N7-188,"1. Đăng nhập trang quản trị bằng shipper@gmail.com, xem menu trái.","shipper@gmail.com, mật khẩu 123456. Mã thử là TEST_SHIPPER, giảm 10%, hạn 31/12/2027.","Ở bước 1, không có mục Mã giảm giá."
+,,,,,,,,,,,"2. Gõ vào thanh địa chỉ http://localhost:5173/admin/vouchers, xem danh sách.",,"Ở bước 2, không thấy mã nào."
+,,,,,,,,,,,"3. Bấm Thêm mã mới, nhập TEST_SHIPPER theo dữ liệu, bấm Tạo Voucher.",,"Ở bước 3, không thêm được mã."
+,,,,,,,,,,,"4. Đăng xuất, đăng nhập bằng dang@gmail.com, mở Mã giảm giá.",,"Ở bước 4, không có TEST_SHIPPER."
+TC-301,[TC-301] Thêm hai size của cùng một sản phẩm vào giỏ,"Khách thêm hai size của cùng một sản phẩm. Mỗi size phải nằm ở một dòng riêng với giá riêng, tạm tính là tổng của hai dòng.
+
+Yêu cầu liên quan là YC-301. Ca có ưu tiên cao, thiết kế theo luồng chính.
+
+Thẻ ca kiểm thử trên Jira là N7-83.","Đã đăng nhập bằng customer@gmail.com, giỏ hàng trống.",C3. Giỏ hàng và đặt hàng,High,Published,Functional,Manual,C3,N7-80,"1. Mở sản phẩm, thêm size L vào giỏ, rồi thêm size XL vào giỏ.","[QA] Tồn kho & biến thể, size L giá 300.000₫ và size XL giá 350.000₫.","Ở bước 1, mỗi lần thêm, trang báo đã thêm vào giỏ hàng."
+,,,,,,,,,,,2. Mở giỏ hàng.,,"Ở bước 2, có hai dòng riêng, tạm tính 650.000₫."
+TC-302,[TC-302] Tải lại trang thì giỏ hàng vẫn còn,"Khách tải lại trang khi đang có hàng trong giỏ. Giỏ hàng phải còn nguyên sản phẩm và số lượng.
+
+Yêu cầu liên quan là YC-302. Ca có ưu tiên trung bình, thiết kế theo luồng chính.
+
+Thẻ ca kiểm thử trên Jira là N7-84.","Đã đăng nhập bằng customer@gmail.com. Giỏ có [QA] Tồn kho & biến thể size L, số lượng 3.",C3. Giỏ hàng và đặt hàng,Medium,Published,Functional,Manual,C3,N7-81,"1. Mở giỏ hàng, xem số lượng và tạm tính.
+2. Nhấn F5.",Tạm tính 900.000₫.,"Ở bước 2, vẫn còn sản phẩm với số lượng 3, tạm tính 900.000₫."
+TC-303,[TC-303] Tài khoản khác đăng nhập không thấy giỏ hàng của người trước,"Hai người dùng chung một máy. Người đăng nhập sau không được thấy hàng trong giỏ của người trước.
+
+Yêu cầu liên quan là YC-302. Ca có ưu tiên trung bình, thiết kế theo chuyển trạng thái.
+
+Thẻ ca kiểm thử trên Jira là N7-85.",Đã đăng nhập bằng customer@gmail.com. Giỏ có 1 sản phẩm [QA] Tồn kho & biến thể size L.,C3. Giỏ hàng và đặt hàng,Medium,Published,Functional,Manual,C3,N7-81,"1. Bấm Logout.
+2. Trên cùng trình duyệt, đăng nhập bằng noaddress@gmail.com.
+3. Mở giỏ hàng.",Tài khoản thứ hai noaddress@gmail.com với mật khẩu 123456.,"Ở bước 3, giỏ hàng trống, không có sản phẩm của customer@gmail.com."
+TC-304,[TC-304] Khách chưa đăng nhập bấm mua hàng thì được yêu cầu đăng nhập,"Khách chưa đăng nhập xem sản phẩm rồi bấm mua. Hệ thống phải yêu cầu đăng nhập trước.
+
+Yêu cầu liên quan là YC-303. Ca có ưu tiên cao, thiết kế theo phân quyền.
+
+Thẻ ca kiểm thử trên Jira là N7-86.",Chưa đăng nhập.,C3. Giỏ hàng và đặt hàng,High,Published,Functional,Manual,C3,N7-82,"1. Mở sản phẩm, bấm Đăng nhập để mua hàng.",Sản phẩm [QA] Tồn kho & biến thể.,"Ở bước 1, trang báo cần đăng nhập để mua hàng."
+,,,,,,,,,,,"2. Đóng thông báo, xem trang hiện ra.",,"Ở bước 2, chuyển tới trang đăng nhập."
+TC-313,[TC-313] Tăng giảm số lượng trong giỏ thì tạm tính thay đổi theo,"Khách tăng rồi giảm số lượng của một sản phẩm trong giỏ. Tạm tính phải cập nhật ngay, sản phẩm còn lại không bị ảnh hưởng.
+
+Yêu cầu liên quan là YC-301. Ca có ưu tiên cao, thiết kế theo luồng chính.
+
+Thẻ ca kiểm thử trên Jira là N7-87.","Đã đăng nhập bằng customer@gmail.com. Giỏ có [QA] Tồn kho & biến thể size L và size XL, mỗi size số lượng 1.",C3. Giỏ hàng và đặt hàng,High,Published,Functional,Manual,C3,N7-80,"1. Mở giỏ hàng, bấm dấu cộng ở dòng giá 300.000₫.","Size L giá 300.000₫, size XL giá 350.000₫, tạm tính ban đầu 650.000₫.","Ở bước 1, số lượng dòng này là 2, tạm tính 950.000₫."
+,,,,,,,,,,,2. Bấm dấu trừ ở dòng đó.,,"Ở bước 2, số lượng trở lại 1, tạm tính 650.000₫. Dòng size XL luôn giữ số lượng 1."
+TC-314,[TC-314] Xoá sản phẩm khỏi giỏ hàng,"Khách xoá lần lượt từng sản phẩm trong giỏ. Chỉ dòng được xoá mất đi, xoá hết thì giỏ trống.
+
+Yêu cầu liên quan là YC-301. Ca có ưu tiên cao, thiết kế theo luồng chính.
+
+Thẻ ca kiểm thử trên Jira là N7-88.","Đã đăng nhập bằng customer@gmail.com. Giỏ có [QA] Tồn kho & biến thể size L và size XL, mỗi size số lượng 1.",C3. Giỏ hàng và đặt hàng,High,Published,Functional,Manual,C3,N7-80,"1. Mở giỏ hàng, bấm biểu tượng thùng rác ở dòng size XL.","Size L giá 300.000₫, size XL giá 350.000₫, tạm tính ban đầu 650.000₫.","Ở bước 1, chỉ còn dòng size L, tạm tính 300.000₫."
+,,,,,,,,,,,2. Bấm biểu tượng thùng rác ở dòng size L.,,"Ở bước 2, trang cho biết giỏ hàng đang trống."
+TC-317,[TC-317] Khách chưa đăng nhập không mở được trang thanh toán,"Khách chưa đăng nhập gõ thẳng đường dẫn trang thanh toán. Hệ thống phải yêu cầu đăng nhập trước.
+
+Yêu cầu liên quan là YC-303. Ca có ưu tiên cao, thiết kế theo phân quyền.
+
+Thẻ ca kiểm thử trên Jira là N7-89.",Chưa đăng nhập.,C3. Giỏ hàng và đặt hàng,High,Published,Functional,Manual,C3,N7-82,1. Gõ đường dẫn trên vào thanh địa chỉ.,Đường dẫn trang thanh toán là http://localhost:5174/checkout.,"Chuyển tới trang đăng nhập, không thấy trang thanh toán."
+TC-305,[TC-305] Trang thanh toán chọn sẵn địa chỉ mặc định và đổi được địa chỉ,"Khách có hai địa chỉ. Trang thanh toán phải chọn sẵn địa chỉ mặc định và cho khách đổi sang địa chỉ kia.
+
+Yêu cầu liên quan là YC-304. Ca có ưu tiên cao, thiết kế theo luồng chính.
+
+Thẻ ca kiểm thử trên Jira là N7-94.","Đã đăng nhập bằng customer@gmail.com, giỏ có 1 sản phẩm.",C3. Giỏ hàng và đặt hàng,High,Published,Functional,Manual,C3,N7-92,"1. Mở giỏ hàng, bấm Thanh toán ngay.","Địa chỉ mặc định 12 Nguyễn Trãi, Thanh Xuân, Hà Nội. Địa chỉ thứ hai 96A Trần Phú, Hà Đông, Hà Nội.","Ở bước 1, địa chỉ 12 Nguyễn Trãi có nhãn Mặc định và được chọn sẵn."
+,,,,,,,,,,,2. Bấm vào thẻ địa chỉ 96A Trần Phú.,,"Ở bước 2, dấu chọn chuyển sang 96A Trần Phú."
+TC-306,[TC-306] Thêm địa chỉ giao hàng đầu tiên,"Khách chưa có địa chỉ nào thêm địa chỉ đầu tiên ngay khi thanh toán. Địa chỉ đó phải được chọn làm mặc định và vẫn còn ở lần sau.
+
+Yêu cầu liên quan là YC-304. Ca có ưu tiên cao, thiết kế theo luồng chính.
+
+Thẻ ca kiểm thử trên Jira là N7-95.","Đã đăng nhập bằng noaddress@gmail.com (chưa có địa chỉ), giỏ có 1 sản phẩm.",C3. Giỏ hàng và đặt hàng,High,Published,Functional,Manual,C3,N7-92,"1. Mở giỏ hàng, bấm Thanh toán ngay.
+2. Bấm Thêm địa chỉ mới, nhập dữ liệu, bấm Lưu địa chỉ.","Họ tên Nguyễn Văn A, số điện thoại 0912345678, địa chỉ 100 Cầu Giấy, Hà Nội.","Ở bước 2, trang báo thêm địa chỉ thành công, địa chỉ mới được chọn và có nhãn Mặc định."
+,,,,,,,,,,,"3. Quay lại giỏ hàng, bấm Thanh toán ngay lần nữa.",,"Ở bước 3, địa chỉ vừa thêm vẫn còn."
+TC-307,[TC-307] Không lưu được địa chỉ toàn khoảng trắng,"Khách chỉ gõ dấu cách vào các ô địa chỉ. Hệ thống phải coi như chưa nhập và không lưu.
+
+Yêu cầu liên quan là YC-305. Ca có ưu tiên cao, thiết kế theo lớp tương đương.
+
+Thẻ ca kiểm thử trên Jira là N7-96.","Đã đăng nhập bằng noaddress@gmail.com. Giỏ có 1 sản phẩm, đang ở trang thanh toán.",C3. Giỏ hàng và đặt hàng,High,Published,Functional,Manual,C3,N7-93,"1. Bấm Thêm địa chỉ mới, nhập dữ liệu.
+2. Bấm Lưu địa chỉ.","Ba dấu cách ở cả ba ô họ tên, số điện thoại, địa chỉ.","Ở bước 2, trang báo thông tin chưa hợp lệ, không có địa chỉ mới trong danh sách."
+TC-308,[TC-308] Không lưu được địa chỉ có số điện thoại là chữ,"Khách nhập số điện thoại nhận hàng bằng chữ. Hệ thống không được lưu vì shipper sẽ không gọi được.
+
+Yêu cầu liên quan là YC-305. Ca có ưu tiên cao, thiết kế theo lớp tương đương.
+
+Thẻ ca kiểm thử trên Jira là N7-97.","Đã đăng nhập bằng noaddress@gmail.com. Giỏ có 1 sản phẩm, đang ở trang thanh toán.",C3. Giỏ hàng và đặt hàng,High,Published,Functional,Manual,C3,N7-93,"1. Bấm Thêm địa chỉ mới, nhập dữ liệu.
+2. Bấm Lưu địa chỉ.","Họ tên Nguyễn Văn B, số điện thoại abc, địa chỉ 200 Cầu Giấy, Hà Nội.","Ở bước 2, trang báo số điện thoại không hợp lệ, không có địa chỉ mới trong danh sách."
+TC-309,[TC-309] Đơn ngay dưới 500.000₫ thì tính phí vận chuyển 30.000₫,"Đơn từ 500.000₫ được miễn phí vận chuyển, dưới mức đó thì tính 30.000₫. Ca này thử đơn 499.999₫.
+
+Yêu cầu liên quan là YC-306 và YC-307. Ca có ưu tiên cao, thiết kế theo giá trị biên.
+
+Thẻ ca kiểm thử trên Jira là N7-102.",Đã đăng nhập bằng customer@gmail.com. Giỏ hàng trống.,C3. Giỏ hàng và đặt hàng,High,Published,Functional,Manual,C3,"N7-100, N7-101","1. Thêm 1 sản phẩm theo dữ liệu vào giỏ, mở trang thanh toán từ giỏ hàng.
+2. Đọc phí vận chuyển và tổng thanh toán.","[QA] Biên ship 499.999, giá 499.999₫, số lượng 1.","Ở bước 2, phí vận chuyển là 30.000₫, tổng 529.999₫."
+,,,,,,,,,,,"3. Chọn COD, bấm Xác nhận Đặt hàng, đọc tổng tiền của đơn mới ở trang Đơn hàng.",,"Ở bước 3, đơn mới cũng có tổng 529.999₫."
+TC-316,[TC-316] Phí vận chuyển ở giỏ hàng khớp với trang thanh toán,"Khách xem phí vận chuyển ở giỏ hàng trước khi thanh toán. Số này phải giống ở trang thanh toán để khách không bị bất ngờ.
+
+Yêu cầu liên quan là YC-306 và YC-307. Ca có ưu tiên cao, thiết kế theo luồng chính.
+
+Thẻ ca kiểm thử trên Jira là N7-103.","Đã đăng nhập bằng customer@gmail.com, giỏ hàng trống.",C3. Giỏ hàng và đặt hàng,High,Published,Functional,Manual,C3,"N7-100, N7-101","1. Thêm 1 sản phẩm vào giỏ, mở giỏ hàng, đọc phí vận chuyển và tổng cộng.
+2. Bấm Thanh toán ngay, đọc phí vận chuyển và tổng thanh toán.","[QA] Tồn kho & biến thể size L, giá 300.000₫.","Ở bước 1 và bước 2, phí vận chuyển đều là 30.000₫, tổng đều là 330.000₫."
+TC-318,[TC-318] Đơn đúng 500.000₫ thì được miễn phí vận chuyển,"Đơn từ 500.000₫ được miễn phí vận chuyển, dưới mức đó thì tính 30.000₫. Ca này thử đơn 500.000₫.
+
+Yêu cầu liên quan là YC-306 và YC-307. Ca có ưu tiên cao, thiết kế theo giá trị biên.
+
+Thẻ ca kiểm thử trên Jira là N7-104.",Đã đăng nhập bằng customer@gmail.com. Giỏ hàng trống.,C3. Giỏ hàng và đặt hàng,High,Published,Functional,Manual,C3,"N7-100, N7-101","1. Thêm 1 sản phẩm theo dữ liệu vào giỏ, mở trang thanh toán từ giỏ hàng.
+2. Đọc phí vận chuyển và tổng thanh toán.","[QA] Biên ship 500.000, giá 500.000₫, số lượng 1.","Ở bước 2, miễn phí vận chuyển, tổng 500.000₫."
+,,,,,,,,,,,"3. Chọn COD, bấm Xác nhận Đặt hàng, đọc tổng tiền của đơn mới ở trang Đơn hàng.",,"Ở bước 3, đơn mới cũng có tổng 500.000₫."
+TC-319,[TC-319] Đơn ngay trên 500.000₫ thì được miễn phí vận chuyển,"Đơn từ 500.000₫ được miễn phí vận chuyển, dưới mức đó thì tính 30.000₫. Ca này thử đơn 500.001₫.
+
+Yêu cầu liên quan là YC-306 và YC-307. Ca có ưu tiên cao, thiết kế theo giá trị biên.
+
+Thẻ ca kiểm thử trên Jira là N7-105.",Đã đăng nhập bằng customer@gmail.com. Giỏ hàng trống.,C3. Giỏ hàng và đặt hàng,High,Published,Functional,Manual,C3,"N7-100, N7-101","1. Thêm 1 sản phẩm theo dữ liệu vào giỏ, mở trang thanh toán từ giỏ hàng.
+2. Đọc phí vận chuyển và tổng thanh toán.","[QA] Biên ship 500.001, giá 500.001₫, số lượng 1.","Ở bước 2, miễn phí vận chuyển, tổng 500.001₫."
+,,,,,,,,,,,"3. Chọn COD, bấm Xác nhận Đặt hàng, đọc tổng tiền của đơn mới ở trang Đơn hàng.",,"Ở bước 3, đơn mới cũng có tổng 500.001₫."
+TC-804,"[TC-804] Luồng mã giảm giá: admin tạo mã, khách dùng mã, admin xoá mã","Admin tạo mã giảm giá mới, khách nhìn thấy và dùng được. Khi admin xoá mã thì khách không còn dùng được nữa.
+
+Yêu cầu liên quan là YC-307, YC-402 và YC-404. Ca có ưu tiên cao, thiết kế theo luồng hệ thống.
+
+Thẻ ca kiểm thử trên Jira là N7-106.","Vừa nạp lại dữ liệu mẫu, giỏ hàng trống. Dùng hai trình duyệt.",C3. Giỏ hàng và đặt hàng,High,Published,Functional,Manual,C3,"N7-101, N7-174, N7-186","1. Admin mở Mã giảm giá, tạo mã TEST_V15 theo dữ liệu.","Mã TEST_V15 giảm 15%, giảm tối đa 40.000₫, đơn tối thiểu 200.000₫, hạn 31/12/2027. [QA] Tồn kho & biến thể size L giá 300.000₫. Admin dang@gmail.com, khách customer@gmail.com.","Ở bước 1, trang báo ""Tạo mã giảm giá thành công!"". Danh sách của admin có cả mã EXPIRED với nhãn Hết hạn."
+,,,,,,,,,,,2. Khách mở trang Mã Giảm Giá.,,"Ở bước 2, khách thấy TEST_V15."
+,,,,,,,,,,,"3. Khách thêm sản phẩm vào giỏ, mở trang thanh toán, áp mã TEST_V15.",,"Ở bước 3, giảm 40.000₫ vì 15% là 45.000₫ vượt mức tối đa, phí 30.000₫, tổng 290.000₫."
+,,,,,,,,,,,"4. Khách chọn COD, đặt hàng, xem tổng tiền đơn mới.",,"Ở bước 4, đơn mới có tổng 290.000₫."
+,,,,,,,,,,,5. Admin xoá mã TEST_V15 và xác nhận.,,"Ở bước 5, mã biến mất khỏi danh sách của admin."
+,,,,,,,,,,,"6. Khách tải lại trang Mã Giảm Giá. Thêm lại sản phẩm vào giỏ, mở trang thanh toán, áp mã TEST_V15.",,"Ở bước 6, khách không còn thấy mã, áp mã thì báo ""Voucher không tồn tại""."
+TC-310,"[TC-310] Đặt hàng chuyển khoản, chi tiết đơn hiện đúng thông tin đã chọn","Khách đặt hàng theo hình thức chuyển khoản và giao tới địa chỉ thứ hai. Đơn đã đặt phải ghi đúng địa chỉ và hình thức khách chọn.
+
+Yêu cầu liên quan là YC-308. Ca có ưu tiên cao, thiết kế theo luồng chính.
+
+Thẻ ca kiểm thử trên Jira là N7-112.",Đã đăng nhập bằng customer@gmail.com. Giỏ có 1 sản phẩm [QA] Biên ship 500.000.,C3. Giỏ hàng và đặt hàng,High,Published,Functional,Manual,C3,N7-109,"1. Mở trang thanh toán từ giỏ hàng, chọn địa chỉ và hình thức theo dữ liệu.","Địa chỉ 96A Trần Phú, Hà Đông, Hà Nội. Hình thức Chuyển khoản Ngân hàng.","Ở bước 1, hiện thông tin tài khoản ngân hàng để chuyển khoản."
+,,,,,,,,,,,"2. Xem thông tin ngân hàng, bấm Xác nhận Đặt hàng.",,"Ở bước 2, trang báo đặt hàng thành công, giỏ hàng trống, đơn mới ở trạng thái Đang xử lý, tổng 500.000₫."
+,,,,,,,,,,,3. Mở Xem chi tiết ở đơn vừa đặt.,,"Ở bước 3, chi tiết đơn hiện địa chỉ 96A Trần Phú và hình thức chuyển khoản."
+TC-311,[TC-311] Không đặt được hàng khi chưa có địa chỉ,"Khách bấm đặt hàng khi chưa có địa chỉ nhận. Hệ thống phải chặn lại, báo lý do và không tạo đơn.
+
+Yêu cầu liên quan là YC-309. Ca có ưu tiên cao, thiết kế theo lớp tương đương.
+
+Thẻ ca kiểm thử trên Jira là N7-113.","Đã đăng nhập bằng noaddress@gmail.com (chưa có địa chỉ, chưa có đơn). Giỏ có 1 sản phẩm [QA] Tồn kho & biến thể size L.",C3. Giỏ hàng và đặt hàng,High,Published,Functional,Manual,C3,N7-110,"1. Mở trang thanh toán từ giỏ hàng.
+2. Bấm Xác nhận Đặt hàng.",Không thêm địa chỉ.,"Ở bước 2, trang báo cần chọn địa chỉ giao hàng, không báo đặt hàng thành công."
+,,,,,,,,,,,3. Mở trang Đơn hàng.,,"Ở bước 3, không có đơn nào."
+TC-312,[TC-312] Không đặt được quá số hàng còn lại,"Khách đặt nhiều hơn số hàng cửa hàng đang có. Hệ thống phải từ chối và giữ nguyên số tồn.
+
+Yêu cầu liên quan là YC-310. Ca có ưu tiên cao, thiết kế theo giá trị biên.
+
+Thẻ ca kiểm thử trên Jira là N7-114.","Vừa nạp lại dữ liệu mẫu. Giỏ hàng trống. Trang bán hàng đăng nhập bằng customer@gmail.com, trang quản trị đăng nhập bằng dang@gmail.com.",C3. Giỏ hàng và đặt hàng,High,Published,Functional,Manual,C3,N7-111,"1. Ở trang quản trị, mở Sản phẩm, mở phần Biến thể của sản phẩm, ghi lại số tồn size M.","[QA] Tồn kho & biến thể, size M còn 1. Số lượng đặt là 2.","Ở bước 1, size M còn 1."
+,,,,,,,,,,,"2. Ở trang bán hàng, thêm size M số lượng 2 vào giỏ rồi đặt hàng COD. Nếu bị chặn sớm hơn thì ghi lại bị chặn ở bước nào.",,"Ở bước 2, không đặt được, trang báo không đủ hàng."
+,,,,,,,,,,,"3. Ở trang quản trị, tải lại phần Biến thể, xem số tồn size M.",,"Ở bước 3, size M vẫn còn 1."
+TC-315,[TC-315] Đặt hàng thành công thì số tồn giảm đúng số đã mua,"Khách mua một sản phẩm còn hàng. Số tồn trên trang quản trị phải giảm đúng bằng số khách đã mua.
+
+Yêu cầu liên quan là YC-310. Ca có ưu tiên cao, thiết kế theo luồng chính.
+
+Thẻ ca kiểm thử trên Jira là N7-115.","Vừa nạp lại dữ liệu mẫu. Giỏ hàng trống. Trang bán hàng đăng nhập bằng customer@gmail.com, trang quản trị đăng nhập bằng dang@gmail.com.",C3. Giỏ hàng và đặt hàng,High,Published,Functional,Manual,C3,N7-111,"1. Ở trang quản trị, mở Sản phẩm, mở phần Biến thể của sản phẩm, ghi lại số tồn size L.","[QA] Tồn kho & biến thể, size L còn 100. Số lượng đặt là 1.","Ở bước 1, size L còn 100."
+,,,,,,,,,,,"2. Ở trang bán hàng, thêm size L số lượng 1 vào giỏ, đặt hàng COD.",,"Ở bước 2, đặt hàng thành công."
+,,,,,,,,,,,"3. Ở trang quản trị, tải lại phần Biến thể, xem số tồn size L.",,"Ở bước 3, size L còn 99."
+TC-601,[TC-601] Khách chưa đăng nhập không xem được khu ưu đãi VIP,"Khu ưu đãi chỉ dành cho thành viên VIP. Người chưa đăng nhập chỉ thấy lời mời đăng nhập.
+
+Yêu cầu liên quan là YC-602. Ca có ưu tiên cao, thiết kế theo phân quyền.
+
+Thẻ ca kiểm thử trên Jira là N7-232.",Chưa đăng nhập.,C6. Thành viên VIP,High,Published,Functional,Manual,C6,N7-230,"1. Mở trang chủ, bấm Special Offers.",,"Trang bị khoá, có nút mời đăng nhập, không thấy sản phẩm ưu đãi."
+TC-602,[TC-602] VIP hết hạn không còn thấy ưu đãi VIP,"Gói VIP của khách đã hết hạn. Khách phải trở về như khách thường, không còn thấy khu ưu đãi và giá VIP.
+
+Yêu cầu liên quan là YC-603. Ca có ưu tiên cao, thiết kế theo lớp tương đương.
+
+Thẻ ca kiểm thử trên Jira là N7-233.",Chưa đăng nhập. Tài khoản vipexpired@gmail.com đã hết hạn VIP trong dữ liệu mẫu.,C6. Thành viên VIP,High,Published,Functional,Manual,C6,N7-231,"1. Đăng nhập, mở trang Hồ sơ, tab Thành viên VIP.",vipexpired@gmail.com với mật khẩu 123456. Sản phẩm [QA] Biên VIP 500.000.,"Ở bước 1, trang cho biết gói VIP đã hết hạn và có nút gia hạn."
+,,,,,,,,,,,2. Bấm Special Offers.,,"Ở bước 2, trang ưu đãi bị khoá."
+,,,,,,,,,,,3. Mở sản phẩm [QA] Biên VIP 500.000.,,"Ở bước 3, không có chữ Giá VIP của bạn, giá đang áp dụng là 600.000₫."
+TC-603,[TC-603] VIP hết hạn đặt hàng theo giá thường,"Khách đã hết hạn VIP đặt một sản phẩm có giá VIP. Trang thanh toán và đơn đã đặt đều phải tính giá thường.
+
+Yêu cầu liên quan là YC-603 và YC-604. Ca có ưu tiên cao, thiết kế theo lớp tương đương.
+
+Thẻ ca kiểm thử trên Jira là N7-234.","Đã đăng nhập bằng vipexpired@gmail.com, giỏ hàng trống.",C6. Thành viên VIP,High,Published,Functional,Manual,C6,"N7-231, N7-241","1. Thêm 1 sản phẩm vào giỏ, mở trang thanh toán từ giỏ hàng, ghi lại tổng thanh toán.","[QA] Biên VIP 500.000, giá thường 600.000₫, giá VIP 500.000₫.","Ở bước 1, không có dòng giảm giá VIP, miễn phí vận chuyển, tổng 600.000₫."
+,,,,,,,,,,,"2. Chọn COD, bấm Xác nhận Đặt hàng.
+3. Xem tổng tiền đơn mới ở trang Đơn hàng.",,"Ở bước 3, đơn mới có tổng 600.000₫, bằng số ở trang thanh toán."
+TC-606,"[TC-606] Nâng cấp VIP thành công, hạn dùng 30 ngày","Khách thường nâng cấp lên VIP ở trang Hồ sơ. Khách phải thành VIP ngay, hạn dùng 30 ngày và vẫn còn sau khi tải lại trang.
+
+Yêu cầu liên quan là YC-601. Ca có ưu tiên cao, thiết kế theo chuyển trạng thái.
+
+Thẻ ca kiểm thử trên Jira là N7-235.",Vừa nạp lại dữ liệu mẫu. Đã đăng nhập bằng customer@gmail.com (chưa là VIP).,C6. Thành viên VIP,High,Published,Functional,Manual,C6,N7-229,"1. Mở Hồ sơ, tab Thành viên VIP, bấm Nâng cấp ngay.",Ngày nâng cấp là ngày chạy ca này.,"Ở bước 1, trang báo đã trở thành thành viên VIP."
+,,,,,,,,,,,2. Xem hạn dùng của gói VIP.,,"Ở bước 2, hạn dùng là 30 ngày kể từ hôm nay."
+,,,,,,,,,,,"3. Nhấn F5, mở lại tab Thành viên VIP.",,"Ở bước 3, vẫn là thành viên VIP với hạn dùng như ở bước 2."
+TC-607,[TC-607] Khách thường không xem được khu ưu đãi VIP,"Khu ưu đãi chỉ dành cho thành viên VIP. Khách thường chỉ thấy lời mời nâng cấp.
+
+Yêu cầu liên quan là YC-602. Ca có ưu tiên cao, thiết kế theo phân quyền.
+
+Thẻ ca kiểm thử trên Jira là N7-236.",Đã đăng nhập bằng customer@gmail.com (chưa là VIP).,C6. Thành viên VIP,High,Published,Functional,Manual,C6,N7-230,"1. Mở trang chủ, bấm Special Offers.",,"Trang bị khoá, có nút mời nâng cấp VIP, không thấy sản phẩm ưu đãi."
+TC-608,[TC-608] Khách VIP xem được khu ưu đãi và giá VIP,"Khách VIP còn hạn được vào khu ưu đãi và thấy giá dành riêng cho mình ở trang sản phẩm.
+
+Yêu cầu liên quan là YC-602. Ca có ưu tiên cao, thiết kế theo phân quyền.
+
+Thẻ ca kiểm thử trên Jira là N7-237.",Đã đăng nhập bằng vip@gmail.com.,C6. Thành viên VIP,High,Published,Functional,Manual,C6,N7-230,"1. Mở trang chủ, bấm Special Offers.","Sản phẩm [QA] Biên VIP 500.000, giá thường 600.000₫, giá VIP 500.000₫.","Ở bước 1, thấy khu Thế Giới Ưu Đãi VIP và các sản phẩm ưu đãi."
+,,,,,,,,,,,2. Mở sản phẩm [QA] Biên VIP 500.000.,,"Ở bước 2, giá 600.000₫ bị gạch, giá 500.000₫ nổi bật kèm chữ Giá VIP của bạn."
+TC-806,"[TC-806] Luồng VIP: nâng cấp, thấy giá VIP, đặt hàng theo giá VIP","Khách thường nâng cấp lên VIP rồi mua hàng. Từ lúc nâng cấp, khách phải thấy khu ưu đãi, giá VIP và đơn đặt được tính theo giá VIP.
+
+Yêu cầu liên quan là YC-601, YC-602 và YC-604. Ca có ưu tiên cao, thiết kế theo luồng hệ thống.
+
+Thẻ ca kiểm thử trên Jira là N7-238.","Vừa nạp lại dữ liệu mẫu, giỏ hàng trống. Đã đăng nhập bằng customer@gmail.com (chưa là VIP).",C6. Thành viên VIP,High,Published,Functional,Manual,C6,"N7-229, N7-230, N7-241","1. Mở Hồ sơ, tab Thành viên VIP, bấm Nâng cấp ngay.","[QA] Biên VIP 500.000, giá thường 600.000₫, giá VIP 500.000₫.","Ở bước 1, trang chúc mừng đã trở thành thành viên VIP."
+,,,,,,,,,,,"2. Nhấn F5, mở lại tab Thành viên VIP.",,"Ở bước 2, vẫn là Thành viên VIP, hạn dùng là 30 ngày kể từ hôm nay."
+,,,,,,,,,,,3. Bấm Special Offers.,,"Ở bước 3, xem được khu ưu đãi VIP."
+,,,,,,,,,,,"4. Mở sản phẩm, thêm 1 vào giỏ, mở trang thanh toán từ giỏ hàng.",,"Ở bước 4, có dòng giảm 100.000₫ của VIP, miễn phí vận chuyển, tổng 500.000₫."
+,,,,,,,,,,,"5. Chọn COD, đặt hàng, xem đơn mới ở trang Đơn hàng.",,"Ở bước 5, đơn mới có tổng 500.000₫."
+TC-604,[TC-604] Đơn VIP có giá sau ưu đãi ngay dưới 500.000₫ thì tính phí vận chuyển,"Với khách VIP, mức 500.000₫ để miễn phí vận chuyển được tính trên giá sau ưu đãi. Ca này thử sản phẩm có giá VIP 499.999₫.
+
+Yêu cầu liên quan là YC-306 và YC-604. Ca có ưu tiên cao, thiết kế theo giá trị biên.
+
+Thẻ ca kiểm thử trên Jira là N7-242.",Đã đăng nhập bằng vip@gmail.com. Giỏ hàng trống.,C6. Thành viên VIP,High,Published,Functional,Manual,C6,"N7-100, N7-241","1. Thêm 1 sản phẩm theo dữ liệu vào giỏ, mở trang thanh toán từ giỏ hàng.
+2. Đọc ưu đãi VIP, phí vận chuyển và tổng thanh toán.","[QA] Biên VIP 499.999, giá thường 600.000₫, giá VIP 499.999₫.","Ở bước 2, có dòng giảm 100.001₫ của VIP, phí vận chuyển là 30.000₫, tổng 529.999₫."
+,,,,,,,,,,,"3. Chọn COD, đặt hàng, xem tổng tiền đơn mới.",,"Ở bước 3, đơn mới cũng có tổng 529.999₫."
+TC-605,"[TC-605] VIP mua sản phẩm không có giá VIP, tổng thanh toán bằng tổng của đơn","Khách VIP mua sản phẩm không có giá VIP. Số tiền khách thấy lúc thanh toán phải đúng bằng số tiền của đơn.
+
+Yêu cầu liên quan là YC-604. Ca có ưu tiên cao, thiết kế theo lớp tương đương.
+
+Thẻ ca kiểm thử trên Jira là N7-243.",Đã đăng nhập bằng vip@gmail.com. Giỏ hàng trống.,C6. Thành viên VIP,High,Published,Functional,Manual,C6,N7-241,"1. Thêm 1 sản phẩm theo dữ liệu vào giỏ, mở trang thanh toán từ giỏ hàng, ghi lại tổng thanh toán.
+2. Chọn COD, đặt hàng.
+3. Xem tổng tiền đơn mới ở trang Đơn hàng.","[QA] Không có giá VIP, giá 200.000₫.","Ở bước 3, tổng của đơn mới bằng đúng tổng đã ghi ở bước 1."
+TC-609,[TC-609] Đơn VIP có giá sau ưu đãi đúng 500.000₫ thì được miễn phí vận chuyển,"Với khách VIP, mức 500.000₫ để miễn phí vận chuyển được tính trên giá sau ưu đãi. Ca này thử sản phẩm có giá VIP 500.000₫.
+
+Yêu cầu liên quan là YC-306 và YC-604. Ca có ưu tiên cao, thiết kế theo giá trị biên.
+
+Thẻ ca kiểm thử trên Jira là N7-244.",Đã đăng nhập bằng vip@gmail.com. Giỏ hàng trống.,C6. Thành viên VIP,High,Published,Functional,Manual,C6,"N7-100, N7-241","1. Thêm 1 sản phẩm theo dữ liệu vào giỏ, mở trang thanh toán từ giỏ hàng.
+2. Đọc ưu đãi VIP, phí vận chuyển và tổng thanh toán.","[QA] Biên VIP 500.000, giá thường 600.000₫, giá VIP 500.000₫.","Ở bước 2, có dòng giảm 100.000₫ của VIP, miễn phí vận chuyển, tổng 500.000₫."
+,,,,,,,,,,,"3. Chọn COD, đặt hàng, xem tổng tiền đơn mới.",,"Ở bước 3, đơn mới cũng có tổng 500.000₫."
+TC-610,[TC-610] Đơn VIP có giá sau ưu đãi ngay trên 500.000₫ thì được miễn phí vận chuyển,"Với khách VIP, mức 500.000₫ để miễn phí vận chuyển được tính trên giá sau ưu đãi. Ca này thử sản phẩm có giá VIP 500.001₫.
+
+Yêu cầu liên quan là YC-306 và YC-604. Ca có ưu tiên cao, thiết kế theo giá trị biên.
+
+Thẻ ca kiểm thử trên Jira là N7-245.",Đã đăng nhập bằng vip@gmail.com. Giỏ hàng trống.,C6. Thành viên VIP,High,Published,Functional,Manual,C6,"N7-100, N7-241","1. Thêm 1 sản phẩm theo dữ liệu vào giỏ, mở trang thanh toán từ giỏ hàng.
+2. Đọc ưu đãi VIP, phí vận chuyển và tổng thanh toán.","[QA] Biên VIP 500.001, giá thường 600.000₫, giá VIP 500.001₫.","Ở bước 2, có dòng giảm 99.999₫ của VIP, miễn phí vận chuyển, tổng 500.001₫."
+,,,,,,,,,,,"3. Chọn COD, đặt hàng, xem tổng tiền đơn mới.",,"Ở bước 3, đơn mới cũng có tổng 500.001₫."
+TC-611,"[TC-611] VIP mua size có giá riêng, tổng thanh toán bằng tổng của đơn","Khách VIP mua một size có giá khác các size còn lại. Số tiền khách thấy lúc thanh toán phải đúng bằng số tiền của đơn.
+
+Yêu cầu liên quan là YC-604. Ca có ưu tiên cao, thiết kế theo lớp tương đương.
+
+Thẻ ca kiểm thử trên Jira là N7-246.",Đã đăng nhập bằng vip@gmail.com. Giỏ hàng trống.,C6. Thành viên VIP,High,Published,Functional,Manual,C6,N7-241,"1. Thêm 1 sản phẩm theo dữ liệu vào giỏ, mở trang thanh toán từ giỏ hàng, ghi lại tổng thanh toán.
+2. Chọn COD, đặt hàng.
+3. Xem tổng tiền đơn mới ở trang Đơn hàng.","[QA] Tồn kho & biến thể size XL, giá 350.000₫.","Ở bước 3, tổng của đơn mới bằng đúng tổng đã ghi ở bước 1."
+TC-701,[TC-701] Chỉ đơn hoàn thành mới có nút Viết đánh giá,"Khách chỉ được đánh giá sau khi đã nhận hàng. Ca này mở bốn đơn ở bốn trạng thái để xem đơn nào có nút đánh giá.
+
+Yêu cầu liên quan là YC-701. Ca có ưu tiên cao, thiết kế theo chuyển trạng thái.
+
+Thẻ ca kiểm thử trên Jira là N7-251.",Vừa nạp lại dữ liệu mẫu. Đã đăng nhập bằng customer@gmail.com.,C7. Đánh giá và chat hỗ trợ,High,Published,Functional,Manual,C7,N7-249,"1. Mở trang Đơn hàng, lần lượt mở chi tiết đơn 1, 2, 3, 4.","Đơn 1 Đang xử lý, đơn 2 Đang giao, đơn 3 Hoàn thành, đơn 4 Đã hủy.","Ở bước 1, chỉ đơn 3 có nút Viết đánh giá."
+TC-702,[TC-702] Không gửi được đánh giá khi để trống nhận xét,"Khách chọn sao rồi bấm gửi mà chưa viết nhận xét. Hệ thống phải nhắc nhập nội dung và chưa gửi.
+
+Yêu cầu liên quan là YC-702. Ca có ưu tiên cao, thiết kế theo lớp tương đương.
+
+Thẻ ca kiểm thử trên Jira là N7-252.",Vừa nạp lại dữ liệu mẫu. Đã đăng nhập bằng customer@gmail.com.,C7. Đánh giá và chat hỗ trợ,High,Published,Functional,Manual,C7,N7-250,"1. Mở chi tiết đơn 3, bấm Viết đánh giá.
+2. Nhập dữ liệu, bấm Gửi đánh giá.","Chọn 4 sao, nhận xét để trống.","Ở bước 2, trang nhắc nhập nội dung đánh giá, khung đánh giá vẫn mở."
+TC-703,[TC-703] Mỗi sản phẩm trong đơn chỉ đánh giá được một lần,"Khách đánh giá xong một sản phẩm rồi quay lại đơn đó. Trang phải ghi là đã đánh giá và không cho đánh giá lần nữa.
+
+Yêu cầu liên quan là YC-702. Ca có ưu tiên trung bình, thiết kế theo chuyển trạng thái.
+
+Thẻ ca kiểm thử trên Jira là N7-253.",Vừa nạp lại dữ liệu mẫu. Đã đăng nhập bằng customer@gmail.com.,C7. Đánh giá và chat hỗ trợ,Medium,Published,Functional,Manual,C7,N7-250,"1. Mở chi tiết đơn 3, bấm Viết đánh giá, nhập dữ liệu, bấm Gửi đánh giá.","Đơn 3, 5 sao, nhận xét Vải tốt.","Ở bước 1, trang báo đã gửi đánh giá thành công."
+,,,,,,,,,,,2. Tải lại trang chi tiết đơn 3.,,"Ở bước 2, hiện Đã đánh giá, không còn nút Viết đánh giá."
+TC-709,[TC-709] Không gửi được đánh giá chỉ có khoảng trắng,"Khách chỉ gõ dấu cách vào ô nhận xét. Hệ thống phải coi như chưa nhập, nhắc khách và chưa gửi.
+
+Yêu cầu liên quan là YC-702. Ca có ưu tiên cao, thiết kế theo lớp tương đương.
+
+Thẻ ca kiểm thử trên Jira là N7-254.",Vừa nạp lại dữ liệu mẫu. Đã đăng nhập bằng customer@gmail.com.,C7. Đánh giá và chat hỗ trợ,High,Published,Functional,Manual,C7,N7-250,"1. Mở chi tiết đơn 3, bấm Viết đánh giá.
+2. Nhập dữ liệu, bấm Gửi đánh giá.","Chọn 4 sao, nhận xét là ba dấu cách.","Ở bước 2, trang nhắc nhập nội dung đánh giá, khung đánh giá vẫn mở."
+TC-704,[TC-704] Khách gửi tin nhắn hỗ trợ và lịch sử vẫn còn sau khi tải lại,"Khách nhắn tin cho bộ phận hỗ trợ. Tin đã gửi phải hiện ngay và vẫn còn sau khi tải lại trang.
+
+Yêu cầu liên quan là YC-703. Ca có ưu tiên cao, thiết kế theo lớp tương đương.
+
+Thẻ ca kiểm thử trên Jira là N7-263.",Đã đăng nhập bằng customer@gmail.com.,C7. Đánh giá và chat hỗ trợ,High,Published,Functional,Manual,C7,N7-259,"1. Bấm nút chat ở góc dưới bên phải.
+2. Nhập tin nhắn, bấm gửi.","Tin nhắn Shop ơi, đơn 1 bao giờ giao?","Ở bước 2, tin nhắn hiện trong khung chat kèm giờ gửi."
+,,,,,,,,,,,"3. Nhấn F5, mở lại khung chat.",,"Ở bước 3, tin nhắn vẫn còn."
+TC-705,[TC-705] Khách chưa đăng nhập được yêu cầu đăng nhập để chat,"Người chưa đăng nhập bấm vào nút chat. Hệ thống phải mời đăng nhập trước khi nhắn tin.
+
+Yêu cầu liên quan là YC-703. Ca có ưu tiên trung bình, thiết kế theo phân quyền.
+
+Thẻ ca kiểm thử trên Jira là N7-264.",Chưa đăng nhập.,C7. Đánh giá và chat hỗ trợ,Medium,Published,Functional,Manual,C7,N7-259,1. Bấm nút chat ở góc dưới bên phải.,,"Ở bước 1, khung chat yêu cầu đăng nhập và có đường dẫn tới trang đăng nhập, không có ô nhập tin nhắn."
+TC-706,"[TC-706] CSKH tìm và trả lời khách, khách nhận được ngay","Hai khách cùng nhắn tin, CSKH tìm đúng một người để trả lời. Khách đang mở khung chat phải thấy câu trả lời mà không cần tải lại trang.
+
+Yêu cầu liên quan là YC-704 và YC-705. Ca có ưu tiên cao, thiết kế theo luồng chính.
+
+Thẻ ca kiểm thử trên Jira là N7-265.",Vừa nạp lại dữ liệu mẫu. Dùng hai trình duyệt.,C7. Đánh giá và chat hỗ trợ,High,Published,Functional,Manual,C7,"N7-260, N7-261","1. Ở trình duyệt B, đăng nhập vip@gmail.com, gửi một tin. Đăng xuất, đăng nhập customer@gmail.com, gửi một tin và để khung chat mở.
+2. Ở trình duyệt A, mở CSKH Chat, xem thứ tự các cuộc trò chuyện.","Trình duyệt A dùng cskh@gmail.com ở trang quản trị. Trình duyệt B mở trang bán hàng, dùng vip@gmail.com rồi customer@gmail.com. Câu trả lời là ""Chào bạn, đơn 1 đang chờ xử lý.""","Ở bước 2, Customer Demo đứng trước Khách VIP Demo vì nhắn sau."
+,,,,,,,,,,,"3. Ở trình duyệt A, gõ customer vào ô tìm khách hàng, chọn Customer Demo.",,"Ở bước 3, chỉ còn Customer Demo, mở ra thấy đúng tin khách vừa gửi."
+,,,,,,,,,,,"4. Ở trình duyệt A, gửi câu trả lời.",,"Ở bước 4, câu trả lời hiện trong khung chat."
+,,,,,,,,,,,"5. Ở trình duyệt B, chờ vài giây, không tải lại trang.",,"Ở bước 5, khách thấy câu trả lời."
+TC-707,[TC-707] Nút chat hiện đúng số tin chưa đọc khi khung chat đóng,"Khách đã đóng khung chat thì CSKH gửi hai tin mới. Nút chat phải hiện đúng số tin chưa đọc.
+
+Yêu cầu liên quan là YC-704. Ca có ưu tiên trung bình, thiết kế theo lớp tương đương.
+
+Thẻ ca kiểm thử trên Jira là N7-266.",Khách customer@gmail.com đã gửi ít nhất một tin. Dùng hai trình duyệt.,C7. Đánh giá và chat hỗ trợ,Medium,Published,Functional,Manual,C7,N7-260,"1. Ở trình duyệt B, mở khung chat rồi đóng lại.
+2. Ở trình duyệt A, gửi liên tiếp hai tin cho Customer Demo.
+3. Ở trình duyệt B, xem nút chat ngay khi tin tới. Không mở khung chat, chờ thêm 10 giây rồi xem lại.",Trình duyệt A dùng cskh@gmail.com. Trình duyệt B dùng customer@gmail.com. Hai tin nhắn là Tin số 1 và Tin số 2.,"Ở bước 3, nút chat hiện số 2 và số này vẫn còn sau 10 giây."
+,,,,,,,,,,,"4. Ở trình duyệt B, mở khung chat.",,"Ở bước 4, thấy đủ hai tin và số trên nút biến mất."
+TC-708,[TC-708] Thủ kho không đọc được tin nhắn hỗ trợ của khách,"Tin nhắn của khách chỉ dành cho CSKH và admin. Thủ kho không được thấy mục này, và gõ thẳng đường dẫn cũng không đọc được tin.
+
+Yêu cầu liên quan là YC-706. Ca có ưu tiên cao, thiết kế theo phân quyền.
+
+Thẻ ca kiểm thử trên Jira là N7-267.",Đã có ít nhất một khách gửi tin nhắn hỗ trợ. Trang quản trị chưa đăng nhập.,C7. Đánh giá và chat hỗ trợ,High,Published,Functional,Manual,C7,N7-262,"1. Đăng nhập trang quản trị bằng thukho@gmail.com, xem menu trái.","thukho@gmail.com, mật khẩu 123456.","Ở bước 1, không có mục CSKH Chat."
+,,,,,,,,,,,2. Gõ vào thanh địa chỉ http://localhost:5173/admin/chat.,,"Ở bước 2, trang bị chặn hoặc không hiện cuộc trò chuyện nào của khách."
+TC-710,[TC-710] Không gửi được tin nhắn chỉ có khoảng trắng,"Khách chỉ gõ dấu cách vào ô chat rồi bấm gửi. Tin trống không được gửi đi.
+
+Yêu cầu liên quan là YC-703. Ca có ưu tiên cao, thiết kế theo lớp tương đương.
+
+Thẻ ca kiểm thử trên Jira là N7-268.",Đã đăng nhập bằng customer@gmail.com.,C7. Đánh giá và chat hỗ trợ,High,Published,Functional,Manual,C7,N7-259,"1. Bấm nút chat ở góc dưới bên phải.
+2. Nhập ba dấu cách, bấm gửi.",Ba dấu cách.,"Ở bước 2, không có tin nhắn mới trong khung chat."
+TC-711,[TC-711] Shipper không đọc được tin nhắn hỗ trợ của khách,"Tin nhắn của khách chỉ dành cho CSKH và admin. Shipper không được thấy mục này, và gõ thẳng đường dẫn cũng không đọc được tin.
+
+Yêu cầu liên quan là YC-706. Ca có ưu tiên cao, thiết kế theo phân quyền.
+
+Thẻ ca kiểm thử trên Jira là N7-269.",Đã có ít nhất một khách gửi tin nhắn hỗ trợ. Trang quản trị chưa đăng nhập.,C7. Đánh giá và chat hỗ trợ,High,Published,Functional,Manual,C7,N7-262,"1. Đăng nhập trang quản trị bằng shipper@gmail.com, xem menu trái.","shipper@gmail.com, mật khẩu 123456.","Ở bước 1, không có mục CSKH Chat."
+,,,,,,,,,,,2. Gõ vào thanh địa chỉ http://localhost:5173/admin/chat.,,"Ở bước 2, trang bị chặn hoặc không hiện cuộc trò chuyện nào của khách."

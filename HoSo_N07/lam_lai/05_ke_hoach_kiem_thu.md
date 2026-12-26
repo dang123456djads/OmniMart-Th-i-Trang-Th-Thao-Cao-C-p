@@ -35,5 +35,5 @@ Kết quả của 121 ca lấy từ lượt chạy ngày 24/12/2026. Trong lư�
 
 **Điều kiện kết thúc.** Cả 121 ca đều có kết quả trên Jira. Mỗi ca không đạt có ảnh và nối với ít nhất một bug. Mỗi bug đã được một bạn khác xác nhận. Báo cáo tổng kết khớp với số liệu trên Jira.
 
-**Rủi ro.** Thời gian làm lại ngắn, nên nhóm chia việc theo cụm và làm cùng lúc. Kết quả lấy từ một lượt chạy bằng công cụ AI nên có thể có chỗ nhìn nhầm, vì vậy mỗi bạn đọc lại ảnh của cụm mình và bug phải qua một người khác xác nhận. Một số kỳ vọng dựa trên quy ước của nhóm, nếu cô yêu cầu khác thì các ca liên quan phải xem lại.
+**Rủi ro.** Thời gian làm lại ngắn, nên nhóm chia việc theo cụm và làm cùng lúc. Kết quả lấy từ một lượt chạy bằng công cụ AI nên có thể có chỗ nhìn nhầm, vì vậy mỗi bạn đọc lại ảnh của cụm mình và bug phải qua một người khác xác nhận.
 <!-- HET -->
